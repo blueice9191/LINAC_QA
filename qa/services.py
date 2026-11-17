@@ -3,6 +3,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils import timezone
 from .models import AuditEvent, QASession, SectionEntry, LockedRevision, BaselineVersion
+from .calculations import output_result
 
 def audit(user, action, target, before=None, after=None, reason=''):
     return AuditEvent.objects.create(actor=user, action=action, target=target, before=before or {}, after=after or {}, reason=reason)
@@ -39,6 +40,21 @@ def save_section(user, session_id, revision, key, data, complete, measured_at):
     session = QASession.objects.select_for_update().select_related('machine').get(pk=session_id)
     require_editor(user, session)
     if session.revision != revision: raise ValidationError('This page is out of date. Reload before saving; your changes were not applied.')
+    data = deepcopy(data)
+    data.pop('_computed', None)
+    if key == 'output':
+        computed = {}
+        for energy in session.snapshot.get('energies', []):
+            if not energy.get('active'): continue
+            values = [data.get(energy['id']+'_'+str(i),'') for i in range(3)]
+            try:
+                result = output_result(energy,values,data.get('temperature'),data.get('pressure'),session.snapshot.get('output',{}))
+            except ValueError as exc:
+                raise ValidationError(str(exc))
+            if result['status'] == 'Invalid': raise ValidationError(result['detail'])
+            if complete and result['status'] == 'Incomplete': raise ValidationError('Measure every active energy before completing output.')
+            computed[energy['id']] = result
+        data['_computed'] = {'version':session.snapshot.get('calculation_version'), 'results':computed}
     entry = session.entries.filter(key=key).first()
     before = {'data': entry.data, 'complete': entry.complete, 'measured_at': str(entry.measured_at)} if entry else {}
     entry, _ = SectionEntry.objects.update_or_create(session=session, key=key,

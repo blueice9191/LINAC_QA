@@ -1,39 +1,32 @@
 # Tasks and current status
 
-Status: **Approved November 17, 2026; foundation implementation underway.**
+Status: **First interactive increment implemented; full worksheet coverage remains in progress.** Updated November 17, 2026.
 
-## Discovery and approval — current priority
-- [x] Interview user about purpose, users, workflow, scope and deployment.
-- [x] Inspect both workbooks read-only for worksheet structure, formulas and dependencies.
-- [x] Capture permissions, collaborative entry, baseline versioning, instrument configuration and decommissioning requirements.
-- [x] Draft the six requested project documents.
-- [ ] Resolve monthly scanning method and map every worksheet to its intended role.
-- [ ] Create a focused discrepancy register with source cells, intended rule, and user resolution. Known areas: written versus coded tolerances, signed versus absolute comparisons, saved division errors, external references, broken annual defined names, and manually entered PASS values.
-- [ ] Agree on completion/locking rules, shared-session locking permissions, site membership, and annual baseline promotion.
-- [ ] Review the proposed stack, local setup, backups, and internal hosting assumptions.
-- [x] User explicitly approved PRD.md, ARCHITECTURE.md, and PLAN.md on November 17, 2026, with single primary-editor prototype scope.
+## Approved and completed
+- [x] Requirements interview, workbook inventory, and six project documents.
+- [x] Explicit approval of requirements, architecture and plan on November 17, 2026.
+- [x] Latest user clarification: one assigned primary editor, named participants and optional second sign-off.
+- [x] Project-local Django/PostgreSQL setup, initial schema, and repeatable start command.
+- [x] Login, password changes, administrator creation/reset/deactivation and machine/site assignments.
+- [x] Golden-template versions/copying, machine baseline versions, active/decommissioned energies, site instruments and calibration history.
+- [x] Monthly/annual session creation, single-editor permissions, baseline/instrument snapshots and stale-tab protection.
+- [x] Monthly overview, safety entry, and baseline-comparison output calculations for every active energy.
+- [x] Save/resume, task timestamps, persisted calculated results, preliminary printable report and audit history.
+- [x] Immutable database history and tested lock/reopen/relock services. Full UI locking stays gated on required page coverage.
+- [x] Nine PostgreSQL tests passed, including calculations, boundaries, invalid/missing inputs, access, snapshots, rendered screens, immutable history and preserved correction revisions.
+- [x] Browser login, new session, overview save and active-energy output entry verified. Responsive inspections at desktop/tablet/phone had zero failures; metadata-size and long-report warnings reviewed.
+- [x] PostgreSQL backup restored into an isolated disposable database and contents matched across all 21 tables.
+- [x] Source mapping and discrepancy register created in docs/WORKBOOK_REVIEW.md.
 
-## After approval — ordered backlog
-- [ ] Establish project structure and repeatable local database/application setup.
-- [ ] Implement and verify account management and machine/site access controls.
-- [ ] Implement versioned templates, energies, baselines, instruments and auditing.
-- [ ] Deliver one verified monthly output slice with save/resume and concurrent-edit checks.
-- [ ] Implement remaining monthly pages and reviewed calculations incrementally.
-- [ ] Implement annual pages and reviewed dependencies incrementally.
-- [ ] Implement review/lock/unlock revision history and printable reporting.
-- [ ] Verify backup/restore and complete user acceptance trials.
+## Next testable tasks, in order
+- [ ] Add site/machine directory creation and setup controls beyond the seeded evaluation machine.
+- [ ] Resolve selected scanning-method ranges and workbook tolerance/formula discrepancies with the user before implementing affected rules.
+- [ ] Implement remaining unambiguous manual monthly result pages, one verified page at a time.
+- [ ] Implement detailed monthly mechanical/photon/electron/energy/EDW/DMLC forms and reviewed calculations incrementally.
+- [ ] Implement annual pages and reviewed cross-page dependencies incrementally.
+- [ ] Agree on completion/locking rules for failed and not-applicable tests; enable complete QA locking only after required worksheet coverage and review.
+- [ ] Define optional second-sign-off verification if an authenticated second review is required.
+- [ ] Agree on annual-to-monthly baseline promotion, backup retention/destination and eventual hosting.
+- [ ] Complete user acceptance trials for full monthly/annual QA.
 
-Break each backlog item into a single testable task before coding. Acceptance criteria belong in [PLAN.md](PLAN.md); requirements belong in [PRD.md](PRD.md). Update this file after every verified task and create a Git checkpoint after approval.
-
-## Verified increment 1
-- [x] Local Django/PostgreSQL setup and initial schema.
-- [x] Four initial calculation/workflow tests passed on PostgreSQL.
-- [ ] User-facing screens and expanded permission tests (next).
-
-## Verified increment 2
-- [x] Browser screens for login, machine selection, session creation, overview, safety and monthly output.
-- [x] Versioned baseline/energy, instrument/calibration, golden-template and account screens.
-- [x] Seven PostgreSQL tests pass; browser login, new session, overview save and all active-energy output entry checked.
-- [x] Responsive output inspection: desktop/tablet/phone, zero failures; small-text warning limited to metadata/table headers.
-- [ ] Remaining monthly and all annual detailed worksheet fields/calculations.
-- [ ] Full QA locking is intentionally gated until required page coverage is complete.
+Git checkpoints exist for approved documentation, the database foundation, and the first interactive slice. Each subsequent task must be verified, documented and checkpointed before proceeding. Requirements belong in [PRD.md](PRD.md); acceptance criteria belong in [PLAN.md](PLAN.md).

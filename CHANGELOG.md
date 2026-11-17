@@ -23,3 +23,11 @@
 - Added baseline/energy version editing, site instrument calibration editing, golden-template versions, account resets and assignments.
 - Seven tests pass; active-energy monthly output entry/save verified in a real browser. Other worksheet pages remain explicitly planned, with full locking blocked.
 - Design uses the achromatic ledger direction, seed 312662842, blue-grey meter ground, locally hosted Geist and an accelerator crosshair mark. No redraws.
+
+## November 17, 2026 — history and recovery verification
+- Added PostgreSQL guards against updates/deletes to historical audit/configuration/review rows and persisted monthly calculation results with their version.
+- Nine tests pass, including immutable history and preserved lock/reopen/relock revisions. Browser print layout includes raw readings and derived output results.
+- Backup restored into an isolated disposable database; all 21 tables matched.
+- Added local run instructions and a source-cell discrepancy register. Full worksheet coverage, additional site/machine setup, and user acceptance remain outstanding.
+- Responsive inspections had zero failures. Metadata-size warnings are retained for secondary labels; long-report warnings reflect intentional multi-page reporting.
+

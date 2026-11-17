@@ -65,6 +65,9 @@ def section_rows(s, data):
         readings = [data.get(energy['id'] + '_' + str(i), '') for i in range(3)]
         try: result = output_result(energy, readings, data.get('temperature'), data.get('pressure'), s.snapshot.get('output', {}))
         except ValueError as e: result = {'status': 'Invalid', 'detail': str(e)}
+        saved = data.get('_computed', {})
+        if isinstance(saved,dict) and energy['id'] in saved.get('results',{}):
+            result = saved['results'][energy['id']]
         rows.append({'energy':energy, 'fields': [{'name':energy['id']+'_'+str(i), 'value':v} for i,v in enumerate(readings)], 'result':result})
     return rows
 
@@ -127,7 +130,11 @@ def report(request, pk):
     groups = []
     for section in s.snapshot['sections']:
         entry = entries.get(section['key'])
+        labels = {'lights':'Warning lights','intercom':'Intercom','video':'Video monitor','door':'Door interlock','comments':'Comments'}
+        fields = [{'label':labels.get(k,k.replace('_',' ').capitalize()),'value':v} for k,v in (entry.data.items() if entry else [])
+            if not k.startswith('_') and k not in ['participants','second_signoff']]
         groups.append({'section':section,'entry':entry, 'rows':section_rows(s,entry.data if entry else {}) if section['key']=='output' else []})
+        groups[-1]['fields'] = fields
     events = AuditEvent.objects.filter(target__startswith=f'session:{pk}/') | AuditEvent.objects.filter(target=f'session:{pk}')
     return render(request, 'qa/report.html', {'session':s,'groups':groups,'events':events.order_by('-created_at')[:50]})
 

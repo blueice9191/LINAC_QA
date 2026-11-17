@@ -33,7 +33,7 @@ DICOM listening/import/analysis and pylinac integration; longitudinal trends; ma
 
 ## Success criteria
 1. Representative monthly and annual sessions reproduce agreed spreadsheet calculations and boundary behavior, with every mapped page accounted for.
-2. Assigned users can collaborate, save, close, and resume without lost edits or cross-machine unauthorized access.
+2. An assigned primary editor can save, close, and resume without lost edits or cross-machine unauthorized access. Participants can be named without gaining editing access.
 3. Configuration changes do not alter existing sessions or reports. Every active energy is included in monthly completion checks.
 4. Locked records reject edits; administrator corrections retain the previous locked revision and a complete audit trail.
 5. A readable report prints from the browser. Data survives restart and a tested backup/restore procedure.

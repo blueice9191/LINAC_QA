@@ -55,6 +55,36 @@ class WorkflowTests(TestCase):
         session.save()
         with self.assertRaises(ValidationError): save_section(self.user, session.pk, 2, 'safety', {}, False, timezone.now())
 
+    def test_audit_and_versions_are_immutable(self):
+        from django.db import DatabaseError, transaction
+        from .services import audit
+        event = audit(self.user,'test','test:1',after={'value':1})
+        with self.assertRaises(DatabaseError), transaction.atomic():
+            AuditEvent.objects.filter(pk=event.pk).update(after={'value':2})
+        with self.assertRaises(DatabaseError), transaction.atomic():
+            BaselineVersion.objects.filter(pk=self.baseline.pk).delete()
+        self.assertEqual(AuditEvent.objects.get(pk=event.pk).after,{'value':1})
+
+    def test_lock_reopen_keeps_prior_revision(self):
+        from datetime import date
+        from django.utils import timezone
+        from .services import lock_session, unlock_session
+        from .models import LockedRevision
+        b = change_baseline(self.user,self.baseline,{'sections':[{'key':'safety','implemented':True}]},'Synthetic lock test')
+        s = start_session(self.user,b,date.today(),[])
+        save_section(self.user,s.pk,1,'safety',{'result':'Pass'},True,timezone.now())
+        lock_session(self.user,s.pk,2,'Evaluation participant','')
+        admin=get_user_model().objects.create_superuser('reviewer',password='example-pass-review')
+        with self.assertRaises(PermissionDenied): unlock_session(self.user,s.pk,'Correction')
+        with self.assertRaises(ValidationError): unlock_session(admin,s.pk,'')
+        unlock_session(admin,s.pk,'Correct transcription')
+        save_section(self.user,s.pk,4,'safety',{'result':'Fail'},True,timezone.now())
+        lock_session(self.user,s.pk,5,'Evaluation participant','')
+        revisions=list(LockedRevision.objects.filter(session=s).order_by('revision'))
+        self.assertEqual(len(revisions),2)
+        self.assertEqual(revisions[0].payload['entries'][0]['data']['result'],'Pass')
+        self.assertEqual(revisions[1].payload['entries'][0]['data']['result'],'Fail')
+
 class ScreenTests(TestCase):
     def setUp(self):
         from django.core.management import call_command
@@ -77,6 +107,9 @@ class ScreenTests(TestCase):
         self.assertContains(self.client.get(f'/sessions/{s.pk}/section/output/'),'1.0095')
         s.refresh_from_db()
         self.assertEqual(s.revision,2)
+        saved=s.entries.get(key='output').data['_computed']
+        self.assertEqual(saved['version'],'monthly-output-v1')
+        self.assertEqual(saved['results']['energy-0']['status'],'Pass')
         data['complete']='on'
         data['revision']=2
         self.assertContains(self.client.post(f'/sessions/{s.pk}/section/output/',data),'Measure every active energy')

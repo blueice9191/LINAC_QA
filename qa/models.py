@@ -62,6 +62,8 @@ class QASession(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     locked_at = models.DateTimeField(null=True, blank=True)
+    @property
+    def state_label(self): return self.state.replace('_',' ').capitalize()
 
 class SectionEntry(models.Model):
     session = models.ForeignKey(QASession, on_delete=models.PROTECT, related_name='entries')

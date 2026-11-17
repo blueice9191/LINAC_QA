@@ -7,7 +7,7 @@ A Python Django application with server-rendered HTML and small progressive Java
 
 Use a custom user-facing workspace for QA and configuration. Framework administration may support setup but must not bypass audit and lock rules. Browser → Django application/services → PostgreSQL. No image worker, DICOM receiver, or separate frontend service is required initially.
 
-This stack is a recommendation, not an agreed technology preference. Local Windows installation and the eventual internal server environment remain to be confirmed.
+The user approved this stack for the prototype. The local Windows runtime is configured; the eventual internal server environment remains to be confirmed.
 
 ## Domain model
 | Entity | Purpose and key relationships |
@@ -32,10 +32,11 @@ Translate reviewed formulas into explicit, named Python calculations; do not exe
 
 Distinguish blank from zero, missing from not applicable, and failed prerequisites from valid results. No default PASS for missing measurements. Test source cases and independently agreed edge cases before approving each calculation family. The workbooks contain legacy and potentially inconsistent logic; agreement on intended behavior precedes translation.
 
-## Versioning and collaboration
+## Versioning and editing
+- One assigned primary editor owns each prototype session. Other assigned users can read it. Named participants do not gain access; the optional second sign-off records a name, not an independently authenticated electronic signature.
 - Creating a session freezes its baseline, template/calculation versions, energy list, and initial instrument/calibration selections. Later configuration changes affect new sessions only.
 - Proposed handling of an incorrect starting selection: an explicit, audited session revision rather than silently adopting new calibration data; exact correction workflow needs approval.
-- Save small units of work using optimistic revision checks. Stale saves return a conflict instead of silently replacing another user's changes. Use transactions and row locks for review/lock/unlock transitions.
+- Save small units of work using optimistic revision checks. Stale saves return a conflict instead of silently replacing another browser tab's changes. Use transactions and row locks for review/lock/unlock transitions.
 - Recalculate and check completion against the same consistent session revision before locking.
 - Proposed states: Draft → In progress → Locked → Reopened → Locked. Locking permissions and handling of failed/incomplete sections remain product decisions.
 - Unlocking preserves the previous locked revision; corrections form a new editable revision and require a fresh review/lock.
@@ -49,3 +50,8 @@ Local testing binds to loopback. Internal deployment requires approved TLS, host
 
 ## Later extensions
 Add an isolated background job path for DICOM/pylinac after its own requirements and validation. Store image provenance, analysis parameters, and package versions with results. Add trends/comparison using stable test/energy identifiers. Add enterprise sign-in through the organization's supported identity mechanism after IT review; the specific Active Directory integration is undecided.
+
+## Implemented increment
+Django 5.2.19, psycopg 3.3.9, and project-local PostgreSQL 17.12 run on Windows. Energy definitions and derived results currently live in validated configuration/entry JSON, rather than separate Energy and CalculatedResult tables. Site membership uses a many-to-many relation. Baseline versions reference immutable golden-template rows. Monthly output results are persisted with their calculation version when saving, so later code changes do not silently reinterpret recorded results.
+
+PostgreSQL triggers reject updates/deletes to audit events, locked revisions, baseline versions, calibration versions, and golden-template versions. The database owner remains a trust boundary. Source mapping and unresolved rules are in [docs/WORKBOOK_REVIEW.md](docs/WORKBOOK_REVIEW.md). See [README.md](README.md) for implemented coverage and local operation.
