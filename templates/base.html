@@ -1,0 +1,7 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}QA Platform{% endblock %}</title><link rel="stylesheet" href="{% static 'app.css' %}"><script src="{% static 'app.js' %}" defer></script></head>
+<body><header class="topbar"><div class="topinner"><a class="brand" href="{% url 'dashboard' %}"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="currentColor"/><path d="M14 0v9M14 19v9M0 14h9M19 14h9" stroke="currentColor"/><circle cx="14" cy="14" r="2"/></svg>QA Platform</a>
+{% if user.is_authenticated %}<nav aria-label="Main navigation"><a href="{% url 'dashboard' %}">Machines & QA</a>{% if user.is_superuser %}<a href="{% url 'templates' %}">Golden templates</a><a href="{% url 'accounts' %}">Users</a>{% endif %}</nav><details class="account"><summary>{{ user.first_name|default:user.username }}</summary><div><a href="{% url 'password_change' %}">Change password</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form></div></details>{% endif %}</div></header>
+<main class="canvas">{% for message in messages %}<div class="notice {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+<footer class="footer">Local evaluation prototype · Worksheet coverage is still in progress · No patient information</footer></body></html>

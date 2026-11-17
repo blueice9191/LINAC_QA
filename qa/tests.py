@@ -54,3 +54,46 @@ class WorkflowTests(TestCase):
         session.state = 'locked'
         session.save()
         with self.assertRaises(ValidationError): save_section(self.user, session.pk, 2, 'safety', {}, False, timezone.now())
+
+class ScreenTests(TestCase):
+    def setUp(self):
+        from django.core.management import call_command
+        call_command('seed_demo', no_credentials_file=True, verbosity=0)
+        self.user = get_user_model().objects.get(username='physicist')
+        self.client.force_login(self.user)
+
+    def test_pages_and_output_save(self):
+        from .services import start_session
+        from datetime import date
+        machine = Machine.objects.first()
+        b = BaselineVersion.objects.filter(template__frequency='monthly').first()
+        s = start_session(self.user,b,date.today(),[])
+        for url in ['/',f'/machines/{machine.pk}/new/',f'/machines/{machine.pk}/baseline/monthly/',
+            f'/sites/{machine.site_id}/instruments/',f'/sessions/{s.pk}/',f'/sessions/{s.pk}/section/output/',
+            f'/sessions/{s.pk}/section/safety/',f'/sessions/{s.pk}/report/']:
+            with self.subTest(url=url): self.assertEqual(self.client.get(url).status_code,200)
+        data = {'revision':1,'temperature':'19.8','pressure':'758.5','measured_at':'2026-11-17T12:00','energy-0_0':'1.0929','energy-0_1':'1.0924'}
+        self.assertEqual(self.client.post(f'/sessions/{s.pk}/section/output/',data).status_code,302)
+        self.assertContains(self.client.get(f'/sessions/{s.pk}/section/output/'),'1.0095')
+        s.refresh_from_db()
+        self.assertEqual(s.revision,2)
+        data['complete']='on'
+        data['revision']=2
+        self.assertContains(self.client.post(f'/sessions/{s.pk}/section/output/',data),'Measure every active energy')
+        self.assertEqual(self.client.get('/configuration/accounts/').status_code,403)
+
+    def test_administrator_pages(self):
+        self.client.force_login(get_user_model().objects.get(username='admin'))
+        for url in ['/configuration/accounts/','/configuration/templates/']:
+            with self.subTest(url=url): self.assertEqual(self.client.get(url).status_code,200)
+
+    def test_unassigned_machine_and_foreign_session(self):
+        from datetime import date
+        from .services import start_session
+        machine = Machine.objects.first()
+        b = BaselineVersion.objects.filter(template__frequency='monthly').first()
+        s = start_session(self.user,b,date.today(),[])
+        outsider = get_user_model().objects.create_user('outsider')
+        self.client.force_login(outsider)
+        for url in [f'/sessions/{s.pk}/',f'/sessions/{s.pk}/report/',f'/machines/{machine.pk}/baseline/monthly/',f'/sites/{machine.site_id}/instruments/']:
+            self.assertEqual(self.client.get(url).status_code,403)

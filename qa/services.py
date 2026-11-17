@@ -44,6 +44,9 @@ def save_section(user, session_id, revision, key, data, complete, measured_at):
     entry, _ = SectionEntry.objects.update_or_create(session=session, key=key,
         defaults={'data': data, 'complete': complete, 'measured_at': measured_at, 'updated_by': user})
     session.state = 'in_progress'
+    if key == 'overview':
+        session.participants = data.get('participants','')
+        session.second_signoff = data.get('second_signoff','')[:160]
     session.revision += 1
     session.save()
     audit(user, 'section.saved', f'session:{session.pk}/{key}', before, {'data': data, 'complete': complete, 'measured_at': str(measured_at)})

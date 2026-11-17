@@ -46,6 +46,7 @@ class CalibrationVersion(models.Model):
     reason = models.TextField()
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     created_at = models.DateTimeField(auto_now_add=True)
+    def __str__(self): return f'{self.instrument.name} · {self.instrument.serial} · {self.date}'
 
 class QASession(models.Model):
     machine = models.ForeignKey(Machine, on_delete=models.PROTECT, related_name='qa_sessions')

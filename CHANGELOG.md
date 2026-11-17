@@ -17,3 +17,9 @@
 ## November 17, 2026 — foundation checkpoint
 - Added project-local PostgreSQL 17 and Django 5.2 runtime, initial schema and server-side workflow services.
 - Four tests pass for output calculations and record integrity. UI and full worksheet coverage remain outstanding.
+
+## November 17, 2026 — first interactive slice
+- Added authenticated server-rendered screens, local sample setup, monthly safety/output entry, save/resume and preliminary printable reports.
+- Added baseline/energy version editing, site instrument calibration editing, golden-template versions, account resets and assignments.
+- Seven tests pass; active-energy monthly output entry/save verified in a real browser. Other worksheet pages remain explicitly planned, with full locking blocked.
+- Design uses the achromatic ledger direction, seed 312662842, blue-grey meter ground, locally hosted Geist and an accelerator crosshair mark. No redraws.

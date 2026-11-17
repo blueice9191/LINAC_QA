@@ -29,3 +29,11 @@ Break each backlog item into a single testable task before coding. Acceptance cr
 - [x] Local Django/PostgreSQL setup and initial schema.
 - [x] Four initial calculation/workflow tests passed on PostgreSQL.
 - [ ] User-facing screens and expanded permission tests (next).
+
+## Verified increment 2
+- [x] Browser screens for login, machine selection, session creation, overview, safety and monthly output.
+- [x] Versioned baseline/energy, instrument/calibration, golden-template and account screens.
+- [x] Seven PostgreSQL tests pass; browser login, new session, overview save and all active-energy output entry checked.
+- [x] Responsive output inspection: desktop/tablet/phone, zero failures; small-text warning limited to metadata/table headers.
+- [ ] Remaining monthly and all annual detailed worksheet fields/calculations.
+- [ ] Full QA locking is intentionally gated until required page coverage is complete.

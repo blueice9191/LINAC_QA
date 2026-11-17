@@ -8,3 +8,5 @@ __pycache__/
 output/
 *.xlsx
 workbook_inventory.json
+
+.playwright-cli/
