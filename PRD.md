@@ -1,0 +1,49 @@
+# Product requirements
+
+Status: **Approved November 17, 2026** · Updated November 17, 2026
+
+## Purpose and users
+Provide an English-language web platform for organization-wide linear accelerator monthly and annual QA. Expected scale is about 30 machines and 30–40 staff. Run locally on the user's Windows computer first, with eventual internal web hosting. Data comprises machine measurements and staff details, with no patient information. No fixed deadline or budget was specified.
+
+## First usable version
+- Local username/password authentication. Administrators create accounts, reset forgotten passwords, manage users, and assign machines. Users can change their own passwords. Account retirement must preserve attribution.
+- Administrators manage versioned monthly and annual golden templates, including adding/removing energies.
+- Users copy a golden template to an assigned machine's baseline and customize that baseline. Changes affect only sessions created afterward.
+- Regular users may decommission energies on assigned machines without administrator approval. Every active energy must be measured and checked each month; decommissioned energies remain in history.
+- Regular users manage their site's ion chambers, electrometers, and calibration information. Instruments and coefficients may differ between sites.
+- Users choose an assigned machine, start monthly or annual QA, and navigate worksheet-like pages. Multiple sessions may exist within one month/year.
+- Prototype sessions have one primary editor assigned to the machine and responsible for the report. Other participants (including students/residents) are recorded by name; an optional second sign-off is supported. Participant names do not grant access or impersonate authenticated signatures. Work saves/resumes across days with task-level actor and timestamps.
+- Reproduce agreed spreadsheet inputs, calculations, units, baselines, and pass/fail rules. Display missing, invalid, not applicable, and failed results distinctly.
+- The performer may review and lock a session. An administrator may unlock for correction with a required reason. Preserve who changed what, when, and previous values, including prior locked records.
+- Produce an individual, printable web report with measurements, results, configuration versions, contributors, and review/lock information.
+
+## Workbook sources and mapping
+Sources remain unchanged in the project root:
+- `TrueBeam_SN5717_Monthly_After2026Annual.xlsx`: 19 worksheets, 906 formula cells.
+- `Truebeam1_AnnualQA_2025_Final.xlsx`: 21 worksheets, 902 formula cells.
+
+Generally map each substantive worksheet to a page, retaining familiar measurement groupings and cross-page calculation dependencies. Cover/checklist content can serve as session overview; lookup data belongs in configuration. Final mapping requires review.
+
+Monthly scope starts with **E. Output (BaselineCompare)** and the **scanning energy method**. The exact scanning workflow/ranges need confirmation because the file contains `F. Energy (scanning and markus)` and other energy variants. Alternate Output/Energy sheets are reference material, not selectable methods for the first version. `L. VisionRT` is empty and supplies no implementable requirements.
+
+Annual content includes equipment, procedures, PDD setup and measurements, symmetry/flatness, photon/electron TG-51, output factors, monthly baseline measurements, linearity/dose rate, wedge factors, gantry dependence, mechanical tests, MLC, EPID, CBCT dose, and kV planar tests. Automated image analysis is deferred; image-related pages initially record manually obtained results.
+
+## Non-goals for the first version
+DICOM listening/import/analysis and pylinac integration; longitudinal trends; machine comparisons; downloadable PDF generation; Active Directory integration; self-service password recovery; patient data; automatic promotion of annual results to machine baselines without an agreed workflow.
+
+## Success criteria
+1. Representative monthly and annual sessions reproduce agreed spreadsheet calculations and boundary behavior, with every mapped page accounted for.
+2. Assigned users can collaborate, save, close, and resume without lost edits or cross-machine unauthorized access.
+3. Configuration changes do not alter existing sessions or reports. Every active energy is included in monthly completion checks.
+4. Locked records reject edits; administrator corrections retain the previous locked revision and a complete audit trail.
+5. A readable report prints from the browser. Data survives restart and a tested backup/restore procedure.
+
+## Decisions still needed
+- Resolve workbook tolerance/formula discrepancies, exact scanning-method mapping, external references, and source error behavior.
+- Define completion and locking rules for failed, incomplete, and not-applicable tests, including required comments.
+- Primary editor reviews and locks their session; administrators unlock with a reason. Optional second sign-off identity/verification needs clarification before verified electronic signatures are implemented.
+- Define user-to-site membership and cross-site instrument access. Machine assignment alone may not establish instrument administration scope.
+- Decide whether annual monthly-baseline results can be explicitly promoted to a future machine baseline.
+- Agree on local backup location/retention and eventual internal hosting constraints.
+
+Design proposals live in [ARCHITECTURE.md](ARCHITECTURE.md); delivery criteria live in [PLAN.md](PLAN.md).

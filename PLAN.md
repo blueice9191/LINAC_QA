@@ -1,0 +1,23 @@
+# Phased roadmap
+
+Status: **Approved November 17, 2026** · November 17, 2026
+
+Implementation is blocked until the user explicitly approves [PRD.md](PRD.md), [ARCHITECTURE.md](ARCHITECTURE.md), and this plan. Execute one testable task at a time after approval, verify it, update documents, and create a Git checkpoint.
+
+| Phase | Deliverable | Acceptance criteria |
+|---|---|---|
+| 0. Discovery and agreement | Workbook mapping, discrepancy register, approved scope/design/plan | Every worksheet classified as page, configuration, variant, or deferred; selected scanning method identified; consequential open decisions resolved or explicitly deferred; approval recorded. |
+| 1. Foundation | Local application/database, authentication, sites, machines, assignments | App restarts with data intact; admin creates/resets accounts; user changes own password; unauthorized machine/site operations fail; no secrets committed. |
+| 2. Configuration | Golden templates, machine baselines, energies, instruments/calibrations, auditing | Authorized edits create versions; regular users are restricted to their assigned machines/site; decommission preserves history; new sessions receive new versions while existing sessions retain old configuration. |
+| 3. Monthly vertical slice | One agreed output calculation path plus saved session | User enters measurements for configured energies, sees verified calculations and explicit missing-input states, saves/reopens, and a second user contributes without silent overwrite. |
+| 4. Complete monthly workflow | All agreed monthly pages and selected scanning energy workflow | Source mapping complete; manual image-related results supported; calculation fixtures and exact tolerance boundary tests pass; all active energies are required by agreed completion rules. |
+| 5. Annual workflow | All agreed annual pages and cross-page dependencies | Approved photon/electron PDD, TG-51, baseline and other calculation families agree with validation cases; input edits update dependent results; all source worksheets accounted for. |
+| 6. Review and reporting | Lock/unlock corrections, printable report | Server rejects edits to locked data; admin unlock requires reason; prior locked revision remains retrievable; relocking preserves full audit history; report prints legibly with configuration and contributor provenance. |
+| 7. Local acceptance | End-to-end trials and restore verification | User completes representative monthly and annual runs; permissions/conflict/locking checks pass; database backup restores correctly; user reviews formula discrepancies and accepts results. |
+| Later | Internal hosting, enterprise sign-in, DICOM/image analysis, trends/comparisons | Each extension receives separate requirements, architecture review, acceptance cases, and approval before implementation. |
+
+## Verification approach
+Use deterministic calculation fixtures with source cell provenance and independently agreed expected results. Cover negative and zero measurements, missing inputs, denominator errors, rounding, tolerance boundaries, inactive energies, and dependent-page changes. Use integration tests for permissions, concurrent saves, configuration snapshots, audit atomicity, and review transitions. Use browser checks for navigation, save/resume, collaboration conflict handling, and print layout. User review establishes suitability for the intended QA workflow; automated tests alone do not establish clinical validation.
+
+## Delivery discipline
+Complete a small vertical slice before expanding across worksheets. Each task has a specific verification result and Git checkpoint. Do not start the next task while its prerequisite is unverified. Planning changes require documentation; consequential requirement changes require user agreement.

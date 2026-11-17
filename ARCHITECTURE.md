@@ -1,0 +1,51 @@
+# Architecture and data model
+
+Status: **Approved November 17, 2026** · November 17, 2026
+
+## Recommended approach
+A Python Django application with server-rendered HTML and small progressive JavaScript enhancements, backed by PostgreSQL. This keeps authentication, permissions, forms, administrative workflows, and future Python-based pylinac integration in one application. Use the same database engine locally and internally to avoid a later SQLite migration and to support concurrent editors. Framework versions, installation method, and deployment tooling will be verified when implementation is approved.
+
+Use a custom user-facing workspace for QA and configuration. Framework administration may support setup but must not bypass audit and lock rules. Browser → Django application/services → PostgreSQL. No image worker, DICOM receiver, or separate frontend service is required initially.
+
+This stack is a recommendation, not an agreed technology preference. Local Windows installation and the eventual internal server environment remain to be confirmed.
+
+## Domain model
+| Entity | Purpose and key relationships |
+|---|---|
+| Site | Organization location; owns machines and instrument inventory. |
+| User / SiteMembership | Account, administrator role, explicit site scope; membership rules pending. |
+| Machine / MachineAssignment | Machine identity and the users authorized to work on it. |
+| Energy / MachineEnergyVersion | Stable energy identity, beam type/mode, nominal energy, active/decommissioned state and effective history. |
+| GoldenTemplate / TemplateVersion | Monthly or annual page/section/test definitions and energy applicability. Published versions are immutable. |
+| MachineBaseline / BaselineVersion | Machine-specific template copy, reference values, tolerances, energy configuration, and source version provenance. |
+| Instrument / CalibrationVersion | Site inventory, type, serial/model, calibration dates and typed coefficients with units and provenance. |
+| QASession | Machine, frequency, reporting period, creator, state, revision, starting configuration snapshots and version references. Multiple sessions per period are allowed. |
+| SectionProgress / Measurement | Per-task measurement time, contributor, completion state, typed inputs, units, comments, and edit revision. |
+| CalculatedResult | Derived value/status with calculation version and input provenance, linked to session/test/energy. |
+| ReviewEvent / LockedRevision | Reviewer/locker, timestamp, unlock reason and preserved report/input/result snapshot for each lock cycle. |
+| AuditEvent | Append-only actor, UTC time, operation, target, before/after values, and required reason; committed with the mutation. |
+
+Stable test and energy identifiers must survive label changes and retirement. Use relational identifiers and constraints for ownership and versions; structured JSON may store immutable form schemas and typed snapshots, with schema validation. Avoid an untyped spreadsheet-cell database.
+
+## Calculation design
+Translate reviewed formulas into explicit, named Python calculations; do not execute arbitrary Excel expressions or use `eval`. Maintain a source sheet/cell-to-test mapping and versioned definitions for units, rounding, thresholds, and prerequisites. Recompute authoritative results on the server and save their provenance. Cross-page inputs are explicit dependencies; recalculation must invalidate affected results when inputs change.
+
+Distinguish blank from zero, missing from not applicable, and failed prerequisites from valid results. No default PASS for missing measurements. Test source cases and independently agreed edge cases before approving each calculation family. The workbooks contain legacy and potentially inconsistent logic; agreement on intended behavior precedes translation.
+
+## Versioning and collaboration
+- Creating a session freezes its baseline, template/calculation versions, energy list, and initial instrument/calibration selections. Later configuration changes affect new sessions only.
+- Proposed handling of an incorrect starting selection: an explicit, audited session revision rather than silently adopting new calibration data; exact correction workflow needs approval.
+- Save small units of work using optimistic revision checks. Stale saves return a conflict instead of silently replacing another user's changes. Use transactions and row locks for review/lock/unlock transitions.
+- Recalculate and check completion against the same consistent session revision before locking.
+- Proposed states: Draft → In progress → Locked → Reopened → Locked. Locking permissions and handling of failed/incomplete sections remain product decisions.
+- Unlocking preserves the previous locked revision; corrections form a new editable revision and require a fresh review/lock.
+
+## Access, integrity, and operations
+Apply authentication, machine assignment, site scope, and record-state checks to every server operation, including reports and configuration changes. Use established password hashing, secure sessions, CSRF protection, and reset mechanisms. Initial password reset is administrator mediated; never recover or display existing passwords.
+
+Audit application mutations in the same database transaction. Application accounts cannot update/delete audit history. Database-owner access remains an operational trust boundary, not an absolute immutability guarantee. Retire accounts and referenced configuration instead of hard-deleting historical identities.
+
+Local testing binds to loopback. Internal deployment requires approved TLS, host configuration, secrets management, access controls, and backup scheduling. Back up PostgreSQL and any future uploaded files consistently; test restoration. Retention and destination are pending user decisions. Exclude secrets, local databases, backups, and generated session data from Git.
+
+## Later extensions
+Add an isolated background job path for DICOM/pylinac after its own requirements and validation. Store image provenance, analysis parameters, and package versions with results. Add trends/comparison using stable test/energy identifiers. Add enterprise sign-in through the organization's supported identity mechanism after IT review; the specific Active Directory integration is undecided.

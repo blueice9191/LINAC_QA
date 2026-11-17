@@ -1,0 +1,10 @@
+.venv/
+.runtime/
+__pycache__/
+*.pyc
+.env
+*.log
+.taste-skill/
+output/
+*.xlsx
+workbook_inventory.json
