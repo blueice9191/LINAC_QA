@@ -24,3 +24,8 @@ Status: **Approved November 17, 2026; foundation implementation underway.**
 - [ ] Verify backup/restore and complete user acceptance trials.
 
 Break each backlog item into a single testable task before coding. Acceptance criteria belong in [PLAN.md](PLAN.md); requirements belong in [PRD.md](PRD.md). Update this file after every verified task and create a Git checkpoint after approval.
+
+## Verified increment 1
+- [x] Local Django/PostgreSQL setup and initial schema.
+- [x] Four initial calculation/workflow tests passed on PostgreSQL.
+- [ ] User-facing screens and expanded permission tests (next).

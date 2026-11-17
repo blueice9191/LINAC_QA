@@ -13,3 +13,7 @@
 ## November 17, 2026 — approval and prototype simplification
 - User explicitly approved requirements, architecture, and plan and authorized prototype implementation.
 - Latest scope replaces simultaneous collaboration with one assigned primary editor, named participants, and optional second sign-off. Participant names alone are not verified electronic signatures.
+
+## November 17, 2026 — foundation checkpoint
+- Added project-local PostgreSQL 17 and Django 5.2 runtime, initial schema and server-side workflow services.
+- Four tests pass for output calculations and record integrity. UI and full worksheet coverage remain outstanding.
