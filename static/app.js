@@ -15,3 +15,9 @@ document.querySelectorAll('[data-dirty-form]').forEach(form=>{
   form.addEventListener('submit',()=>{dirty=false;});
   window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
 });
+document.querySelectorAll('[data-assignment-site]').forEach(group=>{
+  const site=group.querySelector('[data-site-checkbox]');
+  const linacs=[...group.querySelectorAll('[data-linac-checkbox]')];
+  site.addEventListener('change',()=>{if(!site.checked)linacs.forEach(input=>{input.checked=false;});});
+  linacs.forEach(input=>input.addEventListener('change',()=>{if(input.checked)site.checked=true;}));
+});

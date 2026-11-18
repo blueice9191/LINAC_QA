@@ -17,6 +17,8 @@ The user explicitly approved [PRD.md](PRD.md), [ARCHITECTURE.md](ARCHITECTURE.md
 | Later | Internal hosting, enterprise sign-in, DICOM/image analysis, trends/comparisons | Each extension receives separate requirements, architecture review, acceptance cases, and approval before implementation. |
 
 ## Current directory increment
+The grouped-assignment increment adds the picker to Add/Edit User and the standalone assignment dialog. Acceptance: multi-site selections persist for administrator-created/edited accounts; regular-user edits create requests without changing access; only administrators can approve/reject; approved access works, rejected access does not; stale, superseded, inactive-user and removed-linac requests cannot grant access; selections remain visible after validation errors; archived assignments survive updates. Verify via PostgreSQL tests and a browser approval flow.
+
 Replace User with Linac & User. Acceptance: selecting sites filters linacs; all three action toolbars match the approved role matrix; text edits, role changes, password changes, termination/deletion and assignments persist after reload; forged requests cannot bypass permissions; deletions preserve QA/audit history; stale forms cannot overwrite newer changes; last-admin protection works; desktop shows three columns and narrow screens remain usable. Verify with PostgreSQL integration tests and browser interaction before checkpointing.
 
 ## Verification approach

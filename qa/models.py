@@ -102,3 +102,16 @@ class UserDirectoryState(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='directory_state')
     is_deleted = models.BooleanField(default=False)
     revision = models.PositiveIntegerField(default=1)
+
+class AssignmentChangeRequest(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT,related_name='assignment_requests')
+    requested_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT,related_name='+')
+    baseline = models.JSONField()
+    desired = models.JSONField()
+    status = models.CharField(max_length=12,default='pending',choices=[('pending','Pending'),('approved','Approved'),('rejected','Rejected'),('superseded','Superseded'),('withdrawn','Withdrawn')])
+    created_at = models.DateTimeField(auto_now_add=True)
+    reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT,null=True,blank=True,related_name='+')
+    reviewed_at = models.DateTimeField(null=True,blank=True)
+    review_note = models.TextField(blank=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['user'],condition=models.Q(status='pending'),name='one_pending_assignment_request')]

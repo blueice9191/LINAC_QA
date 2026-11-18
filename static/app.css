@@ -31,3 +31,19 @@
 .directory-dialog ul{padding-left:22px}.directory-dialog label:has(input[type=checkbox]){font-weight:400;display:flex;gap:10px;align-items:center}
 @media(max-width:1000px){.directory-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:12px;border:0;background:transparent;overflow:visible}.directory-column{display:block;grid-row:auto;border:1px solid var(--border);border-radius:8px}.directory-column+.directory-column{border-left:1px solid var(--border)}.directory-list{max-height:360px}}
 @media(max-width:600px){.directory-grid{grid-template-columns:minmax(0,1fr)}.directory-column:last-child{grid-column:auto}.directory-tools .button,.directory-tools button{min-height:44px}.directory-dialog{padding:20px}.directory-list a{padding:14px 8px}}
+.assignment-picker{margin-top:24px;border-top:1px solid var(--border);padding-top:16px}
+.assignment-picker legend{font-size:16px;font-weight:500;padding-right:12px}
+.assignment-site{border-top:1px solid var(--rule);padding:8px 0}
+.assignment-site label{display:flex;gap:10px;align-items:center;font-weight:400;margin:8px 0;min-height:32px}
+.assignment-site .assignment-site-label{font-weight:500}
+.assignment-linacs{padding-left:28px}
+.assignment-linacs label{align-items:start}
+.assignment-linacs input{flex:none;margin-top:3px}
+.assignment-summary{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+.assignment-summary h3{margin:0 0 8px}
+.assignment-summary p{margin:6px 0;overflow-wrap:anywhere}
+.assignment-requests{margin-top:24px}
+.assignment-request{border-top:1px solid var(--border);margin-top:16px;padding-top:16px}
+.assignment-request .panelhead{padding:0}
+.request-actions{display:flex;gap:12px;margin-top:16px}
+@media(max-width:600px){.assignment-summary{grid-template-columns:1fr}.assignment-site label{min-height:44px}.assignment-request .panelhead{align-items:start;flex-direction:column;gap:4px}}

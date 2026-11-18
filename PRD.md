@@ -18,7 +18,9 @@ Provide an English-language web platform for organization-wide linear accelerato
 - Produce an individual, printable web report with measurements, results, configuration versions, contributors, and review/lock information.
 
 ## Linac & User directory
-The former User page becomes **Linac & User**, available to all signed-in users. Three lists show all active sites on the left, linacs for the selected site in the middle, and the organization user directory on the right. Selection drives the edit/action toolbar above each list. Successful submissions are saved and audited; Edit changes text, with privileges and assignments handled separately.
+The former User page becomes **Linac & User**, available to all signed-in users. Three lists show all active sites on the left, linacs for the selected site in the middle, and the organization user directory on the right. Selection drives the edit/action toolbar above each list. Successful submissions are saved and audited. User forms include text and assignment selections; privilege changes remain separate.
+
+Add User and Edit User include a grouped site/linac picker: all active sites, with each site's active linacs underneath. Existing choices are preselected. Administrators save assignments immediately with account creation/editing. Regular users can edit their own text immediately, but changed site/linac selections create a pending administrator-approval request; their effective access remains unchanged until approval. Administrators can approve or reject requests on Linac & User. Pending selections remain visible to their requester. A newer submission replaces the previous pending request; administrator assignment changes supersede pending requests. Approval rechecks account status, site/linac availability, and whether current assignments still match the request's starting point. All requests and decisions are audited. Selecting a linac requires selecting its parent site; clearing a site clears its linacs in the picker.
 
 | Actions | Administrator | Regular user |
 |---|---|---|
@@ -28,6 +30,7 @@ The former User page becomes **Linac & User**, available to all signed-in users.
 | Delete linac | Yes | No |
 | Add / terminate / delete user; change admin/regular privilege; assign sites/machines | Yes | No |
 | Edit user text / reset password | Any user | Self only; current password required for own password change |
+| Submit site/linac assignment changes in Edit User | Immediate for any user | Self only; pending administrator approval |
 
 Termination disables login but keeps the directory row. Deletion removes the row from the active directory while preserving historical references and audit records. Sites with active linacs or instruments cannot be deleted until those dependencies are resolved. Linac deletion prevents new QA/configuration changes; previous QA remains readable to authorized staff. Existing usernames are retained to preserve attribution. Prevent removal of the last active administrator and accidental termination/deletion of one's current administrator account.
 
@@ -58,7 +61,7 @@ DICOM listening/import/analysis and pylinac integration; longitudinal trends; ma
 - Resolve workbook tolerance/formula discrepancies, exact scanning-method mapping, external references, and source error behavior.
 - Define completion and locking rules for failed, incomplete, and not-applicable tests, including required comments.
 - Primary editor reviews and locks their session; administrators unlock with a reason. Optional second sign-off identity/verification needs clarification before verified electronic signatures are implemented.
-- Administrators assign site memberships (instrument management and adding linacs) separately from linac assignments (QA access and linac text editing). Cross-site instrument reuse remains undecided.
+- Cross-site instrument reuse remains undecided.
 - Decide whether annual monthly-baseline results can be explicitly promoted to a future machine baseline.
 - Agree on local backup location/retention and eventual internal hosting constraints.
 

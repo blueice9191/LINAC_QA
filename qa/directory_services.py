@@ -2,10 +2,51 @@
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
-from .models import Site, Machine, Instrument, UserDirectoryState
+from django.utils import timezone
+from .models import Site, Machine, Instrument, UserDirectoryState, AssignmentChangeRequest
 from .services import audit, require_site, require_machine
 
-ADMIN_ACTIONS = {'site_add','site_edit','site_delete','linac_delete','user_add','user_terminate','user_delete','user_role','user_assign'}
+ADMIN_ACTIONS = {'site_add','site_edit','site_delete','linac_delete','user_add','user_terminate','user_delete','user_role','user_assign','user_approve','user_reject'}
+
+def current_assignments(person):
+    return {'sites':list(person.qa_sites.filter(is_deleted=False).order_by('pk').values_list('pk',flat=True)),
+        'machines':list(person.qa_machines.filter(is_deleted=False,site__is_deleted=False).order_by('pk').values_list('pk',flat=True))}
+
+def validate_selection(selection):
+    site_ids=sorted(set(selection['sites'])); machine_ids=sorted(set(selection['machines']))
+    sites=set(Site.objects.filter(pk__in=site_ids,is_deleted=False).values_list('pk',flat=True))
+    machines=list(Machine.objects.filter(pk__in=machine_ids,is_deleted=False,site__is_deleted=False))
+    if sites!=set(site_ids) or {m.pk for m in machines}!=set(machine_ids):
+        raise ValidationError('A selected site or linac is no longer available. Reload the selection before saving.')
+    if any(m.site_id not in sites for m in machines): raise ValidationError('Select the parent site for every selected linac.')
+    return {'sites':site_ids,'machines':machine_ids}
+
+def apply_assignments(person,desired):
+    # Archived memberships continue to authorize historical report access.
+    archived_machines=list(person.qa_machines.filter(is_deleted=True).values_list('pk',flat=True))
+    archived_sites=list(person.qa_sites.filter(is_deleted=True).values_list('pk',flat=True))
+    person.qa_sites.set(archived_sites+desired['sites'])
+    person.qa_machines.set(archived_machines+desired['machines'])
+
+def finish_request(actor,request,status,note=''):
+    request.status=status;request.reviewed_by=actor;request.reviewed_at=timezone.now();request.review_note=note
+    request.save(update_fields=['status','reviewed_by','reviewed_at','review_note'])
+    audit(actor,'assignment_request.'+status,f'assignment_request:{request.pk}',{'status':'pending'},
+        {'status':status,'user':request.user_id,'baseline':request.baseline,'desired':request.desired},note)
+
+def handle_assignments(actor,person,data):
+    desired=validate_selection({'sites':[s.pk for s in data['sites']],'machines':[m.pk for m in data['machines']]})
+    current=current_assignments(person)
+    pending=AssignmentChangeRequest.objects.select_for_update().filter(user=person,status='pending').first()
+    if actor.is_superuser:
+        apply_assignments(person,desired)
+        if pending: finish_request(actor,pending,'superseded','Administrator saved assignments directly.')
+    elif desired==current:
+        if pending: finish_request(actor,pending,'withdrawn','Requester restored current assignments.')
+    elif not pending or pending.desired!=desired or pending.baseline!=current:
+        if pending: finish_request(actor,pending,'superseded','Requester submitted a newer selection.')
+        request=AssignmentChangeRequest.objects.create(user=person,requested_by=actor,baseline=current,desired=desired)
+        audit(actor,'assignment_request.created',f'assignment_request:{request.pk}',after={'user':person.pk,'baseline':current,'desired':desired})
 
 def authorize(actor,action,site=None,machine=None,person=None):
     if action in ADMIN_ACTIONS and not actor.is_superuser: raise PermissionDenied('Administrator access is required.')
@@ -27,7 +68,7 @@ def check_revision(actual,data):
 
 @transaction.atomic
 def mutate_directory(actor,action,data,site_id=None,machine_id=None,user_id=None):
-    if action not in {'site_add','site_edit','site_delete','linac_add','linac_edit','linac_delete','user_add','user_edit','user_password','user_terminate','user_delete','user_role','user_assign'}:
+    if action not in {'site_add','site_edit','site_delete','linac_add','linac_edit','linac_delete','user_add','user_edit','user_password','user_terminate','user_delete','user_role','user_assign','user_approve','user_reject'}:
         raise ValidationError('Unknown directory action.')
     # Serializes role/lifecycle decisions and rechecks the caller's current status.
     U=get_user_model()
@@ -81,6 +122,7 @@ def mutate_directory(actor,action,data,site_id=None,machine_id=None,user_id=None
         person=U(username=data['username'],first_name=data['first_name'],last_name=data['last_name'],email=data['email'])
         person.set_password(data['password1']); person.save()
         state=UserDirectoryState.objects.create(user=person)
+        if data.get('_assignments_submitted'): handle_assignments(actor,person,data)
         audit(actor,'account.created',f'user:{person.pk}',after=user_values(person,state))
         return {'person':person.pk}
     check_revision(state.revision,data)
@@ -95,21 +137,31 @@ def mutate_directory(actor,action,data,site_id=None,machine_id=None,user_id=None
             raise ValidationError('At least one active administrator must remain.')
     if action=='user_edit':
         for field in ['username','first_name','last_name','email']: setattr(person,field,data[field])
+        if data.get('_assignments_submitted'): handle_assignments(actor,person,data)
     elif action=='user_password': person.set_password(data['new_password1'])
     elif action in {'user_terminate','user_delete'}:
         person.is_active=False
         if action=='user_delete': state.is_deleted=True
+        pending=AssignmentChangeRequest.objects.select_for_update().filter(user=person,status='pending').first()
+        if pending: finish_request(actor,pending,'superseded','Account was terminated or deleted.')
     elif action=='user_role': person.is_superuser=person.is_staff=(data['privilege']=='admin')
     elif action=='user_assign':
-        # Keep archived assignments for historical report access; active assignments are replaced.
-        old_machine_ids=list(person.qa_machines.filter(is_deleted=True).values_list('pk',flat=True))
-        old_site_ids=list(person.qa_sites.filter(is_deleted=True).values_list('pk',flat=True))
-        person.qa_sites.set(old_site_ids+[s.pk for s in data['sites']])
-        person.qa_machines.set(old_machine_ids+[m.pk for m in data['machines']])
+        handle_assignments(actor,person,data)
+    elif action in {'user_approve','user_reject'}:
+        request=AssignmentChangeRequest.objects.select_for_update().filter(pk=data['request_id'],user=person,status='pending').first()
+        if not request: raise ValidationError('This request is no longer pending. Reload before reviewing.')
+        if action=='user_approve':
+            if not person.is_active: raise ValidationError('Cannot approve assignments for an inactive account.')
+            desired=validate_selection(request.desired)
+            if current_assignments(person)!=request.baseline:
+                raise ValidationError('Current assignments changed since this request. Ask the user to submit a new selection.')
+            apply_assignments(person,desired)
+        finish_request(actor,request,'approved' if action=='user_approve' else 'rejected',data.get('note',''))
     person.save(); state.revision+=1; state.save()
     after=user_values(person,state)
     # Password hashes and plaintext passwords never enter the audit log.
     audit(actor,{'user_edit':'account.edited','user_password':'account.password_reset','user_terminate':'account.terminated',
-        'user_delete':'account.deleted','user_role':'account.privilege_changed','user_assign':'account.assigned'}[action],
+        'user_delete':'account.deleted','user_role':'account.privilege_changed','user_assign':'account.assigned',
+        'user_approve':'account.assignments_approved','user_reject':'account.assignment_request_rejected'}[action],
         f'user:{person.pk}',before,after)
     return {'person':None if state.is_deleted else person.pk}

@@ -1,5 +1,11 @@
 # Changelog and decisions
 
+## November 17, 2026 — grouped assignments and administrator approval
+- Added site checkboxes with each site's linacs underneath to Add User, Edit User and Assignments. Existing choices are preselected; choosing a linac selects its parent and clearing a site clears its linacs.
+- Confirmed that regular users' changed selections require administrator approval. Profile text saves immediately; effective access stays unchanged until approval. Administrator-created/edited assignments take effect immediately.
+- Added request review, approve/reject decisions, requester-visible status, replacement/withdrawal, stale-selection revalidation and auditable immutable request history. Resubmitting unchanged desired access refreshes a stale request's starting point.
+- Verified all 28 tests and a browser request/approval flow using isolated temporary entries, which were subsequently removed from the active directory. Desktop/tablet/phone inspection passed with no failures; the remaining small-text warning concerns secondary metadata.
+
 ## November 17, 2026 — Linac & User workspace
 - Replaced the administrator-only User page with a three-list Linac & User directory available to signed-in users: all sites, linacs filtered by selected site, and organization-wide users.
 - Added site and linac text editing, creation/deletion controls, user text editing, termination/deletion, privilege changes, password resets and assignments. Regular users add linacs only in their sites, edit assigned linacs, and edit/change passwords only for themselves.

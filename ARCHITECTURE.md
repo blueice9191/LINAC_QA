@@ -52,6 +52,10 @@ Local testing binds to loopback. Internal deployment requires approved TLS, host
 Add an isolated background job path for DICOM/pylinac after its own requirements and validation. Store image provenance, analysis parameters, and package versions with results. Add trends/comparison using stable test/energy identifiers. Add enterprise sign-in through the organization's supported identity mechanism after IT review; the specific Active Directory integration is undecided.
 
 ## Directory design
+AssignmentChangeRequest stores the target user, requested baseline and desired site/linac IDs, status, requester, reviewer and timestamps. A conditional unique constraint permits at most one pending request per user. Profile edits and assignment submissions share the existing account revision guard. Approval is an administrator-only transactional operation that revalidates active objects and the original effective assignments before updating memberships; it cannot silently overwrite intervening assignments. Archived assignments remain preserved for historical QA access.
+
+Database triggers prevent deleting assignment requests, modifying their submitted payload, or changing a resolved decision. New selections create a new request rather than rewriting request history. A stale request can be resubmitted against the current assignment state, even if the desired selections are unchanged. Decision status and reviewer notes are visible to the requester.
+
 The directory adds soft-deletion flags and edit revisions on Site/Machine, plus a related user directory-state row with deletion and edit revision. Account termination uses Django's `is_active`; role changes use `is_superuser`/`is_staff`. All directory mutations execute in audited transactions with server-side permissions and stale-form detection. Deleting directory entities preserves foreign keys and prior QA. Historical session access remains assignment-based, while deleted sites/linacs reject new sessions and configuration mutations.
 
 ## Implemented increment

@@ -1,0 +1,10 @@
+{{ form.non_field_errors }}
+{% for field in form %}{% if field.is_hidden %}{{ field }}{{ field.errors }}{% elif field.name != 'sites' and field.name != 'machines' %}<p>{{ field.label_tag }}{{ field.errors }}{{ field }}{% if field.help_text %}<span class="helptext">{{ field.help_text|safe }}</span>{% endif %}</p>{% endif %}{% endfor %}
+<fieldset class="assignment-picker"><legend>Sites &amp; linacs</legend>
+{% if assignment_self_request %}<p class="muted">Choose the sites and linacs you need. Changes require administrator approval; current access stays in place until approval.</p>{% else %}<p class="muted">Selections take effect when saved. Saving replaces any pending assignment request for this user.</p>{% endif %}
+{{ form.sites.errors }}{{ form.machines.errors }}
+{% for group in form.assignment_groups %}<section class="assignment-site" data-assignment-site>
+<label class="assignment-site-label" for="assignment-site-{{ group.site.pk }}"><input id="assignment-site-{{ group.site.pk }}" type="checkbox" name="sites" value="{{ group.site.pk }}" data-site-checkbox {% if group.checked %}checked{% endif %}>{{ group.site.name }}</label>
+<div class="assignment-linacs">{% for item in group.linacs %}<label for="assignment-linac-{{ item.machine.pk }}"><input id="assignment-linac-{{ item.machine.pk }}" type="checkbox" name="machines" value="{{ item.machine.pk }}" data-linac-checkbox {% if item.checked %}checked{% endif %}><span>{{ item.machine.name }}<small>Serial {{ item.machine.serial }}</small></span></label>{% empty %}<p class="meta">No active linacs at this site.</p>{% endfor %}</div>
+</section>{% empty %}<p class="muted">No sites are available yet.</p>{% endfor %}
+</fieldset>

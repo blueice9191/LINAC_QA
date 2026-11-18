@@ -15,13 +15,41 @@ class LinacTextForm(forms.ModelForm):
         fields = ['name','serial']
         labels = {'name':'Linac name','serial':'Serial number'}
 
-class UserTextForm(forms.ModelForm):
+class SiteLinacPicker:
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        self.fields['sites']=forms.ModelMultipleChoiceField(queryset=Site.objects.filter(is_deleted=False).order_by('name','pk'),required=False,widget=forms.CheckboxSelectMultiple)
+        self.fields['machines']=forms.ModelMultipleChoiceField(queryset=Machine.objects.filter(is_deleted=False,site__is_deleted=False).select_related('site').order_by('site__name','name','pk'),required=False,widget=forms.CheckboxSelectMultiple,label='Linacs')
+        self.fields['assignment_picker']=forms.CharField(initial='1',required=False,widget=forms.HiddenInput)
+
+    def clean(self):
+        cleaned=super().clean()
+        submitted=bool(self.data.get('assignment_picker') or 'sites' in self.data or 'machines' in self.data)
+        cleaned['_assignments_submitted']=submitted
+        if submitted and 'sites' in cleaned and 'machines' in cleaned:
+            site_ids={s.pk for s in cleaned['sites']}
+            if any(m.site_id not in site_ids for m in cleaned['machines']):
+                self.add_error('machines','Select the parent site for every selected linac.')
+        return cleaned
+
+    @property
+    def assignment_groups(self):
+        selected_sites={str(x) for x in (self['sites'].value() or [])}
+        selected_machines={str(x) for x in (self['machines'].value() or [])}
+        groups=[]
+        machines=list(self.fields['machines'].queryset)
+        for site in self.fields['sites'].queryset:
+            groups.append({'site':site,'checked':str(site.pk) in selected_sites,
+                'linacs':[{'machine':m,'checked':str(m.pk) in selected_machines} for m in machines if m.site_id==site.pk]})
+        return groups
+
+class UserTextForm(SiteLinacPicker,forms.ModelForm):
     class Meta:
         model = get_user_model()
         fields = ['username','first_name','last_name','email']
         labels = {'first_name':'First / display name','last_name':'Last name'}
 
-class NewUserForm(UserCreationForm):
+class NewUserForm(SiteLinacPicker,UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = get_user_model()
         fields = ['username','first_name','last_name','email']
@@ -32,13 +60,12 @@ class ConfirmForm(forms.Form):
 class PrivilegeForm(forms.Form):
     privilege = forms.ChoiceField(choices=[('regular','Regular user'),('admin','Administrator')])
 
-class AssignmentForm(forms.Form):
-    sites = forms.ModelMultipleChoiceField(queryset=Site.objects.none(),required=False,widget=forms.CheckboxSelectMultiple)
-    machines = forms.ModelMultipleChoiceField(queryset=Machine.objects.none(),required=False,widget=forms.CheckboxSelectMultiple,label='Linacs')
-    def __init__(self,*args,**kwargs):
-        super().__init__(*args,**kwargs)
-        self.fields['sites'].queryset = Site.objects.filter(is_deleted=False).order_by('name','pk')
-        self.fields['machines'].queryset = Machine.objects.filter(is_deleted=False,site__is_deleted=False).select_related('site').order_by('site__name','name','pk')
+class AssignmentForm(SiteLinacPicker,forms.Form):
+    pass
+
+class AssignmentReviewForm(ConfirmForm):
+    request_id=forms.IntegerField(min_value=1,widget=forms.HiddenInput)
+    note=forms.CharField(required=False,label='Review note (optional)',widget=forms.Textarea(attrs={'rows':2}))
 
 def with_revision(form,revision):
     form.fields['revision'] = forms.IntegerField(min_value=1,widget=forms.HiddenInput,initial=revision)
