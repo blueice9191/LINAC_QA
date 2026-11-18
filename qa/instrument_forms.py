@@ -15,8 +15,8 @@ class InstrumentForm(forms.Form):
     serial=forms.CharField(max_length=100,label='Serial number')
     date=forms.DateField(label='Calibration date',widget=forms.DateInput(attrs={'type':'date'}))
     due_date=forms.DateField(label='Due recalibration date',widget=forms.DateInput(attrs={'type':'date'}))
-    chamber_factor=positive_factor(label='P_elec (nC/reading)')
-    chamber_unit=forms.CharField(required=False,label='P_elec units',initial='nC/reading',disabled=True,widget=forms.TextInput(attrs={'readonly':True}))
+    chamber_factor=positive_factor(label='N_D,W_60')
+    chamber_unit=forms.CharField(required=False,label='N_D,W_60 units',initial='cGy/nC',disabled=True,widget=forms.TextInput(attrs={'readonly':True}))
     chamber_radius=forms.DecimalField(max_digits=18,decimal_places=9,min_value=Decimal('0'),required=False,label='r_cav (cm)',help_text='Enter 0 for a parallel-plate chamber where applicable.')
     reason=forms.CharField(label='Reason / calibration reference',widget=forms.Textarea(attrs={'rows':2}))
     revision=forms.IntegerField(min_value=1,required=False,widget=forms.HiddenInput)
@@ -38,9 +38,9 @@ class InstrumentForm(forms.Form):
         d=super().clean()
         if d.get('date') and d.get('due_date') and d['due_date']<d['date']: self.add_error('due_date','The due date cannot precede the calibration date.')
         if d.get('kind')=='chamber':
-            if not d.get('chamber_factor'): self.add_error('chamber_factor','Enter a positive P_elec value in nC/reading.')
+            if not d.get('chamber_factor'): self.add_error('chamber_factor','Enter a positive N_D,W_60 value in cGy/nC.')
             if d.get('chamber_radius') is None: self.add_error('chamber_radius','Enter r_cav in cm; zero is allowed.')
-            d['coefficients']={'schema':3,'chamber':{'parameter':'P_elec','factor':str(d.get('chamber_factor','')),'unit':'nC/reading','r_cav':str(d.get('chamber_radius','')),'r_cav_unit':'cm'}}
+            d['coefficients']={'schema':3,'chamber':{'parameter':'N_D,W_60','factor':str(d.get('chamber_factor','')),'unit':'cGy/nC','r_cav':str(d.get('chamber_radius','')),'r_cav_unit':'cm'}}
         else:
             ranges=[];labels=set()
             for key,mode,title in RANGE_SLOTS:
@@ -68,7 +68,7 @@ def calibration_initial(instrument,cal):
         for option in factor_options(cal):
             if instrument.kind=='chamber':
                 # Do not silently reinterpret an old factor with different units.
-                if option['unit']=='nC/reading': initial['chamber_factor']=option['factor']
+                if option['unit']=='cGy/nC': initial['chamber_factor']=option['factor']
                 initial['chamber_radius']=option.get('r_cav')
             else:
                 for field in ['label','factor','unit']: initial[option['key']+'_'+field]=option[field]

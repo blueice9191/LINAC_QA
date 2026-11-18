@@ -164,7 +164,7 @@ class InstrumentTests(TestCase):
             form=InstrumentForm(data);self.assertTrue(form.is_valid(),form.errors)
             instrument=save_instrument(self.user,self.site,form.cleaned_data)
             cal=self.latest(instrument);parameter=cal.coefficients['chamber']
-            self.assertEqual(parameter['parameter'],'P_elec');self.assertEqual(parameter['unit'],'nC/reading')
+            self.assertEqual(parameter['parameter'],'N_D,W_60');self.assertEqual(parameter['unit'],'cGy/nC')
             self.assertEqual(parameter['r_cav'],radius)
             self.assertEqual(calibration_initial(instrument,cal)['chamber_radius'],radius)
             s=self.session()
@@ -174,8 +174,12 @@ class InstrumentTests(TestCase):
         for invalid in ['', '-0.1','NaN','Infinity']:
             data=self.payload('chamber');data['chamber_radius']=invalid
             self.assertFalse(InstrumentForm(data).is_valid())
-        legacy=CalibrationVersion.objects.create(instrument=self.chamber,date='2026-01-01',due_date='2026-11-30',coefficients={'schema':2,'chamber':{'factor':'5.2','unit':'cGy/nC'}},reason='Historical',created_by=self.user)
+        legacy=CalibrationVersion.objects.create(instrument=self.chamber,date='2026-01-01',due_date='2026-11-30',coefficients={'schema':3,'chamber':{'parameter':'P_elec','factor':'5.2','unit':'nC/reading','r_cav':'0','r_cav_unit':'cm'}},reason='Historical',created_by=self.user)
         initial=calibration_initial(self.chamber,legacy)
-        self.assertNotIn('chamber_factor',initial);self.assertIsNone(initial['chamber_radius'])
+        self.assertNotIn('chamber_factor',initial);self.assertEqual(initial['chamber_radius'],'0')
         old=calibration_snapshot(legacy)['selected_range']
-        self.assertEqual(old['unit'],'cGy/nC');self.assertNotIn('parameter',old);self.assertNotIn('r_cav',old)
+        self.assertEqual(old['unit'],'nC/reading');self.assertEqual(old['parameter'],'P_elec');self.assertEqual(old['r_cav'],'0')
+        page=self.client.get(self.inventory(action='add',kind='chamber'))
+        self.assertContains(page,'N_D,W_60:');self.assertNotContains(page,'N_D,W_60 (cGy/nC)')
+        self.assertContains(page,'chamber-factor-row')
+        self.assertContains(page,'value="cGy/nC"')

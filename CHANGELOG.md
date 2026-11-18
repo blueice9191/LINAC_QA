@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 18, 2026 — corrected ion-chamber calibration name and units
+- User corrected P_elec/nC/reading to N_D,W_60/cGy/nC. New calibration versions use the corrected name and fixed units; the factor label omits units and the unit box sits to its right, including on mobile.
+- Preserved historical calibration versions and QA snapshots with their recorded names/units. Existing cGy/nC values prefill when editing; incompatible units require explicit re-entry. r_cav remains in cm and accepts zero.
+- Updated requirements, architecture, plan and TASKS.md. All 10 instrument tests passed; desktop/tablet/mobile inspection passed with the existing intentional modal-background covered-text exception.
+
 ## November 18, 2026 — ion-chamber parameters
 - Named new ion-chamber calibration factors P_elec with fixed nC/reading units and added r_cav in cm, accepting zero for applicable parallel-plate chambers and positive cylindrical radii.
 - Versioned and preserved these values in worksheet selections, inventory, calibration history and reports. Historical factors retain their original units; incompatible old values are not prefilled as P_elec and missing radii remain unknown.

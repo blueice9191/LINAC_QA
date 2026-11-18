@@ -19,7 +19,8 @@ Status: **First interactive increment implemented; full worksheet coverage remai
 - [x] Source mapping and discrepancy register created in docs/WORKBOOK_REVIEW.md.
 
 ## Next testable tasks, in order
-- [x] Ion-chamber P_elec (nC/reading) and nonnegative r_cav (cm), preserving historical units and unknown radii. Verified 38 tests and responsive form rendering; chamber-specific formulas remain pending review.
+- [x] Corrected ion-chamber factor to N_D,W_60 (cGy/nC), with the fixed unit box beside the value and no units in the factor label. Preserved prior calibration records; 10 instrument tests and responsive layout checks passed.
+- [x] Ion-chamber N_D,W_60 (cGy/nC) and nonnegative r_cav (cm), preserving historical units and unknown radii. Verified 38 tests and responsive form rendering; chamber-specific formulas remain pending review.
 - [x] Dedicated Instruments page restricted to approved assigned sites; typed calibration factors/ranges and due dates; audited add/edit/retire; separate worksheet selections and QA-date warnings. Verified 37 tests, browser add/select/retire and preserved history, responsive inspection and backup/restore.
 - [x] Grouped site/linac selection in Add/Edit User and Assignments; regular-user changes require administrator approval. Verified pending access isolation, approval/rejection, request replacement/withdrawal, stale resubmission, immutable request history, and browser parent/child selection plus approval flow.
 - [x] Linac & User three-column directory, text editing, role-scoped actions, account lifecycle and preserved history (user approved scope November 17, 2026). Verified by 18 total tests, saved browser edits, deletion checks and responsive screenshots.

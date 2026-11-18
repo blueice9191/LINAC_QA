@@ -52,7 +52,7 @@ Local testing binds to loopback. Internal deployment requires approved TLS, host
 Add an isolated background job path for DICOM/pylinac after its own requirements and validation. Store image provenance, analysis parameters, and package versions with results. Add trends/comparison using stable test/energy identifiers. Add enterprise sign-in through the organization's supported identity mechanism after IT review; the specific Active Directory integration is undecided.
 
 ## Instrument design
-Chamber coefficient schema 3 identifies P_elec explicitly with fixed nC/reading units and r_cav in cm. Schema 2 remains readable with its original labels/units and unknown radius. New calibration versions and worksheet snapshots retain the full parameter set; no historical conversion or formula change occurs.
+Chamber coefficient schema 3 identifies N_D,W_60 explicitly with fixed cGy/nC units for new versions. Previously recorded P_elec/nC/reading versions retain their original metadata and r_cav in cm. Schema 2 remains readable with its original labels/units and unknown radius. New calibration versions and worksheet snapshots retain the full parameter set; no historical conversion or formula change occurs.
 
 Instrument holds site, category, identity, active/retired status and an optimistic edit revision. CalibrationVersion adds a nullable due date for migration compatibility and a structured versioned coefficient schema: one chamber factor/unit or up to four electrometer ranges with stable slot keys, mode, label, factor and units. New/edited records require complete dates and factors; legacy records remain visible without fabricated calibration data.
 
