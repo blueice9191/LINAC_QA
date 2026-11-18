@@ -36,6 +36,14 @@ Termination disables login but keeps the directory row. Deletion removes the row
 
 New regular-user-created linacs are assigned to their creator within the selected site. No other user gains access automatically. Machine baselines are copied explicitly from golden templates. The right-hand user list remains organization-wide; it marks users assigned to the selected linac without hiding other users.
 
+## Instruments and QA selection
+- A dedicated Instruments page groups site inventory into Electrometers and Ion Chambers. Regular users may see and add/edit/delete instruments only at approved assigned sites. Administrators manage all active sites. Site restrictions apply to lists, links, forms and direct requests.
+- Each ion chamber has one calibration factor with explicit units. Each electrometer has up to two charge-range and up to two current-range factors, with user-entered range labels; at least one range is required. Factors must be finite positive numbers. Each calibration records its calibration date and due recalibration date.
+- Instrument edits create immutable calibration versions; deletion retires the instrument from selection while preserving previous QA and audit history. Concurrent edits must not silently overwrite one another.
+- Monthly and annual QA start with default site-local instruments and an explicit electrometer range. Each worksheet can save its own selection and QA date. Changing a selection/date after measurements are saved requires explicit confirmation to reset that worksheet’s measurements, results and completion; other worksheets remain unchanged. Store the factor, units, range, calibration date and due date with QA, preserving them through later inventory edits/deletions.
+- Warnings compare the actual QA date, not the normalized reporting period or today's date, to the preserved due date: yellow from one calendar month before the due date through the due date; red after the due date. Past-due instruments remain usable, as confirmed by the user. Missing legacy due dates are labeled unknown and are never invented.
+- Inventory and selection support are separate from formula translation. The existing baseline-comparison output formula remains unchanged; it does not separately multiply calibration coefficients. Other calculations must explicitly define factor usage during their own implementation.
+
 ## Workbook sources and mapping
 Sources remain unchanged in the project root:
 - `TrueBeam_SN5717_Monthly_After2026Annual.xlsx`: 19 worksheets, 906 formula cells.

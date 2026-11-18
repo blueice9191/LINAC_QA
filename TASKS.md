@@ -13,12 +13,13 @@ Status: **First interactive increment implemented; full worksheet coverage remai
 - [x] Monthly overview, safety entry, and baseline-comparison output calculations for every active energy.
 - [x] Save/resume, task timestamps, persisted calculated results, preliminary printable report and audit history.
 - [x] Immutable database history and tested lock/reopen/relock services. Full UI locking stays gated on required page coverage.
-- [x] 28 PostgreSQL tests passed, including calculations, directory permissions, assignment approval/rejection, account lifecycle, stale forms, access, snapshots and immutable history.
+- [x] 37 PostgreSQL tests passed, including calculations, directory permissions, assignment approval/rejection, account lifecycle, stale forms, access, snapshots and immutable history.
 - [x] Browser login, new session, overview save and active-energy output entry verified. Responsive inspections at desktop/tablet/phone had zero failures; metadata-size and long-report warnings reviewed.
 - [x] PostgreSQL backup restored into an isolated disposable database and contents matched across all 23 tables.
 - [x] Source mapping and discrepancy register created in docs/WORKBOOK_REVIEW.md.
 
 ## Next testable tasks, in order
+- [x] Dedicated Instruments page restricted to approved assigned sites; typed calibration factors/ranges and due dates; audited add/edit/retire; separate worksheet selections and QA-date warnings. Verified 37 tests, browser add/select/retire and preserved history, responsive inspection and backup/restore.
 - [x] Grouped site/linac selection in Add/Edit User and Assignments; regular-user changes require administrator approval. Verified pending access isolation, approval/rejection, request replacement/withdrawal, stale resubmission, immutable request history, and browser parent/child selection plus approval flow.
 - [x] Linac & User three-column directory, text editing, role-scoped actions, account lifecycle and preserved history (user approved scope November 17, 2026). Verified by 18 total tests, saved browser edits, deletion checks and responsive screenshots.
 - [ ] Resolve selected scanning-method ranges and workbook tolerance/formula discrepancies with the user before implementing affected rules.

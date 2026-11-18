@@ -35,7 +35,7 @@ Distinguish blank from zero, missing from not applicable, and failed prerequisit
 ## Versioning and editing
 - One assigned primary editor owns each prototype session. Other assigned users can read it. Named participants do not gain access; the optional second sign-off records a name, not an independently authenticated electronic signature.
 - Creating a session freezes its baseline, template/calculation versions, energy list, and initial instrument/calibration selections. Later configuration changes affect new sessions only.
-- Proposed handling of an incorrect starting selection: an explicit, audited session revision rather than silently adopting new calibration data; exact correction workflow needs approval.
+- Each worksheet can explicitly select instruments/ranges and a QA date. Changes are audited with a session revision check; changing an existing measured worksheet requires an explicit reset of its measurements/results/completion. Other worksheets retain their selections.
 - Save small units of work using optimistic revision checks. Stale saves return a conflict instead of silently replacing another browser tab's changes. Use transactions and row locks for review/lock/unlock transitions.
 - Recalculate and check completion against the same consistent session revision before locking.
 - Proposed states: Draft → In progress → Locked → Reopened → Locked. Locking permissions and handling of failed/incomplete sections remain product decisions.
@@ -50,6 +50,11 @@ Local testing binds to loopback. Internal deployment requires approved TLS, host
 
 ## Later extensions
 Add an isolated background job path for DICOM/pylinac after its own requirements and validation. Store image provenance, analysis parameters, and package versions with results. Add trends/comparison using stable test/energy identifiers. Add enterprise sign-in through the organization's supported identity mechanism after IT review; the specific Active Directory integration is undecided.
+
+## Instrument design
+Instrument holds site, category, identity, active/retired status and an optimistic edit revision. CalibrationVersion adds a nullable due date for migration compatibility and a structured versioned coefficient schema: one chamber factor/unit or up to four electrometer ranges with stable slot keys, mode, label, factor and units. New/edited records require complete dates and factors; legacy records remain visible without fabricated calibration data.
+
+QASession stores an actual QA date separate from the normalized reporting period. SectionEntry stores its own instrument snapshots and QA date; the initial session selection supplies defaults until saved. Saving measurements freezes the selection and uses the measured timestamp’s local date for calibration warnings. QA snapshots retain selected calibration metadata. Warnings use a calendar-month threshold with the day clamped to the preceding month's last day, inclusive through the due date. Retirement blocks new inventory selection but does not erase stored QA snapshots. Site membership is checked before returning inventory or validating choices. Inventory changes and audit entries commit together.
 
 ## Directory design
 AssignmentChangeRequest stores the target user, requested baseline and desired site/linac IDs, status, requester, reviewer and timestamps. A conditional unique constraint permits at most one pending request per user. Profile edits and assignment submissions share the existing account revision guard. Approval is an administrator-only transactional operation that revalidates active objects and the original effective assignments before updating memberships; it cannot silently overwrite intervening assignments. Archived assignments remain preserved for historical QA access.

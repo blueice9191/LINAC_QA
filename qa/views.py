@@ -12,9 +12,10 @@ from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 from django.views.decorators.http import require_POST
 from .models import Machine, BaselineVersion, QASession, Instrument, CalibrationVersion, AuditEvent, GoldenTemplate, Site
-from .forms import NewSessionForm, InstrumentForm
+from .forms import NewSessionForm
 from .calculations import output_result, number
 from .services import require_machine, require_site, require_editor, start_session, save_section, change_baseline, lock_session, unlock_session, audit
+from .instrument_services import snapshot_display,worksheet_date
 
 def machines_for(user):
     return (Machine.objects.all() if user.is_superuser else user.qa_machines.all()).filter(is_deleted=False,site__is_deleted=False)
@@ -38,24 +39,23 @@ def new_session(request, machine_id):
     machine = get_object_or_404(Machine.objects.select_related('site'), pk=machine_id)
     require_machine(request.user, machine)
     if machine.is_deleted or machine.site.is_deleted: raise PermissionDenied('This linac is no longer active.')
-    form = NewSessionForm(request.POST or None, site=machine.site, initial={'period':date.today()})
+    require_site(request.user,machine.site)
+    form = NewSessionForm(request.POST if request.method=='POST' else None, site=machine.site, initial={'period':timezone.localdate(),'qa_date':timezone.localdate()})
     if request.method == 'POST' and form.is_valid():
         frequency = form.cleaned_data['frequency']
         baseline = machine.baselines.filter(template__frequency=frequency).order_by('-created_at','-pk').first()
         if not baseline:
             form.add_error(None, 'Create a machine baseline from a golden template first.')
         else:
-            instruments = []
-            for key in ['chamber','electrometer']:
-                cal = form.cleaned_data[key]
-                instruments.append({'kind': key, 'name': cal.instrument.name, 'serial': cal.instrument.serial,
-                    'calibration_id': cal.pk, 'date': str(cal.date), 'coefficients': cal.coefficients})
+            instruments = form.snapshots()
             period = form.cleaned_data['period'].replace(day=1)
             if frequency == 'annual': period = period.replace(month=1)
-            s = start_session(request.user, baseline, period, instruments)
-            messages.success(request, 'QA session created. Its starting baseline and instrument calibrations are preserved.')
-            return redirect('session', pk=s.pk)
-    return render(request, 'qa/form.html', {'form':form, 'title':'New QA session', 'subtitle':str(machine), 'button':'Create session'})
+            try:
+                s = start_session(request.user, baseline, period, instruments,form.cleaned_data['qa_date'])
+                messages.success(request, 'QA session created. Starting instruments are preserved; each worksheet can select its own instruments.')
+                return redirect('session', pk=s.pk)
+            except ValidationError as exc: form.add_error(None,exc)
+    return render(request, 'qa/new_session.html', {'form':form,'machine':machine,'selection_metadata':form.selection_metadata})
 
 def section_rows(s, data):
     rows = []
@@ -106,10 +106,13 @@ def session_view(request, pk, key=None):
     entries = {e.key:e for e in s.entries.all()}
     nav = [dict(x, done=bool(entries.get(x['key']) and entries[x['key']].complete)) for x in sections]
     safety = [{'key':k,'label':n,'value':data.get(k,'')} for k,n in [('lights','Warning lights'),('intercom','Intercom'),('video','Video monitor'),('door','Door interlock')]]
-    measured_at = request.POST.get('measured_at') if request.method == 'POST' else (timezone.localtime(entry.measured_at).strftime('%Y-%m-%dT%H:%M') if entry and entry.measured_at else timezone.localtime().strftime('%Y-%m-%dT%H:%M'))
+    default_measurement = str(worksheet_date(s,entry)) + timezone.localtime().strftime('T%H:%M')
+    measured_at = request.POST.get('measured_at') if request.method == 'POST' else (timezone.localtime(entry.measured_at).strftime('%Y-%m-%dT%H:%M') if entry and entry.measured_at else default_measurement)
     return render(request, 'qa/session.html', {'session':s,'section':section,'nav':nav,'data':data,'entry':entry,'can_edit':can_edit,
         'rows':section_rows(s,data) if key=='output' else [],'safety':safety,'error':error,'measured_at':measured_at,
-        'completed':sum(x['done'] for x in nav),'total':len(nav)})
+        'completed':sum(x['done'] for x in nav),'total':len(nav),
+        'worksheet_instruments':snapshot_display(entry.instruments if entry and entry.instruments else s.snapshot.get('instruments',[]),worksheet_date(s,entry)),
+        'instrument_date':worksheet_date(s,entry)})
 
 @login_required
 @require_POST
@@ -134,6 +137,8 @@ def report(request, pk):
             if not k.startswith('_') and k not in ['participants','second_signoff']]
         groups.append({'section':section,'entry':entry, 'rows':section_rows(s,entry.data if entry else {}) if section['key']=='output' else []})
         groups[-1]['fields'] = fields
+        groups[-1]['instruments']=snapshot_display(entry.instruments,worksheet_date(s,entry)) if entry and entry.instruments else []
+        groups[-1]['instrument_date']=worksheet_date(s,entry)
     events = AuditEvent.objects.filter(target__startswith=f'session:{pk}/') | AuditEvent.objects.filter(target=f'session:{pk}')
     return render(request, 'qa/report.html', {'session':s,'groups':groups,'events':events.order_by('-created_at')[:50]})
 
@@ -190,31 +195,6 @@ def baseline(request, machine_id, frequency='monthly'):
     for t in GoldenTemplate.objects.filter(frequency=frequency).order_by('-version'):
         latest_templates.setdefault(t.name,t)
     return render(request,'qa/baseline.html',{'machine':machine,'baseline':b,'config':b.config,'frequency':frequency,'golden_templates':latest_templates.values()})
-
-@login_required
-def instruments(request, site_id, instrument_id=None):
-    site = get_object_or_404(Site,pk=site_id)
-    require_site(request.user,site)
-    instrument = get_object_or_404(Instrument,pk=instrument_id,site=site) if instrument_id else None
-    latest = instrument.calibrations.order_by('-created_at','-pk').first() if instrument else None
-    initial = {'kind':instrument.kind,'name':instrument.name,'serial':instrument.serial,'date':latest.date,'coefficients':latest.coefficients} if latest else {}
-    form = InstrumentForm(request.POST or None, initial=initial)
-    if request.method=='POST' and form.is_valid():
-        with transaction.atomic():
-            d = form.cleaned_data
-            if instrument:
-                instrument = Instrument.objects.select_for_update().get(pk=instrument.pk)
-                before = {'name':instrument.name,'serial':instrument.serial,'kind':instrument.kind}
-                instrument.name,instrument.serial,instrument.kind = d['name'],d['serial'],d['kind']
-                instrument.save()
-            else:
-                before={}
-                instrument=Instrument.objects.create(site=site,name=d['name'],serial=d['serial'],kind=d['kind'])
-            c = CalibrationVersion.objects.create(instrument=instrument,date=d['date'],coefficients=d['coefficients'],reason=d['reason'],created_by=request.user)
-            audit(request.user,'instrument.calibrated',f'instrument:{instrument.pk}',before,{'calibration':c.pk,'name':instrument.name,'serial':instrument.serial,'coefficients':c.coefficients,'date':str(c.date)},d['reason'])
-        messages.success(request,'Instrument calibration version saved.')
-        return redirect('instruments',site_id=site.pk)
-    return render(request,'qa/instruments.html',{'site':site,'form':form,'instruments':Instrument.objects.filter(site=site).prefetch_related('calibrations'),'editing':instrument})
 
 @login_required
 def templates(request):

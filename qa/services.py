@@ -25,17 +25,20 @@ def require_editor(user, session):
     if session.machine.is_deleted or session.machine.site.is_deleted: raise ValidationError('This linac is no longer active. Historical QA is read-only.')
 
 @transaction.atomic
-def start_session(user, baseline, period, instruments):
+def start_session(user, baseline, period, instruments, qa_date=None):
     require_machine(user, baseline.machine)
     if baseline.machine.is_deleted or baseline.machine.site.is_deleted: raise ValidationError('Cannot start QA for a deleted linac or site.')
     snapshot = deepcopy(baseline.config)
+    if instruments:
+        from .instrument_services import validate_instrument_selection
+        instruments=validate_instrument_selection(user,baseline.machine.site,instruments)
     snapshot['instruments'] = instruments
     snapshot['baseline_version'] = baseline.version
     snapshot['template_version'] = baseline.template.version
     snapshot['template_name'] = baseline.template.name
     session = QASession.objects.create(machine=baseline.machine, baseline=baseline, editor=user,
-        frequency=baseline.template.frequency, period=period, snapshot=snapshot)
-    audit(user, 'session.created', f'session:{session.pk}', after={'baseline': baseline.pk, 'snapshot': snapshot})
+        frequency=baseline.template.frequency, period=period, qa_date=qa_date or timezone.localdate(),snapshot=snapshot)
+    audit(user, 'session.created', f'session:{session.pk}', after={'baseline': baseline.pk, 'snapshot': snapshot,'qa_date':str(session.qa_date)})
     return session
 
 @transaction.atomic
@@ -59,16 +62,19 @@ def save_section(user, session_id, revision, key, data, complete, measured_at):
             computed[energy['id']] = result
         data['_computed'] = {'version':session.snapshot.get('calculation_version'), 'results':computed}
     entry = session.entries.filter(key=key).first()
-    before = {'data': entry.data, 'complete': entry.complete, 'measured_at': str(entry.measured_at)} if entry else {}
+    before = {'data': entry.data, 'complete': entry.complete, 'measured_at': str(entry.measured_at),'instruments':entry.instruments,'instrument_qa_date':str(entry.instrument_date)} if entry else {}
     entry, _ = SectionEntry.objects.update_or_create(session=session, key=key,
         defaults={'data': data, 'complete': complete, 'measured_at': measured_at, 'updated_by': user})
+    if not entry.instruments: entry.instruments=deepcopy(session.snapshot.get('instruments',[]))
+    entry.instrument_date=timezone.localtime(measured_at).date() if measured_at else session.qa_date
+    entry.save(update_fields=['instruments','instrument_date'])
     session.state = 'in_progress'
     if key == 'overview':
         session.participants = data.get('participants','')
         session.second_signoff = data.get('second_signoff','')[:160]
     session.revision += 1
     session.save()
-    audit(user, 'section.saved', f'session:{session.pk}/{key}', before, {'data': data, 'complete': complete, 'measured_at': str(measured_at)})
+    audit(user, 'section.saved', f'session:{session.pk}/{key}', before, {'data': data, 'complete': complete, 'measured_at': str(measured_at),'instruments':entry.instruments,'instrument_qa_date':str(entry.instrument_date)})
     return session
 
 @transaction.atomic
@@ -104,7 +110,7 @@ def lock_session(user, session_id, revision, participants, second_signoff):
     session.revision += 1
     session.save()
     payload = {'snapshot': session.snapshot, 'participants': participants, 'second_signoff': second_signoff,
-        'entries': [{'key': e.key, 'data': e.data, 'complete': e.complete, 'measured_at': str(e.measured_at)} for e in entries.values()]}
+        'entries': [{'key': e.key, 'data': e.data, 'complete': e.complete, 'measured_at': str(e.measured_at),'instruments':e.instruments,'instrument_qa_date':str(e.instrument_date)} for e in entries.values()]}
     LockedRevision.objects.create(session=session, revision=session.revision, payload=payload, actor=user)
     audit(user, 'session.locked', f'session:{session.pk}', after={'revision': session.revision})
 

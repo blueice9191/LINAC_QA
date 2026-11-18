@@ -20,13 +20,15 @@ The database runs only on loopback port 55432, with no Windows service. To stop 
 ## What works in this increment
 - Login, own password changes, administrator account creation/reset/deactivation, machine/site assignments.
 - A sample site and machine, separate monthly/annual baseline configurations, golden-template copying/versioning, energy configuration and decommissioning.
-- Site instrument inventory and versioned calibration information, preserved with new sessions.
+- Instruments page with assigned-site inventory, audited add/edit/retire, one ion-chamber factor and up to two charge/two current electrometer ranges. Monthly/annual worksheets preserve separate selections and calibration dates/factors. Yellow warnings start one calendar month before recalibration; red starts after the due date and does not block use.
 - Start monthly/annual sessions and navigate pages. Single primary editor; other assigned users have read access. Named participants and optional second sign-off are recorded by the editor, not authenticated electronic signatures.
 - Monthly overview, four safety checks, baseline-comparison output for every active energy, save/resume, task timestamps, preliminary printable report and session audit history.
 - Server-side locks and administrator correction services, immutable database history, baseline snapshots, and stale-save detection are tested. Full QA locking is intentionally unavailable in the UI until every required page is implemented and reviewed.
 
 ## Remaining coverage
 Detailed forms/calculations for other monthly worksheets and all annual worksheets are still planned. Those pages clearly show their status and cannot be marked complete. Scanning-method mapping and source formula/tolerance discrepancies need review in [docs/WORKBOOK_REVIEW.md](docs/WORKBOOK_REVIEW.md). No automated DICOM/pylinac, trends, machine comparisons, PDFs, or enterprise sign-in is included.
+
+Existing example instruments without structured factors or due dates must be edited before they can be selected for new QA; missing historical dates are never invented. Each worksheet has a Choose instruments link. Changing instruments or the QA date after saving measurements requires an explicit worksheet reset.
 
 The initial reference values and instruments are explicitly labeled workbook examples. New sessions start with empty measurement fields. Reports are preliminary evaluation output, not completed clinical QA records. Instrument coefficients are preserved, but are not additionally multiplied into baseline-comparison output because the selected spreadsheet method does not do so.
 

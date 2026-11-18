@@ -41,11 +41,13 @@ class Instrument(models.Model):
     name = models.CharField(max_length=160)
     serial = models.CharField(max_length=100)
     active = models.BooleanField(default=True)
+    revision = models.PositiveIntegerField(default=1)
     def __str__(self): return f'{self.name} · {self.serial}'
 
 class CalibrationVersion(models.Model):
     instrument = models.ForeignKey(Instrument, on_delete=models.PROTECT, related_name='calibrations')
     date = models.DateField()
+    due_date = models.DateField(null=True,blank=True)
     coefficients = models.JSONField(default=dict)
     reason = models.TextField()
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
@@ -58,6 +60,7 @@ class QASession(models.Model):
     editor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     frequency = models.CharField(max_length=10)
     period = models.DateField()
+    qa_date = models.DateField(null=True,blank=True)
     state = models.CharField(max_length=12, default='draft')
     revision = models.PositiveIntegerField(default=1)
     snapshot = models.JSONField()
@@ -75,6 +78,8 @@ class SectionEntry(models.Model):
     data = models.JSONField(default=dict)
     complete = models.BooleanField(default=False)
     measured_at = models.DateTimeField(null=True)
+    instruments = models.JSONField(default=list)
+    instrument_date = models.DateField(null=True,blank=True)
     updated_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:

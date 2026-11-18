@@ -21,6 +21,9 @@ The grouped-assignment increment adds the picker to Add/Edit User and the standa
 
 Replace User with Linac & User. Acceptance: selecting sites filters linacs; all three action toolbars match the approved role matrix; text edits, role changes, password changes, termination/deletion and assignments persist after reload; forged requests cannot bypass permissions; deletions preserve QA/audit history; stale forms cannot overwrite newer changes; last-admin protection works; desktop shows three columns and narrow screens remain usable. Verify with PostgreSQL integration tests and browser interaction before checkpointing.
 
+## Current instruments increment
+Acceptance: unrelated sites and instruments never appear for regular users and direct foreign-site requests fail; add/edit/delete is audited and preserves historical snapshots; factor/range cardinality, positive numeric values and date order are validated; monthly/annual QA preserve the selected factor and range separately for each worksheet; changing a measured worksheet requires explicit reset and does not alter other worksheets; warning tests cover month ends, leap years, due-day equality, past due, and legacy unknown dates; red warnings do not block use. Verify PostgreSQL tests, actual browser selection and responsive screens before checkpointing.
+
 ## Verification approach
 Use deterministic calculation fixtures with source cell provenance and independently agreed expected results. Cover negative and zero measurements, missing inputs, denominator errors, rounding, tolerance boundaries, inactive energies, and dependent-page changes. Use integration tests for permissions, concurrent saves, configuration snapshots, audit atomicity, and review transitions. Use browser checks for navigation, save/resume, stale-tab conflict handling, and print layout. User review establishes suitability for the intended QA workflow; automated tests alone do not establish clinical validation.
 

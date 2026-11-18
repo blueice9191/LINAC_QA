@@ -1,5 +1,12 @@
 # Changelog and decisions
 
+## November 17, 2026 — site instruments and worksheet selections
+- Added assigned-site-only Instruments inventory with audited add/edit/retire and immutable calibration versions. Ion chambers have one factor; electrometers support two charge and two current ranges with explicit units.
+- Confirmed separate selections per worksheet and warn-and-allow behavior for overdue instruments. Stored actual QA dates, selected factors/ranges and calibration metadata; later edits/retirement preserve historical selections.
+- Yellow warnings begin one calendar month before the due date; red begins afterward. Legacy missing dates remain unknown. Changing measured worksheet selections/dates requires explicit reset and retains an audit of prior measurements.
+- Verified 37 PostgreSQL tests, browser inventory creation, live date warnings, overdue session creation, independent worksheet ranges and preserved selections after retirement. Responsive inspections passed with zero failures. Backup/restore verified before checkpointing.
+- Existing baseline-comparison calculations remain unchanged; selected factors are preserved for provenance, with formula-specific usage deferred to each reviewed calculation.
+
 ## November 17, 2026 — grouped assignments and administrator approval
 - Added site checkboxes with each site's linacs underneath to Add User, Edit User and Assignments. Existing choices are preselected; choosing a linac selects its parent and clearing a site clears its linacs.
 - Confirmed that regular users' changed selections require administrator approval. Profile text saves immediately; effective access stays unchanged until approval. Administrator-created/edited assignments take effect immediately.
