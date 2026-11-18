@@ -1,5 +1,11 @@
 # Changelog and decisions
 
+## November 18, 2026 — ion-chamber parameters
+- Named new ion-chamber calibration factors P_elec with fixed nC/reading units and added r_cav in cm, accepting zero for applicable parallel-plate chambers and positive cylindrical radii.
+- Versioned and preserved these values in worksheet selections, inventory, calibration history and reports. Historical factors retain their original units; incompatible old values are not prefilled as P_elec and missing radii remain unknown.
+- Verified all 38 PostgreSQL tests, including zero/positive/invalid radii, fixed units, saved edit values, report snapshots and legacy preservation. Reviewed desktop/mobile form screenshots; the responsive inspector exception is covered-text because the open modal intentionally covers the background page heading.
+- Chamber-specific formulas remain pending source review; no calculation changes were made.
+
 ## November 17, 2026 — site instruments and worksheet selections
 - Added assigned-site-only Instruments inventory with audited add/edit/retire and immutable calibration versions. Ion chambers have one factor; electrometers support two charge and two current ranges with explicit units.
 - Confirmed separate selections per worksheet and warn-and-allow behavior for overdue instruments. Stored actual QA dates, selected factors/ranges and calibration metadata; later edits/retirement preserve historical selections.

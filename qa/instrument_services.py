@@ -22,10 +22,10 @@ def calibration_status(due,on):
 
 def factor_options(cal):
     data=cal.coefficients
-    if data.get('schema')!=2: return []
+    if data.get('schema') not in (2,3): return []
     if cal.instrument.kind=='chamber':
         factor=data.get('chamber')
-        return [dict(factor,key='chamber',mode='chamber',label='Ion chamber calibration')] if factor else []
+        return [dict(factor,key='chamber',mode='chamber',label=factor.get('parameter','Ion chamber calibration'))] if factor else []
     return data.get('ranges',[])
 
 def selectable(cal):

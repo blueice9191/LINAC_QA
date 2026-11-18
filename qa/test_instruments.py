@@ -39,7 +39,7 @@ class InstrumentTests(TestCase):
 
     def payload(self,kind='chamber',name='New instrument'):
         d={'kind':kind,'name':name,'serial':'SERIAL','date':'2026-01-01','due_date':'2026-11-30','reason':'Calibration certificate'}
-        if kind=='chamber':d.update(chamber_factor='5.234',chamber_unit='cGy/nC')
+        if kind=='chamber':d.update(chamber_factor='5.234',chamber_radius='0.3')
         else:
             for key,factor in [('charge_1','1.001'),('charge_2','1.002'),('current_1','1.003'),('current_2','1.004')]:
                 d.update({key+'_label':key.replace('_',' ').title(),key+'_factor':factor,key+'_unit':'dimensionless'})
@@ -95,7 +95,7 @@ class InstrumentTests(TestCase):
         data['charge_1_factor']='-1';self.assertFalse(InstrumentForm(data).is_valid())
         data['charge_1_factor']='NaN';self.assertFalse(InstrumentForm(data).is_valid())
         data=self.payload('chamber');data['due_date']='2025-12-31';self.assertFalse(InstrumentForm(data).is_valid())
-        data=self.payload('chamber');data['chamber_unit']='';self.assertFalse(InstrumentForm(data).is_valid())
+        data=self.payload('chamber');data['chamber_radius']='';self.assertFalse(InstrumentForm(data).is_valid())
         data=self.payload('electrometer');data['charge_2_label']=data['charge_1_label'];self.assertFalse(InstrumentForm(data).is_valid())
         data={'kind':'electrometer','name':'empty','serial':'x','date':'2026-01-01','due_date':'2026-11-30','reason':'test'}
         self.assertFalse(InstrumentForm(data).is_valid())
@@ -156,3 +156,26 @@ class InstrumentTests(TestCase):
         response=self.client.get(reverse('instrument_catalog'))
         self.assertContains(response,'Due date not recorded')
         self.assertContains(response,'Calibration details need updating')
+
+    def test_chamber_parameters_zero_radius_and_historical_units(self):
+        from .instrument_forms import calibration_initial
+        for radius in ['0','0.305']:
+            data=self.payload('chamber');data.update(chamber_radius=radius,chamber_unit='forged units')
+            form=InstrumentForm(data);self.assertTrue(form.is_valid(),form.errors)
+            instrument=save_instrument(self.user,self.site,form.cleaned_data)
+            cal=self.latest(instrument);parameter=cal.coefficients['chamber']
+            self.assertEqual(parameter['parameter'],'P_elec');self.assertEqual(parameter['unit'],'nC/reading')
+            self.assertEqual(parameter['r_cav'],radius)
+            self.assertEqual(calibration_initial(instrument,cal)['chamber_radius'],radius)
+            s=self.session()
+            from .instrument_services import select_worksheet_instruments
+            select_worksheet_instruments(self.user,s.pk,s.revision,'output',[calibration_snapshot(cal),calibration_snapshot(self.latest(self.meter),'charge_1')],date(2026,11,17))
+            self.assertContains(self.client.get(reverse('report',args=[s.pk])),f'r_cav: {radius} cm')
+        for invalid in ['', '-0.1','NaN','Infinity']:
+            data=self.payload('chamber');data['chamber_radius']=invalid
+            self.assertFalse(InstrumentForm(data).is_valid())
+        legacy=CalibrationVersion.objects.create(instrument=self.chamber,date='2026-01-01',due_date='2026-11-30',coefficients={'schema':2,'chamber':{'factor':'5.2','unit':'cGy/nC'}},reason='Historical',created_by=self.user)
+        initial=calibration_initial(self.chamber,legacy)
+        self.assertNotIn('chamber_factor',initial);self.assertIsNone(initial['chamber_radius'])
+        old=calibration_snapshot(legacy)['selected_range']
+        self.assertEqual(old['unit'],'cGy/nC');self.assertNotIn('parameter',old);self.assertNotIn('r_cav',old)
