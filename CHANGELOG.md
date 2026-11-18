@@ -1,5 +1,13 @@
 # Changelog and decisions
 
+## November 17, 2026 — Linac & User workspace
+- Replaced the administrator-only User page with a three-list Linac & User directory available to signed-in users: all sites, linacs filtered by selected site, and organization-wide users.
+- Added site and linac text editing, creation/deletion controls, user text editing, termination/deletion, privilege changes, password resets and assignments. Regular users add linacs only in their sites, edit assigned linacs, and edit/change passwords only for themselves.
+- Termination disables login while retaining the visible user row. Deletion removes active directory entries while preserving historical references and audit records. Active site dependencies and the last administrator are protected. Saved forms reject stale revisions.
+- New regular-user-created linacs are assigned to their creator. Newly added linacs can copy a golden template from their baseline setup page.
+- Verified all 18 PostgreSQL tests, browser creation/edit/reload/deletion, regular/admin controls and responsive layouts. Responsive inspection had no failures; its remaining small-text warning concerns secondary metadata. Backup/restore matched all 22 tables. Temporary browser verification entries were removed from the active directory.
+- Retained the existing achromatic-ledger design direction and locally hosted Geist. The shared three-column frame aligns list headings and rows; narrow screens stack the lists.
+
 ## November 17, 2026 — initial documentation drafts
 - Created AGENTS.md, PRD.md, ARCHITECTURE.md, PLAN.md, TASKS.md, and this decision record. Requirements, architecture, and roadmap remain pending explicit approval. No application implementation started.
 - Established first scope: monthly/annual spreadsheet-based QA, local accounts, assigned machines, shared sessions, versioned configurations, audited corrections, and printable web reports.

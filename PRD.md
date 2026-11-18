@@ -17,6 +17,22 @@ Provide an English-language web platform for organization-wide linear accelerato
 - The performer may review and lock a session. An administrator may unlock for correction with a required reason. Preserve who changed what, when, and previous values, including prior locked records.
 - Produce an individual, printable web report with measurements, results, configuration versions, contributors, and review/lock information.
 
+## Linac & User directory
+The former User page becomes **Linac & User**, available to all signed-in users. Three lists show all active sites on the left, linacs for the selected site in the middle, and the organization user directory on the right. Selection drives the edit/action toolbar above each list. Successful submissions are saved and audited; Edit changes text, with privileges and assignments handled separately.
+
+| Actions | Administrator | Regular user |
+|---|---|---|
+| Add / edit / delete site | Yes | No |
+| Add linac | Any active site | Own sites only |
+| Edit linac text | Any active linac | Assigned linacs only |
+| Delete linac | Yes | No |
+| Add / terminate / delete user; change admin/regular privilege; assign sites/machines | Yes | No |
+| Edit user text / reset password | Any user | Self only; current password required for own password change |
+
+Termination disables login but keeps the directory row. Deletion removes the row from the active directory while preserving historical references and audit records. Sites with active linacs or instruments cannot be deleted until those dependencies are resolved. Linac deletion prevents new QA/configuration changes; previous QA remains readable to authorized staff. Existing usernames are retained to preserve attribution. Prevent removal of the last active administrator and accidental termination/deletion of one's current administrator account.
+
+New regular-user-created linacs are assigned to their creator within the selected site. No other user gains access automatically. Machine baselines are copied explicitly from golden templates. The right-hand user list remains organization-wide; it marks users assigned to the selected linac without hiding other users.
+
 ## Workbook sources and mapping
 Sources remain unchanged in the project root:
 - `TrueBeam_SN5717_Monthly_After2026Annual.xlsx`: 19 worksheets, 906 formula cells.
@@ -42,7 +58,7 @@ DICOM listening/import/analysis and pylinac integration; longitudinal trends; ma
 - Resolve workbook tolerance/formula discrepancies, exact scanning-method mapping, external references, and source error behavior.
 - Define completion and locking rules for failed, incomplete, and not-applicable tests, including required comments.
 - Primary editor reviews and locks their session; administrators unlock with a reason. Optional second sign-off identity/verification needs clarification before verified electronic signatures are implemented.
-- Define user-to-site membership and cross-site instrument access. Machine assignment alone may not establish instrument administration scope.
+- Administrators assign site memberships (instrument management and adding linacs) separately from linac assignments (QA access and linac text editing). Cross-site instrument reuse remains undecided.
 - Decide whether annual monthly-baseline results can be explicitly promoted to a future machine baseline.
 - Agree on local backup location/retention and eventual internal hosting constraints.
 

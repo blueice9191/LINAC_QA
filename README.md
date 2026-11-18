@@ -30,7 +30,9 @@ Detailed forms/calculations for other monthly worksheets and all annual workshee
 
 The initial reference values and instruments are explicitly labeled workbook examples. New sessions start with empty measurement fields. Reports are preliminary evaluation output, not completed clinical QA records. Instrument coefficients are preserved, but are not additionally multiplied into baseline-comparison output because the selected spreadsheet method does not do so.
 
-The current machine/site directory is seeded for evaluation; management of additional sites/machines remains a subsequent task. Users can configure the seeded machine and instruments now.
+The **Linac & User** page manages sites, linacs and users in three lists. Select a site to see its linacs. Administrators manage sites, linac deletion, accounts, assignments and privileges. Regular users add linacs in their own sites, edit assigned linacs, and edit/change passwords only for themselves. Edit changes text; click Save to persist it. Assignments and privileges have separate actions.
+
+Terminate disables login but leaves the user visible. Delete removes an entry from the active directory while keeping historical attribution and QA. Sites with active linacs or instruments must have those dependencies resolved first. Last-administrator and stale-form safeguards apply. For newly added linacs, open Monthly/Annual baseline to copy a golden template before starting QA.
 
 ## Verify and back up
 ```powershell

@@ -6,3 +6,28 @@
 @media(max-width:1000px){.canvas{padding:24px 16px}.topinner{padding:12px 16px;gap:16px;flex-wrap:wrap}.topinner nav{order:3;width:100%;gap:20px}.workspace{grid-template-columns:1fr}.sectionnav{flex-direction:row;overflow:auto;padding-bottom:8px}.sectionnav a{min-width:160px}.review{margin-left:0}.settingsgrid{grid-template-columns:1fr}.worksheet{padding:16px}.environment{gap:12px}}
 @media(max-width:600px){.title{align-items:start;flex-wrap:wrap}.title>.meta{display:none}.topinner nav{font-size:12px;gap:16px}.brand{font-size:14px}.account{font-size:12px}.canvas{padding-top:24px}.panelhead{padding:16px}.panelhead>.meta{display:none}th,td{padding:12px 16px}.safetygrid,.reportmeta{grid-template-columns:1fr}.environment{grid-template-columns:1fr 1fr}.environment>.meta{grid-column:1/-1}.savebar{flex-wrap:wrap}.savebar>div{width:100%}.savebar button{min-height:44px}.configform{padding:16px}.footer{padding:16px}.login{margin:20px auto;padding:24px}h1{font-size:22px}}
 @media print{@page{size:landscape;margin:12mm}.topbar,.footer,.noprint{display:none!important}.canvas{padding:0;max-width:none}.panel{border:0;border-radius:0}.notice{border:1px solid #555}.reportsection{border-top:1px solid #999}.tablewrap{overflow:visible}table{font-size:10px}th,td{padding:6px}.title{margin-bottom:12px}body{background:white;color:black}small,.meta,.muted{color:#444}.reportmeta{grid-template-columns:1fr 1fr}}
+/* Directory grid: 1160px shared directory frame, split 0.85 / 1 / 1.25 with two 1px dividers. */
+.directory-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:repeat(5,auto);gap:0;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.directory-column{margin:0;min-width:0;border:0;border-radius:0;display:grid;grid-template-rows:subgrid;grid-row:1/span 5}.directory-column+.directory-column{border-left:1px solid var(--border)}.directory-heading{grid-row:1}.directory-tools{grid-row:2}.directory-scope{grid-row:3}.directory-list{grid-row:4}.directory-footer{grid-row:5}
+.directory-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 16px 12px}
+.directory-heading h2{margin:0}
+.directory-tools{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 16px;align-content:start}
+.directory-tools .button,.directory-tools button{padding:6px 9px;min-height:32px;font-size:13px}
+.directory-tools button:disabled{cursor:default;color:var(--muted);border-color:var(--border);background:var(--ground)}
+.directory-list{list-style:none;margin:0;padding:0 8px 8px;max-height:55vh;overflow:auto}
+.directory-list a{display:block;padding:12px 8px;border-radius:6px;border:1px solid transparent;overflow-wrap:anywhere}
+.directory-list a:hover{border-color:var(--control);text-decoration:none}
+.directory-list a[aria-current=true]{background:#e6e8eb}
+.directory-list a>span{font-weight:500}
+.directory-list small{margin-top:4px}
+.directory-empty{padding:16px 8px;color:var(--muted)}
+.directory-scope{font-size:12px;color:var(--muted);padding:0 16px 12px;margin:0;border-bottom:1px solid var(--rule)}
+.directory-footer{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding:16px;font-size:12px}
+.directory-dialog{padding:24px;width:560px;max-width:calc(100% - 32px);max-height:90vh;border:1px solid var(--control);border-radius:8px;background:var(--surface);color:var(--text);overflow:auto}
+.directory-dialog::backdrop{background:rgba(0,0,0,.3)}
+.dialog-heading{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.dialog-heading p{margin:4px 0 0}.dialog-heading h2{font-size:20px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
+.directory-dialog ul{padding-left:22px}.directory-dialog label:has(input[type=checkbox]){font-weight:400;display:flex;gap:10px;align-items:center}
+@media(max-width:1000px){.directory-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:12px;border:0;background:transparent;overflow:visible}.directory-column{display:block;grid-row:auto;border:1px solid var(--border);border-radius:8px}.directory-column+.directory-column{border-left:1px solid var(--border)}.directory-list{max-height:360px}}
+@media(max-width:600px){.directory-grid{grid-template-columns:minmax(0,1fr)}.directory-column:last-child{grid-column:auto}.directory-tools .button,.directory-tools button{min-height:44px}.directory-dialog{padding:20px}.directory-list a{padding:14px 8px}}

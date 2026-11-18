@@ -113,7 +113,7 @@ class ScreenTests(TestCase):
         data['complete']='on'
         data['revision']=2
         self.assertContains(self.client.post(f'/sessions/{s.pk}/section/output/',data),'Measure every active energy')
-        self.assertEqual(self.client.get('/configuration/accounts/').status_code,403)
+        self.assertEqual(self.client.get('/configuration/accounts/').status_code,200)
 
     def test_administrator_pages(self):
         self.client.force_login(get_user_model().objects.get(username='admin'))

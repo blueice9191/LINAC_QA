@@ -13,13 +13,13 @@ Status: **First interactive increment implemented; full worksheet coverage remai
 - [x] Monthly overview, safety entry, and baseline-comparison output calculations for every active energy.
 - [x] Save/resume, task timestamps, persisted calculated results, preliminary printable report and audit history.
 - [x] Immutable database history and tested lock/reopen/relock services. Full UI locking stays gated on required page coverage.
-- [x] Nine PostgreSQL tests passed, including calculations, boundaries, invalid/missing inputs, access, snapshots, rendered screens, immutable history and preserved correction revisions.
+- [x] 18 PostgreSQL tests passed, including calculations, directory role permissions, account lifecycle, stale forms, access, snapshots, rendered screens, immutable history and preserved correction revisions.
 - [x] Browser login, new session, overview save and active-energy output entry verified. Responsive inspections at desktop/tablet/phone had zero failures; metadata-size and long-report warnings reviewed.
 - [x] PostgreSQL backup restored into an isolated disposable database and contents matched across all 21 tables.
 - [x] Source mapping and discrepancy register created in docs/WORKBOOK_REVIEW.md.
 
 ## Next testable tasks, in order
-- [ ] Add site/machine directory creation and setup controls beyond the seeded evaluation machine.
+- [x] Linac & User three-column directory, text editing, role-scoped actions, account lifecycle and preserved history (user approved scope November 17, 2026). Verified by 18 total tests, saved browser edits, deletion checks and responsive screenshots.
 - [ ] Resolve selected scanning-method ranges and workbook tolerance/formula discrepancies with the user before implementing affected rules.
 - [ ] Implement remaining unambiguous manual monthly result pages, one verified page at a time.
 - [ ] Implement detailed monthly mechanical/photon/electron/energy/EDW/DMLC forms and reviewed calculations incrementally.

@@ -3,9 +3,7 @@ from datetime import date
 import json
 import uuid
 from django.contrib import messages
-from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.http import Http404
@@ -14,12 +12,12 @@ from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 from django.views.decorators.http import require_POST
 from .models import Machine, BaselineVersion, QASession, Instrument, CalibrationVersion, AuditEvent, GoldenTemplate, Site
-from .forms import NewSessionForm, InstrumentForm, AccountForm
+from .forms import NewSessionForm, InstrumentForm
 from .calculations import output_result, number
 from .services import require_machine, require_site, require_editor, start_session, save_section, change_baseline, lock_session, unlock_session, audit
 
 def machines_for(user):
-    return Machine.objects.all() if user.is_superuser else user.qa_machines.all()
+    return (Machine.objects.all() if user.is_superuser else user.qa_machines.all()).filter(is_deleted=False,site__is_deleted=False)
 
 def session_for(user, pk):
     s = get_object_or_404(QASession.objects.select_related('machine__site','editor','baseline'), pk=pk)
@@ -32,13 +30,14 @@ def show_error(request, error):
 @login_required
 def dashboard(request):
     machines = machines_for(request.user).select_related('site')
-    sessions = QASession.objects.filter(machine__in=machines).select_related('machine','editor').order_by('-updated_at')[:15]
+    sessions = QASession.objects.filter(machine__in=(Machine.objects.all() if request.user.is_superuser else request.user.qa_machines.all())).select_related('machine','editor').order_by('-updated_at')[:15]
     return render(request, 'qa/dashboard.html', {'machines': machines, 'sessions': sessions})
 
 @login_required
 def new_session(request, machine_id):
     machine = get_object_or_404(Machine.objects.select_related('site'), pk=machine_id)
     require_machine(request.user, machine)
+    if machine.is_deleted or machine.site.is_deleted: raise PermissionDenied('This linac is no longer active.')
     form = NewSessionForm(request.POST or None, site=machine.site, initial={'period':date.today()})
     if request.method == 'POST' and form.is_valid():
         frequency = form.cleaned_data['frequency']
@@ -80,7 +79,7 @@ def session_view(request, pk, key=None):
     if not section: raise Http404()
     entry = s.entries.filter(key=key).first()
     data = deepcopy(entry.data) if entry else {}
-    can_edit = s.editor_id == request.user.pk and s.state != 'locked'
+    can_edit = s.editor_id == request.user.pk and s.state != 'locked' and not s.machine.is_deleted and not s.machine.site.is_deleted
     error = None
     if request.method == 'POST':
         require_editor(request.user, s)
@@ -173,7 +172,12 @@ def baseline(request, machine_id, frequency='monthly'):
     require_machine(request.user,machine)
     if frequency not in ['monthly','annual']: raise Http404()
     b = machine.baselines.filter(template__frequency=frequency).order_by('-created_at','-pk').first()
-    if not b: raise Http404('No baseline is configured.')
+    if not b:
+        if machine.is_deleted or machine.site.is_deleted: raise PermissionDenied('This linac is no longer active.')
+        latest={}
+        for t in GoldenTemplate.objects.filter(frequency=frequency).order_by('-version'):
+            latest.setdefault(t.name,t)
+        return render(request,'qa/baseline_setup.html',{'machine':machine,'frequency':frequency,'golden_templates':latest.values()})
     if request.method == 'POST':
         try:
             submitted = get_object_or_404(BaselineVersion,pk=request.POST.get('baseline_id'),machine=machine,template__frequency=frequency)
@@ -213,46 +217,6 @@ def instruments(request, site_id, instrument_id=None):
     return render(request,'qa/instruments.html',{'site':site,'form':form,'instruments':Instrument.objects.filter(site=site).prefetch_related('calibrations'),'editing':instrument})
 
 @login_required
-def accounts(request):
-    if not request.user.is_superuser: raise PermissionDenied()
-    U = get_user_model()
-    form = AccountForm(request.POST if request.POST.get('action')=='create' else None)
-    if request.method=='POST':
-        try:
-            with transaction.atomic():
-                action=request.POST.get('action')
-                if action=='create' and form.is_valid():
-                    d=form.cleaned_data
-                    u=U.objects.create_user(d['username'],password=d['password'],first_name=d['name'],is_superuser=d['administrator'],is_staff=d['administrator'])
-                    audit(request.user,'account.created',f'user:{u.pk}',after={'username':u.username,'administrator':u.is_superuser})
-                    messages.success(request,'Account created. Assign its site and machines below.')
-                    return redirect('accounts')
-                if action in ['reset','assign','deactivate']:
-                    u=get_object_or_404(U,pk=request.POST.get('user_id'))
-                    if action=='reset':
-                        pw=request.POST.get('password','')
-                        validate_password(pw,u)
-                        u.set_password(pw); u.save()
-                        audit(request.user,'account.password_reset',f'user:{u.pk}')
-                    elif action=='deactivate':
-                        if u.pk==request.user.pk: raise ValidationError('You cannot deactivate your current administrator account.')
-                        u.is_active=False; u.save()
-                        audit(request.user,'account.deactivated',f'user:{u.pk}')
-                    else:
-                        machine_ids=list(Machine.objects.filter(pk__in=request.POST.getlist('machines')).values_list('pk',flat=True))
-                        site_ids=list(Site.objects.filter(pk__in=request.POST.getlist('sites')).values_list('pk',flat=True))
-                        before={'machines':list(u.qa_machines.values_list('pk',flat=True)), 'sites':list(u.qa_sites.values_list('pk',flat=True))}
-                        u.qa_machines.set(machine_ids); u.qa_sites.set(site_ids)
-                        audit(request.user,'account.assigned',f'user:{u.pk}',before,{'machines':machine_ids,'sites':site_ids})
-                    messages.success(request,'Account updated.'); return redirect('accounts')
-        except ValidationError as e: show_error(request,e)
-    users=[]
-    for u in U.objects.all().order_by('username'):
-        users.append({'user':u,'machines':[{'object':m,'assigned':u.qa_machines.filter(pk=m.pk).exists()} for m in Machine.objects.all()],
-            'sites':[{'object':s,'assigned':u.qa_sites.filter(pk=s.pk).exists()} for s in Site.objects.all()]})
-    return render(request,'qa/accounts.html',{'form':form,'users':users})
-
-@login_required
 def templates(request):
     if not request.user.is_superuser: raise PermissionDenied()
     groups={}
@@ -280,6 +244,7 @@ def templates(request):
 def copy_template(request,machine_id):
     machine=get_object_or_404(Machine,pk=machine_id)
     require_machine(request.user,machine)
+    if machine.is_deleted or machine.site.is_deleted: raise PermissionDenied('This linac is no longer active.')
     template=get_object_or_404(GoldenTemplate,pk=request.POST.get('template_id'))
     with transaction.atomic():
         Machine.objects.select_for_update().get(pk=machine.pk)

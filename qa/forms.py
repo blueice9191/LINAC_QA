@@ -1,5 +1,4 @@
 from django import forms
-from django.contrib.auth import get_user_model
 from .models import Instrument, CalibrationVersion
 
 class NewSessionForm(forms.Form):
@@ -24,19 +23,4 @@ class InstrumentForm(forms.Form):
     def clean_coefficients(self):
         value = self.cleaned_data['coefficients']
         if not isinstance(value, dict): raise forms.ValidationError('Enter a JSON object with named values and units.')
-        return value
-
-class AccountForm(forms.Form):
-    username = forms.CharField(max_length=150)
-    name = forms.CharField(max_length=150)
-    password = forms.CharField(widget=forms.PasswordInput, min_length=8, help_text='Set a temporary password; share it directly with the account holder.')
-    administrator = forms.BooleanField(required=False)
-    def clean_username(self):
-        name = self.cleaned_data['username']
-        if get_user_model().objects.filter(username=name).exists(): raise forms.ValidationError('Username is already in use.')
-        return name
-    def clean_password(self):
-        from django.contrib.auth.password_validation import validate_password
-        value = self.cleaned_data['password']
-        validate_password(value)
         return value

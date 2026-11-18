@@ -51,6 +51,9 @@ Local testing binds to loopback. Internal deployment requires approved TLS, host
 ## Later extensions
 Add an isolated background job path for DICOM/pylinac after its own requirements and validation. Store image provenance, analysis parameters, and package versions with results. Add trends/comparison using stable test/energy identifiers. Add enterprise sign-in through the organization's supported identity mechanism after IT review; the specific Active Directory integration is undecided.
 
+## Directory design
+The directory adds soft-deletion flags and edit revisions on Site/Machine, plus a related user directory-state row with deletion and edit revision. Account termination uses Django's `is_active`; role changes use `is_superuser`/`is_staff`. All directory mutations execute in audited transactions with server-side permissions and stale-form detection. Deleting directory entities preserves foreign keys and prior QA. Historical session access remains assignment-based, while deleted sites/linacs reject new sessions and configuration mutations.
+
 ## Implemented increment
 Django 5.2.19, psycopg 3.3.9, and project-local PostgreSQL 17.12 run on Windows. Energy definitions and derived results currently live in validated configuration/entry JSON, rather than separate Energy and CalculatedResult tables. Site membership uses a many-to-many relation. Baseline versions reference immutable golden-template rows. Monthly output results are persisted with their calculation version when saving, so later code changes do not silently reinterpret recorded results.
 

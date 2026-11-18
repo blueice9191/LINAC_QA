@@ -3,6 +3,8 @@ from django.db import models
 
 class Site(models.Model):
     name = models.CharField(max_length=160)
+    is_deleted = models.BooleanField(default=False)
+    revision = models.PositiveIntegerField(default=1)
     members = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='qa_sites')
     def __str__(self): return self.name
 
@@ -10,6 +12,8 @@ class Machine(models.Model):
     site = models.ForeignKey(Site, on_delete=models.PROTECT)
     name = models.CharField(max_length=160)
     serial = models.CharField(max_length=80)
+    is_deleted = models.BooleanField(default=False)
+    revision = models.PositiveIntegerField(default=1)
     users = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='qa_machines')
     def __str__(self): return self.name
 
@@ -93,3 +97,8 @@ class AuditEvent(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     class Meta:
         ordering = ['-created_at', '-id']
+
+class UserDirectoryState(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='directory_state')
+    is_deleted = models.BooleanField(default=False)
+    revision = models.PositiveIntegerField(default=1)

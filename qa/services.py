@@ -13,6 +13,7 @@ def require_machine(user, machine):
         raise PermissionDenied('This machine is not assigned to you.')
 
 def require_site(user, site):
+    if site.is_deleted: raise PermissionDenied('This site has been removed from the active directory.')
     if not user.is_superuser and not site.members.filter(pk=user.pk).exists():
         raise PermissionDenied('You do not belong to this site.')
 
@@ -21,10 +22,12 @@ def require_editor(user, session):
     if session.editor_id != user.pk:
         raise PermissionDenied('Only the primary editor may edit or lock this session.')
     if session.state == 'locked': raise ValidationError('This record is locked.')
+    if session.machine.is_deleted or session.machine.site.is_deleted: raise ValidationError('This linac is no longer active. Historical QA is read-only.')
 
 @transaction.atomic
 def start_session(user, baseline, period, instruments):
     require_machine(user, baseline.machine)
+    if baseline.machine.is_deleted or baseline.machine.site.is_deleted: raise ValidationError('Cannot start QA for a deleted linac or site.')
     snapshot = deepcopy(baseline.config)
     snapshot['instruments'] = instruments
     snapshot['baseline_version'] = baseline.version
@@ -71,6 +74,7 @@ def save_section(user, session_id, revision, key, data, complete, measured_at):
 @transaction.atomic
 def change_baseline(user, baseline, config, reason):
     require_machine(user, baseline.machine)
+    if baseline.machine.is_deleted or baseline.machine.site.is_deleted: raise ValidationError('Cannot change the baseline of a deleted linac or site.')
     # Serialize creation on a stable parent, not the immutable version being copied.
     type(baseline.machine).objects.select_for_update().get(pk=baseline.machine_id)
     latest = BaselineVersion.objects.filter(machine=baseline.machine, template=baseline.template).order_by('-version').first()
