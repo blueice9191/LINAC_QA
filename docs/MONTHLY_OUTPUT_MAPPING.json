@@ -1,0 +1,67 @@
+{
+  "id": "monthly-output-baselinecompare-v1",
+  "status": "design; not an implemented importer",
+  "sheet": "E. Output (BaselineCompare)",
+  "metric": "monthly.output.normalized_ratio",
+  "unit": "ratio",
+  "normalized_reference": 1,
+  "source_sha256": "264f4b25c5c45caaa5b1708a9af5edaee2ea6b0992b7fe5e3ef5d5feebb5667a",
+  "rows": [
+    {
+      "energy_id": "photon.6x",
+      "source_row": 33,
+      "baseline_row": 20,
+      "result_cell": "G33",
+      "status_cell": "H33"
+    },
+    {
+      "energy_id": "photon.6xfff",
+      "source_row": 34,
+      "baseline_row": 21,
+      "result_cell": "G34",
+      "status_cell": "H34"
+    },
+    {
+      "energy_id": "photon.10x",
+      "source_row": 35,
+      "baseline_row": 22,
+      "result_cell": "G35",
+      "status_cell": "H35"
+    },
+    {
+      "energy_id": "photon.10xfff",
+      "source_row": 36,
+      "baseline_row": 23,
+      "result_cell": "G36",
+      "status_cell": "H36"
+    },
+    {
+      "energy_id": "electron.6mev",
+      "source_row": 39,
+      "baseline_row": 24,
+      "result_cell": "G39",
+      "status_cell": "H39"
+    },
+    {
+      "energy_id": "electron.9mev",
+      "source_row": 40,
+      "baseline_row": 25,
+      "result_cell": "G40",
+      "status_cell": "H40"
+    },
+    {
+      "energy_id": "electron.12mev",
+      "source_row": 41,
+      "baseline_row": 26,
+      "result_cell": "G41",
+      "status_cell": "H41"
+    },
+    {
+      "energy_id": "electron.15mev",
+      "source_row": 42,
+      "baseline_row": 27,
+      "result_cell": "G42",
+      "status_cell": "H42"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Architecture and data model
 
-Status: Revised workbook-centered design for review, November 18, 2026. Existing Django/PostgreSQL application remains unchanged.
+Status: Revised workbook-centered design approved November 18, 2026. Existing Django/PostgreSQL application remains unchanged.
 
 ## Responsibilities
 Browser → Django permissions/workflow → PostgreSQL metadata + versioned file storage. Desktop Excel edits and recalculates workbooks. The platform reads validated saved results, not arbitrary executable Excel formulas. Keep Django, server-rendered screens and PostgreSQL; replace future web-form expansion with workbook management.
@@ -44,3 +44,5 @@ Keep the existing local runtime and immutable database triggers. Backups must ev
 An isolated DICOM/pylinac job path receives session-linked images and stores source provenance, algorithm/settings/software versions, diagnostics and reviewed results. Never silently replace workbook results. DICOM receiver, worker design and supported analyses require separate approval.
 
 Requirements: [PRD.md](PRD.md). Verification sequence: [PLAN.md](PLAN.md).
+
+Pilot evidence and agreed normalized-ratio mapping: [docs/MONTHLY_PILOT_ASSESSMENT.md](docs/MONTHLY_PILOT_ASSESSMENT.md). Native Excel verification covers the selected eight output results; save/reimport and trends remain unverified.

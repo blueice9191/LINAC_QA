@@ -1,14 +1,14 @@
 # Tasks and current status
 
-Updated November 18, 2026. Workbook-centered direction agreed; revised pilot documents prepared for review. No application transition or source workbook changes made.
+Updated November 18, 2026. Revised workbook-centered documents approved. Monthly assessment/native Excel verification and extraction design completed; no application transition or source workbook changes made.
 
 ## Current priority
 - [x] Agree on Excel as the measurement/calculation workspace, platform as organizer, SharePoint target storage and desktop Excel primary editing.
 - [x] Select existing monthly workbook as pilot source: `TrueBeam_SN5717_Monthly_After2026Annual.xlsx`.
 - [x] Revise six project documents; preserve current prototype during evaluation.
-- [ ] Review/approve revised PRD.md, ARCHITECTURE.md and PLAN.md, including proposed per-linac masters and local return/import workflow.
-- [ ] Read-only pilot inventory: validate source hash, Excel compatibility, external dependencies/errors and candidate result fields. Prior mapping is evidence, not current certification.
-- [ ] Agree stable test IDs, initial extraction mapping/export-table fields and recalculation verification cases.
+- [x] Revised PRD.md, ARCHITECTURE.md and PLAN.md approved November 18, 2026.
+- [x] Read-only monthly inventory and native Excel verification on isolated copy; eight output results/statuses matched, hashes unchanged. External links/errors documented in docs/MONTHLY_PILOT_ASSESSMENT.md.
+- [x] Initial eight-result extraction design documented in docs/MONTHLY_OUTPUT_MAPPING.json; user confirmed normalized-ratio units. Future export-table implementation and save/reimport tests remain pending.
 - [ ] Create isolated master/QA copies after approval; open, recalculate and save in desktop Excel; verify extracted results against visible Excel values.
 - [ ] Demonstrate traceable trends across two labeled trial periods; reject/flag invalid values and incompatible mappings.
 - [ ] Review pilot findings and approve organizer transition.

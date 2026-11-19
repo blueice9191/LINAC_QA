@@ -1,6 +1,6 @@
 # Phased roadmap
 
-Status: Workbook-centered direction agreed November 18, 2026; revised requirements, architecture and pilot plan await review. Documentation work is authorized. No application migration or workbook modification starts under this revision until approval.
+Status: Revised workbook-centered requirements, architecture and pilot plan approved November 18, 2026. User also approved native Excel verification and extraction design. The assessment used an isolated read-only copy; application transition is not implemented.
 
 | Phase | Deliverable | Acceptance criteria |
 |---|---|---|
@@ -23,3 +23,5 @@ The user completes an Excel recalculate/save step when required. The agent may p
 Check source/copy hashes, lineage, unrelated-file isolation, validated result equality and missing/error behavior. Include permission and stale-submission tests when building services. Inspect browser workflows when UI changes. Verify accepted-artifact retention and restoration before enabling locks. Record limitations; automated tests do not establish clinical validation.
 
 Proceed one testable task at a time. Update [TASKS.md](TASKS.md), relevant owning documentation and [CHANGELOG.md](CHANGELOG.md), then create a Git checkpoint. Existing prototype behavior stays intact throughout evaluation.
+
+Pilot evidence and agreed normalized-ratio mapping: [docs/MONTHLY_PILOT_ASSESSMENT.md](docs/MONTHLY_PILOT_ASSESSMENT.md). Native Excel verification covers the selected eight output results; save/reimport and trends remain unverified.

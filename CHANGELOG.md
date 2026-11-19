@@ -1,5 +1,11 @@
 # Changelog and decisions
 
+## November 18, 2026 — monthly assessment approval and native Excel verification
+- User approved revised requirements, architecture and plan, native Excel verification and extraction design; confirmed monthly output as a normalized ratio.
+- Inspected the monthly XLSX package read-only: 19 sheets, 906 formula cells, four external-link parts and 124 saved error cells. Added a focused assessment and eight-result mapping design; no production importer or workbook export table was implemented.
+- Excel 16 opened an isolated copy read-only with external-link updates disabled and fully recalculated in memory. Eight output results/statuses matched cached values; decommissioned rows retained errors. Source and disposable-file hashes stayed unchanged; no workbook was saved.
+- Retained current application/screens. Save/reimport, edited master/QA copies, trial trends, calibration-warning-policy alignment and SharePoint integration remain pending.
+
 ## November 18, 2026 — workbook-centered direction and monthly pilot plan
 - Agreed to retain Excel for QA entry/calculations and use the platform for workbook organization, access, version lineage, trends and future DICOM analysis. Target SharePoint storage with desktop Excel editing; integration remains unverified.
 - Selected the existing monthly workbook as the pilot source. Revised AGENTS.md, PRD.md, ARCHITECTURE.md, PLAN.md and TASKS.md for review, including explicit copy/import, extraction freshness and retained accepted-file requirements.

@@ -1,6 +1,6 @@
 # Product requirements
 
-Status: Workbook-centered direction agreed November 18, 2026. Revised pilot requirements are ready for review; no application transition implemented.
+Status: Revised workbook-centered requirements approved November 18, 2026. Assessment and extraction design completed; no application transition implemented.
 
 ## Purpose
 Organize monthly and annual linac QA for about 30 machines and 30–40 staff. Excel owns measurement entry, workbook calculations, instruments, calibration factors, machine energies and baselines. The platform owns authorized access, workbook lineage, QA periods, revision tracking, review, extracted trends and future DICOM analysis. Data contains machine measurements and staff details, never patient information. English UI; local testing first, eventual internal hosting.
@@ -62,3 +62,5 @@ Pilot succeeds when a source remains byte-identical; separate copies open/recalc
 Review before implementation: per-linac master organization; initial extraction fields and mapping; recalculation evidence; local return/import workflow. Later decisions: SharePoint library/authentication/permissions, checkout or concurrency policy, accepted-revision protection, failed/not-applicable completion rules, verified second review, backup retention and DICOM scope.
 
 Design: [ARCHITECTURE.md](ARCHITECTURE.md). Delivery: [PLAN.md](PLAN.md). Source issues: [docs/WORKBOOK_REVIEW.md](docs/WORKBOOK_REVIEW.md), whose page-translation mapping is historical after this pivot.
+
+Pilot evidence and agreed normalized-ratio mapping: [docs/MONTHLY_PILOT_ASSESSMENT.md](docs/MONTHLY_PILOT_ASSESSMENT.md). Native Excel verification covers the selected eight output results; save/reimport and trends remain unverified.

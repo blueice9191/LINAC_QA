@@ -2,7 +2,7 @@
 
 ## Approval gate
 - This is a documentation-driven, plan-first project. Application implementation is not authorized until the user explicitly approves PRD.md, ARCHITECTURE.md, and PLAN.md.
-- Current status: original prototype approved November 17, 2026. Workbook-centered direction agreed November 18, 2026; revised PRD.md, ARCHITECTURE.md and PLAN.md require review before new pilot implementation or migration. Documentation revision is authorized. Implement one verified task at a time after the applicable approval.
+- Current status: original prototype approved November 17, 2026. Workbook-centered direction agreed November 18, 2026; revised PRD.md, ARCHITECTURE.md and PLAN.md approved November 18, 2026. Monthly assessment, native Excel verification and extraction design authorized; normalized-ratio units confirmed. Pilot acceptance and transition approval remain required before screen retirement. Implement one verified task at a time after the applicable approval.
 - Ask before making consequential assumptions. Mark proposals and unresolved questions explicitly.
 
 ## Consult and maintain
