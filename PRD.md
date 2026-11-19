@@ -1,21 +1,34 @@
 # Product requirements
 
-Status: **Approved November 17, 2026** · Updated November 17, 2026
+Status: Workbook-centered direction agreed November 18, 2026. Revised pilot requirements are ready for review; no application transition implemented.
 
-## Purpose and users
-Provide an English-language web platform for organization-wide linear accelerator monthly and annual QA. Expected scale is about 30 machines and 30–40 staff. Run locally on the user's Windows computer first, with eventual internal web hosting. Data comprises machine measurements and staff details, with no patient information. No fixed deadline or budget was specified.
+## Purpose
+Organize monthly and annual linac QA for about 30 machines and 30–40 staff. Excel owns measurement entry, workbook calculations, instruments, calibration factors, machine energies and baselines. The platform owns authorized access, workbook lineage, QA periods, revision tracking, review, extracted trends and future DICOM analysis. Data contains machine measurements and staff details, never patient information. English UI; local testing first, eventual internal hosting.
 
-## First usable version
-- Local username/password authentication. Administrators create accounts, reset forgotten passwords, manage users, and assign machines. Users can change their own passwords. Account retirement must preserve attribution.
-- Administrators manage versioned monthly and annual golden templates, including adding/removing energies.
-- Users copy a golden template to an assigned machine's baseline and customize that baseline. Changes affect only sessions created afterward.
-- Regular users may decommission energies on assigned machines without administrator approval. Every active energy must be measured and checked each month; decommissioned energies remain in history.
-- Regular users manage their site's ion chambers, electrometers, and calibration information. Instruments and coefficients may differ between sites.
-- Users choose an assigned machine, start monthly or annual QA, and navigate worksheet-like pages. Multiple sessions may exist within one month/year.
-- Prototype sessions have one primary editor assigned to the machine and responsible for the report. Other participants (including students/residents) are recorded by name; an optional second sign-off is supported. Participant names do not grant access or impersonate authenticated signatures. Work saves/resumes across days with task-level actor and timestamps.
-- Reproduce agreed spreadsheet inputs, calculations, units, baselines, and pass/fail rules. Display missing, invalid, not applicable, and failed results distinctly.
-- The performer may review and lock a session. An administrator may unlock for correction with a required reason. Preserve who changed what, when, and previous values, including prior locked records.
-- Produce an individual, printable web report with measurements, results, configuration versions, contributors, and review/lock information.
+## Workbook workflow
+1. Administrators publish versioned monthly/annual golden workbooks.
+2. Assigned staff create site-owned machine masters and customize them in desktop Excel. Proposed organization: a monthly and annual master per linac within each site; confirm during pilot review.
+3. Starting QA creates a separate copy from a specific published master version, associated with machine, frequency, reporting period, actual measurement dates and responsible editor. Multiple records per period are allowed.
+4. Staff edit in desktop Excel, save/resume across days and explicitly return or submit a revision. Named participants and optional sign-off do not grant access or constitute independently authenticated signatures.
+5. Submission preserves exact workbook bytes and lineage. Review/locking freezes the accepted revision and its extracted results. Administrator corrections require a reason and retain prior accepted revisions.
+6. Master edits affect future copies only. Old QA records never silently adopt revised formulas or configuration.
+
+## Editing and storage
+Target: organization SharePoint document library for managed workbook storage, desktop Excel for primary editing, optional Excel for the web after compatibility verification. Organization availability is confirmed; integration permissions, APIs and connectivity are not yet verified. Do not promise browser embedding or automatic save synchronization.
+
+The local feasibility pilot uses separate local files and an explicit return/import step, without Microsoft 365 credentials or live integration. This is a test path, not the eventual multi-user storage architecture.
+
+## Pilot and extraction
+Use `TrueBeam_SN5717_Monthly_After2026Annual.xlsx`, unchanged, as the monthly source. Verify master-to-QA copying, Excel open/recalculate/save and extraction of a few representative output results. Two clearly labeled synthetic QA copies may demonstrate a trend; never present synthetic values as clinical history.
+
+Propose stable test IDs and an export table containing energy, value, units, reference, tolerance and status, plus workbook/measurement metadata. Confirm fields and mappings before editing a pilot copy. Version mappings; do not assume fixed cell addresses survive workbook customization. Existing formulas may feed an export table, but source formula discrepancies must remain visible.
+
+Excel performs recalculation. Python reading formulas or cached results does not establish that values are current. Missing caches, formula errors, unresolved external links, incompatible mappings and wrong-machine/period files must be reported or quarantined; never inferred as PASS or included silently in trends. Retain exact workbook revision, hash, mapping version and import provenance for every extracted result. Changes in units, method or baseline must be visible in trends.
+
+## Configuration and transition
+Site masters become the source of instrument/calibration configuration, including N_D,W_60 (cGy/nC), r_cav (cm, zero allowed), electrometer ranges and due dates. Do not maintain competing editable web configuration after transition. Preserve the prior warning policy (yellow within one calendar month, red after due, warn and allow), but enable workbook-derived warnings only after their mappings are verified.
+
+Retire the Instruments page and superseded web QA-entry pages only after a successful pilot and approval of the transition. Preserve existing database records, audit history, source files and Git checkpoints; existing records remain accessible to authorized staff. Current screens stay intact during evaluation.
 
 ## Linac & User directory
 The former User page becomes **Linac & User**, available to all signed-in users. Three lists show all active sites on the left, linacs for the selected site in the middle, and the organization user directory on the right. Selection drives the edit/action toolbar above each list. Successful submissions are saved and audited. User forms include text and assignment selections; privilege changes remain separate.
@@ -34,43 +47,18 @@ Add User and Edit User include a grouped site/linac picker: all active sites, wi
 
 Termination disables login but keeps the directory row. Deletion removes the row from the active directory while preserving historical references and audit records. Sites with active linacs or instruments cannot be deleted until those dependencies are resolved. Linac deletion prevents new QA/configuration changes; previous QA remains readable to authorized staff. Existing usernames are retained to preserve attribution. Prevent removal of the last active administrator and accidental termination/deletion of one's current administrator account.
 
-New regular-user-created linacs are assigned to their creator within the selected site. No other user gains access automatically. Machine baselines are copied explicitly from golden templates. The right-hand user list remains organization-wide; it marks users assigned to the selected linac without hiding other users.
+New regular-user-created linacs are assigned to their creator within the selected site. No other user gains access automatically. Under the revised workflow, machine masters are copied explicitly from golden workbooks after pilot approval. The right-hand user list remains organization-wide; it marks users assigned to the selected linac without hiding other users.
 
-## Instruments and QA selection
-- A dedicated Instruments page groups site inventory into Electrometers and Ion Chambers. Regular users may see and add/edit/delete instruments only at approved assigned sites. Administrators manage all active sites. Site restrictions apply to lists, links, forms and direct requests.
-- Each newly configured ion chamber has N_D,W_60 in cGy/nC and r_cav in cm. N_D,W_60 is positive; r_cav is nonnegative and may be zero for parallel-plate chambers. Preserve historical factors/units without conversion and never infer a missing radius. Chamber-type-dependent formulas require separate source review before implementation. Each electrometer has up to two charge-range and up to two current-range factors, with user-entered range labels; at least one range is required. Factors must be finite positive numbers. Each calibration records its calibration date and due recalibration date.
-- Instrument edits create immutable calibration versions; deletion retires the instrument from selection while preserving previous QA and audit history. Concurrent edits must not silently overwrite one another.
-- Monthly and annual QA start with default site-local instruments and an explicit electrometer range. Each worksheet can save its own selection and QA date. Changing a selection/date after measurements are saved requires explicit confirmation to reset that worksheet’s measurements, results and completion; other worksheets remain unchanged. Store the factor, units, range, calibration date and due date with QA, preserving them through later inventory edits/deletions.
-- Warnings compare the actual QA date, not the normalized reporting period or today's date, to the preserved due date: yellow from one calendar month before the due date through the due date; red after the due date. Past-due instruments remain usable, as confirmed by the user. Missing legacy due dates are labeled unknown and are never invented.
-- Inventory and selection support are separate from formula translation. The existing baseline-comparison output formula remains unchanged; it does not separately multiply calibration coefficients. Other calculations must explicitly define factor usage during their own implementation.
 
-## Workbook sources and mapping
-Sources remain unchanged in the project root:
-- `TrueBeam_SN5717_Monthly_After2026Annual.xlsx`: 19 worksheets, 906 formula cells.
-- `Truebeam1_AnnualQA_2025_Final.xlsx`: 21 worksheets, 902 formula cells.
+## Reporting and image analysis
+Use Excel printing for the pilot. The platform shows record metadata, import issues and extracted-result previews; a consolidated workbook/image-analysis report is a later design task. Future DICOM/pylinac work links images, analysis settings, software versions and reviewed results to a machine/session. Image intake, supported tests and validation require their own approved plan.
 
-Generally map each substantive worksheet to a page, retaining familiar measurement groupings and cross-page calculation dependencies. Cover/checklist content can serve as session overview; lookup data belongs in configuration. Final mapping requires review.
+## Pilot non-goals
+No full worksheet-to-web translation, production SharePoint integration, editable Excel embedding, server-side Excel recalculation, live collaborative workbook locking, automated DICOM analysis or clinical validation. Annual extraction follows a successful monthly pilot. Enterprise sign-in, self-service recovery and cross-machine comparison remain later scope.
 
-Monthly scope starts with **E. Output (BaselineCompare)** and the **scanning energy method**. The exact scanning workflow/ranges need confirmation because the file contains `F. Energy (scanning and markus)` and other energy variants. Alternate Output/Energy sheets are reference material, not selectable methods for the first version. `L. VisionRT` is empty and supplies no implementable requirements.
+## Success and open decisions
+Pilot succeeds when a source remains byte-identical; separate copies open/recalculate/save in desktop Excel; imported values match visible Excel results for agreed cases; two trial periods yield traceable comparable results; invalid/missing results stay explicit; and master edits leave previous QA bytes/results unchanged.
 
-Annual content includes equipment, procedures, PDD setup and measurements, symmetry/flatness, photon/electron TG-51, output factors, monthly baseline measurements, linearity/dose rate, wedge factors, gantry dependence, mechanical tests, MLC, EPID, CBCT dose, and kV planar tests. Automated image analysis is deferred; image-related pages initially record manually obtained results.
+Review before implementation: per-linac master organization; initial extraction fields and mapping; recalculation evidence; local return/import workflow. Later decisions: SharePoint library/authentication/permissions, checkout or concurrency policy, accepted-revision protection, failed/not-applicable completion rules, verified second review, backup retention and DICOM scope.
 
-## Non-goals for the first version
-DICOM listening/import/analysis and pylinac integration; longitudinal trends; machine comparisons; downloadable PDF generation; Active Directory integration; self-service password recovery; patient data; automatic promotion of annual results to machine baselines without an agreed workflow.
-
-## Success criteria
-1. Representative monthly and annual sessions reproduce agreed spreadsheet calculations and boundary behavior, with every mapped page accounted for.
-2. An assigned primary editor can save, close, and resume without lost edits or cross-machine unauthorized access. Participants can be named without gaining editing access.
-3. Configuration changes do not alter existing sessions or reports. Every active energy is included in monthly completion checks.
-4. Locked records reject edits; administrator corrections retain the previous locked revision and a complete audit trail.
-5. A readable report prints from the browser. Data survives restart and a tested backup/restore procedure.
-
-## Decisions still needed
-- Resolve workbook tolerance/formula discrepancies, exact scanning-method mapping, external references, and source error behavior.
-- Define completion and locking rules for failed, incomplete, and not-applicable tests, including required comments.
-- Primary editor reviews and locks their session; administrators unlock with a reason. Optional second sign-off identity/verification needs clarification before verified electronic signatures are implemented.
-- Cross-site instrument reuse remains undecided.
-- Decide whether annual monthly-baseline results can be explicitly promoted to a future machine baseline.
-- Agree on local backup location/retention and eventual internal hosting constraints.
-
-Design proposals live in [ARCHITECTURE.md](ARCHITECTURE.md); delivery criteria live in [PLAN.md](PLAN.md).
+Design: [ARCHITECTURE.md](ARCHITECTURE.md). Delivery: [PLAN.md](PLAN.md). Source issues: [docs/WORKBOOK_REVIEW.md](docs/WORKBOOK_REVIEW.md), whose page-translation mapping is historical after this pivot.

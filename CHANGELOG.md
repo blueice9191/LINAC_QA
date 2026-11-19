@@ -1,5 +1,12 @@
 # Changelog and decisions
 
+## November 18, 2026 — workbook-centered direction and monthly pilot plan
+- Agreed to retain Excel for QA entry/calculations and use the platform for workbook organization, access, version lineage, trends and future DICOM analysis. Target SharePoint storage with desktop Excel editing; integration remains unverified.
+- Selected the existing monthly workbook as the pilot source. Revised AGENTS.md, PRD.md, ARCHITECTURE.md, PLAN.md and TASKS.md for review, including explicit copy/import, extraction freshness and retained accepted-file requirements.
+- Suspended full worksheet-to-web translation. Instruments/web-entry retirement follows pilot acceptance and transition approval; current screens, database records and original workbooks remain unchanged.
+- Proposed per-linac monthly/annual masters and stable export IDs, pending review. Earlier changelog entries describe historical requirements/implementation and are superseded where this decision conflicts.
+- Documentation-only revision: checked document consistency and Git diff; no application or Excel execution/recalculation claimed.
+
 ## November 18, 2026 — corrected ion-chamber calibration name and units
 - User corrected P_elec/nC/reading to N_D,W_60/cGy/nC. New calibration versions use the corrected name and fixed units; the factor label omits units and the unit box sits to its right, including on mobile.
 - Preserved historical calibration versions and QA snapshots with their recorded names/units. Existing cGy/nC values prefill when editing; incompatible units require explicit re-entry. r_cav remains in cm and accepts zero.

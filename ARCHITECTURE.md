@@ -1,71 +1,46 @@
 # Architecture and data model
 
-Status: **Approved November 17, 2026** · November 17, 2026
+Status: Revised workbook-centered design for review, November 18, 2026. Existing Django/PostgreSQL application remains unchanged.
 
-## Recommended approach
-A Python Django application with server-rendered HTML and small progressive JavaScript enhancements, backed by PostgreSQL. This keeps authentication, permissions, forms, administrative workflows, and future Python-based pylinac integration in one application. Use the same database engine locally and internally to avoid a later SQLite migration and to support concurrent editors. Framework versions, installation method, and deployment tooling will be verified when implementation is approved.
+## Responsibilities
+Browser → Django permissions/workflow → PostgreSQL metadata + versioned file storage. Desktop Excel edits and recalculates workbooks. The platform reads validated saved results, not arbitrary executable Excel formulas. Keep Django, server-rendered screens and PostgreSQL; replace future web-form expansion with workbook management.
 
-Use a custom user-facing workspace for QA and configuration. Framework administration may support setup but must not bypass audit and lock rules. Browser → Django application/services → PostgreSQL. No image worker, DICOM receiver, or separate frontend service is required initially.
+Pilot storage is local, outside Git, with explicit file return/import. Target storage is an organization SharePoint document library with supported Microsoft APIs and desktop Excel opening links. Authentication, app registration, library permissions, version retrieval and save detection require verification. An Office opening link is an editing convenience, not an access-control boundary. No live integration or embedded editor is implemented.
 
-The user approved this stack for the prototype. The local Windows runtime is configured; the eventual internal server environment remains to be confirmed.
-
-## Domain model
-| Entity | Purpose and key relationships |
+## Proposed entities
+| Entity | Responsibility |
 |---|---|
-| Site | Organization location; owns machines and instrument inventory. |
-| User / SiteMembership | Account, administrator role, explicit site scope; membership rules pending. |
-| Machine / MachineAssignment | Machine identity and the users authorized to work on it. |
-| Energy / MachineEnergyVersion | Stable energy identity, beam type/mode, nominal energy, active/decommissioned state and effective history. |
-| GoldenTemplate / TemplateVersion | Monthly or annual page/section/test definitions and energy applicability. Published versions are immutable. |
-| MachineBaseline / BaselineVersion | Machine-specific template copy, reference values, tolerances, energy configuration, and source version provenance. |
-| Instrument / CalibrationVersion | Site inventory, type, serial/model, calibration dates and typed coefficients with units and provenance. |
-| QASession | Machine, frequency, reporting period, creator, state, revision, starting configuration snapshots and version references. Multiple sessions per period are allowed. |
-| SectionProgress / Measurement | Per-task measurement time, contributor, completion state, typed inputs, units, comments, and edit revision. |
-| CalculatedResult | Derived value/status with calculation version and input provenance, linked to session/test/energy. |
-| ReviewEvent / LockedRevision | Reviewer/locker, timestamp, unlock reason and preserved report/input/result snapshot for each lock cycle. |
-| AuditEvent | Append-only actor, UTC time, operation, target, before/after values, and required reason; committed with the mutation. |
+| Site / Machine / User assignments | Existing directory, approved site membership and assigned-linac access |
+| WorkbookTemplateVersion | Published golden workbook, frequency, immutable bytes/hash and metadata |
+| MachineMasterVersion | Site/linac-owned customized workbook; golden lineage and publication history |
+| WorkbookQARecord | Machine, period, frequency, responsible editor, workflow state and master version |
+| WorkbookRevision | Exact file bytes/hash, uploader, time, prior revision, local location or SharePoint item/version identity |
+| ExtractionMappingVersion | Stable test/energy IDs, workbook contract, field locations/table columns, units/method semantics |
+| ImportRun / ExtractedResult | Revision-bound values/statuses, source locations, errors and mapping version |
+| Review / AcceptedRevision | Exact accepted file and extraction revision; actor, time and correction reasons |
+| AuditEvent | Existing append-only workflow history |
+| ImageAsset / AnalysisRun (later) | DICOM provenance, parameters, package versions and results linked to QA |
 
-Stable test and energy identifiers must survive label changes and retirement. Use relational identifiers and constraints for ownership and versions; structured JSON may store immutable form schemas and typed snapshots, with schema validation. Avoid an untyped spreadsheet-cell database.
+These are design entities, not new tables or implemented services. Preserve legacy QASession, SectionEntry, baseline, calibration and locked-revision history through transition. Do not repurpose their meanings silently.
 
-## Calculation design
-Translate reviewed formulas into explicit, named Python calculations; do not execute arbitrary Excel expressions or use `eval`. Maintain a source sheet/cell-to-test mapping and versioned definitions for units, rounding, thresholds, and prerequisites. Recompute authoritative results on the server and save their provenance. Cross-page inputs are explicit dependencies; recalculation must invalidate affected results when inputs change.
+## File and extraction integrity
+Copies form a lineage: golden version → machine master version → QA revision. Record hashes and preserve submitted bytes outside editable working files. Never overwrite the only accepted copy. Mapping validation checks machine/period identity, required columns, duplicate test keys, units, numeric validity, missing caches, Excel errors and external dependencies before publishing extracted results. Keep unsuccessful import diagnostics; never convert blank/error to zero or PASS.
 
-Distinguish blank from zero, missing from not applicable, and failed prerequisites from valid results. No default PASS for missing measurements. Test source cases and independently agreed edge cases before approving each calculation family. The workbooks contain legacy and potentially inconsistent logic; agreement on intended behavior precedes translation.
+Prefer an agreed Results export table with stable IDs. A versioned cell mapping may support initial read-only exploration, but must fail explicitly when structure changes. Extracted values are snapshots tied to an exact saved workbook revision; reruns create provenance rather than rewriting accepted history. Comparisons require compatible test, energy, unit and method semantics, with baseline/configuration changes marked.
 
-## Versioning and editing
-- One assigned primary editor owns each prototype session. Other assigned users can read it. Named participants do not gain access; the optional second sign-off records a name, not an independently authenticated electronic signature.
-- Creating a session freezes its baseline, template/calculation versions, energy list, and initial instrument/calibration selections. Later configuration changes affect new sessions only.
-- Each worksheet can explicitly select instruments/ranges and a QA date. Changes are audited with a session revision check; changing an existing measured worksheet requires an explicit reset of its measurements/results/completion. Other worksheets retain their selections.
-- Save small units of work using optimistic revision checks. Stale saves return a conflict instead of silently replacing another browser tab's changes. Use transactions and row locks for review/lock/unlock transitions.
-- Recalculate and check completion against the same consistent session revision before locking.
-- Proposed states: Draft → In progress → Locked → Reopened → Locked. Locking permissions and handling of failed/incomplete sections remain product decisions.
-- Unlocking preserves the previous locked revision; corrections form a new editable revision and require a fresh review/lock.
+Excel recalculates; reading cached values is not freshness verification. Pilot compares extracted data with desktop Excel after deliberate recalculation/save. Production freshness evidence and Excel feature/external-link compatibility remain unresolved. Do not silently substitute LibreOffice or another calculation engine.
 
-## Access, integrity, and operations
-Apply authentication, machine assignment, site scope, and record-state checks to every server operation, including reports and configuration changes. Use established password hashing, secure sessions, CSRF protection, and reset mechanisms. Initial password reset is administrator mediated; never recover or display existing passwords.
+## Permissions, editing and locking
+Retain the directory and assignment-approval workflow. Check site/machine authorization for file download, link generation, import, trends and review, not only page navigation. A primary responsible editor owns prototype QA; participant names confer no privileges. Prevent stale revisions from silently overwriting newer submissions.
 
-Audit application mutations in the same database transaction. Application accounts cannot update/delete audit history. Database-owner access remains an operational trust boundary, not an absolute immutability guarantee. Retire accounts and referenced configuration instead of hard-deleting historical identities.
+SharePoint version history is not an immutable clinical record. Later locking must retain a protected accepted file plus its extracted snapshot; normal staff cannot replace it. Administrator correction preserves the previous accepted revision. SharePoint permissions/checkout and platform locking must be tested together before claiming end-to-end enforcement.
 
-Local testing binds to loopback. Internal deployment requires approved TLS, host configuration, secrets management, access controls, and backup scheduling. Back up PostgreSQL and any future uploaded files consistently; test restoration. Retention and destination are pending user decisions. Exclude secrets, local databases, backups, and generated session data from Git.
+## Configuration and migration
+Workbook masters own energies, baselines and instruments. Retire the Instruments UI after pilot acceptance and transition approval, retaining historical CalibrationVersion records and prior snapshots. Extract instrument parameters/warnings only through reviewed workbook mappings; do not invent missing calibration dates or convert old units automatically.
 
-## Later extensions
-Add an isolated background job path for DICOM/pylinac after its own requirements and validation. Store image provenance, analysis parameters, and package versions with results. Add trends/comparison using stable test/energy identifiers. Add enterprise sign-in through the organization's supported identity mechanism after IT review; the specific Active Directory integration is undecided.
+Keep the existing local runtime and immutable database triggers. Backups must eventually cover PostgreSQL, exact workbook revisions, mappings and future image assets consistently; SharePoint retention and restore policy remain to be agreed. Credentials, workbooks, runtime data and backups stay out of Git.
 
-## Instrument design
-Chamber coefficient schema 3 identifies N_D,W_60 explicitly with fixed cGy/nC units for new versions. Previously recorded P_elec/nC/reading versions retain their original metadata and r_cav in cm. Schema 2 remains readable with its original labels/units and unknown radius. New calibration versions and worksheet snapshots retain the full parameter set; no historical conversion or formula change occurs.
+## Later image-analysis boundary
+An isolated DICOM/pylinac job path receives session-linked images and stores source provenance, algorithm/settings/software versions, diagnostics and reviewed results. Never silently replace workbook results. DICOM receiver, worker design and supported analyses require separate approval.
 
-Instrument holds site, category, identity, active/retired status and an optimistic edit revision. CalibrationVersion adds a nullable due date for migration compatibility and a structured versioned coefficient schema: one chamber factor/unit or up to four electrometer ranges with stable slot keys, mode, label, factor and units. New/edited records require complete dates and factors; legacy records remain visible without fabricated calibration data.
-
-QASession stores an actual QA date separate from the normalized reporting period. SectionEntry stores its own instrument snapshots and QA date; the initial session selection supplies defaults until saved. Saving measurements freezes the selection and uses the measured timestamp’s local date for calibration warnings. QA snapshots retain selected calibration metadata. Warnings use a calendar-month threshold with the day clamped to the preceding month's last day, inclusive through the due date. Retirement blocks new inventory selection but does not erase stored QA snapshots. Site membership is checked before returning inventory or validating choices. Inventory changes and audit entries commit together.
-
-## Directory design
-AssignmentChangeRequest stores the target user, requested baseline and desired site/linac IDs, status, requester, reviewer and timestamps. A conditional unique constraint permits at most one pending request per user. Profile edits and assignment submissions share the existing account revision guard. Approval is an administrator-only transactional operation that revalidates active objects and the original effective assignments before updating memberships; it cannot silently overwrite intervening assignments. Archived assignments remain preserved for historical QA access.
-
-Database triggers prevent deleting assignment requests, modifying their submitted payload, or changing a resolved decision. New selections create a new request rather than rewriting request history. A stale request can be resubmitted against the current assignment state, even if the desired selections are unchanged. Decision status and reviewer notes are visible to the requester.
-
-The directory adds soft-deletion flags and edit revisions on Site/Machine, plus a related user directory-state row with deletion and edit revision. Account termination uses Django's `is_active`; role changes use `is_superuser`/`is_staff`. All directory mutations execute in audited transactions with server-side permissions and stale-form detection. Deleting directory entities preserves foreign keys and prior QA. Historical session access remains assignment-based, while deleted sites/linacs reject new sessions and configuration mutations.
-
-## Implemented increment
-Django 5.2.19, psycopg 3.3.9, and project-local PostgreSQL 17.12 run on Windows. Energy definitions and derived results currently live in validated configuration/entry JSON, rather than separate Energy and CalculatedResult tables. Site membership uses a many-to-many relation. Baseline versions reference immutable golden-template rows. Monthly output results are persisted with their calculation version when saving, so later code changes do not silently reinterpret recorded results.
-
-PostgreSQL triggers reject updates/deletes to audit events, locked revisions, baseline versions, calibration versions, and golden-template versions. The database owner remains a trust boundary. Source mapping and unresolved rules are in [docs/WORKBOOK_REVIEW.md](docs/WORKBOOK_REVIEW.md). See [README.md](README.md) for implemented coverage and local operation.
+Requirements: [PRD.md](PRD.md). Verification sequence: [PLAN.md](PLAN.md).
