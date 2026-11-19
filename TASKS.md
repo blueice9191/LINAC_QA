@@ -9,6 +9,8 @@ Updated November 18, 2026. Revised workbook-centered documents approved. Monthly
 - [x] Revised PRD.md, ARCHITECTURE.md and PLAN.md approved November 18, 2026.
 - [x] Read-only monthly inventory and native Excel verification on isolated copy; eight output results/statuses matched, hashes unchanged. External links/errors documented in docs/MONTHLY_PILOT_ASSESSMENT.md.
 - [x] Initial eight-result extraction design documented in docs/MONTHLY_OUTPUT_MAPPING.json; user confirmed normalized-ratio units. Future export-table implementation and save/reimport tests remain pending.
+- [x] Inventory baseline-comparison output items and index all 19 worksheet cells/test families; see docs/MONTHLY_ITEM_INVENTORY.md. Embedded-picture detail and legacy methods are explicitly separate.
+- [ ] Continue detailed field/box review in tab order (Coversheet/Checklist then Safety, Mechanical, Photon, Electron and remaining sections); assign verified per-item IDs/units and distinguish numeric trends, recorded statuses and supporting data.
 - [ ] Create isolated master/QA copies after approval; open, recalculate and save in desktop Excel; verify extracted results against visible Excel values.
 - [ ] Demonstrate traceable trends across two labeled trial periods; reject/flag invalid values and incompatible mappings.
 - [ ] Review pilot findings and approve organizer transition.

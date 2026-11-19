@@ -25,3 +25,5 @@ Check source/copy hashes, lineage, unrelated-file isolation, validated result eq
 Proceed one testable task at a time. Update [TASKS.md](TASKS.md), relevant owning documentation and [CHANGELOG.md](CHANGELOG.md), then create a Git checkpoint. Existing prototype behavior stays intact throughout evaluation.
 
 Pilot evidence and agreed normalized-ratio mapping: [docs/MONTHLY_PILOT_ASSESSMENT.md](docs/MONTHLY_PILOT_ASSESSMENT.md). Native Excel verification covers the selected eight output results; save/reimport and trends remain unverified.
+
+Item coverage: start with the complete output item inventory, then review the remaining tabs in source order. Use [docs/MONTHLY_ITEM_INVENTORY.md](docs/MONTHLY_ITEM_INVENTORY.md) to distinguish indexed, inventoried and verified items; picture-based evidence requires separate reviewed data.

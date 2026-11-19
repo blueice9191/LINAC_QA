@@ -1,5 +1,11 @@
 # Changelog and decisions
 
+## November 18, 2026 — output item inventory and worksheet coverage
+- User authorized output-first item inventory followed by worksheet order, with separate handling of picture evidence.
+- Added the output sheet's logical fields and all ten energy rows, classifying trends, statuses, references, supporting data and instructions. Eight output result/status pairs retain prior native verification; other fields are inventoried, not verified extraction.
+- Added a structural address/type index and test-family checklist across all 19 tabs, without committing source measurements, staff names or formulas. Embedded image-QA picture measurements and checklist shapes are not treated as ordinary cell results.
+- Noted recorded DMLC passes with missing numeric details, empty VisionRT content and excluded legacy variants. Source hash remains unchanged; no workbook/application edits or new recalculation claims.
+
 ## November 18, 2026 — monthly assessment approval and native Excel verification
 - User approved revised requirements, architecture and plan, native Excel verification and extraction design; confirmed monthly output as a normalized ratio.
 - Inspected the monthly XLSX package read-only: 19 sheets, 906 formula cells, four external-link parts and 124 saved error cells. Added a focused assessment and eight-result mapping design; no production importer or workbook export table was implemented.
