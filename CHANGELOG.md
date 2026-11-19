@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 18, 2026 — D1 test-catalog grouping draft
+- Prepared a user-requested D1 electron flatness/symmetry proposal: four energies, each with four percentage metrics and one separately recorded combined outcome. Date and physicist remain shared worksheet context; D2 and unmarked baseline/difference metrics are not added.
+- Verified all 20 result members against the actual named workbook and purple registry. Source and named-copy hashes remain unchanged; no application or spreadsheet edits were made.
+- Flagged the existing signed-tolerance discrepancy R3, differing current/baseline depths and detector notes before trend interpretation. No corrected thresholds, clinical validation or real trend data is claimed. Grouping remains pending user approval.
+
 ## November 18, 2026 — purple-selected fields and stable Excel names
 - User replaced inferred selections with purple markings, then revised the workbook to include another energy before naming. Purple_Monthly_Updated.xlsx contains 213 purple positions representing 189 logical fields across seven sheets; merged followers share their anchor identity. Unmarked fields are excluded.
 - Added 189 workbook-scoped names to a separate named copy and recorded an address/type registry without source measurements or staff values. The one selected blank, Photon C53, remains blank. Original source hash is unchanged.

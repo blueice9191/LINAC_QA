@@ -3,6 +3,8 @@
 Updated November 18, 2026. Revised workbook-centered documents approved. Monthly assessment/native Excel verification and extraction design completed; no application transition or source workbook changes made.
 
 ## Current priority
+- [x] Prepare visible D1 electron flatness/symmetry grouping draft: 16 selected percentage metrics and 4 per-energy recorded outcomes; validate all 20 against actual Excel names, keep two shared context fields separate, flag R3/setup differences. See docs/D1_GROUPING_DRAFT.md.
+- [ ] Review/approve D1 grouping with the user before implementing its trial import and grouped trends.
 - [x] Received Purple_Monthly_Updated.xlsx with the additional energy. Explicit purple selection supersedes previous inferred fields: 213 positions / 189 merged-aware fields across seven worksheets.
 - [x] Added 189 workbook-scoped names on a separate delivered copy. Native Excel resolved all names; row/column insertion, cut/move, save/reopen and broken-reference-on-delete checks passed on a disposable copy. Every package part except workbook defined-name XML is byte-identical. See docs/PURPLE_TRACKING_NAMES.md.
 - [ ] Implement extraction by stable name using docs/PURPLE_MONTHLY_SELECTION.json; verify missing/broken/duplicate names, identity/unit semantics and selected blank C53 before publishing trends.

@@ -1,0 +1,241 @@
+{
+  "catalog_version": 1,
+  "status": "DRAFT \u2014 user grouping review pending; not an implemented importer",
+  "group_id": "monthly.D1.electron_flatness_symmetry",
+  "display_label": "D1 \u00b7 Electron flatness and symmetry",
+  "parent_section": "D \u00b7 Electron Tests",
+  "source_sheet": "D. Electron Tests",
+  "workbook_revision_sha256": "ab5cd4888c3bc37496e9394ee72e4bdc4281e4c910ad7f2ac4b371e4054f4c19",
+  "selection_registry": "PURPLE_MONTHLY_SELECTION.json",
+  "energies": [
+    {
+      "energy_id": "electron.6mev",
+      "label": "6 MeV",
+      "measurements": [
+        {
+          "metric_id": "x_flatness",
+          "label": "X flatness",
+          "axis": "X",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0112",
+          "initial_cell": "C13"
+        },
+        {
+          "metric_id": "x_symmetry",
+          "label": "X symmetry",
+          "axis": "X",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0113",
+          "initial_cell": "D13"
+        },
+        {
+          "metric_id": "y_flatness",
+          "label": "Y flatness",
+          "axis": "Y",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0114",
+          "initial_cell": "E13"
+        },
+        {
+          "metric_id": "y_symmetry",
+          "label": "Y symmetry",
+          "axis": "Y",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0115",
+          "initial_cell": "F13"
+        }
+      ],
+      "recorded_outcome": {
+        "excel_name": "QA_Monthly_0128",
+        "initial_cell": "F31",
+        "role": "per-energy recorded status",
+        "unit": null
+      }
+    },
+    {
+      "energy_id": "electron.9mev",
+      "label": "9 MeV",
+      "measurements": [
+        {
+          "metric_id": "x_flatness",
+          "label": "X flatness",
+          "axis": "X",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0116",
+          "initial_cell": "C14"
+        },
+        {
+          "metric_id": "x_symmetry",
+          "label": "X symmetry",
+          "axis": "X",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0117",
+          "initial_cell": "D14"
+        },
+        {
+          "metric_id": "y_flatness",
+          "label": "Y flatness",
+          "axis": "Y",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0118",
+          "initial_cell": "E14"
+        },
+        {
+          "metric_id": "y_symmetry",
+          "label": "Y symmetry",
+          "axis": "Y",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0119",
+          "initial_cell": "F14"
+        }
+      ],
+      "recorded_outcome": {
+        "excel_name": "QA_Monthly_0129",
+        "initial_cell": "F32",
+        "role": "per-energy recorded status",
+        "unit": null
+      }
+    },
+    {
+      "energy_id": "electron.12mev",
+      "label": "12 MeV",
+      "measurements": [
+        {
+          "metric_id": "x_flatness",
+          "label": "X flatness",
+          "axis": "X",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0120",
+          "initial_cell": "C15"
+        },
+        {
+          "metric_id": "x_symmetry",
+          "label": "X symmetry",
+          "axis": "X",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0121",
+          "initial_cell": "D15"
+        },
+        {
+          "metric_id": "y_flatness",
+          "label": "Y flatness",
+          "axis": "Y",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0122",
+          "initial_cell": "E15"
+        },
+        {
+          "metric_id": "y_symmetry",
+          "label": "Y symmetry",
+          "axis": "Y",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0123",
+          "initial_cell": "F15"
+        }
+      ],
+      "recorded_outcome": {
+        "excel_name": "QA_Monthly_0130",
+        "initial_cell": "F33",
+        "role": "per-energy recorded status",
+        "unit": null
+      }
+    },
+    {
+      "energy_id": "electron.15mev",
+      "label": "15 MeV",
+      "measurements": [
+        {
+          "metric_id": "x_flatness",
+          "label": "X flatness",
+          "axis": "X",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0124",
+          "initial_cell": "C16"
+        },
+        {
+          "metric_id": "x_symmetry",
+          "label": "X symmetry",
+          "axis": "X",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0125",
+          "initial_cell": "D16"
+        },
+        {
+          "metric_id": "y_flatness",
+          "label": "Y flatness",
+          "axis": "Y",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0126",
+          "initial_cell": "E16"
+        },
+        {
+          "metric_id": "y_symmetry",
+          "label": "Y symmetry",
+          "axis": "Y",
+          "unit": "%",
+          "role": "numeric trend",
+          "excel_name": "QA_Monthly_0127",
+          "initial_cell": "F16"
+        }
+      ],
+      "recorded_outcome": {
+        "excel_name": "QA_Monthly_0131",
+        "initial_cell": "F34",
+        "role": "per-energy recorded status",
+        "unit": null
+      }
+    }
+  ],
+  "shared_tracked_context": [
+    {
+      "label": "Measurement date",
+      "excel_name": "QA_Monthly_0110",
+      "initial_cell": "B3",
+      "role": "supporting context; no numeric trend"
+    },
+    {
+      "label": "Recorded physicist",
+      "excel_name": "QA_Monthly_0111",
+      "initial_cell": "B4",
+      "role": "supporting context; no numeric trend"
+    }
+  ],
+  "untracked_validation_context": {
+    "machine": "B5",
+    "depths": "B13:B18 and F22:F27",
+    "baseline_values": "B22:E27",
+    "difference_values": "B31:E36",
+    "setup_text": "A9:A10",
+    "detector_note": "B28"
+  },
+  "rules": {
+    "numeric_units": "percentage values, displayed as %, not normalized output ratios",
+    "series_key": [
+      "linac_id",
+      "group_id",
+      "energy_id",
+      "metric_id",
+      "method_version"
+    ],
+    "status": "Workbook-recorded outcome per energy; not four independently calculated metric statuses. No overall group PASS is inferred.",
+    "blank_or_error": "Explicit missing/error state; never zero or PASS",
+    "decommissioned": "18/20 MeV rows excluded by current purple selection; preserve them in workbook and preserve history if later retired",
+    "tolerance_bands": "None until source rule discrepancy R3 is resolved",
+    "comparison_context": "Flag detector, depth, method or baseline changes; do not silently treat different setups as equivalent"
+  }
+}
