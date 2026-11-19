@@ -4,6 +4,7 @@ import os
 import secrets
 BASE_DIR = Path(__file__).resolve().parent.parent
 RUNTIME = BASE_DIR / '.runtime'
+WORKBOOK_TEMPLATE_ROOT = Path(os.environ.get('WORKBOOK_TEMPLATE_ROOT',str(RUNTIME/'template_library')))
 RUNTIME.mkdir(exist_ok=True)
 secret_file = RUNTIME / 'django-secret'
 if not secret_file.exists():

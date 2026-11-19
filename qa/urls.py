@@ -1,6 +1,7 @@
 from django.urls import path
 from . import views
 from .directory import directory_view
+from . import workbook_views
 urlpatterns = [path('', views.dashboard, name='dashboard'),
     path('machines/<int:machine_id>/new/', views.new_session,name='new_session'),
     path('machines/<int:machine_id>/baseline/<str:frequency>/',views.baseline,name='baseline'),
@@ -10,4 +11,5 @@ urlpatterns = [path('', views.dashboard, name='dashboard'),
     path('sessions/<int:pk>/review/',views.review,name='review'),
     path('sessions/<int:pk>/report/',views.report,name='report'),
     path('configuration/accounts/',directory_view,name='accounts'),
-    path('configuration/templates/',views.templates,name='templates')]
+    path('configuration/templates/',workbook_views.templates,name='templates'),
+    path('configuration/template-files/<int:pk>/',workbook_views.download,name='workbook_download')]

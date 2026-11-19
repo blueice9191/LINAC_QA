@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.db.models.functions import Lower
 
 class Site(models.Model):
     name = models.CharField(max_length=160)
@@ -34,6 +35,34 @@ class BaselineVersion(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     class Meta:
         constraints = [models.UniqueConstraint(fields=['machine', 'template', 'version'], name='unique_baseline_version')]
+
+class TemplateWorkspace(models.Model):
+    machine = models.OneToOneField(Machine,on_delete=models.PROTECT,related_name='template_workspace')
+    relative_folder = models.CharField(max_length=240,unique=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(Lower('relative_folder'),name='unique_template_folder_casefold')]
+
+class WorkbookTemplate(models.Model):
+    machine = models.ForeignKey(Machine,on_delete=models.PROTECT,null=True,blank=True,related_name='workbook_templates')
+    name = models.CharField(max_length=160)
+    frequency = models.CharField(max_length=10,choices=[('monthly','Monthly'),('annual','Annual')])
+    revision = models.PositiveIntegerField(default=1)
+    is_deleted = models.BooleanField(default=False)
+    source_version = models.ForeignKey('WorkbookTemplateVersion',on_delete=models.PROTECT,null=True,blank=True,related_name='derived_templates')
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+class WorkbookTemplateVersion(models.Model):
+    template = models.ForeignKey(WorkbookTemplate,on_delete=models.PROTECT,related_name='versions')
+    number = models.PositiveIntegerField()
+    relative_path = models.CharField(max_length=400,unique=True)
+    sha256 = models.CharField(max_length=64)
+    size = models.PositiveIntegerField()
+    original_filename = models.CharField(max_length=200)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['template','number'],name='unique_workbook_template_version')]
 
 class QASession(models.Model):
     machine = models.ForeignKey(Machine, on_delete=models.PROTECT, related_name='qa_sessions')

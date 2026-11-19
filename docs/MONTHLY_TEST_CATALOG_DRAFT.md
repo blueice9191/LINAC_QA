@@ -71,13 +71,13 @@ If tests on the same worksheet are performed by different people or on different
 ## Clarification: source tolerances and setup
 This means the workbook’s **written instructions, formulas and measurement context may disagree**. It does not mean the purple selections are wrong. We retain recorded statuses, do not repair formulas, and avoid publishing unsupported tolerance bands.
 
-| Item | What the source says/does | Why it needs review |
+| Item | Current corrected named source | Status |
 |---|---|---|
-| B2 ODI — new finding after cm clarification | Labels now say cm, but D19/F19-style outcomes allow an absolute difference of 2; written tolerance G15 says ±2 mm | 2 mm equals 0.2 cm, not 2 cm. If the written tolerance is intended, the formula would need an explicit, separately approved correction. |
-| B1 laser alignment (R2) | Written tolerance is ±2 mm; B12:E12 compare signed variation <=2 | A value such as -5 would pass that formula. Confirm whether variations are signed or always magnitudes; do not silently add ABS. |
-| C2 photon flatness/symmetry (R1) | Heading says flatness ±3%, symmetry ±1%; F29-style formula uses ABS(difference)<=1 for all four metrics | The flatness threshold in the formula differs from its written instruction. Confirm the intended rule. |
-| D1 electron flatness/symmetry (R3) | Source F31 checks all four signed differences <=1; the heading includes symmetry ±1% from baseline | A large negative difference can return Yes. Confirm the intended signed/absolute comparison. |
-| Measurement setup / baseline context | D1 current depth B13 is 1.4 cm while its baseline depth F22 is 2.12 cm; setup text mentions MapCheck and a note says the baseline was updated using IC Profiler | These may be deliberate method differences or stale notes. Confirm which conditions apply before interpreting changes as machine drift. No clinical error is assumed. |
+| B2 ODI | G15 now says ±0.2 cm; D19 still checks ABS(D18-D17)<=2 | Formula/heading discrepancy remains; user correction needed. |
+| B1 laser | User added ABS; B12 inspected | Prior signed-comparison question addressed by user. |
+| C2 photon flatness | Heading now ±1% from baseline | Prior heading mismatch addressed. |
+| D1 electron flatness/symmetry | User added ABS; F31 inspected | Prior signed-comparison question addressed by user. |
+| Setup notes | User identifies them as outdated | Exclude these notes from trend/report content; do not add them as tracked items. |
 
 The previous questions about B2/B4.1 **value units** and C4 selection are resolved by your decisions. For photon energy, percentage formatting validly handles display scaling; absence of x100 alone was not evidence of a formula defect. Your new selection tracks the monthly ratio rather than its baseline difference. The ODI **outcome formula** is a separate newly identified issue. C4’s formerly blank raw reading is now unselected; Update2’s selected E53 ratio is populated, while F53 remains a manually recorded Yes.
 
@@ -114,7 +114,7 @@ draft for user review.
 
 ### B2 · Optical distance indicator
 draft for user review.
-- User confirmed cm on November 19; Update2 source labels now say cm. The recorded-outcome formula still compares the distance difference with 2, while the written tolerance says 2 mm. This logic question remains unresolved; no formula is repaired.
+- User confirmed cm and corrected ODI heading to +/-0.2 cm. D19 still compares ABS(D18-D17)<=2; formula/heading discrepancy remains unresolved. No formula is repaired.
 
 | Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
@@ -209,7 +209,7 @@ draft for user review.
 
 ### C2 · Photon flatness and symmetry
 draft for user review.
-- Five photon energies, including added 15 MV. R1: written flatness tolerance and formula threshold differ. Detector/baseline notes require compatibility review.
+- Five photon energies, including added 15 MV. User corrected flatness heading to +/-1% from baseline. Outdated setup notes are excluded from trend/report content.
 
 | Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
@@ -418,7 +418,10 @@ draft for user review.
 - Native Excel resolved all 193 names; names are unique and suffixes are contiguous from 0001 within each namespace in this one-time migration.
 - All 19 groups’ date/person links resolve to the selected date/physicist cells on the correct source worksheet; all fields appear once in the result/context catalog.
 - Row insertion, column insertion, cut/move, save/reopen and deletion-to-#REF! passed on a disposable copy. Copy/paste replacement still needs semantic validation.
-- Only workbook defined-name XML differs between Update2 and the delivered named copy. All other ZIP parts, including cells/formulas/caches/styles/controls/images/external links, are byte-identical. Update2 and prior workbooks remain unchanged.
+- At initial name generation, only workbook defined-name XML differed between Update2 and the delivered named copy. All other ZIP parts, including cells/formulas/caches/styles/controls/images/external links, are byte-identical. Update2 and prior workbooks remain unchanged.
 - No formula repair, clinical validation, live import or trend/report UI implementation was performed.
 
 Files: [machine-readable catalog](MONTHLY_TEST_CATALOG_DRAFT.json), [selection/name registry](PURPLE_MONTHLY_SELECTION.json), [naming guide](TRACKING_NAMING_CONVENTION.md), [tolerance/setup explanation](SOURCE_TOLERANCE_SETUP_REVIEW.md).
+
+## Current monthly golden revision
+The user subsequently edited the named output and designated it the monthly golden. Current SHA-256: `81511e867da9f624ffb15cbb7e27cd76a3b55a2aaf96e654b0e24526d4888090`. All 193 tracking names remain. The earlier names-only package comparison describes initial generation, not these later user formula/heading edits. See source review above; no formula was changed by the Templates implementation.

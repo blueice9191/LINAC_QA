@@ -1,0 +1,184 @@
+"""Private, versioned workbook-template storage and audited role-scoped operations."""
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+import re
+import uuid
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile, BadZipFile
+from django.conf import settings
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction, IntegrityError
+from .models import Machine, TemplateWorkspace, WorkbookTemplate, WorkbookTemplateVersion
+from .services import require_machine, require_site, audit
+
+MAX_FILE_BYTES=25*1024*1024
+
+
+def storage_root():
+    return Path(getattr(settings,'WORKBOOK_TEMPLATE_ROOT',settings.RUNTIME/'template_library')).resolve()
+
+
+def private_path(relative):
+    root=storage_root(); path=(root/relative).resolve()
+    if not path.is_relative_to(root) or path==root:
+        raise ValidationError('Invalid managed file location.')
+    return path
+
+
+def folder_component(value):
+    value=re.sub(r'[<>:"/\\|?*\x00-\x1f]','_',value).strip(' .')[:64].rstrip(' .') or 'Unnamed'
+    if re.fullmatch(r'CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]',value.split('.')[0],re.I):value='_'+value
+    return value
+
+
+@transaction.atomic
+def ensure_workspace(machine):
+    machine=Machine.objects.select_for_update().select_related('site').get(pk=machine.pk)
+    existing=TemplateWorkspace.objects.filter(machine=machine).first()
+    if existing:
+        private_path(existing.relative_folder).mkdir(parents=True,exist_ok=True)
+        return existing
+    stem=folder_component(machine.site.name)+'_'+folder_component(machine.name)
+    relative='linacs/'+stem
+    if TemplateWorkspace.objects.filter(relative_folder__iexact=relative).exists() or private_path(relative).exists():
+        relative+=f'__s{machine.site_id}_l{machine.pk}'
+    try:
+        with transaction.atomic():
+            workspace=TemplateWorkspace.objects.create(machine=machine,relative_folder=relative)
+    except IntegrityError:
+        relative='linacs/'+stem+f'__s{machine.site_id}_l{machine.pk}'
+        workspace=TemplateWorkspace.objects.create(machine=machine,relative_folder=relative)
+    private_path(relative).mkdir(parents=True,exist_ok=True)
+    return workspace
+
+
+def permitted_machines(user):
+    query=Machine.objects.filter(is_deleted=False,site__is_deleted=False)
+    if not user.is_superuser:query=query.filter(users=user,site__members=user)
+    return query.select_related('site').distinct().order_by('site__name','name','pk')
+
+
+def authorize_machine(user,machine):
+    require_machine(user,machine);require_site(user,machine.site)
+    if machine.is_deleted:raise PermissionDenied('This linac is no longer active.')
+
+
+def authorize_template(user,template,write=False):
+    if template.is_deleted:raise PermissionDenied('This template has been retired.')
+    if template.machine_id:authorize_machine(user,template.machine)
+    elif write and not user.is_superuser:raise PermissionDenied('Only administrators may change golden templates.')
+
+
+def validate_workbook(data,filename):
+    if not filename.lower().endswith('.xlsx'):raise ValidationError('Choose an .xlsx workbook.')
+    if not data or len(data)>MAX_FILE_BYTES:raise ValidationError('Workbook must be between 1 byte and 25 MB.')
+    try:
+        with ZipFile(BytesIO(data)) as archive:
+            parts=archive.infolist();names=[p.filename for p in parts]
+            if len(parts)>20000 or sum(p.file_size for p in parts)>150*1024*1024:
+                raise ValidationError('Workbook package is too large.')
+            if len(set(names))!=len(names) or any(n.startswith('/') or '\\' in n or '..' in n.split('/') for n in names):
+                raise ValidationError('Invalid workbook package paths.')
+            if not {'[Content_Types].xml','_rels/.rels','xl/workbook.xml','xl/_rels/workbook.xml.rels'}.issubset(names):
+                raise ValidationError('The file is not an Excel workbook package.')
+            if any('vbaproject' in n.lower() for n in names):raise ValidationError('Macro-enabled workbooks are not supported here.')
+            xml=archive.read('xl/workbook.xml')
+            if len(xml)>4*1024*1024 or b'<!DOCTYPE' in xml or b'<!ENTITY' in xml:
+                raise ValidationError('Unsupported workbook XML.')
+            workbook=ET.fromstring(xml)
+            ns={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+            if workbook.tag!='{'+ns['s']+'}workbook' or not workbook.findall('s:sheets/s:sheet',ns):
+                raise ValidationError('The workbook has no readable worksheet definitions.')
+            relationships={r.get('Id'):r for r in ET.fromstring(archive.read('xl/_rels/workbook.xml.rels'))}
+            import posixpath
+            for sheet in workbook.findall('s:sheets/s:sheet',ns):
+                relation=relationships.get(sheet.get('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id'))
+                if relation is None or relation.get('TargetMode')=='External':raise ValidationError('Invalid worksheet relationship.')
+                target=relation.get('Target','')
+                member=target.lstrip('/') if target.startswith('/') else posixpath.normpath('xl/'+target)
+                if member not in names:raise ValidationError('A worksheet file is missing from this workbook.')
+    except (BadZipFile,ET.ParseError,KeyError,RuntimeError) as exc:
+        raise ValidationError('The workbook cannot be read as a valid .xlsx file.') from exc
+
+
+def read_version(version):
+    try:data=private_path(version.relative_path).read_bytes()
+    except OSError as exc:raise ValidationError('The retained workbook file is unavailable.') from exc
+    if len(data)!=version.size or sha256(data).hexdigest()!=version.sha256:
+        raise ValidationError('The retained workbook file changed outside the platform. Restore its saved version or publish a replacement.')
+    return data
+
+
+def latest_version(template):
+    version=template.versions.order_by('-number').first()
+    if not version:raise ValidationError('This template has no saved workbook.')
+    return version
+
+
+def template_state(template):
+    version=template.versions.order_by('-number').first()
+    return {'id':template.pk,'machine':template.machine_id,'name':template.name,'frequency':template.frequency,
+            'revision':template.revision,'deleted':template.is_deleted,'source_version':template.source_version_id,
+            'version':version.pk if version else None,'sha256':version.sha256 if version else None}
+
+
+def mutate_template(user,action,*,template_id=None,machine_id=None,revision=None,name='',frequency=None,
+                    data=None,filename='',reason='',confirmed=False):
+    written=[]
+    try:
+        with transaction.atomic():
+            original=None
+            if template_id:
+                original=WorkbookTemplate.objects.select_for_update(of=('self',)).select_related('machine__site').get(pk=template_id)
+                authorize_template(user,original,write=action!='inherit')
+                if original.revision!=revision:raise ValidationError('This template changed in another tab. Reload before saving.')
+            if action not in {'add','edit','duplicate','inherit','delete'}:raise ValidationError('Unknown template operation.')
+            reason=reason.strip()
+            if not reason:raise ValidationError('Enter a reason for this change.')
+            if action=='add':
+                if not user.is_superuser:raise PermissionDenied('Only administrators add golden templates.')
+                if frequency not in ('monthly','annual'):raise ValidationError('Choose monthly or annual.')
+                if data is None:raise ValidationError('Choose the workbook to upload.')
+                target_machine=None
+            elif action=='inherit':
+                if not original or original.machine_id:raise ValidationError('Choose a golden template to inherit.')
+                target_machine=Machine.objects.select_for_update().select_related('site').get(pk=machine_id)
+                authorize_machine(user,target_machine)
+            elif action in {'edit','duplicate','delete'}:
+                if not original:raise ValidationError('Choose a template first.')
+                target_machine=original.machine
+            if action=='delete':
+                if not confirmed:raise ValidationError('Confirm template deletion.')
+                before=template_state(original);original.is_deleted=True;original.revision+=1;original.save()
+                audit(user,'workbook_template.deleted',f'workbook-template:{original.pk}',before,template_state(original),reason)
+                return original
+            if not name.strip() or len(name.strip())>160:raise ValidationError('Enter a template name of up to 160 characters.')
+            source=None
+            if original and action in {'duplicate','inherit'}:
+                source=latest_version(original);data=read_version(source);filename=source.original_filename
+                frequency=original.frequency
+            before=template_state(original) if action=='edit' else {}
+            if action=='edit':
+                template=original;template.name=name.strip();template.revision+=1;template.save()
+            else:
+                template=WorkbookTemplate.objects.create(machine=target_machine,name=name.strip(),frequency=frequency,
+                    source_version=source,created_by=user)
+            if data is not None:
+                validate_workbook(data,filename)
+                workspace=ensure_workspace(target_machine).relative_folder if target_machine else 'golden'
+                number=(template.versions.order_by('-number').values_list('number',flat=True).first() or 0)+1
+                relative=f'{workspace}/template-{template.pk}/v{number:04d}_{uuid.uuid4().hex}.xlsx'
+                destination=private_path(relative);destination.parent.mkdir(parents=True,exist_ok=True)
+                temporary=destination.with_suffix('.writing')
+                try:
+                    temporary.write_bytes(data);temporary.replace(destination);written.append(destination)
+                finally:
+                    temporary.unlink(missing_ok=True)
+                WorkbookTemplateVersion.objects.create(template=template,number=number,relative_path=relative,
+                    sha256=sha256(data).hexdigest(),size=len(data),original_filename=Path(filename.replace('\\','/')).name[:200],created_by=user)
+            audit(user,'workbook_template.'+action,f'workbook-template:{template.pk}',before,template_state(template),reason)
+            return template
+    except Exception:
+        for path in written:path.unlink(missing_ok=True)
+        raise

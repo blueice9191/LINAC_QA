@@ -2722,12 +2722,14 @@
     "rule": "Restart at 0001 for this user-authorized initial section migration only; append new unused suffixes afterward. Do not renumber existing section names."
   },
   "named_output": "Purple_Monthly_Updated2_Named.xlsx",
-  "named_output_sha256": "0dd95610b0b29959b1fa2628b3e4eadf3a5661a8d08d6bf0914eee309a6c219c",
+  "named_output_sha256": "81511e867da9f624ffb15cbb7e27cd76a3b55a2aaf96e654b0e24526d4888090",
   "verification": {
     "names_resolved_in_desktop_excel": 193,
     "only_changed_package_part": "xl/workbook.xml",
     "row_column_cut_save_reopen_delete": "passed on disposable copy",
     "group_date_person_links_verified": 19,
     "source_unchanged": true
-  }
+  },
+  "initial_named_output_sha256": "0dd95610b0b29959b1fa2628b3e4eadf3a5661a8d08d6bf0914eee309a6c219c",
+  "user_formula_revision": "2026-11-19: user edited the named output after names-only generation; original source/generation verification remain historical."
 }

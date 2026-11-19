@@ -21,3 +21,7 @@ document.querySelectorAll('[data-assignment-site]').forEach(group=>{
   site.addEventListener('change',()=>{if(!site.checked)linacs.forEach(input=>{input.checked=false;});});
   linacs.forEach(input=>input.addEventListener('change',()=>{if(input.checked)site.checked=true;}));
 });
+
+document.querySelectorAll('[data-template-selection]').forEach(form=>{
+  form.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>form.requestSubmit()));
+});

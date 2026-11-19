@@ -7,6 +7,9 @@ from .directory import directory_url
 
 class DirectoryTests(TestCase):
     def setUp(self):
+        from tempfile import TemporaryDirectory
+        storage=self.enterContext(TemporaryDirectory())
+        self.enterContext(self.settings(WORKBOOK_TEMPLATE_ROOT=storage))
         U=get_user_model()
         self.admin=U.objects.create_superuser('admin',password='DirectoryTest!598')
         self.regular=U.objects.create_user('physicist',password='DirectoryTest!598',first_name='Primary physicist')

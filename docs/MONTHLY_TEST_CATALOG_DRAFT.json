@@ -2,7 +2,7 @@
   "catalog_version": 2,
   "status": "User reviewed catalog as generally correct; Update2 unit/selection/naming/context revisions applied. D1 grouping remains approved; other detailed group definitions remain drafts. No importer/dashboard implemented.",
   "selection_registry": "PURPLE_MONTHLY_SELECTION.json",
-  "workbook_sha256": "0dd95610b0b29959b1fa2628b3e4eadf3a5661a8d08d6bf0914eee309a6c219c",
+  "workbook_sha256": "81511e867da9f624ffb15cbb7e27cd76a3b55a2aaf96e654b0e24526d4888090",
   "rules": [
     "Resolve original stable names; initial addresses are provenance only.",
     "All 193 purple-selected logical fields appear exactly once: 178 grouped result members and 15 shared-context members.",
@@ -214,7 +214,7 @@
   "groups": [
     {
       "group_id": "monthly.A.safety",
-      "display_label": "A \u00b7 Safety outcomes",
+      "display_label": "A · Safety outcomes",
       "source_sheet": "A. Safety Tests",
       "status": "draft for user review",
       "members": [
@@ -296,7 +296,7 @@
     },
     {
       "group_id": "monthly.B1.lasers",
-      "display_label": "B1 \u00b7 Laser alignment",
+      "display_label": "B1 · Laser alignment",
       "source_sheet": "B. Mechanical Tests",
       "status": "draft for user review",
       "members": [
@@ -436,7 +436,7 @@
     },
     {
       "group_id": "monthly.B2.odi",
-      "display_label": "B2 \u00b7 Optical distance indicator",
+      "display_label": "B2 · Optical distance indicator",
       "source_sheet": "B. Mechanical Tests",
       "status": "draft for user review",
       "members": [
@@ -526,7 +526,7 @@
         }
       ],
       "notes": [
-        "User confirmed cm on November 19; Update2 source labels now say cm. The recorded-outcome formula still compares the distance difference with 2, while the written tolerance says 2 mm. This logic question remains unresolved; no formula is repaired."
+        "User confirmed cm and corrected ODI heading to +/-0.2 cm. D19 still compares ABS(D18-D17)<=2; formula/heading discrepancy remains unresolved. No formula is repaired."
       ],
       "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS.",
       "naming_section": "B2",
@@ -548,7 +548,7 @@
     },
     {
       "group_id": "monthly.B3.crosshair",
-      "display_label": "B3 \u00b7 Crosshair centricity",
+      "display_label": "B3 · Crosshair centricity",
       "source_sheet": "B. Mechanical Tests",
       "status": "draft for user review",
       "members": [
@@ -686,7 +686,7 @@
     },
     {
       "group_id": "monthly.B4_1.symmetric_field",
-      "display_label": "B4.1 \u00b7 Symmetric field size",
+      "display_label": "B4.1 · Symmetric field size",
       "source_sheet": "B. Mechanical Tests",
       "status": "draft for user review",
       "members": [
@@ -774,7 +774,7 @@
     },
     {
       "group_id": "monthly.B4_2.asymmetric_jaws",
-      "display_label": "B4.2 \u00b7 Asymmetric jaw positioning",
+      "display_label": "B4.2 · Asymmetric jaw positioning",
       "source_sheet": "B. Mechanical Tests",
       "status": "draft for user review",
       "members": [
@@ -860,7 +860,7 @@
     },
     {
       "group_id": "monthly.B5.gantry_angle",
-      "display_label": "B5 \u00b7 Gantry rotation",
+      "display_label": "B5 · Gantry rotation",
       "source_sheet": "B. Mechanical Tests",
       "status": "draft for user review",
       "members": [
@@ -998,7 +998,7 @@
     },
     {
       "group_id": "monthly.B6.collimator_angle",
-      "display_label": "B6 \u00b7 Collimator rotation",
+      "display_label": "B6 · Collimator rotation",
       "source_sheet": "B. Mechanical Tests",
       "status": "draft for user review",
       "members": [
@@ -1108,7 +1108,7 @@
     },
     {
       "group_id": "monthly.B7.couch",
-      "display_label": "B7 \u00b7 Couch position indicators",
+      "display_label": "B7 · Couch position indicators",
       "source_sheet": "B. Mechanical Tests",
       "status": "draft for user review",
       "members": [
@@ -1220,7 +1220,7 @@
     },
     {
       "group_id": "monthly.B9.light_radiation",
-      "display_label": "B9 \u00b7 Radiation/light field coincidence",
+      "display_label": "B9 · Radiation/light field coincidence",
       "source_sheet": "B. Mechanical Tests",
       "status": "draft for user review",
       "members": [
@@ -1276,7 +1276,7 @@
     },
     {
       "group_id": "monthly.C2.photon_flatness_symmetry",
-      "display_label": "C2 \u00b7 Photon flatness and symmetry",
+      "display_label": "C2 · Photon flatness and symmetry",
       "source_sheet": "C. Photon Tests",
       "status": "draft for user review",
       "members": [
@@ -1632,7 +1632,7 @@
         }
       ],
       "notes": [
-        "Five photon energies, including added 15 MV. R1: written flatness tolerance and formula threshold differ. Detector/baseline notes require compatibility review."
+        "Five photon energies, including added 15 MV. User corrected flatness heading to +/-1% from baseline. Outdated setup notes are excluded from trend/report content."
       ],
       "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS.",
       "naming_section": "C2",
@@ -1654,7 +1654,7 @@
     },
     {
       "group_id": "monthly.C3.photon_backup",
-      "display_label": "C3 \u00b7 Photon backup monitor",
+      "display_label": "C3 · Photon backup monitor",
       "source_sheet": "C. Photon Tests",
       "status": "draft for user review",
       "members": [
@@ -1902,7 +1902,7 @@
     },
     {
       "group_id": "monthly.C4.dose_rate",
-      "display_label": "C4 \u00b7 Dose-rate output constancy",
+      "display_label": "C4 · Dose-rate output constancy",
       "source_sheet": "C. Photon Tests",
       "status": "draft for user review",
       "members": [
@@ -2082,7 +2082,7 @@
     },
     {
       "group_id": "monthly.D1.electron_flatness_symmetry",
-      "display_label": "D1 \u00b7 Electron flatness and symmetry",
+      "display_label": "D1 · Electron flatness and symmetry",
       "source_sheet": "D. Electron Tests",
       "status": "grouping approved",
       "members": [
@@ -2390,7 +2390,7 @@
     },
     {
       "group_id": "monthly.D2.electron_backup",
-      "display_label": "D2 \u00b7 Electron backup monitor",
+      "display_label": "D2 · Electron backup monitor",
       "source_sheet": "D. Electron Tests",
       "status": "draft for user review",
       "members": [
@@ -2594,7 +2594,7 @@
     },
     {
       "group_id": "monthly.E.output",
-      "display_label": "E \u00b7 Baseline-comparison output",
+      "display_label": "E · Baseline-comparison output",
       "source_sheet": "E. Output (BaselineCompare)",
       "status": "draft for user review",
       "members": [
@@ -2874,7 +2874,7 @@
     },
     {
       "group_id": "monthly.F.photon_energy",
-      "display_label": "F \u00b7 Photon energy check",
+      "display_label": "F · Photon energy check",
       "source_sheet": "F. Energy (scanning and markus)",
       "status": "draft for user review",
       "members": [
@@ -3049,7 +3049,7 @@
     },
     {
       "group_id": "monthly.F.electron_energy",
-      "display_label": "F \u00b7 Electron energy check",
+      "display_label": "F · Electron energy check",
       "source_sheet": "F. Energy (scanning and markus)",
       "status": "draft for user review",
       "members": [
@@ -3189,7 +3189,7 @@
     },
     {
       "group_id": "monthly.G.edw",
-      "display_label": "G \u00b7 EDW wedge factor",
+      "display_label": "G · EDW wedge factor",
       "source_sheet": "G. EDW",
       "status": "draft for user review",
       "members": [
@@ -3344,5 +3344,13 @@
     "do_not_reuse_retired_suffixes": true,
     "new_name_behavior": "Discover as a candidate under its recognized section; require metric label, role, unit, dimensions and reporting-context inheritance/override before publishing results. Unknown sections or broken/multiple-name conflicts must be flagged.",
     "implementation_status": "Design only; no live importer or automatic discovery has been implemented."
+  },
+  "initial_named_output_sha256": "0dd95610b0b29959b1fa2628b3e4eadf3a5661a8d08d6bf0914eee309a6c219c",
+  "current_source": "outputs/01a1eaec-87d7-7953-a5f3-b58413208a05/Purple_Monthly_Updated2_Named.xlsx",
+  "source_review_update": {
+    "date": "2026-11-19",
+    "setup_notes": "User identified as outdated; excluded from trend/report content.",
+    "resolved": "User corrected laser/D1 ABS checks and photon flatness heading to +/-1% from baseline. Representative formulas/headings inspected.",
+    "remaining": "ODI heading is +/-0.2 cm but D19 still compares ABS(D18-D17)<=2. No formula changed by platform."
   }
 }

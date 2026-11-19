@@ -196,29 +196,6 @@ def baseline(request, machine_id, frequency='monthly'):
     return render(request,'qa/baseline.html',{'machine':machine,'baseline':b,'config':b.config,'frequency':frequency,'golden_templates':latest_templates.values()})
 
 @login_required
-def templates(request):
-    if not request.user.is_superuser: raise PermissionDenied()
-    groups={}
-    for t in GoldenTemplate.objects.order_by('name','-version'):
-        groups.setdefault(t.name,t)
-    if request.method=='POST':
-        original=get_object_or_404(GoldenTemplate,pk=request.POST.get('template_id'))
-        try:
-            with transaction.atomic():
-                GoldenTemplate.objects.select_for_update().get(pk=original.pk)
-                latest=GoldenTemplate.objects.filter(name=original.name,frequency=original.frequency).order_by('-version').first()
-                if latest.pk!=original.pk: raise ValidationError('Template changed. Reload before editing.')
-                reason=request.POST.get('reason','').strip()
-                if not reason: raise ValidationError('A change reason is required.')
-                config=parse_config(request.POST,original.config)
-                new=GoldenTemplate.objects.create(name=original.name,frequency=original.frequency,version=latest.version+1,config=config)
-                audit(request.user,'template.versioned',f'template:{new.pk}',original.config,config,reason)
-            messages.success(request,'Golden template version saved. Existing machine baselines remain unchanged.')
-            return redirect('templates')
-        except (ValidationError,ValueError) as e: show_error(request,e)
-    return render(request,'qa/templates.html',{'templates':groups.values()})
-
-@login_required
 @require_POST
 def copy_template(request,machine_id):
     machine=get_object_or_404(Machine,pk=machine_id)

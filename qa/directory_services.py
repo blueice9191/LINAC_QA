@@ -108,6 +108,8 @@ def mutate_directory(actor,action,data,site_id=None,machine_id=None,user_id=None
     if action=='linac_add':
         machine=Machine.objects.create(site=site,name=data['name'],serial=data['serial'])
         if not actor.is_superuser: machine.users.add(actor)
+        from .workbook_services import ensure_workspace
+        ensure_workspace(machine)
         audit(actor,'linac.created',f'machine:{machine.pk}',after=linac_values(machine)|{'assigned_users':list(machine.users.values_list('pk',flat=True))})
         return {'site':site.pk,'linac':machine.pk}
     if action in {'linac_edit','linac_delete'}:

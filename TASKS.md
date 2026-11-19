@@ -1,8 +1,9 @@
 # Tasks and current status
 
-Updated November 19, 2026. Revised workbook-centered documents approved. Monthly assessment/native Excel verification and extraction design completed; no application transition or source workbook changes made.
+Updated November 19, 2026. Templates workspace implemented after explicit user authorization; broader QA/import/trend transition remains pending. Source workbook bytes were preserved.
 
 ## Current priority
+- [x] Implement user-authorized Templates workspace with golden monthly/annual files, site/assigned-linac three-column browser, inherit/duplicate/edit/confirmed delete, managed siteName_LinacName storage, retained versions, secure links and server-side permissions. Use user-corrected named monthly workbook; annual source is provided annual workbook, tracking configuration pending.
 - [x] November 19 Update2: 193 selected fields renamed by section on a separate copy; B2/B4.1 cm and C4/PDD ratio selections applied; four added laser outcomes included. All 193 names and all 19 date/person link pairs validated; native structural-move checks and package preservation passed. Catalog, convention guide, v1/v2 crosswalk and source-rule explanation updated.
 - [x] User-authorized removal of Mapping review and Instruments: routes/navigation and obsolete selection code removed; 6 instruments / 6 calibrations archived exactly in immutable audit history; two inventory tables and obsolete permission/content-type rows removed. Existing QA/entry/lock payloads and audit rows verified unchanged. 32 regression tests plus final retirement checks passed; browser checks and pre/post backup restores verified.
 - [x] Prepare visible D1 electron flatness/symmetry grouping draft: 16 selected percentage metrics and 4 per-energy recorded outcomes; validate all 20 against actual Excel names, keep two shared context fields separate, flag R3/setup differences. See docs/D1_GROUPING_DRAFT.md.
@@ -33,15 +34,17 @@ Updated November 19, 2026. Revised workbook-centered documents approved. Monthly
 - [ ] Implement accepted-file protection, review/correction and combined file/database backup/restore.
 - [ ] Define and approve DICOM/pylinac scope; implement a validated image-analysis slice.
 
-## Existing checkpoints retained
-The Django/PostgreSQL prototype includes local authentication, Linac & User directory with administrator-approved assignment requests, versioned baselines and instruments, monthly overview/safety/output entry, preliminary reports, audit history and lock/correction services. Full clinical QA coverage/locking is incomplete. Prior full suite: 38 tests passed; the latest factor correction also passed 10 targeted instrument tests. No new application tests are claimed for this documentation-only revision.
+## Current verification and checkpoints
+Templates: 41 automated tests passed, including nine workbook tests; schema check clean. Browser checks covered both roles, inherited copies, edit/upload/version history, shared selection, duplication, confirmed deletion and exact download bytes. Desktop/mobile layouts reviewed. Temporary verification records retired with audit history.
 
-Instruments currently support N_D,W_60 (cGy/nC), r_cav (cm, including zero), electrometer ranges, per-worksheet selections and calibration warnings. Those screens remain active pending transition. Source workbooks, calibration history, prior QA and Git checkpoints are preserved.
+Backup/restore verified 24 tables and seven retained workbook revisions with matching hashes. The initial monthly/annual golden files match the supplied sources. Local Edit is download/edit/upload; annual tracking, SharePoint, QA-period copies and trend imports remain pending.
+
+Legacy QA snapshots and baseline records remain intact. Instruments and Mapping review are retired, not active pages. The user corrected laser/D1 formulas and photon headings; ODI still compares against 2 despite the 0.2 cm heading. Setup notes are excluded from trend/report content.
 
 ## Superseded roadmap
 Full monthly/annual worksheet-to-web-form translation is suspended. Do not continue that backlog or add competing web instrument configuration. Source formula discrepancies still require review where they affect extraction or result interpretation; see [docs/WORKBOOK_REVIEW.md](docs/WORKBOOK_REVIEW.md). That document's old page mapping describes the prior prototype.
 
 ## Decisions remaining
-Confirm per-linac versus site-wide masters; extraction contract and freshness evidence; actual SharePoint library/authentication; failed/not-applicable completion and locking rules; optional verified second sign-off; backup retention; annual-baseline promotion; DICOM intake/tests.
+Per-linac masters confirmed. Remaining: extraction contract and freshness evidence; actual SharePoint library/authentication; failed/not-applicable completion and locking rules; optional verified second sign-off; backup retention; annual-baseline promotion; DICOM intake/tests.
 
 Requirements: [PRD.md](PRD.md). Design: [ARCHITECTURE.md](ARCHITECTURE.md). Acceptance: [PLAN.md](PLAN.md).

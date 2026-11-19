@@ -6,6 +6,8 @@ import json
 import os
 import subprocess
 import uuid
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile, ZIP_DEFLATED
 import psycopg
 from psycopg import sql
 
@@ -26,6 +28,32 @@ def digest(database):
     with connect(database) as c:
         tables=[r[0] for r in c.execute("SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename")]
         return {t:hashlib.sha256(json.dumps(c.execute(sql.SQL('SELECT row_to_json(t) FROM {} t ORDER BY row_to_json(t)::text').format(sql.Identifier(t))).fetchall(),default=str,sort_keys=True).encode()).hexdigest() for t in tables}
+
+def verify_workbooks(database):
+    with connect(database) as c:
+        if not c.execute("SELECT to_regclass('public.qa_workbooktemplateversion')").fetchone()[0]:return 0,None
+        rows=c.execute('SELECT relative_path,sha256,size FROM qa_workbooktemplateversion ORDER BY id').fetchall()
+    file_root=Path(os.environ.get('WORKBOOK_TEMPLATE_ROOT',str(runtime/'template_library'))).resolve()
+    file_archive=archive.with_suffix('.workbooks.zip')
+    manifest=[]
+    with ZipFile(file_archive,'w',compression=ZIP_DEFLATED) as output:
+        for relative,expected,size in rows:
+            path=(file_root/relative).resolve()
+            if not path.is_relative_to(file_root):raise RuntimeError('Workbook path escapes configured storage.')
+            data=path.read_bytes()
+            if len(data)!=size or hashlib.sha256(data).hexdigest()!=expected:
+                raise RuntimeError('A retained workbook is missing or changed; file backup is not verified.')
+            output.writestr(relative,data);manifest.append({'path':relative,'sha256':expected,'size':size})
+        output.writestr('_manifest.json',json.dumps(manifest,indent=2))
+    with TemporaryDirectory(prefix='qa_file_restore_',dir=runtime) as temporary_files,ZipFile(file_archive) as saved:
+        restore_root=Path(temporary_files).resolve()
+        for item in manifest:
+            target=(restore_root/item['path']).resolve()
+            if not target.is_relative_to(restore_root):raise RuntimeError('Unsafe workbook restore path.')
+            target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(saved.read(item['path']))
+            if hashlib.sha256(target.read_bytes()).hexdigest()!=item['sha256']:
+                raise RuntimeError('Restored workbook file differs from the saved revision.')
+    return len(rows),file_archive
 run('pg_dump','--format=custom','--file',archive,'qa_platform')
 temporary = 'qa_restore_check_' + uuid.uuid4().hex[:12]
 with connect('postgres') as admin:
@@ -35,7 +63,9 @@ with connect('postgres') as admin:
         original,restored = digest('qa_platform'),digest(temporary)
         if original != restored:
             raise RuntimeError('Restore differs from source; do not edit records during verification.')
+        file_count,file_archive=verify_workbooks(temporary)
         print(f'Backup and isolated restore verified across {len(original)} tables. Saved {archive.name}.')
+        if file_archive:print(f'{file_count} workbook revisions backed up and restored with matching hashes in {file_archive.name}.')
     finally:
         # Only the fresh database created above can be dropped by this script.
         admin.execute(sql.SQL('DROP DATABASE {}').format(sql.Identifier(temporary)))

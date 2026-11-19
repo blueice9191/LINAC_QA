@@ -121,3 +121,10 @@
 - Added local run instructions and a source-cell discrepancy register. Full worksheet coverage, additional site/machine setup, and user acceptance remain outstanding.
 - Responsive inspections had zero failures. Metadata-size warnings are retained for secondary labels; long-report warnings reflect intentional multi-page reporting.
 
+
+## November 19, 2026 — Templates workbook library
+- Renamed Golden templates to Templates; added golden monthly/annual files, scoped site/linac browsing, inheritance and one shared linac-template action toolbar.
+- Added administrator golden upload/edit/copy/confirmed deletion and assigned-user linac management, with server authorization, stale-save checks, audited retirement, retained immutable versions and exact-byte downloads.
+- Added private golden/per-linac folders, safe collision handling, initial seeding and combined database/workbook backup verification. Existing legacy QA configuration/history preserved.
+- Published the user-corrected named monthly source unchanged and supplied annual source (annual tracking pending). Setup notes excluded from future trends/reports. Residual ODI formula/0.2 cm heading mismatch remains documented.
+- Verified 41 tests, role-based browser workflows and desktop/mobile layouts; restored 24 database tables and seven retained workbook revisions. Local Excel workflow is download/edit/upload; SharePoint and importer are not implemented.

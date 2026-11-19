@@ -25,8 +25,23 @@ The database runs only on loopback port 55432, with no Windows service. To stop 
 - Monthly overview, four safety checks, baseline-comparison output for every active energy, save/resume, task timestamps, preliminary printable report and session audit history.
 - Server-side locks and administrator correction services, immutable database history, baseline snapshots, and stale-save detection are tested. Full QA locking is intentionally unavailable in the UI until every required page is implemented and reviewed.
 
+## Templates
+Open **Templates** for golden monthly/annual workbooks and the site → linac → template lists. Regular users see only approved sites and assigned linacs within them; administrators see all. Inherit makes an independent copy for the selected linac. Select a linac template to use the shared Duplicate, Edit or Delete controls. Golden management is administrator-only. Deletion requires confirmation and retains file versions and audit history.
+
+Edit supports renaming and replacement upload: download the workbook, edit/save it in desktop Excel, then upload it through Edit. Each upload retains a new version; there is no automatic Excel save synchronization. Annual tracking configuration remains pending. Supplied measurements are retained, so review inherited masters before starting new QA.
+
+Private storage is `.runtime/template_library/golden` and `.runtime/template_library/linacs/siteName_LinacName`, with separate records/version files inside. Invalid Windows characters are sanitized; collisions receive site/linac ID suffixes. Folders remain stable after display-name changes. `WORKBOOK_TEMPLATE_ROOT` can override the storage root. Never edit retained files directly; upload replacements so hashes/history stay valid.
+
+For a fresh setup with the supplied files available, initialize golden files and linac folders with:
+
+```powershell
+.\.venv\Scripts\python manage.py seed_workbook_templates
+```
+
+Use `--monthly PATH --annual PATH` for alternate source locations. Existing golden records are not overwritten or resurrected by this command.
+
 ## Remaining coverage
-Detailed forms/calculations for other monthly worksheets and all annual worksheets are still planned. Those pages clearly show their status and cannot be marked complete. Scanning-method mapping and source formula/tolerance discrepancies need review in [docs/WORKBOOK_REVIEW.md](docs/WORKBOOK_REVIEW.md). No automated DICOM/pylinac, trends, machine comparisons, PDFs, or enterprise sign-in is included.
+Full web-form expansion is suspended in favor of Excel. Legacy incomplete QA pages remain reference functionality. Workbook QA-period creation, saved-result import/trends, DICOM/pylinac and SharePoint integration are pending. Source issues are recorded in [docs/SOURCE_TOLERANCE_SETUP_REVIEW.md](docs/SOURCE_TOLERANCE_SETUP_REVIEW.md).
 
 The initial reference values and instruments are explicitly labeled workbook examples. New sessions start with empty measurement fields. Reports are preliminary evaluation output, not completed clinical QA records. Instrument coefficients are preserved, but are not additionally multiplied into baseline-comparison output because the selected spreadsheet method does not do so.
 
@@ -42,7 +57,7 @@ Terminate disables login but leaves the user visible. Delete removes an entry fr
 .\.venv\Scripts\python scripts/backup_verify.py
 ```
 
-The backup command saves an ignored PostgreSQL custom dump under `.runtime/backups`, restores into a newly created disposable database, compares table contents, and drops only that disposable database. Avoid changing data while verification runs. An on-computer backup does not protect against loss of the computer; the final backup destination/retention remains undecided.
+The backup command saves an ignored PostgreSQL custom dump and matching `.workbooks.zip` under `.runtime/backups`. It verifies table contents in a disposable database and restores every retained workbook into a temporary directory with matching hashes. Keep both files together with the matching code checkpoint for recovery. Avoid changing data while verification runs. An on-computer backup does not protect against loss of the computer; the final backup destination/retention remains undecided. Git contains code/documentation, not workbook or database backups.
 
 ## Recreate on another Windows computer
 Install Python 3.13 and use:
@@ -63,7 +78,7 @@ The download helper obtains official PostgreSQL 17 portable Windows binaries. Ne
 [PRD.md](PRD.md) owns requirements, [ARCHITECTURE.md](ARCHITECTURE.md) owns design, [PLAN.md](PLAN.md) owns delivery criteria, [TASKS.md](TASKS.md) records progress, and [CHANGELOG.md](CHANGELOG.md) records decisions. [AGENTS.md](AGENTS.md) defines the development workflow.
 
 ## Retired pages and retained history
-Mapping review and Instruments were removed at the user's request on November 18, 2026. Their routes now return 404; new legacy prototype QA records no longer require web instrument selection. Catalog review continues in [docs/MONTHLY_TEST_CATALOG_DRAFT.md](docs/MONTHLY_TEST_CATALOG_DRAFT.md); the workbook organizer/importer is still pending.
+Mapping review and Instruments were removed at the user's request on November 18, 2026. Their routes now return 404; new legacy prototype QA records no longer require web instrument selection. Catalog review continues in [docs/MONTHLY_TEST_CATALOG_DRAFT.md](docs/MONTHLY_TEST_CATALOG_DRAFT.md). The Templates library is implemented; QA workbook/import/trend workflows remain pending.
 
 Migration 0007 archives complete instrument/calibration rows into append-only audit events (`instrument.inventory_archived`) before dropping `qa_instrument` and `qa_calibrationversion`. Existing QA, worksheet snapshots, locked revisions and audit rows remain unchanged. Snapshot displays are historical provenance, not active inventory management. Mapping review had no dedicated tables. Migration 0008 archives and removes only the obsolete inventory content types and permission assignments; shared authentication tables remain.
 
