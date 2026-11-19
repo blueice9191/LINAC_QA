@@ -42,7 +42,7 @@ November 18, 2026. The user selected fields through purple cell fill, supersedin
 - New tracked items/energies require new unique identities appended to the registry. Existing names are not reassigned. The bootstrap scanner refuses already-named workbooks to prevent accidental renumbering.
 - Cut/move was verified. Copy/paste duplication, overwriting a named cell or rebuilding tables can leave a name pointing to the old location or a semantically different value; names are not a guarantee against those changes. Validate labels, energy/method/unit semantics and expected names before accepting imports.
 - Retirement is explicit metadata; preserve historical results. Removing a tracked cell may create #REF! and must be surfaced rather than silently replaced by another value.
-- The platform does not yet implement this name-based importer or broken-name diagnostics; these are the acceptance requirements for that next task. The existing Mapping review page still displays older coordinate-based proposals and is not the authoritative purple selection.
+- The platform does not yet implement this name-based importer or broken-name diagnostics; these are the acceptance requirements for that next task. The older coordinate-based Mapping review page has been retired; the name registry and catalog documents are authoritative for review.
 
 ## Selected blank
 The purple-selected blank below is retained. Do not convert it to zero, PASS or an unselected field. Its intended test meaning/unit requires review.

@@ -35,25 +35,6 @@ class BaselineVersion(models.Model):
     class Meta:
         constraints = [models.UniqueConstraint(fields=['machine', 'template', 'version'], name='unique_baseline_version')]
 
-class Instrument(models.Model):
-    site = models.ForeignKey(Site, on_delete=models.PROTECT)
-    kind = models.CharField(max_length=20, choices=[('chamber', 'Ion chamber'), ('electrometer', 'Electrometer')])
-    name = models.CharField(max_length=160)
-    serial = models.CharField(max_length=100)
-    active = models.BooleanField(default=True)
-    revision = models.PositiveIntegerField(default=1)
-    def __str__(self): return f'{self.name} · {self.serial}'
-
-class CalibrationVersion(models.Model):
-    instrument = models.ForeignKey(Instrument, on_delete=models.PROTECT, related_name='calibrations')
-    date = models.DateField()
-    due_date = models.DateField(null=True,blank=True)
-    coefficients = models.JSONField(default=dict)
-    reason = models.TextField()
-    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
-    created_at = models.DateTimeField(auto_now_add=True)
-    def __str__(self): return f'{self.instrument.name} · {self.instrument.serial} · {self.date}'
-
 class QASession(models.Model):
     machine = models.ForeignKey(Machine, on_delete=models.PROTECT, related_name='qa_sessions')
     baseline = models.ForeignKey(BaselineVersion, on_delete=models.PROTECT)

@@ -2,7 +2,7 @@
 
 ## Approval gate
 - This is a documentation-driven, plan-first project. Application implementation is not authorized until the user explicitly approves PRD.md, ARCHITECTURE.md, and PLAN.md.
-- Current status: original prototype approved November 17, 2026. Workbook-centered direction agreed November 18, 2026; revised PRD.md, ARCHITECTURE.md and PLAN.md approved November 18, 2026. Monthly assessment, native Excel verification and extraction design authorized; normalized-ratio units confirmed. Pilot acceptance and transition approval remain required before screen retirement. Implement one verified task at a time after the applicable approval.
+- Current status: original prototype approved November 17, 2026. Workbook-centered direction agreed November 18, 2026; revised PRD.md, ARCHITECTURE.md and PLAN.md approved November 18, 2026. Monthly assessment, native Excel verification and extraction design authorized; normalized-ratio units confirmed. User authorized immediate Mapping review and Instruments retirement November 18, 2026; broader workflow replacement still requires pilot acceptance. Implement one verified task at a time after the applicable approval.
 - Ask before making consequential assumptions. Mark proposals and unresolved questions explicitly.
 
 ## Consult and maintain
@@ -13,7 +13,7 @@
 
 ## Workbook-centered direction
 - Excel owns QA entry, calculations and instrument/baseline configuration. The platform organizes versioned golden/master/QA workbooks, access, review, extracted trends and future DICOM analysis.
-- Suspend full worksheet-to-web-form expansion. Keep the current prototype and Instruments page intact until pilot acceptance and transition approval; preserve all historical records when retiring screens.
+- Suspend full worksheet-to-web-form expansion. User authorized retiring Mapping review and Instruments now; preserve QA/audit history and archive instrument/calibration records before removing inventory tables. Other prototype workflows remain until their transition is approved.
 - Target SharePoint storage and desktop Excel editing; local pilot uses separate files and explicit return/import. Verify integration before claiming it works.
 - Maintain golden → machine-master → QA revision lineage, exact retained bytes/hashes and versioned extraction mappings. Python reads saved results; it does not establish Excel recalculation or cache freshness.
 - Never silently treat blanks/errors as zero or PASS, rewrite historic workbook results, or convert old calibration units. Source copies may contain historical measurements/PASS values: do not present them as newly performed QA.

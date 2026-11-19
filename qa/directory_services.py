@@ -3,7 +3,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils import timezone
-from .models import Site, Machine, Instrument, UserDirectoryState, AssignmentChangeRequest
+from .models import Site, Machine, UserDirectoryState, AssignmentChangeRequest
 from .services import audit, require_site, require_machine
 
 ADMIN_ACTIONS = {'site_add','site_edit','site_delete','linac_delete','user_add','user_terminate','user_delete','user_role','user_assign','user_approve','user_reject'}
@@ -98,8 +98,8 @@ def mutate_directory(actor,action,data,site_id=None,machine_id=None,user_id=None
         check_revision(site.revision,data)
         before=site_values(site)
         if action=='site_delete':
-            if Machine.objects.filter(site=site,is_deleted=False).exists() or Instrument.objects.filter(site=site,active=True).exists():
-                raise ValidationError('This site still has active linacs or instruments. Remove or retire them before deleting the site.')
+            if Machine.objects.filter(site=site,is_deleted=False).exists():
+                raise ValidationError('This site still has active linacs. Remove or retire them before deleting the site.')
             site.is_deleted=True
         else: site.name=data['name']
         site.revision+=1; site.save()

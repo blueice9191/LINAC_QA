@@ -78,7 +78,7 @@ def directory_view(request):
             target=site.name if site and action!='site_add' else ''
             form=ConfirmForm(data) if action=='site_delete' else SiteTextForm(data,instance=site if action=='site_edit' else None)
             if action!='site_add': with_revision(form,site.revision)
-            if action=='site_delete': explanation='Remove this site from the active directory. Historical records are retained. Sites with active linacs or instruments cannot be deleted.'
+            if action=='site_delete': explanation='Remove this site from the active directory. Historical records are retained. Sites with active linacs cannot be deleted.'
         elif action.startswith('linac_'):
             target=machine.name if machine and action!='linac_add' else site.name
             form=ConfirmForm(data) if action=='linac_delete' else LinacTextForm(data,instance=machine if action=='linac_edit' else None)
@@ -98,7 +98,7 @@ def directory_view(request):
             elif action=='user_role': form=with_revision(PrivilegeForm(data,initial={'privilege':'admin' if person.is_superuser else 'regular'}),revision)
             elif action=='user_assign':
                 form=with_revision(AssignmentForm(data,initial=picker_initial(person)),revision)
-                explanation='Site membership allows adding linacs and managing instruments. Linac assignments grant QA access.'
+                explanation='Site membership allows adding linacs. Linac assignments grant QA access.'
             elif action in {'user_approve','user_reject'}:
                 if not pending: raise Http404('No pending assignment request for this user.')
                 form=with_revision(AssignmentReviewForm(data,initial={'request_id':pending.pk}),revision)

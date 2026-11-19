@@ -25,14 +25,13 @@ def require_editor(user, session):
     if session.machine.is_deleted or session.machine.site.is_deleted: raise ValidationError('This linac is no longer active. Historical QA is read-only.')
 
 @transaction.atomic
-def start_session(user, baseline, period, instruments, qa_date=None):
+def start_session(user, baseline, period, instruments=None, qa_date=None):
     require_machine(user, baseline.machine)
     if baseline.machine.is_deleted or baseline.machine.site.is_deleted: raise ValidationError('Cannot start QA for a deleted linac or site.')
     snapshot = deepcopy(baseline.config)
     if instruments:
-        from .instrument_services import validate_instrument_selection
-        instruments=validate_instrument_selection(user,baseline.machine.site,instruments)
-    snapshot['instruments'] = instruments
+        raise ValidationError('Web instrument selection has been retired. Configure instruments in the workbook master.')
+    snapshot['instruments'] = []
     snapshot['baseline_version'] = baseline.version
     snapshot['template_version'] = baseline.template.version
     snapshot['template_name'] = baseline.template.name

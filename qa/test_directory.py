@@ -1,7 +1,7 @@
 from datetime import date
 from django.contrib.auth import get_user_model
 from django.test import TestCase, Client
-from .models import Site, Machine, GoldenTemplate, BaselineVersion, UserDirectoryState, AuditEvent, Instrument
+from .models import Site, Machine, GoldenTemplate, BaselineVersion, UserDirectoryState, AuditEvent
 from .services import start_session
 from .directory import directory_url
 
@@ -75,11 +75,11 @@ class DirectoryTests(TestCase):
         self.assertTrue(self.regular.qa_machines.filter(pk=self.machine.pk).exists())
 
     def test_site_with_active_dependencies_cannot_be_deleted(self):
-        self.assertContains(self.post('site_delete',{'confirm':'on','revision':1}),'still has active linacs or instruments')
+        self.assertContains(self.post('site_delete',{'confirm':'on','revision':1}),'still has active linacs')
         self.assertFalse(Site.objects.get(pk=self.site.pk).is_deleted)
-        Instrument.objects.create(site=self.foreign_site,kind='chamber',name='A12',serial='i1')
         self.foreign.is_deleted=True;self.foreign.save()
-        self.assertContains(self.post('site_delete',{'confirm':'on','revision':1},site=self.foreign_site.pk,linac=None),'still has active linacs or instruments')
+        self.assertEqual(self.post('site_delete',{'confirm':'on','revision':1},site=self.foreign_site.pk,linac=None).status_code,302)
+        self.assertTrue(Site.objects.get(pk=self.foreign_site.pk).is_deleted)
 
     def test_self_edit_and_password_change_do_not_grant_privileges(self):
         self.client.force_login(self.regular)

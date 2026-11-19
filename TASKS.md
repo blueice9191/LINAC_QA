@@ -3,6 +3,7 @@
 Updated November 18, 2026. Revised workbook-centered documents approved. Monthly assessment/native Excel verification and extraction design completed; no application transition or source workbook changes made.
 
 ## Current priority
+- [x] User-authorized removal of Mapping review and Instruments: routes/navigation and obsolete selection code removed; 6 instruments / 6 calibrations archived exactly in immutable audit history; two inventory tables and obsolete permission/content-type rows removed. Existing QA/entry/lock payloads and audit rows verified unchanged. 32 regression tests plus final retirement checks passed; browser checks and pre/post backup restores verified.
 - [x] Prepare visible D1 electron flatness/symmetry grouping draft: 16 selected percentage metrics and 4 per-energy recorded outcomes; validate all 20 against actual Excel names, keep two shared context fields separate, flag R3/setup differences. See docs/D1_GROUPING_DRAFT.md.
 - [x] User approved D1 grouping and requested the same grouping pattern for the remaining selected fields.
 - [x] Prepare the complete monthly catalog draft: all 189 existing names assigned exactly once, 174 result fields / 19 groups and 15 shared metadata fields. Verify actual bindings and unchanged source hashes. See docs/MONTHLY_TEST_CATALOG_DRAFT.md.
@@ -10,7 +11,7 @@ Updated November 18, 2026. Revised workbook-centered documents approved. Monthly
 - [x] Received Purple_Monthly_Updated.xlsx with the additional energy. Explicit purple selection supersedes previous inferred fields: 213 positions / 189 merged-aware fields across seven worksheets.
 - [x] Added 189 workbook-scoped names on a separate delivered copy. Native Excel resolved all names; row/column insertion, cut/move, save/reopen and broken-reference-on-delete checks passed on a disposable copy. Every package part except workbook defined-name XML is byte-identical. See docs/PURPLE_TRACKING_NAMES.md.
 - [ ] Implement extraction by stable name using docs/PURPLE_MONTHLY_SELECTION.json; verify missing/broken/duplicate names, identity/unit semantics and selected blank C53 before publishing trends.
-- [ ] Replace the old coordinate/proposal Mapping review source with the authoritative named purple workbook, without reintroducing unmarked fields.
+- [x] Superseded Mapping review replacement with user-authorized page retirement. Catalog review continues through the draft documents.
 - [x] Administrator-only Mapping review page: Safety/output source preview with clickable cell highlighting, explicit proposal status and no mutation endpoint. All 43 tests passed (including 5 new focused tests); browser interaction and desktop/tablet/mobile inspection passed; source hash unchanged.
 - [x] Superseded guessed Safety selections with the user’s explicit purple-marking workflow. Unmarked cells are excluded from tracking; labels/units may be read for context.
 - [x] Agree on Excel as the measurement/calculation workspace, platform as organizer, SharePoint target storage and desktop Excel primary editing.
@@ -25,7 +26,7 @@ Updated November 18, 2026. Revised workbook-centered documents approved. Monthly
 - [ ] Demonstrate traceable trends across two labeled trial periods; reject/flag invalid values and incompatible mappings.
 - [ ] Review pilot findings and approve organizer transition.
 - [ ] Implement workbook lifecycle UI and services one verified slice at a time.
-- [ ] Retire Instruments page and superseded web-entry screens after transition approval; preserve historical data and access.
+- [x] Retired Instruments and Mapping review immediately at user request; other legacy web-entry replacement remains a separate transition task.
 - [ ] Extend validated extraction to annual workbook.
 - [ ] Verify SharePoint integration, exact versions, permissions, save detection and concurrency.
 - [ ] Implement accepted-file protection, review/correction and combined file/database backup/restore.

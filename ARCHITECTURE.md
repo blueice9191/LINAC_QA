@@ -36,7 +36,7 @@ Retain the directory and assignment-approval workflow. Check site/machine author
 SharePoint version history is not an immutable clinical record. Later locking must retain a protected accepted file plus its extracted snapshot; normal staff cannot replace it. Administrator correction preserves the previous accepted revision. SharePoint permissions/checkout and platform locking must be tested together before claiming end-to-end enforcement.
 
 ## Configuration and migration
-Workbook masters own energies, baselines and instruments. Retire the Instruments UI after pilot acceptance and transition approval, retaining historical CalibrationVersion records and prior snapshots. Extract instrument parameters/warnings only through reviewed workbook mappings; do not invent missing calibration dates or convert old units automatically.
+Workbook masters own energies, baselines and instruments. Instruments and Mapping review were retired at the user’s request; full prior inventory/calibration rows are retained in immutable audit archives and prior QA snapshots remain in place. Extract instrument parameters/warnings only through reviewed workbook mappings; do not invent missing calibration dates or convert old units automatically.
 
 Keep the existing local runtime and immutable database triggers. Backups must eventually cover PostgreSQL, exact workbook revisions, mappings and future image assets consistently; SharePoint retention and restore policy remain to be agreed. Credentials, workbooks, runtime data and backups stay out of Git.
 
@@ -47,7 +47,10 @@ Requirements: [PRD.md](PRD.md). Verification sequence: [PLAN.md](PLAN.md).
 
 Pilot evidence and agreed normalized-ratio mapping: [docs/MONTHLY_PILOT_ASSESSMENT.md](docs/MONTHLY_PILOT_ASSESSMENT.md). Native Excel verification covers the selected eight output results; save/reimport and trends remain unverified.
 
-Mapping review reads the fixed project-local monthly source through ZIP/XML, validates its expected SHA-256 and escapes cell text through Django templates. It has administrator-only GET access, whitelisted worksheet choices and no mutation endpoint. It shows saved values, not recalculation, and omits drawings/Excel-native controls. This review helper does not change the organizer/import implementation status.
+The former fixed-source Mapping review helper is retired, including its routes and source reader. Grouping review now uses the catalog documents; no production organizer/import implementation is claimed.
 
 ## Stable Excel identities
 The named purple workbook uses workbook-scoped QA_Monthly identifiers registered in docs/PURPLE_MONTHLY_SELECTION.json. Resolve each defined name to its current cell on import; initial coordinates and the color scan are bootstrap provenance, not ongoing lookup keys. Reuse identities in machine-master copies; new fields append identities and retired items retain history. Validate missing/broken names, labels, energy/method and units; copy/paste and semantic replacement can leave technically valid but wrong references. Only the workbook defined-name XML was changed in the deliverable after a general export failed native-feature preservation. Every other package part is byte-identical and all 189 names were resolved in desktop Excel. No production name-based importer is yet implemented.
+
+## Authorized page retirement
+User authorized immediate removal of Instruments and Mapping review. Remove instrument/calibration models and dedicated tables after archiving all rows into append-only audit events. Keep QASession/SectionEntry snapshots, locked revisions and their display-only helpers; these are retained QA history, not obsolete page storage. Mapping review has no database models. Remove selection dependencies from new legacy sessions and site deletion rules. Do not drop the shared QA/audit database. Preserve migration history for fresh installs; restore the verified pre-change dump for full inventory rollback.

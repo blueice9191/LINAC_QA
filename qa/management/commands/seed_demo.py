@@ -6,7 +6,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
 from django.db import transaction
-from qa.models import Site, Machine, GoldenTemplate, BaselineVersion, Instrument, CalibrationVersion
+from qa.models import Site, Machine, GoldenTemplate, BaselineVersion
 
 MONTHLY = [('overview', 'Overview', True), ('safety', 'A. Safety tests', True),
     ('mechanical', 'B. Mechanical tests', False), ('photon', 'C. Photon tests', False), ('electron', 'D. Electron tests', False),
@@ -52,12 +52,8 @@ class Command(BaseCommand):
                 defaults={'config': template_config(frequency)})
             BaselineVersion.objects.get_or_create(machine=machine, template=template, version=1,
                 defaults={'config': deepcopy(template.config), 'reason': 'Workbook example for local evaluation; not an approved clinical baseline.', 'created_by': user})
-        for kind, name in [('chamber','A1SL · sample'),('electrometer','Standard Imaging Max 4000 · sample')]:
-            instrument, created = Instrument.objects.get_or_create(site=site, kind=kind, name=name, defaults={'serial': 'EXAMPLE'})
-            if created:
-                CalibrationVersion.objects.create(instrument=instrument, date='2026-01-01', coefficients={'note': 'Example only. Configure actual calibration before use.'}, reason='Initial sample', created_by=user)
         if credentials and not kwargs.get('no_credentials_file'):
             destination = settings.RUNTIME / 'local-accounts.json'
             old = json.loads(destination.read_text()) if destination.exists() else {}
             destination.write_text(json.dumps(old | credentials, indent=2))
-        self.stdout.write('Sample site, templates, energies and instruments ready. Local credentials are in the ignored runtime folder.')
+        self.stdout.write('Sample site, templates and energies ready. Local credentials are in the ignored runtime folder.')

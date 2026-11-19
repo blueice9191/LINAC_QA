@@ -1,5 +1,12 @@
 # Changelog and decisions
 
+## November 18, 2026 — retired Mapping review and Instruments
+- User explicitly authorized immediate removal of both pages and their obsolete database structures while catalog review waits. Removed navigation, routes, forms, management services, related client code and obsolete tests. Direct former URLs return 404; new legacy QA records no longer depend on instrument selection.
+- Migration 0007 archived complete rows for all six instruments and six calibrations into append-only audit history before dropping their two tables. Migration 0008 archived/removed only their stale content types, permissions and grants. Mapping review had no dedicated tables.
+- Preserved existing QA, worksheet snapshots, locked revisions and audit records exactly, verified against a pre-migration snapshot. Historical instrument metadata remains display-only in existing QA/report records. Source and named workbooks/catalog drafts were not changed.
+- Verified pre-change backup/restore across 23 tables and post-change backup/restore across 21 tables. Full 32-test regression suite and final four retirement checks passed; browser navigation/new-record/404 checks passed. Responsive inspection had zero failures; one existing small-secondary-text warning was reviewed.
+- Inventory migrations are intentionally irreversible in place: recover prior inventory with the verified pre-change database dump and matching code checkpoint. Workbook-based organizer/import and remaining catalog approvals are still pending.
+
 ## November 18, 2026 — approved D1 pattern and complete grouping draft
 - User approved D1 grouping and requested drafts for the rest. Added a full monthly test catalog covering all 189 selected names exactly once: 174 result members in 19 groups plus 15 shared metadata fields. Remaining 18 groups are drafts, not approved mappings.
 - Grouped by worksheet test, then energy/setup/axis as appropriate, separating numeric trends from recorded outcomes and retaining existing Excel identities. Unmarked source metrics and excluded sections were not added.

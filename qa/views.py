@@ -11,11 +11,11 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 from django.views.decorators.http import require_POST
-from .models import Machine, BaselineVersion, QASession, Instrument, CalibrationVersion, AuditEvent, GoldenTemplate, Site
+from .models import Machine, BaselineVersion, QASession, AuditEvent, GoldenTemplate, Site
 from .forms import NewSessionForm
 from .calculations import output_result, number
 from .services import require_machine, require_site, require_editor, start_session, save_section, change_baseline, lock_session, unlock_session, audit
-from .instrument_services import snapshot_display,worksheet_date
+from .legacy_snapshots import snapshot_display,worksheet_date
 
 def machines_for(user):
     return (Machine.objects.all() if user.is_superuser else user.qa_machines.all()).filter(is_deleted=False,site__is_deleted=False)
@@ -40,22 +40,21 @@ def new_session(request, machine_id):
     require_machine(request.user, machine)
     if machine.is_deleted or machine.site.is_deleted: raise PermissionDenied('This linac is no longer active.')
     require_site(request.user,machine.site)
-    form = NewSessionForm(request.POST if request.method=='POST' else None, site=machine.site, initial={'period':timezone.localdate(),'qa_date':timezone.localdate()})
+    form = NewSessionForm(request.POST if request.method=='POST' else None, initial={'period':timezone.localdate(),'qa_date':timezone.localdate()})
     if request.method == 'POST' and form.is_valid():
         frequency = form.cleaned_data['frequency']
         baseline = machine.baselines.filter(template__frequency=frequency).order_by('-created_at','-pk').first()
         if not baseline:
             form.add_error(None, 'Create a machine baseline from a golden template first.')
         else:
-            instruments = form.snapshots()
             period = form.cleaned_data['period'].replace(day=1)
             if frequency == 'annual': period = period.replace(month=1)
             try:
-                s = start_session(request.user, baseline, period, instruments,form.cleaned_data['qa_date'])
-                messages.success(request, 'QA session created. Starting instruments are preserved; each worksheet can select its own instruments.')
+                s = start_session(request.user, baseline, period, [],form.cleaned_data['qa_date'])
+                messages.success(request, 'QA session created.')
                 return redirect('session', pk=s.pk)
             except ValidationError as exc: form.add_error(None,exc)
-    return render(request, 'qa/new_session.html', {'form':form,'machine':machine,'selection_metadata':form.selection_metadata})
+    return render(request, 'qa/new_session.html', {'form':form,'machine':machine})
 
 def section_rows(s, data):
     rows = []
