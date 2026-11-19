@@ -1,5 +1,12 @@
 # Changelog and decisions
 
+## November 18, 2026 — purple-selected fields and stable Excel names
+- User replaced inferred selections with purple markings, then revised the workbook to include another energy before naming. Purple_Monthly_Updated.xlsx contains 213 purple positions representing 189 logical fields across seven sheets; merged followers share their anchor identity. Unmarked fields are excluded.
+- Added 189 workbook-scoped names to a separate named copy and recorded an address/type registry without source measurements or staff values. The one selected blank, Photon C53, remains blank. Original source hash is unchanged.
+- Rejected a general spreadsheet export that dropped native controls/images/external links. The targeted fallback changes only workbook defined-name XML; every other ZIP part remains byte-identical.
+- Desktop Excel resolved all 189 names. Row insertion, column insertion, cut/move, save/reopen and deletion-to-#REF! tests passed on a disposable copy. No formula repair or clinical validation is claimed.
+- Bootstrap scripts reject overwriting the source and re-naming an already-named workbook. Production name-based extraction and replacement of the older coordinate review page remain pending.
+
 ## November 18, 2026 — visible worksheet mapping review
 - User requested a shared, page-by-page review instead of an opaque inventory. Added an administrator-only Mapping review page for Safety Tests and baseline-comparison output, with saved source-cell preview and clickable proposed-field highlighting.
 - Safety proposals cover four recorded outcomes, their comments and date/physicist/machine context. No mapping is approved or persisted by clicking; decisions remain pending conversation review. Cover/checklist pages remain administrative context; further clinical worksheets follow one at a time.

@@ -3,8 +3,12 @@
 Updated November 18, 2026. Revised workbook-centered documents approved. Monthly assessment/native Excel verification and extraction design completed; no application transition or source workbook changes made.
 
 ## Current priority
+- [x] Received Purple_Monthly_Updated.xlsx with the additional energy. Explicit purple selection supersedes previous inferred fields: 213 positions / 189 merged-aware fields across seven worksheets.
+- [x] Added 189 workbook-scoped names on a separate delivered copy. Native Excel resolved all names; row/column insertion, cut/move, save/reopen and broken-reference-on-delete checks passed on a disposable copy. Every package part except workbook defined-name XML is byte-identical. See docs/PURPLE_TRACKING_NAMES.md.
+- [ ] Implement extraction by stable name using docs/PURPLE_MONTHLY_SELECTION.json; verify missing/broken/duplicate names, identity/unit semantics and selected blank C53 before publishing trends.
+- [ ] Replace the old coordinate/proposal Mapping review source with the authoritative named purple workbook, without reintroducing unmarked fields.
 - [x] Administrator-only Mapping review page: Safety/output source preview with clickable cell highlighting, explicit proposal status and no mutation endpoint. All 43 tests passed (including 5 new focused tests); browser interaction and desktop/tablet/mobile inspection passed; source hash unchanged.
-- [ ] Review Safety Tests with the user: decide four outcome statuses, comments and identity/date context before accepting the mapping or moving to Mechanical Tests.
+- [x] Superseded guessed Safety selections with the user’s explicit purple-marking workflow. Unmarked cells are excluded from tracking; labels/units may be read for context.
 - [x] Agree on Excel as the measurement/calculation workspace, platform as organizer, SharePoint target storage and desktop Excel primary editing.
 - [x] Select existing monthly workbook as pilot source: `TrueBeam_SN5717_Monthly_After2026Annual.xlsx`.
 - [x] Revise six project documents; preserve current prototype during evaluation.
@@ -12,7 +16,7 @@ Updated November 18, 2026. Revised workbook-centered documents approved. Monthly
 - [x] Read-only monthly inventory and native Excel verification on isolated copy; eight output results/statuses matched, hashes unchanged. External links/errors documented in docs/MONTHLY_PILOT_ASSESSMENT.md.
 - [x] Initial eight-result extraction design documented in docs/MONTHLY_OUTPUT_MAPPING.json; user confirmed normalized-ratio units. Future export-table implementation and save/reimport tests remain pending.
 - [x] Inventory baseline-comparison output items and index all 19 worksheet cells/test families; see docs/MONTHLY_ITEM_INVENTORY.md. Embedded-picture detail and legacy methods are explicitly separate.
-- [ ] Continue detailed field/box review in tab order (Coversheet/Checklist then Safety, Mechanical, Photon, Electron and remaining sections); assign verified per-item IDs/units and distinguish numeric trends, recorded statuses and supporting data.
+- [ ] Review meaning/units and source formula discrepancies for purple-selected fields only. Do not add unmarked outcomes/comments from the old inventory; retain unmarked context only as needed for validation.
 - [ ] Create isolated master/QA copies after approval; open, recalculate and save in desktop Excel; verify extracted results against visible Excel values.
 - [ ] Demonstrate traceable trends across two labeled trial periods; reject/flag invalid values and incompatible mappings.
 - [ ] Review pilot findings and approve organizer transition.

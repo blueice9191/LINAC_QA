@@ -67,3 +67,6 @@ Pilot evidence and agreed normalized-ratio mapping: [docs/MONTHLY_PILOT_ASSESSME
 
 ## Shared mapping review
 User authorized a visible worksheet-by-worksheet review screen on November 18, 2026. Initial scope: administrator-only read-only source-cell preview and proposed field list for Safety Tests and baseline-comparison output. Selecting a field highlights its source cells. Proposals are not accepted mappings or clinical verification; discuss changes in the conversation, update documents after agreement, and review one worksheet at a time. No workbook edits, import execution or silent approval from page interaction.
+
+## Authoritative tracking selections
+The user replaced guessed review selections with purple RGB 7030A0 markings in Purple_Monthly_Updated.xlsx. Only marked logical fields are tracking targets; unmarked cells may supply validation context but are not silently added as tracked series. The updated workbook yields 189 logical fields, including identity/date, numeric, status and one blank field. Each has a unique workbook-scoped Excel name on a separate delivered copy. The existing coordinate review page is historical until updated. Consult [docs/PURPLE_TRACKING_NAMES.md](docs/PURPLE_TRACKING_NAMES.md) for the registry and limitations.

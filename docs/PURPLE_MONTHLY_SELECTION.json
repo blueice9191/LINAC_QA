@@ -1,0 +1,2459 @@
+{
+  "source": "Purple_Monthly_Updated.xlsx",
+  "sha256": "c53e04bda329c5108138a46615b27a2f5a5ef9c28c9390bf77315aa6e7ab67a4",
+  "selection_color": "FF7030A0",
+  "selection_rule": "Explicit solid RGB fill only; not conditional formatting or input-cell inference.",
+  "status": "189 user-selected fields bound in a separate named copy; semantic units and production importer remain pending.",
+  "sheets": [
+    {
+      "sheet": "Coversheet",
+      "purple_positions": 0,
+      "tracking_fields": 0,
+      "categories": {}
+    },
+    {
+      "sheet": "Checklist",
+      "purple_positions": 0,
+      "tracking_fields": 0,
+      "categories": {}
+    },
+    {
+      "sheet": "A. Safety Tests",
+      "purple_positions": 7,
+      "tracking_fields": 7,
+      "categories": {
+        "numeric or date": 1,
+        "text": 2,
+        "recorded status": 4
+      }
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "purple_positions": 51,
+      "tracking_fields": 50,
+      "categories": {
+        "numeric or date": 30,
+        "text": 1,
+        "recorded status": 19
+      }
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "purple_positions": 53,
+      "tracking_fields": 52,
+      "categories": {
+        "numeric or date": 35,
+        "text": 1,
+        "recorded status": 15,
+        "blank": 1
+      }
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "purple_positions": 35,
+      "tracking_fields": 34,
+      "categories": {
+        "numeric or date": 25,
+        "text": 1,
+        "recorded status": 8
+      }
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "purple_positions": 21,
+      "tracking_fields": 20,
+      "categories": {
+        "numeric or date": 10,
+        "text": 1,
+        "recorded status": 9
+      }
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "purple_positions": 39,
+      "tracking_fields": 20,
+      "categories": {
+        "numeric or date": 10,
+        "text": 1,
+        "recorded status": 9
+      }
+    },
+    {
+      "sheet": "G. EDW",
+      "purple_positions": 7,
+      "tracking_fields": 6,
+      "categories": {
+        "numeric or date": 3,
+        "text": 1,
+        "recorded status": 2
+      }
+    },
+    {
+      "sheet": "H. DMLC",
+      "purple_positions": 0,
+      "tracking_fields": 0,
+      "categories": {}
+    },
+    {
+      "sheet": "I. ISOCal",
+      "purple_positions": 0,
+      "tracking_fields": 0,
+      "categories": {}
+    },
+    {
+      "sheet": "J. Image QA",
+      "purple_positions": 0,
+      "tracking_fields": 0,
+      "categories": {}
+    },
+    {
+      "sheet": "K. Daily QA Review",
+      "purple_positions": 0,
+      "tracking_fields": 0,
+      "categories": {}
+    },
+    {
+      "sheet": "L. VisionRT",
+      "purple_positions": 0,
+      "tracking_fields": 0,
+      "categories": {}
+    },
+    {
+      "sheet": "Key",
+      "purple_positions": 0,
+      "tracking_fields": 0,
+      "categories": {}
+    },
+    {
+      "sheet": "E. Output (scanning chamber)",
+      "purple_positions": 0,
+      "tracking_fields": 0,
+      "categories": {}
+    },
+    {
+      "sheet": "E. Output",
+      "purple_positions": 0,
+      "tracking_fields": 0,
+      "categories": {}
+    },
+    {
+      "sheet": "F. Energy",
+      "purple_positions": 0,
+      "tracking_fields": 0,
+      "categories": {}
+    },
+    {
+      "sheet": "F. Energy (Markus for e)",
+      "purple_positions": 0,
+      "tracking_fields": 0,
+      "categories": {}
+    }
+  ],
+  "fields": [
+    {
+      "sheet": "A. Safety Tests",
+      "cell": "B3",
+      "selected_range": "B3",
+      "purple_positions": [
+        "B3"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0001"
+    },
+    {
+      "sheet": "A. Safety Tests",
+      "cell": "B4",
+      "selected_range": "B4",
+      "purple_positions": [
+        "B4"
+      ],
+      "category": "text",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0002"
+    },
+    {
+      "sheet": "A. Safety Tests",
+      "cell": "B5",
+      "selected_range": "B5",
+      "purple_positions": [
+        "B5"
+      ],
+      "category": "text",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0003"
+    },
+    {
+      "sheet": "A. Safety Tests",
+      "cell": "C9",
+      "selected_range": "C9",
+      "purple_positions": [
+        "C9"
+      ],
+      "category": "recorded status",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0004"
+    },
+    {
+      "sheet": "A. Safety Tests",
+      "cell": "C11",
+      "selected_range": "C11",
+      "purple_positions": [
+        "C11"
+      ],
+      "category": "recorded status",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0005"
+    },
+    {
+      "sheet": "A. Safety Tests",
+      "cell": "C13",
+      "selected_range": "C13",
+      "purple_positions": [
+        "C13"
+      ],
+      "category": "recorded status",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0006"
+    },
+    {
+      "sheet": "A. Safety Tests",
+      "cell": "C15",
+      "selected_range": "C15",
+      "purple_positions": [
+        "C15"
+      ],
+      "category": "recorded status",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0007"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "B3",
+      "selected_range": "B3",
+      "purple_positions": [
+        "B3"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0008"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "B4",
+      "selected_range": "B4:C4",
+      "purple_positions": [
+        "B4",
+        "C4"
+      ],
+      "category": "text",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0009"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "B11",
+      "selected_range": "B11",
+      "purple_positions": [
+        "B11"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0010"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "C11",
+      "selected_range": "C11",
+      "purple_positions": [
+        "C11"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0011"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D11",
+      "selected_range": "D11",
+      "purple_positions": [
+        "D11"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0012"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "E11",
+      "selected_range": "E11",
+      "purple_positions": [
+        "E11"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0013"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D18",
+      "selected_range": "D18",
+      "purple_positions": [
+        "D18"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0014"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "E18",
+      "selected_range": "E18",
+      "purple_positions": [
+        "E18"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0015"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "F18",
+      "selected_range": "F18",
+      "purple_positions": [
+        "F18"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0016"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D19",
+      "selected_range": "D19",
+      "purple_positions": [
+        "D19"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0017"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "E19",
+      "selected_range": "E19",
+      "purple_positions": [
+        "E19"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0018"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "F19",
+      "selected_range": "F19",
+      "purple_positions": [
+        "F19"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0019"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D26",
+      "selected_range": "D26",
+      "purple_positions": [
+        "D26"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0020"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "E26",
+      "selected_range": "E26",
+      "purple_positions": [
+        "E26"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0021"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "F26",
+      "selected_range": "F26",
+      "purple_positions": [
+        "F26"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0022"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "G26",
+      "selected_range": "G26",
+      "purple_positions": [
+        "G26"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0023"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D27",
+      "selected_range": "D27",
+      "purple_positions": [
+        "D27"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0024"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "E27",
+      "selected_range": "E27",
+      "purple_positions": [
+        "E27"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0025"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "F27",
+      "selected_range": "F27",
+      "purple_positions": [
+        "F27"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0026"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "G27",
+      "selected_range": "G27",
+      "purple_positions": [
+        "G27"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0027"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D37",
+      "selected_range": "D37",
+      "purple_positions": [
+        "D37"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0028"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "G37",
+      "selected_range": "G37",
+      "purple_positions": [
+        "G37"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0029"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D38",
+      "selected_range": "D38",
+      "purple_positions": [
+        "D38"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0030"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "G38",
+      "selected_range": "G38",
+      "purple_positions": [
+        "G38"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0031"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "C43",
+      "selected_range": "C43",
+      "purple_positions": [
+        "C43"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0032"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "F43",
+      "selected_range": "F43",
+      "purple_positions": [
+        "F43"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0033"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "C44",
+      "selected_range": "C44",
+      "purple_positions": [
+        "C44"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0034"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "F44",
+      "selected_range": "F44",
+      "purple_positions": [
+        "F44"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0035"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "C53",
+      "selected_range": "C53",
+      "purple_positions": [
+        "C53"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0036"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D53",
+      "selected_range": "D53",
+      "purple_positions": [
+        "D53"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0037"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "E53",
+      "selected_range": "E53",
+      "purple_positions": [
+        "E53"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0038"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "F53",
+      "selected_range": "F53",
+      "purple_positions": [
+        "F53"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0039"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "C54",
+      "selected_range": "C54",
+      "purple_positions": [
+        "C54"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0040"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D54",
+      "selected_range": "D54",
+      "purple_positions": [
+        "D54"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0041"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "E54",
+      "selected_range": "E54",
+      "purple_positions": [
+        "E54"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0042"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "F54",
+      "selected_range": "F54",
+      "purple_positions": [
+        "F54"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0043"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "C60",
+      "selected_range": "C60",
+      "purple_positions": [
+        "C60"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0044"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D60",
+      "selected_range": "D60",
+      "purple_positions": [
+        "D60"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0045"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "E60",
+      "selected_range": "E60",
+      "purple_positions": [
+        "E60"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0046"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "C61",
+      "selected_range": "C61",
+      "purple_positions": [
+        "C61"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0047"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D61",
+      "selected_range": "D61",
+      "purple_positions": [
+        "D61"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0048"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "E61",
+      "selected_range": "E61",
+      "purple_positions": [
+        "E61"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0049"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "C67",
+      "selected_range": "C67",
+      "purple_positions": [
+        "C67"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0050"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D67",
+      "selected_range": "D67",
+      "purple_positions": [
+        "D67"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0051"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "C68",
+      "selected_range": "C68",
+      "purple_positions": [
+        "C68"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0052"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D68",
+      "selected_range": "D68",
+      "purple_positions": [
+        "D68"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0053"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "C69",
+      "selected_range": "C69",
+      "purple_positions": [
+        "C69"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0054"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D69",
+      "selected_range": "D69",
+      "purple_positions": [
+        "D69"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0055"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "C84",
+      "selected_range": "C84",
+      "purple_positions": [
+        "C84"
+      ],
+      "category": "recorded status",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0056"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "C86",
+      "selected_range": "C86",
+      "purple_positions": [
+        "C86"
+      ],
+      "category": "recorded status",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0057"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "B3",
+      "selected_range": "B3",
+      "purple_positions": [
+        "B3"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0058"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "B4",
+      "selected_range": "B4:C4",
+      "purple_positions": [
+        "B4",
+        "C4"
+      ],
+      "category": "text",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0059"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "B13",
+      "selected_range": "B13",
+      "purple_positions": [
+        "B13"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0060"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C13",
+      "selected_range": "C13",
+      "purple_positions": [
+        "C13"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0061"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "D13",
+      "selected_range": "D13",
+      "purple_positions": [
+        "D13"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0062"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "E13",
+      "selected_range": "E13",
+      "purple_positions": [
+        "E13"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0063"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "B14",
+      "selected_range": "B14",
+      "purple_positions": [
+        "B14"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0064"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C14",
+      "selected_range": "C14",
+      "purple_positions": [
+        "C14"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0065"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "D14",
+      "selected_range": "D14",
+      "purple_positions": [
+        "D14"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0066"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "E14",
+      "selected_range": "E14",
+      "purple_positions": [
+        "E14"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0067"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "B15",
+      "selected_range": "B15",
+      "purple_positions": [
+        "B15"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0068"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C15",
+      "selected_range": "C15",
+      "purple_positions": [
+        "C15"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0069"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "D15",
+      "selected_range": "D15",
+      "purple_positions": [
+        "D15"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0070"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "E15",
+      "selected_range": "E15",
+      "purple_positions": [
+        "E15"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0071"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "B16",
+      "selected_range": "B16",
+      "purple_positions": [
+        "B16"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0072"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C16",
+      "selected_range": "C16",
+      "purple_positions": [
+        "C16"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0073"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "D16",
+      "selected_range": "D16",
+      "purple_positions": [
+        "D16"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0074"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "E16",
+      "selected_range": "E16",
+      "purple_positions": [
+        "E16"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0075"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "B17",
+      "selected_range": "B17",
+      "purple_positions": [
+        "B17"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0076"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C17",
+      "selected_range": "C17",
+      "purple_positions": [
+        "C17"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0077"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "D17",
+      "selected_range": "D17",
+      "purple_positions": [
+        "D17"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0078"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "E17",
+      "selected_range": "E17",
+      "purple_positions": [
+        "E17"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0079"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F29",
+      "selected_range": "F29",
+      "purple_positions": [
+        "F29"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0080"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F30",
+      "selected_range": "F30",
+      "purple_positions": [
+        "F30"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0081"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F31",
+      "selected_range": "F31",
+      "purple_positions": [
+        "F31"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0082"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F32",
+      "selected_range": "F32",
+      "purple_positions": [
+        "F32"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0083"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F33",
+      "selected_range": "F33",
+      "purple_positions": [
+        "F33"
+      ],
+      "category": "recorded status",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0084"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C40",
+      "selected_range": "C40",
+      "purple_positions": [
+        "C40"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0085"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "D40",
+      "selected_range": "D40",
+      "purple_positions": [
+        "D40"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0086"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F40",
+      "selected_range": "F40",
+      "purple_positions": [
+        "F40"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0087"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C41",
+      "selected_range": "C41",
+      "purple_positions": [
+        "C41"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0088"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "D41",
+      "selected_range": "D41",
+      "purple_positions": [
+        "D41"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0089"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F41",
+      "selected_range": "F41",
+      "purple_positions": [
+        "F41"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0090"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C42",
+      "selected_range": "C42",
+      "purple_positions": [
+        "C42"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0091"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "D42",
+      "selected_range": "D42",
+      "purple_positions": [
+        "D42"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0092"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F42",
+      "selected_range": "F42",
+      "purple_positions": [
+        "F42"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0093"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C43",
+      "selected_range": "C43",
+      "purple_positions": [
+        "C43"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0094"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "D43",
+      "selected_range": "D43",
+      "purple_positions": [
+        "D43"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0095"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F43",
+      "selected_range": "F43",
+      "purple_positions": [
+        "F43"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0096"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C44",
+      "selected_range": "C44",
+      "purple_positions": [
+        "C44"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0097"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "D44",
+      "selected_range": "D44",
+      "purple_positions": [
+        "D44"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0098"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F44",
+      "selected_range": "F44",
+      "purple_positions": [
+        "F44"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0099"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C51",
+      "selected_range": "C51",
+      "purple_positions": [
+        "C51"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0100"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F51",
+      "selected_range": "F51",
+      "purple_positions": [
+        "F51"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0101"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C52",
+      "selected_range": "C52",
+      "purple_positions": [
+        "C52"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0102"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F52",
+      "selected_range": "F52",
+      "purple_positions": [
+        "F52"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0103"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C53",
+      "selected_range": "C53",
+      "purple_positions": [
+        "C53"
+      ],
+      "category": "blank",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0104"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F53",
+      "selected_range": "F53",
+      "purple_positions": [
+        "F53"
+      ],
+      "category": "recorded status",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0105"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C56",
+      "selected_range": "C56",
+      "purple_positions": [
+        "C56"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0106"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F56",
+      "selected_range": "F56",
+      "purple_positions": [
+        "F56"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0107"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "C57",
+      "selected_range": "C57",
+      "purple_positions": [
+        "C57"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0108"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "cell": "F57",
+      "selected_range": "F57",
+      "purple_positions": [
+        "F57"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0109"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "B3",
+      "selected_range": "B3",
+      "purple_positions": [
+        "B3"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0110"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "B4",
+      "selected_range": "B4:C4",
+      "purple_positions": [
+        "B4",
+        "C4"
+      ],
+      "category": "text",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0111"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "C13",
+      "selected_range": "C13",
+      "purple_positions": [
+        "C13"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0112"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "D13",
+      "selected_range": "D13",
+      "purple_positions": [
+        "D13"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0113"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "E13",
+      "selected_range": "E13",
+      "purple_positions": [
+        "E13"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0114"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "F13",
+      "selected_range": "F13",
+      "purple_positions": [
+        "F13"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0115"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "C14",
+      "selected_range": "C14",
+      "purple_positions": [
+        "C14"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0116"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "D14",
+      "selected_range": "D14",
+      "purple_positions": [
+        "D14"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0117"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "E14",
+      "selected_range": "E14",
+      "purple_positions": [
+        "E14"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0118"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "F14",
+      "selected_range": "F14",
+      "purple_positions": [
+        "F14"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0119"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "C15",
+      "selected_range": "C15",
+      "purple_positions": [
+        "C15"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0120"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "D15",
+      "selected_range": "D15",
+      "purple_positions": [
+        "D15"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0121"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "E15",
+      "selected_range": "E15",
+      "purple_positions": [
+        "E15"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0122"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "F15",
+      "selected_range": "F15",
+      "purple_positions": [
+        "F15"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0123"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "C16",
+      "selected_range": "C16",
+      "purple_positions": [
+        "C16"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0124"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "D16",
+      "selected_range": "D16",
+      "purple_positions": [
+        "D16"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0125"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "E16",
+      "selected_range": "E16",
+      "purple_positions": [
+        "E16"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0126"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "F16",
+      "selected_range": "F16",
+      "purple_positions": [
+        "F16"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0127"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "F31",
+      "selected_range": "F31",
+      "purple_positions": [
+        "F31"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0128"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "F32",
+      "selected_range": "F32",
+      "purple_positions": [
+        "F32"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0129"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "F33",
+      "selected_range": "F33",
+      "purple_positions": [
+        "F33"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0130"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "F34",
+      "selected_range": "F34",
+      "purple_positions": [
+        "F34"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0131"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "C44",
+      "selected_range": "C44",
+      "purple_positions": [
+        "C44"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0132"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "D44",
+      "selected_range": "D44",
+      "purple_positions": [
+        "D44"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0133"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "F44",
+      "selected_range": "F44",
+      "purple_positions": [
+        "F44"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0134"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "C45",
+      "selected_range": "C45",
+      "purple_positions": [
+        "C45"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0135"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "D45",
+      "selected_range": "D45",
+      "purple_positions": [
+        "D45"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0136"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "F45",
+      "selected_range": "F45",
+      "purple_positions": [
+        "F45"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0137"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "C46",
+      "selected_range": "C46",
+      "purple_positions": [
+        "C46"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0138"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "D46",
+      "selected_range": "D46",
+      "purple_positions": [
+        "D46"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0139"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "F46",
+      "selected_range": "F46",
+      "purple_positions": [
+        "F46"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0140"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "C47",
+      "selected_range": "C47",
+      "purple_positions": [
+        "C47"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0141"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "D47",
+      "selected_range": "D47",
+      "purple_positions": [
+        "D47"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0142"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "cell": "F47",
+      "selected_range": "F47",
+      "purple_positions": [
+        "F47"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0143"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "B3",
+      "selected_range": "B3",
+      "purple_positions": [
+        "B3"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0144"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "B4",
+      "selected_range": "B4:C4",
+      "purple_positions": [
+        "B4",
+        "C4"
+      ],
+      "category": "text",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0145"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "G34",
+      "selected_range": "G34",
+      "purple_positions": [
+        "G34"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0146"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "H34",
+      "selected_range": "H34",
+      "purple_positions": [
+        "H34"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0147"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "G35",
+      "selected_range": "G35",
+      "purple_positions": [
+        "G35"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0148"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "H35",
+      "selected_range": "H35",
+      "purple_positions": [
+        "H35"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0149"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "G36",
+      "selected_range": "G36",
+      "purple_positions": [
+        "G36"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0150"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "H36",
+      "selected_range": "H36",
+      "purple_positions": [
+        "H36"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0151"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "G37",
+      "selected_range": "G37",
+      "purple_positions": [
+        "G37"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0152"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "H37",
+      "selected_range": "H37",
+      "purple_positions": [
+        "H37"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0153"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "G38",
+      "selected_range": "G38",
+      "purple_positions": [
+        "G38"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0154"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "H38",
+      "selected_range": "H38",
+      "purple_positions": [
+        "H38"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0155"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "G41",
+      "selected_range": "G41",
+      "purple_positions": [
+        "G41"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0156"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "H41",
+      "selected_range": "H41",
+      "purple_positions": [
+        "H41"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0157"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "G42",
+      "selected_range": "G42",
+      "purple_positions": [
+        "G42"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0158"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "H42",
+      "selected_range": "H42",
+      "purple_positions": [
+        "H42"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0159"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "G43",
+      "selected_range": "G43",
+      "purple_positions": [
+        "G43"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0160"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "H43",
+      "selected_range": "H43",
+      "purple_positions": [
+        "H43"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0161"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "G44",
+      "selected_range": "G44",
+      "purple_positions": [
+        "G44"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0162"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "cell": "H44",
+      "selected_range": "H44",
+      "purple_positions": [
+        "H44"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0163"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "B3",
+      "selected_range": "B3",
+      "purple_positions": [
+        "B3"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0164"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "B4",
+      "selected_range": "B4:C4",
+      "purple_positions": [
+        "B4",
+        "C4"
+      ],
+      "category": "text",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0165"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "G18",
+      "selected_range": "G18:G19",
+      "purple_positions": [
+        "G18",
+        "G19"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0166"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "H18",
+      "selected_range": "H18:H19",
+      "purple_positions": [
+        "H18",
+        "H19"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0167"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "G20",
+      "selected_range": "G20:G21",
+      "purple_positions": [
+        "G20",
+        "G21"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0168"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "H20",
+      "selected_range": "H20:H21",
+      "purple_positions": [
+        "H20",
+        "H21"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0169"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "G22",
+      "selected_range": "G22:G23",
+      "purple_positions": [
+        "G22",
+        "G23"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0170"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "H22",
+      "selected_range": "H22:H23",
+      "purple_positions": [
+        "H22",
+        "H23"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0171"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "G24",
+      "selected_range": "G24:G25",
+      "purple_positions": [
+        "G24",
+        "G25"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0172"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "H24",
+      "selected_range": "H24:H25",
+      "purple_positions": [
+        "H24",
+        "H25"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0173"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "G26",
+      "selected_range": "G26:G27",
+      "purple_positions": [
+        "G26",
+        "G27"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0174"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "H26",
+      "selected_range": "H26:H27",
+      "purple_positions": [
+        "H26",
+        "H27"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0175"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "G30",
+      "selected_range": "G30:G31",
+      "purple_positions": [
+        "G30",
+        "G31"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0176"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "H30",
+      "selected_range": "H30:H31",
+      "purple_positions": [
+        "H30",
+        "H31"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0177"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "G32",
+      "selected_range": "G32:G33",
+      "purple_positions": [
+        "G32",
+        "G33"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0178"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "H32",
+      "selected_range": "H32:H33",
+      "purple_positions": [
+        "H32",
+        "H33"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0179"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "G34",
+      "selected_range": "G34:G35",
+      "purple_positions": [
+        "G34",
+        "G35"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0180"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "H34",
+      "selected_range": "H34:H35",
+      "purple_positions": [
+        "H34",
+        "H35"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0181"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "G36",
+      "selected_range": "G36:G37",
+      "purple_positions": [
+        "G36",
+        "G37"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0182"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "cell": "H36",
+      "selected_range": "H36:H37",
+      "purple_positions": [
+        "H36",
+        "H37"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0183"
+    },
+    {
+      "sheet": "G. EDW",
+      "cell": "B3",
+      "selected_range": "B3",
+      "purple_positions": [
+        "B3"
+      ],
+      "category": "numeric or date",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0184"
+    },
+    {
+      "sheet": "G. EDW",
+      "cell": "B4",
+      "selected_range": "B4:C4",
+      "purple_positions": [
+        "B4",
+        "C4"
+      ],
+      "category": "text",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0185"
+    },
+    {
+      "sheet": "G. EDW",
+      "cell": "I22",
+      "selected_range": "I22",
+      "purple_positions": [
+        "I22"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0186"
+    },
+    {
+      "sheet": "G. EDW",
+      "cell": "J22",
+      "selected_range": "J22",
+      "purple_positions": [
+        "J22"
+      ],
+      "category": "recorded status",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0187"
+    },
+    {
+      "sheet": "G. EDW",
+      "cell": "I23",
+      "selected_range": "I23",
+      "purple_positions": [
+        "I23"
+      ],
+      "category": "numeric or date",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0188"
+    },
+    {
+      "sheet": "G. EDW",
+      "cell": "J23",
+      "selected_range": "J23",
+      "purple_positions": [
+        "J23"
+      ],
+      "category": "recorded status",
+      "formula": false,
+      "binding_status": "written and resolved in desktop Excel",
+      "name": "QA_Monthly_0189"
+    }
+  ],
+  "purple_positions": 213,
+  "tracking_fields": 189,
+  "named_output": "Purple_Monthly_Updated_Named.xlsx",
+  "named_output_sha256": "ab5cd4888c3bc37496e9394ee72e4bdc4281e4c910ad7f2ac4b371e4054f4c19",
+  "verification": {
+    "all_names_resolved": 189,
+    "package_change": "xl/workbook.xml defined names only",
+    "row_and_column_insert": "passed on disposable Excel copy",
+    "cut_move": "passed on disposable Excel copy",
+    "save_reopen": "passed on disposable Excel copy",
+    "delete": "broken reference confirmed",
+    "existing_values_formulas_styles_images_controls_external_links": "byte-identical package parts"
+  }
+}
