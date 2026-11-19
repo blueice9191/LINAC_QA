@@ -1,9 +1,9 @@
 {
-  "source": "Purple_Monthly_Updated.xlsx",
-  "sha256": "c53e04bda329c5108138a46615b27a2f5a5ef9c28c9390bf77315aa6e7ab67a4",
+  "source": "Purple_Monthly_Updated2.xlsx",
+  "sha256": "b517e53e973bbab19a49f81fc29fefff450d464896ee134c15263ecfe631a9e8",
   "selection_color": "FF7030A0",
   "selection_rule": "Explicit solid RGB fill only; not conditional formatting or input-cell inference.",
-  "status": "189 user-selected fields bound in a separate named copy; semantic units and production importer remain pending.",
+  "status": "Update2 section naming v2 completed and natively verified; semantic/source-rule review and live importer remain pending.",
   "sheets": [
     {
       "sheet": "Coversheet",
@@ -29,12 +29,12 @@
     },
     {
       "sheet": "B. Mechanical Tests",
-      "purple_positions": 51,
-      "tracking_fields": 50,
+      "purple_positions": 55,
+      "tracking_fields": 54,
       "categories": {
         "numeric or date": 30,
         "text": 1,
-        "recorded status": 19
+        "recorded status": 23
       }
     },
     {
@@ -42,10 +42,9 @@
       "purple_positions": 53,
       "tracking_fields": 52,
       "categories": {
-        "numeric or date": 35,
+        "numeric or date": 36,
         "text": 1,
-        "recorded status": 15,
-        "blank": 1
+        "recorded status": 15
       }
     },
     {
@@ -160,7 +159,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0001"
+      "section": "A_META",
+      "name": "QA_Monthly_A_META_0001"
     },
     {
       "sheet": "A. Safety Tests",
@@ -172,7 +172,8 @@
       "category": "text",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0002"
+      "section": "A_META",
+      "name": "QA_Monthly_A_META_0002"
     },
     {
       "sheet": "A. Safety Tests",
@@ -184,7 +185,8 @@
       "category": "text",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0003"
+      "section": "A_META",
+      "name": "QA_Monthly_A_META_0003"
     },
     {
       "sheet": "A. Safety Tests",
@@ -196,7 +198,8 @@
       "category": "recorded status",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0004"
+      "section": "A",
+      "name": "QA_Monthly_A_0001"
     },
     {
       "sheet": "A. Safety Tests",
@@ -208,7 +211,8 @@
       "category": "recorded status",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0005"
+      "section": "A",
+      "name": "QA_Monthly_A_0002"
     },
     {
       "sheet": "A. Safety Tests",
@@ -220,7 +224,8 @@
       "category": "recorded status",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0006"
+      "section": "A",
+      "name": "QA_Monthly_A_0003"
     },
     {
       "sheet": "A. Safety Tests",
@@ -232,7 +237,8 @@
       "category": "recorded status",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0007"
+      "section": "A",
+      "name": "QA_Monthly_A_0004"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -244,7 +250,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0008"
+      "section": "B_META",
+      "name": "QA_Monthly_B_META_0001"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -257,7 +264,8 @@
       "category": "text",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0009"
+      "section": "B_META",
+      "name": "QA_Monthly_B_META_0002"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -269,7 +277,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0010"
+      "section": "B1",
+      "name": "QA_Monthly_B1_0001"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -281,7 +290,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0011"
+      "section": "B1",
+      "name": "QA_Monthly_B1_0002"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -293,7 +303,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0012"
+      "section": "B1",
+      "name": "QA_Monthly_B1_0003"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -305,7 +316,60 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0013"
+      "section": "B1",
+      "name": "QA_Monthly_B1_0004"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "B12",
+      "selected_range": "B12",
+      "purple_positions": [
+        "B12"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "section": "B1",
+      "name": "QA_Monthly_B1_0005"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "C12",
+      "selected_range": "C12",
+      "purple_positions": [
+        "C12"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "section": "B1",
+      "name": "QA_Monthly_B1_0006"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "D12",
+      "selected_range": "D12",
+      "purple_positions": [
+        "D12"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "section": "B1",
+      "name": "QA_Monthly_B1_0007"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "cell": "E12",
+      "selected_range": "E12",
+      "purple_positions": [
+        "E12"
+      ],
+      "category": "recorded status",
+      "formula": true,
+      "binding_status": "written and resolved in desktop Excel",
+      "section": "B1",
+      "name": "QA_Monthly_B1_0008"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -317,7 +381,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0014"
+      "section": "B2",
+      "name": "QA_Monthly_B2_0001"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -329,7 +394,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0015"
+      "section": "B2",
+      "name": "QA_Monthly_B2_0002"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -341,7 +407,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0016"
+      "section": "B2",
+      "name": "QA_Monthly_B2_0003"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -353,7 +420,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0017"
+      "section": "B2",
+      "name": "QA_Monthly_B2_0004"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -365,7 +433,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0018"
+      "section": "B2",
+      "name": "QA_Monthly_B2_0005"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -377,7 +446,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0019"
+      "section": "B2",
+      "name": "QA_Monthly_B2_0006"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -389,7 +459,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0020"
+      "section": "B3",
+      "name": "QA_Monthly_B3_0001"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -401,7 +472,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0021"
+      "section": "B3",
+      "name": "QA_Monthly_B3_0002"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -413,7 +485,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0022"
+      "section": "B3",
+      "name": "QA_Monthly_B3_0003"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -425,7 +498,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0023"
+      "section": "B3",
+      "name": "QA_Monthly_B3_0004"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -437,7 +511,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0024"
+      "section": "B3",
+      "name": "QA_Monthly_B3_0005"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -449,7 +524,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0025"
+      "section": "B3",
+      "name": "QA_Monthly_B3_0006"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -461,7 +537,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0026"
+      "section": "B3",
+      "name": "QA_Monthly_B3_0007"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -473,7 +550,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0027"
+      "section": "B3",
+      "name": "QA_Monthly_B3_0008"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -485,7 +563,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0028"
+      "section": "B4_1",
+      "name": "QA_Monthly_B4_1_0001"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -497,7 +576,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0029"
+      "section": "B4_1",
+      "name": "QA_Monthly_B4_1_0002"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -509,7 +589,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0030"
+      "section": "B4_1",
+      "name": "QA_Monthly_B4_1_0003"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -521,7 +602,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0031"
+      "section": "B4_1",
+      "name": "QA_Monthly_B4_1_0004"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -533,7 +615,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0032"
+      "section": "B4_2",
+      "name": "QA_Monthly_B4_2_0001"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -545,7 +628,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0033"
+      "section": "B4_2",
+      "name": "QA_Monthly_B4_2_0002"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -557,7 +641,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0034"
+      "section": "B4_2",
+      "name": "QA_Monthly_B4_2_0003"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -569,7 +654,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0035"
+      "section": "B4_2",
+      "name": "QA_Monthly_B4_2_0004"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -581,7 +667,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0036"
+      "section": "B5",
+      "name": "QA_Monthly_B5_0001"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -593,7 +680,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0037"
+      "section": "B5",
+      "name": "QA_Monthly_B5_0002"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -605,7 +693,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0038"
+      "section": "B5",
+      "name": "QA_Monthly_B5_0003"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -617,7 +706,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0039"
+      "section": "B5",
+      "name": "QA_Monthly_B5_0004"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -629,7 +719,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0040"
+      "section": "B5",
+      "name": "QA_Monthly_B5_0005"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -641,7 +732,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0041"
+      "section": "B5",
+      "name": "QA_Monthly_B5_0006"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -653,7 +745,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0042"
+      "section": "B5",
+      "name": "QA_Monthly_B5_0007"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -665,7 +758,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0043"
+      "section": "B5",
+      "name": "QA_Monthly_B5_0008"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -677,7 +771,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0044"
+      "section": "B6",
+      "name": "QA_Monthly_B6_0001"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -689,7 +784,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0045"
+      "section": "B6",
+      "name": "QA_Monthly_B6_0002"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -701,7 +797,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0046"
+      "section": "B6",
+      "name": "QA_Monthly_B6_0003"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -713,7 +810,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0047"
+      "section": "B6",
+      "name": "QA_Monthly_B6_0004"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -725,7 +823,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0048"
+      "section": "B6",
+      "name": "QA_Monthly_B6_0005"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -737,7 +836,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0049"
+      "section": "B6",
+      "name": "QA_Monthly_B6_0006"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -749,7 +849,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0050"
+      "section": "B7",
+      "name": "QA_Monthly_B7_0001"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -761,7 +862,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0051"
+      "section": "B7",
+      "name": "QA_Monthly_B7_0002"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -773,7 +875,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0052"
+      "section": "B7",
+      "name": "QA_Monthly_B7_0003"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -785,7 +888,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0053"
+      "section": "B7",
+      "name": "QA_Monthly_B7_0004"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -797,7 +901,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0054"
+      "section": "B7",
+      "name": "QA_Monthly_B7_0005"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -809,7 +914,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0055"
+      "section": "B7",
+      "name": "QA_Monthly_B7_0006"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -821,7 +927,8 @@
       "category": "recorded status",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0056"
+      "section": "B9",
+      "name": "QA_Monthly_B9_0001"
     },
     {
       "sheet": "B. Mechanical Tests",
@@ -833,7 +940,8 @@
       "category": "recorded status",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0057"
+      "section": "B9",
+      "name": "QA_Monthly_B9_0002"
     },
     {
       "sheet": "C. Photon Tests",
@@ -845,7 +953,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0058"
+      "section": "C_META",
+      "name": "QA_Monthly_C_META_0001"
     },
     {
       "sheet": "C. Photon Tests",
@@ -858,7 +967,8 @@
       "category": "text",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0059"
+      "section": "C_META",
+      "name": "QA_Monthly_C_META_0002"
     },
     {
       "sheet": "C. Photon Tests",
@@ -870,7 +980,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0060"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0001"
     },
     {
       "sheet": "C. Photon Tests",
@@ -882,7 +993,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0061"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0002"
     },
     {
       "sheet": "C. Photon Tests",
@@ -894,7 +1006,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0062"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0003"
     },
     {
       "sheet": "C. Photon Tests",
@@ -906,7 +1019,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0063"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0004"
     },
     {
       "sheet": "C. Photon Tests",
@@ -918,7 +1032,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0064"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0005"
     },
     {
       "sheet": "C. Photon Tests",
@@ -930,7 +1045,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0065"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0006"
     },
     {
       "sheet": "C. Photon Tests",
@@ -942,7 +1058,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0066"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0007"
     },
     {
       "sheet": "C. Photon Tests",
@@ -954,7 +1071,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0067"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0008"
     },
     {
       "sheet": "C. Photon Tests",
@@ -966,7 +1084,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0068"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0009"
     },
     {
       "sheet": "C. Photon Tests",
@@ -978,7 +1097,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0069"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0010"
     },
     {
       "sheet": "C. Photon Tests",
@@ -990,7 +1110,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0070"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0011"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1002,7 +1123,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0071"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0012"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1014,7 +1136,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0072"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0013"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1026,7 +1149,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0073"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0014"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1038,7 +1162,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0074"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0015"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1050,7 +1175,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0075"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0016"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1062,7 +1188,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0076"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0017"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1074,7 +1201,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0077"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0018"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1086,7 +1214,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0078"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0019"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1098,7 +1227,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0079"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0020"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1110,7 +1240,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0080"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0021"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1122,7 +1253,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0081"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0022"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1134,7 +1266,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0082"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0023"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1146,7 +1279,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0083"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0024"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1158,7 +1292,8 @@
       "category": "recorded status",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0084"
+      "section": "C2",
+      "name": "QA_Monthly_C2_0025"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1170,7 +1305,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0085"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0001"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1182,7 +1318,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0086"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0002"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1194,7 +1331,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0087"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0003"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1206,7 +1344,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0088"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0004"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1218,7 +1357,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0089"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0005"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1230,7 +1370,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0090"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0006"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1242,7 +1383,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0091"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0007"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1254,7 +1396,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0092"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0008"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1266,7 +1409,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0093"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0009"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1278,7 +1422,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0094"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0010"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1290,7 +1435,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0095"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0011"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1302,7 +1448,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0096"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0012"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1314,7 +1461,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0097"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0013"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1326,7 +1474,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0098"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0014"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1338,19 +1487,21 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0099"
+      "section": "C3",
+      "name": "QA_Monthly_C3_0015"
     },
     {
       "sheet": "C. Photon Tests",
-      "cell": "C51",
-      "selected_range": "C51",
+      "cell": "E51",
+      "selected_range": "E51",
       "purple_positions": [
-        "C51"
+        "E51"
       ],
       "category": "numeric or date",
-      "formula": false,
+      "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0100"
+      "section": "C4",
+      "name": "QA_Monthly_C4_0001"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1362,19 +1513,21 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0101"
+      "section": "C4",
+      "name": "QA_Monthly_C4_0002"
     },
     {
       "sheet": "C. Photon Tests",
-      "cell": "C52",
-      "selected_range": "C52",
+      "cell": "E52",
+      "selected_range": "E52",
       "purple_positions": [
-        "C52"
+        "E52"
       ],
       "category": "numeric or date",
-      "formula": false,
+      "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0102"
+      "section": "C4",
+      "name": "QA_Monthly_C4_0003"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1386,19 +1539,21 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0103"
+      "section": "C4",
+      "name": "QA_Monthly_C4_0004"
     },
     {
       "sheet": "C. Photon Tests",
-      "cell": "C53",
-      "selected_range": "C53",
+      "cell": "E53",
+      "selected_range": "E53",
       "purple_positions": [
-        "C53"
+        "E53"
       ],
-      "category": "blank",
-      "formula": false,
+      "category": "numeric or date",
+      "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0104"
+      "section": "C4",
+      "name": "QA_Monthly_C4_0005"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1410,19 +1565,21 @@
       "category": "recorded status",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0105"
+      "section": "C4",
+      "name": "QA_Monthly_C4_0006"
     },
     {
       "sheet": "C. Photon Tests",
-      "cell": "C56",
-      "selected_range": "C56",
+      "cell": "E56",
+      "selected_range": "E56",
       "purple_positions": [
-        "C56"
+        "E56"
       ],
       "category": "numeric or date",
-      "formula": false,
+      "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0106"
+      "section": "C4",
+      "name": "QA_Monthly_C4_0007"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1434,19 +1591,21 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0107"
+      "section": "C4",
+      "name": "QA_Monthly_C4_0008"
     },
     {
       "sheet": "C. Photon Tests",
-      "cell": "C57",
-      "selected_range": "C57",
+      "cell": "E57",
+      "selected_range": "E57",
       "purple_positions": [
-        "C57"
+        "E57"
       ],
       "category": "numeric or date",
-      "formula": false,
+      "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0108"
+      "section": "C4",
+      "name": "QA_Monthly_C4_0009"
     },
     {
       "sheet": "C. Photon Tests",
@@ -1458,7 +1617,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0109"
+      "section": "C4",
+      "name": "QA_Monthly_C4_0010"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1470,7 +1630,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0110"
+      "section": "D_META",
+      "name": "QA_Monthly_D_META_0001"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1483,7 +1644,8 @@
       "category": "text",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0111"
+      "section": "D_META",
+      "name": "QA_Monthly_D_META_0002"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1495,7 +1657,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0112"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0001"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1507,7 +1670,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0113"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0002"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1519,7 +1683,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0114"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0003"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1531,7 +1696,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0115"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0004"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1543,7 +1709,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0116"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0005"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1555,7 +1722,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0117"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0006"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1567,7 +1735,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0118"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0007"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1579,7 +1748,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0119"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0008"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1591,7 +1761,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0120"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0009"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1603,7 +1774,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0121"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0010"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1615,7 +1787,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0122"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0011"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1627,7 +1800,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0123"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0012"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1639,7 +1813,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0124"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0013"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1651,7 +1826,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0125"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0014"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1663,7 +1839,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0126"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0015"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1675,7 +1852,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0127"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0016"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1687,7 +1865,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0128"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0017"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1699,7 +1878,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0129"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0018"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1711,7 +1891,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0130"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0019"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1723,7 +1904,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0131"
+      "section": "D1",
+      "name": "QA_Monthly_D1_0020"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1735,7 +1917,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0132"
+      "section": "D2",
+      "name": "QA_Monthly_D2_0001"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1747,7 +1930,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0133"
+      "section": "D2",
+      "name": "QA_Monthly_D2_0002"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1759,7 +1943,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0134"
+      "section": "D2",
+      "name": "QA_Monthly_D2_0003"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1771,7 +1956,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0135"
+      "section": "D2",
+      "name": "QA_Monthly_D2_0004"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1783,7 +1969,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0136"
+      "section": "D2",
+      "name": "QA_Monthly_D2_0005"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1795,7 +1982,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0137"
+      "section": "D2",
+      "name": "QA_Monthly_D2_0006"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1807,7 +1995,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0138"
+      "section": "D2",
+      "name": "QA_Monthly_D2_0007"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1819,7 +2008,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0139"
+      "section": "D2",
+      "name": "QA_Monthly_D2_0008"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1831,7 +2021,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0140"
+      "section": "D2",
+      "name": "QA_Monthly_D2_0009"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1843,7 +2034,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0141"
+      "section": "D2",
+      "name": "QA_Monthly_D2_0010"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1855,7 +2047,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0142"
+      "section": "D2",
+      "name": "QA_Monthly_D2_0011"
     },
     {
       "sheet": "D. Electron Tests",
@@ -1867,7 +2060,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0143"
+      "section": "D2",
+      "name": "QA_Monthly_D2_0012"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -1879,7 +2073,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0144"
+      "section": "E_META",
+      "name": "QA_Monthly_E_META_0001"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -1892,7 +2087,8 @@
       "category": "text",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0145"
+      "section": "E_META",
+      "name": "QA_Monthly_E_META_0002"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -1904,7 +2100,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0146"
+      "section": "E",
+      "name": "QA_Monthly_E_0001"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -1916,7 +2113,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0147"
+      "section": "E",
+      "name": "QA_Monthly_E_0002"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -1928,7 +2126,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0148"
+      "section": "E",
+      "name": "QA_Monthly_E_0003"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -1940,7 +2139,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0149"
+      "section": "E",
+      "name": "QA_Monthly_E_0004"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -1952,7 +2152,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0150"
+      "section": "E",
+      "name": "QA_Monthly_E_0005"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -1964,7 +2165,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0151"
+      "section": "E",
+      "name": "QA_Monthly_E_0006"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -1976,7 +2178,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0152"
+      "section": "E",
+      "name": "QA_Monthly_E_0007"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -1988,7 +2191,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0153"
+      "section": "E",
+      "name": "QA_Monthly_E_0008"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -2000,7 +2204,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0154"
+      "section": "E",
+      "name": "QA_Monthly_E_0009"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -2012,7 +2217,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0155"
+      "section": "E",
+      "name": "QA_Monthly_E_0010"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -2024,7 +2230,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0156"
+      "section": "E",
+      "name": "QA_Monthly_E_0011"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -2036,7 +2243,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0157"
+      "section": "E",
+      "name": "QA_Monthly_E_0012"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -2048,7 +2256,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0158"
+      "section": "E",
+      "name": "QA_Monthly_E_0013"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -2060,7 +2269,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0159"
+      "section": "E",
+      "name": "QA_Monthly_E_0014"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -2072,7 +2282,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0160"
+      "section": "E",
+      "name": "QA_Monthly_E_0015"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -2084,7 +2295,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0161"
+      "section": "E",
+      "name": "QA_Monthly_E_0016"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -2096,7 +2308,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0162"
+      "section": "E",
+      "name": "QA_Monthly_E_0017"
     },
     {
       "sheet": "E. Output (BaselineCompare)",
@@ -2108,7 +2321,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0163"
+      "section": "E",
+      "name": "QA_Monthly_E_0018"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2120,7 +2334,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0164"
+      "section": "F_META",
+      "name": "QA_Monthly_F_META_0001"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2133,20 +2348,22 @@
       "category": "text",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0165"
+      "section": "F_META",
+      "name": "QA_Monthly_F_META_0002"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
-      "cell": "G18",
-      "selected_range": "G18:G19",
+      "cell": "E18",
+      "selected_range": "E18:E19",
       "purple_positions": [
-        "G18",
-        "G19"
+        "E18",
+        "E19"
       ],
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0166"
+      "section": "F_Photon",
+      "name": "QA_Monthly_F_Photon_0001"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2159,20 +2376,22 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0167"
+      "section": "F_Photon",
+      "name": "QA_Monthly_F_Photon_0002"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
-      "cell": "G20",
-      "selected_range": "G20:G21",
+      "cell": "E20",
+      "selected_range": "E20:E21",
       "purple_positions": [
-        "G20",
-        "G21"
+        "E20",
+        "E21"
       ],
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0168"
+      "section": "F_Photon",
+      "name": "QA_Monthly_F_Photon_0003"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2185,20 +2404,22 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0169"
+      "section": "F_Photon",
+      "name": "QA_Monthly_F_Photon_0004"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
-      "cell": "G22",
-      "selected_range": "G22:G23",
+      "cell": "E22",
+      "selected_range": "E22:E23",
       "purple_positions": [
-        "G22",
-        "G23"
+        "E22",
+        "E23"
       ],
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0170"
+      "section": "F_Photon",
+      "name": "QA_Monthly_F_Photon_0005"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2211,20 +2432,22 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0171"
+      "section": "F_Photon",
+      "name": "QA_Monthly_F_Photon_0006"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
-      "cell": "G24",
-      "selected_range": "G24:G25",
+      "cell": "E24",
+      "selected_range": "E24:E25",
       "purple_positions": [
-        "G24",
-        "G25"
+        "E24",
+        "E25"
       ],
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0172"
+      "section": "F_Photon",
+      "name": "QA_Monthly_F_Photon_0007"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2237,20 +2460,22 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0173"
+      "section": "F_Photon",
+      "name": "QA_Monthly_F_Photon_0008"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
-      "cell": "G26",
-      "selected_range": "G26:G27",
+      "cell": "E26",
+      "selected_range": "E26:E27",
       "purple_positions": [
-        "G26",
-        "G27"
+        "E26",
+        "E27"
       ],
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0174"
+      "section": "F_Photon",
+      "name": "QA_Monthly_F_Photon_0009"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2263,7 +2488,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0175"
+      "section": "F_Photon",
+      "name": "QA_Monthly_F_Photon_0010"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2276,7 +2502,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0176"
+      "section": "F_Electron",
+      "name": "QA_Monthly_F_Electron_0001"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2289,7 +2516,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0177"
+      "section": "F_Electron",
+      "name": "QA_Monthly_F_Electron_0002"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2302,7 +2530,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0178"
+      "section": "F_Electron",
+      "name": "QA_Monthly_F_Electron_0003"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2315,7 +2544,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0179"
+      "section": "F_Electron",
+      "name": "QA_Monthly_F_Electron_0004"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2328,7 +2558,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0180"
+      "section": "F_Electron",
+      "name": "QA_Monthly_F_Electron_0005"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2341,7 +2572,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0181"
+      "section": "F_Electron",
+      "name": "QA_Monthly_F_Electron_0006"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2354,7 +2586,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0182"
+      "section": "F_Electron",
+      "name": "QA_Monthly_F_Electron_0007"
     },
     {
       "sheet": "F. Energy (scanning and markus)",
@@ -2367,7 +2600,8 @@
       "category": "recorded status",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0183"
+      "section": "F_Electron",
+      "name": "QA_Monthly_F_Electron_0008"
     },
     {
       "sheet": "G. EDW",
@@ -2379,7 +2613,8 @@
       "category": "numeric or date",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0184"
+      "section": "G_META",
+      "name": "QA_Monthly_G_META_0001"
     },
     {
       "sheet": "G. EDW",
@@ -2392,7 +2627,8 @@
       "category": "text",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0185"
+      "section": "G_META",
+      "name": "QA_Monthly_G_META_0002"
     },
     {
       "sheet": "G. EDW",
@@ -2404,7 +2640,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0186"
+      "section": "G",
+      "name": "QA_Monthly_G_0001"
     },
     {
       "sheet": "G. EDW",
@@ -2416,7 +2653,8 @@
       "category": "recorded status",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0187"
+      "section": "G",
+      "name": "QA_Monthly_G_0002"
     },
     {
       "sheet": "G. EDW",
@@ -2428,7 +2666,8 @@
       "category": "numeric or date",
       "formula": true,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0188"
+      "section": "G",
+      "name": "QA_Monthly_G_0003"
     },
     {
       "sheet": "G. EDW",
@@ -2440,20 +2679,55 @@
       "category": "recorded status",
       "formula": false,
       "binding_status": "written and resolved in desktop Excel",
-      "name": "QA_Monthly_0189"
+      "section": "G",
+      "name": "QA_Monthly_G_0004"
     }
   ],
-  "purple_positions": 213,
-  "tracking_fields": 189,
-  "named_output": "Purple_Monthly_Updated_Named.xlsx",
-  "named_output_sha256": "ab5cd4888c3bc37496e9394ee72e4bdc4281e4c910ad7f2ac4b371e4054f4c19",
+  "purple_positions": 217,
+  "tracking_fields": 193,
+  "naming_scheme": {
+    "version": 2,
+    "pattern": "QA_Monthly_<section>_<sequence>",
+    "sequence_min_digits": 4,
+    "scope": "workbook",
+    "sections": {
+      "A_META": 3,
+      "A": 4,
+      "B_META": 2,
+      "B1": 8,
+      "B2": 6,
+      "B3": 8,
+      "B4_1": 4,
+      "B4_2": 4,
+      "B5": 8,
+      "B6": 6,
+      "B7": 6,
+      "B9": 2,
+      "C_META": 2,
+      "C2": 25,
+      "C3": 15,
+      "C4": 10,
+      "D_META": 2,
+      "D1": 20,
+      "D2": 12,
+      "E_META": 2,
+      "E": 18,
+      "F_META": 2,
+      "F_Photon": 10,
+      "F_Electron": 8,
+      "G_META": 2,
+      "G": 4
+    },
+    "metadata": "<worksheet>_META; date/person referenced explicitly by every group",
+    "rule": "Restart at 0001 for this user-authorized initial section migration only; append new unused suffixes afterward. Do not renumber existing section names."
+  },
+  "named_output": "Purple_Monthly_Updated2_Named.xlsx",
+  "named_output_sha256": "0dd95610b0b29959b1fa2628b3e4eadf3a5661a8d08d6bf0914eee309a6c219c",
   "verification": {
-    "all_names_resolved": 189,
-    "package_change": "xl/workbook.xml defined names only",
-    "row_and_column_insert": "passed on disposable Excel copy",
-    "cut_move": "passed on disposable Excel copy",
-    "save_reopen": "passed on disposable Excel copy",
-    "delete": "broken reference confirmed",
-    "existing_values_formulas_styles_images_controls_external_links": "byte-identical package parts"
+    "names_resolved_in_desktop_excel": 193,
+    "only_changed_package_part": "xl/workbook.xml",
+    "row_column_cut_save_reopen_delete": "passed on disposable copy",
+    "group_date_person_links_verified": 19,
+    "source_unchanged": true
   }
 }

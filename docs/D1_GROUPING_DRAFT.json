@@ -1,11 +1,11 @@
 {
-  "catalog_version": 1,
+  "catalog_version": 2,
   "status": "Grouping approved by user November 18, 2026; not an implemented importer or clinical formula approval",
   "group_id": "monthly.D1.electron_flatness_symmetry",
   "display_label": "D1 \u00b7 Electron flatness and symmetry",
   "parent_section": "D \u00b7 Electron Tests",
   "source_sheet": "D. Electron Tests",
-  "workbook_revision_sha256": "ab5cd4888c3bc37496e9394ee72e4bdc4281e4c910ad7f2ac4b371e4054f4c19",
+  "workbook_revision_sha256": "0dd95610b0b29959b1fa2628b3e4eadf3a5661a8d08d6bf0914eee309a6c219c",
   "selection_registry": "PURPLE_MONTHLY_SELECTION.json",
   "energies": [
     {
@@ -18,7 +18,7 @@
           "axis": "X",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0112",
+          "excel_name": "QA_Monthly_D1_0001",
           "initial_cell": "C13"
         },
         {
@@ -27,7 +27,7 @@
           "axis": "X",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0113",
+          "excel_name": "QA_Monthly_D1_0002",
           "initial_cell": "D13"
         },
         {
@@ -36,7 +36,7 @@
           "axis": "Y",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0114",
+          "excel_name": "QA_Monthly_D1_0003",
           "initial_cell": "E13"
         },
         {
@@ -45,12 +45,12 @@
           "axis": "Y",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0115",
+          "excel_name": "QA_Monthly_D1_0004",
           "initial_cell": "F13"
         }
       ],
       "recorded_outcome": {
-        "excel_name": "QA_Monthly_0128",
+        "excel_name": "QA_Monthly_D1_0017",
         "initial_cell": "F31",
         "role": "per-energy recorded status",
         "unit": null
@@ -66,7 +66,7 @@
           "axis": "X",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0116",
+          "excel_name": "QA_Monthly_D1_0005",
           "initial_cell": "C14"
         },
         {
@@ -75,7 +75,7 @@
           "axis": "X",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0117",
+          "excel_name": "QA_Monthly_D1_0006",
           "initial_cell": "D14"
         },
         {
@@ -84,7 +84,7 @@
           "axis": "Y",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0118",
+          "excel_name": "QA_Monthly_D1_0007",
           "initial_cell": "E14"
         },
         {
@@ -93,12 +93,12 @@
           "axis": "Y",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0119",
+          "excel_name": "QA_Monthly_D1_0008",
           "initial_cell": "F14"
         }
       ],
       "recorded_outcome": {
-        "excel_name": "QA_Monthly_0129",
+        "excel_name": "QA_Monthly_D1_0018",
         "initial_cell": "F32",
         "role": "per-energy recorded status",
         "unit": null
@@ -114,7 +114,7 @@
           "axis": "X",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0120",
+          "excel_name": "QA_Monthly_D1_0009",
           "initial_cell": "C15"
         },
         {
@@ -123,7 +123,7 @@
           "axis": "X",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0121",
+          "excel_name": "QA_Monthly_D1_0010",
           "initial_cell": "D15"
         },
         {
@@ -132,7 +132,7 @@
           "axis": "Y",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0122",
+          "excel_name": "QA_Monthly_D1_0011",
           "initial_cell": "E15"
         },
         {
@@ -141,12 +141,12 @@
           "axis": "Y",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0123",
+          "excel_name": "QA_Monthly_D1_0012",
           "initial_cell": "F15"
         }
       ],
       "recorded_outcome": {
-        "excel_name": "QA_Monthly_0130",
+        "excel_name": "QA_Monthly_D1_0019",
         "initial_cell": "F33",
         "role": "per-energy recorded status",
         "unit": null
@@ -162,7 +162,7 @@
           "axis": "X",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0124",
+          "excel_name": "QA_Monthly_D1_0013",
           "initial_cell": "C16"
         },
         {
@@ -171,7 +171,7 @@
           "axis": "X",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0125",
+          "excel_name": "QA_Monthly_D1_0014",
           "initial_cell": "D16"
         },
         {
@@ -180,7 +180,7 @@
           "axis": "Y",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0126",
+          "excel_name": "QA_Monthly_D1_0015",
           "initial_cell": "E16"
         },
         {
@@ -189,12 +189,12 @@
           "axis": "Y",
           "unit": "%",
           "role": "numeric trend",
-          "excel_name": "QA_Monthly_0127",
+          "excel_name": "QA_Monthly_D1_0016",
           "initial_cell": "F16"
         }
       ],
       "recorded_outcome": {
-        "excel_name": "QA_Monthly_0131",
+        "excel_name": "QA_Monthly_D1_0020",
         "initial_cell": "F34",
         "role": "per-energy recorded status",
         "unit": null
@@ -204,13 +204,13 @@
   "shared_tracked_context": [
     {
       "label": "Measurement date",
-      "excel_name": "QA_Monthly_0110",
+      "excel_name": "QA_Monthly_D_META_0001",
       "initial_cell": "B3",
       "role": "supporting context; no numeric trend"
     },
     {
       "label": "Recorded physicist",
-      "excel_name": "QA_Monthly_0111",
+      "excel_name": "QA_Monthly_D_META_0002",
       "initial_cell": "B4",
       "role": "supporting context; no numeric trend"
     }
@@ -237,5 +237,20 @@
     "decommissioned": "18/20 MeV rows excluded by current purple selection; preserve them in workbook and preserve history if later retired",
     "tolerance_bands": "None until source rule discrepancy R3 is resolved",
     "comparison_context": "Flag detector, depth, method or baseline changes; do not silently treat different setups as equivalent"
+  },
+  "report_context": {
+    "scope": "shared worksheet context",
+    "measurement_date": {
+      "excel_name": "QA_Monthly_D_META_0001",
+      "role": "measurement_date"
+    },
+    "performed_by": {
+      "excel_name": "QA_Monthly_D_META_0002",
+      "role": "recorded_physicist"
+    },
+    "machine_identity": {
+      "source": "platform QA record linac; unmarked workbook label used only for validation"
+    },
+    "inheritance": "These references apply to this group, unless a future explicit per-group override is configured."
   }
 }

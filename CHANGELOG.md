@@ -1,5 +1,13 @@
 # Changelog and decisions
 
+## November 19, 2026 — Update2 section naming, ratio selections and reporting links
+- User confirmed ODI and symmetric widths in cm, changed dose-rate selections to ratios and photon energy to monthly PDD ratios, and requested section-based names with explicit report attribution links.
+- Scanned 217 purple positions / 193 logical fields. Added four marked laser outcomes; retired five raw-reading and five baseline-difference tracking selections in favor of ratios. Preserved a v1/v2 crosswalk and did not concatenate changed metrics into historical series.
+- Delivered a separate workbook with QA_Monthly_<section>_<sequence> names, restarting at 0001 per namespace in this one-time migration. Metadata namespaces and every group’s date/physicist references are explicit. Future additions append unused suffixes and require label/unit/dimension metadata; live discovery/import remains pending.
+- Native Excel resolved all 193 names. Row/column insertion, cut/move, save/reopen and deletion checks passed on a disposable copy; all 19 group context links were validated. Only defined-name XML differs from source; other workbook parts and original/prior files are untouched.
+- Corrected the earlier incomplete percentage-scaling concern: native percent formatting validly displays fractional PDD ratios as percentages; absence of x100 alone is not a formula defect. Clarified R1/R2/R3 and detector/depth context without formula repairs. Newly flagged ODI labels/formula scale mismatch: cm measurements compared against 2 while written tolerance is ±2 mm. The equivalent 0.2 cm is explained as conditional on confirmation of that intended rule, not applied.
+- Updated the catalog, naming guide, selection registry, D1 bindings and tasks. No application or database changes were made.
+
 ## November 18, 2026 — retired Mapping review and Instruments
 - User explicitly authorized immediate removal of both pages and their obsolete database structures while catalog review waits. Removed navigation, routes, forms, management services, related client code and obsolete tests. Direct former URLs return 404; new legacy QA records no longer depend on instrument selection.
 - Migration 0007 archived complete rows for all six instruments and six calibrations into append-only audit history before dropping their two tables. Migration 0008 archived/removed only their stale content types, permissions and grants. Mapping review had no dedicated tables.

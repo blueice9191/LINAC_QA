@@ -1,371 +1,424 @@
-# Monthly test catalog draft
+# Monthly test catalog draft — Update2
 
-November 18, 2026. The user approved the D1 grouping and requested the same pattern for the remaining purple-selected fields. **Only D1 grouping is approved; all other groups below are drafts.** Existing names, workbooks and application remain unchanged.
+Updated November 19, 2026. The user reviewed the catalog as generally correct and authorized corrected units, revised purple selections, section-based names and explicit date/physicist links. D1 grouping remains approved. Remaining group details and source-rule questions remain review items; no production importer or report engine is claimed.
 
-## Proposed navigation
-Monthly QA → worksheet section → test group → energy / angle / side / motion → metric and recorded outcome. Show grouped results first, then separate comparable numeric trends and recorded-outcome timelines. There is no overall group PASS inferred by this catalog.
+## What changed
+- B2 ODI and B4.1 symmetric field widths use **cm**, as confirmed by the user.
+- C4 tracks **dose-rate ratios** E51/E52/E53/E56/E57, replacing the raw-reading fields.
+- Photon energy tracks **monthly PDD ratios** E18/E20/E22/E24/E26, replacing baseline-difference fields. Excel displays these ratios as percentages (about 0.662 as 66.2%); preserve the underlying ratio and the display convention.
+- Update2 also selects four B1 laser outcomes. Total: **193 named fields — 178 result members in 19 groups, plus 15 shared context fields**.
+- Names now use a section-specific sequence. This is an explicit one-time identity migration; [TRACKING_NAME_MIGRATION_V2.json](TRACKING_NAME_MIGRATION_V2.json) preserves old-to-new mappings and distinguishes replaced metrics from continuing fields. Old workbooks are unchanged.
 
-**Coverage: all 189 selected names exactly once — 174 result members in 19 groups, plus 15 shared metadata fields.** Names are not regenerated. No unmarked metrics, comments or PASS cells are added.
+## Section-based naming
+`QA_Monthly_<section>_<sequence>`, with workbook scope and at least four suffix digits. Each namespace starts at 0001 in this revision. Example: `QA_Monthly_B6_0001`. Future new B6 fields append after `QA_Monthly_B6_0006`, so the next is **QA_Monthly_B6_0007**. Never recycle retired suffixes or renumber existing names.
 
-| Group | Selected numeric fields | Recorded outcomes | Proposed presentation | Approval |
-|---|---:|---:|---|---|
-| A · Safety outcomes | 0 | 4 | Outcome timeline by test / setup | Draft |
-| B1 · Laser alignment | 4 | 0 | laser variation | Draft |
-| B2 · Optical distance indicator | 3 | 3 | optical distance | Draft |
-| B3 · Crosshair centricity | 4 | 4 | crosshair difference | Draft |
-| B4.1 · Symmetric field size | 4 | 0 | jaw pair width | Draft |
-| B4.2 · Asymmetric jaw positioning | 4 | 0 | jaw position | Draft |
-| B5 · Gantry rotation | 4 | 4 | measured angle | Draft |
-| B6 · Collimator rotation | 3 | 3 | measured angle | Draft |
-| B7 · Couch position indicators | 3 | 3 | measured distance | Draft |
-| B9 · Radiation/light field coincidence | 0 | 2 | Outcome timeline by test / setup | Draft |
-| C2 · Photon flatness and symmetry | 20 | 5 | x flatness, x symmetry, y flatness, y symmetry | Draft |
-| C3 · Photon backup monitor | 10 | 5 | monitor reading | Draft |
-| C4 · Dose-rate output constancy | 5 | 5 | first rate reading | Draft |
-| D1 · Electron flatness and symmetry | 16 | 4 | x flatness, x symmetry, y flatness, y symmetry | Approved grouping |
-| D2 · Electron backup monitor | 8 | 4 | monitor reading | Draft |
-| E · Baseline-comparison output | 9 | 9 | normalized output | Draft |
-| F · Photon energy check | 5 | 5 | pdd ratio difference | Draft |
-| F · Electron energy check | 4 | 4 | pdd shift | Draft |
-| G · EDW wedge factor | 2 | 2 | measured standard ratio | Draft |
+- `B4_1` and `B4_2` represent B4.1 and B4.2.
+- `F_Photon` and `F_Electron` separate the two energy groups without pretending the source has F1/F2 test labels.
+- `A_META` through `G_META` hold worksheet-level date/person data; Safety also has the marked machine identity.
 
-## Shared context
-Each marked worksheet date and physicist is retained once and linked to its groups. Safety also has a selected machine identity. Other unmarked machine labels can be read for identity validation, but are not additional tracked fields. Participant text is not an authenticated signature.
+**Future discovery:** the name tells the importer which section a candidate belongs to, but cannot tell it the measurement label, unit, energy/axis or whether it is a result versus status. Register that metadata before publishing a new series. Known sections may inherit their configured date/person links. New sections, broken names and conflicting names must be flagged. This discovery behavior is specified for the future importer; it is not live in the current platform.
 
-## Decisions before charting
-1. **B2 ODI:** confirm distance scale/units; source says mm but source settings are 110/100/95. No unit conversion is applied.
-2. **B4.1 symmetric field widths:** distinguish selected X/Y width sums from the cm2 field-area header; confirm length units.
-3. **C4 dose-rate readings:** confirm raw reading units. Only the first-rate readings are marked, not the source ratio. The selected 15 MV reading is blank while its status says Yes. Present missing numeric evidence beside the recorded outcome.
-4. **Photon energy difference:** source header says %, while the formula stores a difference of ratios. Confirm display scaling before building the trend; keep separate from electron shifts in mm.
-5. **Source tolerances/setup:** R1/R2/R3 and detector/depth/baseline differences remain open. No repaired formulas, new tolerance bands or clinical validation are included.
+## Group overview
+| Group | Naming section | Numeric / ratio members | Recorded outcomes | Review |
+|---|---|---:|---:|---|
+| A · Safety outcomes | A | 0 | 4 | Reviewed draft |
+| B1 · Laser alignment | B1 | 4 | 4 | Reviewed draft |
+| B2 · Optical distance indicator | B2 | 3 | 3 | Reviewed draft |
+| B3 · Crosshair centricity | B3 | 4 | 4 | Reviewed draft |
+| B4.1 · Symmetric field size | B4_1 | 4 | 0 | Reviewed draft |
+| B4.2 · Asymmetric jaw positioning | B4_2 | 4 | 0 | Reviewed draft |
+| B5 · Gantry rotation | B5 | 4 | 4 | Reviewed draft |
+| B6 · Collimator rotation | B6 | 3 | 3 | Reviewed draft |
+| B7 · Couch position indicators | B7 | 3 | 3 | Reviewed draft |
+| B9 · Radiation/light field coincidence | B9 | 0 | 2 | Reviewed draft |
+| C2 · Photon flatness and symmetry | C2 | 20 | 5 | Reviewed draft |
+| C3 · Photon backup monitor | C3 | 10 | 5 | Reviewed draft |
+| C4 · Dose-rate output constancy | C4 | 5 | 5 | Reviewed draft |
+| D1 · Electron flatness and symmetry | D1 | 16 | 4 | Approved grouping |
+| D2 · Electron backup monitor | D2 | 8 | 4 | Reviewed draft |
+| E · Baseline-comparison output | E | 9 | 9 | Reviewed draft |
+| F · Photon energy check | F_Photon | 5 | 5 | Reviewed draft |
+| F · Electron energy check | F_Electron | 4 | 4 | Reviewed draft |
+| G · EDW wedge factor | G | 2 | 2 | Reviewed draft |
 
-## Detailed group membership
-Every entry below uses its existing Excel name. Initial cells are a review aid only; import must resolve the name after structural edits. Metric and dimension labels are proposed semantic catalog labels, not newly calculated measurements.
+## Explicit report attribution links
+Use the measurement date and recorded physicist below for each section’s report. They are not the global reporting period or today’s date. Sharing one physical worksheet metadata cell avoids contradictory aliases; names do not authenticate a signature.
+
+| Group | Measurement date name | Physicist name | Scope |
+|---|---|---|---|
+| A · Safety outcomes | QA_Monthly_A_META_0001 | QA_Monthly_A_META_0002 | Shared source worksheet |
+| B1 · Laser alignment | QA_Monthly_B_META_0001 | QA_Monthly_B_META_0002 | Shared source worksheet |
+| B2 · Optical distance indicator | QA_Monthly_B_META_0001 | QA_Monthly_B_META_0002 | Shared source worksheet |
+| B3 · Crosshair centricity | QA_Monthly_B_META_0001 | QA_Monthly_B_META_0002 | Shared source worksheet |
+| B4.1 · Symmetric field size | QA_Monthly_B_META_0001 | QA_Monthly_B_META_0002 | Shared source worksheet |
+| B4.2 · Asymmetric jaw positioning | QA_Monthly_B_META_0001 | QA_Monthly_B_META_0002 | Shared source worksheet |
+| B5 · Gantry rotation | QA_Monthly_B_META_0001 | QA_Monthly_B_META_0002 | Shared source worksheet |
+| B6 · Collimator rotation | QA_Monthly_B_META_0001 | QA_Monthly_B_META_0002 | Shared source worksheet |
+| B7 · Couch position indicators | QA_Monthly_B_META_0001 | QA_Monthly_B_META_0002 | Shared source worksheet |
+| B9 · Radiation/light field coincidence | QA_Monthly_B_META_0001 | QA_Monthly_B_META_0002 | Shared source worksheet |
+| C2 · Photon flatness and symmetry | QA_Monthly_C_META_0001 | QA_Monthly_C_META_0002 | Shared source worksheet |
+| C3 · Photon backup monitor | QA_Monthly_C_META_0001 | QA_Monthly_C_META_0002 | Shared source worksheet |
+| C4 · Dose-rate output constancy | QA_Monthly_C_META_0001 | QA_Monthly_C_META_0002 | Shared source worksheet |
+| D1 · Electron flatness and symmetry | QA_Monthly_D_META_0001 | QA_Monthly_D_META_0002 | Shared source worksheet |
+| D2 · Electron backup monitor | QA_Monthly_D_META_0001 | QA_Monthly_D_META_0002 | Shared source worksheet |
+| E · Baseline-comparison output | QA_Monthly_E_META_0001 | QA_Monthly_E_META_0002 | Shared source worksheet |
+| F · Photon energy check | QA_Monthly_F_META_0001 | QA_Monthly_F_META_0002 | Shared source worksheet |
+| F · Electron energy check | QA_Monthly_F_META_0001 | QA_Monthly_F_META_0002 | Shared source worksheet |
+| G · EDW wedge factor | QA_Monthly_G_META_0001 | QA_Monthly_G_META_0002 | Shared source worksheet |
+
+If tests on the same worksheet are performed by different people or on different days, the current single date/person pair cannot represent that distinction. Add separately marked date/person cells (for example B6_META), give them unique names, and explicitly override B6’s report_context; do not infer a performer or date from unrelated tests.
+
+## Clarification: source tolerances and setup
+This means the workbook’s **written instructions, formulas and measurement context may disagree**. It does not mean the purple selections are wrong. We retain recorded statuses, do not repair formulas, and avoid publishing unsupported tolerance bands.
+
+| Item | What the source says/does | Why it needs review |
+|---|---|---|
+| B2 ODI — new finding after cm clarification | Labels now say cm, but D19/F19-style outcomes allow an absolute difference of 2; written tolerance G15 says ±2 mm | 2 mm equals 0.2 cm, not 2 cm. If the written tolerance is intended, the formula would need an explicit, separately approved correction. |
+| B1 laser alignment (R2) | Written tolerance is ±2 mm; B12:E12 compare signed variation <=2 | A value such as -5 would pass that formula. Confirm whether variations are signed or always magnitudes; do not silently add ABS. |
+| C2 photon flatness/symmetry (R1) | Heading says flatness ±3%, symmetry ±1%; F29-style formula uses ABS(difference)<=1 for all four metrics | The flatness threshold in the formula differs from its written instruction. Confirm the intended rule. |
+| D1 electron flatness/symmetry (R3) | Source F31 checks all four signed differences <=1; the heading includes symmetry ±1% from baseline | A large negative difference can return Yes. Confirm the intended signed/absolute comparison. |
+| Measurement setup / baseline context | D1 current depth B13 is 1.4 cm while its baseline depth F22 is 2.12 cm; setup text mentions MapCheck and a note says the baseline was updated using IC Profiler | These may be deliberate method differences or stale notes. Confirm which conditions apply before interpreting changes as machine drift. No clinical error is assumed. |
+
+The previous questions about B2/B4.1 **value units** and C4 selection are resolved by your decisions. For photon energy, percentage formatting validly handles display scaling; absence of x100 alone was not evidence of a formula defect. Your new selection tracks the monthly ratio rather than its baseline difference. The ODI **outcome formula** is a separate newly identified issue. C4’s formerly blank raw reading is now unselected; Update2’s selected E53 ratio is populated, while F53 remains a manually recorded Yes.
+
+## Presentation and comparison rules
+Show group results together, then separate compatible numeric trends by metric, energy/setup and unit; recorded outcomes use a separate timeline. Do not average energies or infer a new overall group PASS. Preserve blanks/errors. A ratio must not be concatenated to the historical raw-reading or baseline-difference series it replaced. Photon PDD outcomes in H still depend on the source baseline-difference logic, not a standalone threshold on the new ratio series.
+
+## Exact group membership
+Initial coordinates below are provenance only; resolve the Excel name after rows/columns move.
 
 ### A · Safety outcomes
 draft for user review.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0004 | C9 | Warning lights | Not applicable | recorded outcome |
-| QA_Monthly_0005 | C11 | Intercom | Not applicable | recorded outcome |
-| QA_Monthly_0006 | C13 | Video monitor | Not applicable | recorded outcome |
-| QA_Monthly_0007 | C15 | Door interlock | Not applicable | recorded outcome |
+| QA_Monthly_A_0001 | C9 | Warning lights | Not applicable | recorded outcome |
+| QA_Monthly_A_0002 | C11 | Intercom | Not applicable | recorded outcome |
+| QA_Monthly_A_0003 | C13 | Video monitor | Not applicable | recorded outcome |
+| QA_Monthly_A_0004 | C15 | Door interlock | Not applicable | recorded outcome |
 
 ### B1 · Laser alignment
 draft for user review.
-- Only four marked variations are tracked; unmarked PASS cells are not added. Existing discrepancy R2 concerns the source signed-comparison rule.
+- Update2 explicitly adds four marked recorded laser outcomes. Preserve the signed-comparison discrepancy R2 rather than inferring corrected PASS values.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0010 | B11 | Ceiling variation | mm | numeric measurement |
-| QA_Monthly_0011 | C11 | Sagittal variation | mm | numeric measurement |
-| QA_Monthly_0012 | D11 | Left variation | mm | numeric measurement |
-| QA_Monthly_0013 | E11 | Right variation | mm | numeric measurement |
+| QA_Monthly_B1_0001 | B11 | Ceiling variation | mm | numeric measurement |
+| QA_Monthly_B1_0002 | C11 | Sagittal variation | mm | numeric measurement |
+| QA_Monthly_B1_0003 | D11 | Left variation | mm | numeric measurement |
+| QA_Monthly_B1_0004 | E11 | Right variation | mm | numeric measurement |
+| QA_Monthly_B1_0005 | B12 | Ceiling recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_B1_0006 | C12 | Sagittal recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_B1_0007 | D12 | Left recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_B1_0008 | E12 | Right recorded outcome | Not applicable | recorded outcome |
 
 ### B2 · Optical distance indicator
 draft for user review.
-- Source labels distance as mm, while setup values 110/100/95 suggest a scale/unit question. Preserve raw units and confirm before comparing or converting.
+- User confirmed cm on November 19; Update2 source labels now say cm. The recorded-outcome formula still compares the distance difference with 2, while the written tolerance says 2 mm. This logic question remains unresolved; no formula is repaired.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0014 | D18 | Optical distance at source setting 110 | To confirm | numeric measurement |
-| QA_Monthly_0017 | D19 | Recorded outcome at source setting 110 | Not applicable | recorded outcome |
-| QA_Monthly_0015 | E18 | Optical distance at source setting 100 | To confirm | numeric measurement |
-| QA_Monthly_0018 | E19 | Recorded outcome at source setting 100 | Not applicable | recorded outcome |
-| QA_Monthly_0016 | F18 | Optical distance at source setting 95 | To confirm | numeric measurement |
-| QA_Monthly_0019 | F19 | Recorded outcome at source setting 95 | Not applicable | recorded outcome |
+| QA_Monthly_B2_0001 | D18 | Optical distance at source setting 110 | cm | numeric measurement |
+| QA_Monthly_B2_0004 | D19 | Recorded outcome at source setting 110 | Not applicable | recorded outcome |
+| QA_Monthly_B2_0002 | E18 | Optical distance at source setting 100 | cm | numeric measurement |
+| QA_Monthly_B2_0005 | E19 | Recorded outcome at source setting 100 | Not applicable | recorded outcome |
+| QA_Monthly_B2_0003 | F18 | Optical distance at source setting 95 | cm | numeric measurement |
+| QA_Monthly_B2_0006 | F19 | Recorded outcome at source setting 95 | Not applicable | recorded outcome |
 
 ### B3 · Crosshair centricity
 draft for user review.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0020 | D26 | Back difference | mm | numeric measurement |
-| QA_Monthly_0024 | D27 | Back recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0021 | E26 | Front difference | mm | numeric measurement |
-| QA_Monthly_0025 | E27 | Front recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0022 | F26 | Left difference | mm | numeric measurement |
-| QA_Monthly_0026 | F27 | Left recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0023 | G26 | Right difference | mm | numeric measurement |
-| QA_Monthly_0027 | G27 | Right recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_B3_0001 | D26 | Back difference | mm | numeric measurement |
+| QA_Monthly_B3_0005 | D27 | Back recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_B3_0002 | E26 | Front difference | mm | numeric measurement |
+| QA_Monthly_B3_0006 | E27 | Front recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_B3_0003 | F26 | Left difference | mm | numeric measurement |
+| QA_Monthly_B3_0007 | F27 | Left recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_B3_0004 | G26 | Right difference | mm | numeric measurement |
+| QA_Monthly_B3_0008 | G27 | Right recorded outcome | Not applicable | recorded outcome |
 
 ### B4.1 · Symmetric field size
 draft for user review.
-- Only selected X1+X2/Y1+Y2 totals are tracked. Header mentions field area (cm2), while selected sums represent widths; confirm length units before plotting.
+- User confirmed selected jaw-pair widths are in cm; no area-unit inference or conversion is used.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0028 | D37 | Y width at 4 x 4 | To confirm | numeric measurement |
-| QA_Monthly_0029 | G37 | X width at 4 x 4 | To confirm | numeric measurement |
-| QA_Monthly_0030 | D38 | Y width at 20 x 20 | To confirm | numeric measurement |
-| QA_Monthly_0031 | G38 | X width at 20 x 20 | To confirm | numeric measurement |
+| QA_Monthly_B4_1_0001 | D37 | Y width at 4 x 4 | cm | numeric measurement |
+| QA_Monthly_B4_1_0002 | G37 | X width at 4 x 4 | cm | numeric measurement |
+| QA_Monthly_B4_1_0003 | D38 | Y width at 20 x 20 | cm | numeric measurement |
+| QA_Monthly_B4_1_0004 | G38 | X width at 20 x 20 | cm | numeric measurement |
 
 ### B4.2 · Asymmetric jaw positioning
 draft for user review.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0032 | C43 | X1 measured position | cm | numeric measurement |
-| QA_Monthly_0033 | F43 | X2 measured position | cm | numeric measurement |
-| QA_Monthly_0034 | C44 | Y1 measured position | cm | numeric measurement |
-| QA_Monthly_0035 | F44 | Y2 measured position | cm | numeric measurement |
+| QA_Monthly_B4_2_0001 | C43 | X1 measured position | cm | numeric measurement |
+| QA_Monthly_B4_2_0002 | F43 | X2 measured position | cm | numeric measurement |
+| QA_Monthly_B4_2_0003 | C44 | Y1 measured position | cm | numeric measurement |
+| QA_Monthly_B4_2_0004 | F44 | Y2 measured position | cm | numeric measurement |
 
 ### B5 · Gantry rotation
 draft for user review.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0036 | C53 | Measured angle at 0 degrees | deg | numeric measurement |
-| QA_Monthly_0040 | C54 | Recorded outcome at 0 degrees | Not applicable | recorded outcome |
-| QA_Monthly_0037 | D53 | Measured angle at 90 degrees | deg | numeric measurement |
-| QA_Monthly_0041 | D54 | Recorded outcome at 90 degrees | Not applicable | recorded outcome |
-| QA_Monthly_0038 | E53 | Measured angle at 180 degrees | deg | numeric measurement |
-| QA_Monthly_0042 | E54 | Recorded outcome at 180 degrees | Not applicable | recorded outcome |
-| QA_Monthly_0039 | F53 | Measured angle at 270 degrees | deg | numeric measurement |
-| QA_Monthly_0043 | F54 | Recorded outcome at 270 degrees | Not applicable | recorded outcome |
+| QA_Monthly_B5_0001 | C53 | Measured angle at 0 degrees | deg | numeric measurement |
+| QA_Monthly_B5_0005 | C54 | Recorded outcome at 0 degrees | Not applicable | recorded outcome |
+| QA_Monthly_B5_0002 | D53 | Measured angle at 90 degrees | deg | numeric measurement |
+| QA_Monthly_B5_0006 | D54 | Recorded outcome at 90 degrees | Not applicable | recorded outcome |
+| QA_Monthly_B5_0003 | E53 | Measured angle at 180 degrees | deg | numeric measurement |
+| QA_Monthly_B5_0007 | E54 | Recorded outcome at 180 degrees | Not applicable | recorded outcome |
+| QA_Monthly_B5_0004 | F53 | Measured angle at 270 degrees | deg | numeric measurement |
+| QA_Monthly_B5_0008 | F54 | Recorded outcome at 270 degrees | Not applicable | recorded outcome |
 
 ### B6 · Collimator rotation
 draft for user review.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0044 | C60 | Measured angle at 0 degrees | deg | numeric measurement |
-| QA_Monthly_0047 | C61 | Recorded outcome at 0 degrees | Not applicable | recorded outcome |
-| QA_Monthly_0045 | D60 | Measured angle at 90 degrees | deg | numeric measurement |
-| QA_Monthly_0048 | D61 | Recorded outcome at 90 degrees | Not applicable | recorded outcome |
-| QA_Monthly_0046 | E60 | Measured angle at 270 degrees | deg | numeric measurement |
-| QA_Monthly_0049 | E61 | Recorded outcome at 270 degrees | Not applicable | recorded outcome |
+| QA_Monthly_B6_0001 | C60 | Measured angle at 0 degrees | deg | numeric measurement |
+| QA_Monthly_B6_0004 | C61 | Recorded outcome at 0 degrees | Not applicable | recorded outcome |
+| QA_Monthly_B6_0002 | D60 | Measured angle at 90 degrees | deg | numeric measurement |
+| QA_Monthly_B6_0005 | D61 | Recorded outcome at 90 degrees | Not applicable | recorded outcome |
+| QA_Monthly_B6_0003 | E60 | Measured angle at 270 degrees | deg | numeric measurement |
+| QA_Monthly_B6_0006 | E61 | Recorded outcome at 270 degrees | Not applicable | recorded outcome |
 
 ### B7 · Couch position indicators
 draft for user review.
 - Measured distances are in cm; source tolerance is in mm. Do not convert tolerance bands or manufacture deviations from untracked references.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0050 | C67 | Vertical measured distance | cm | numeric measurement |
-| QA_Monthly_0051 | D67 | Vertical recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0052 | C68 | Lateral measured distance | cm | numeric measurement |
-| QA_Monthly_0053 | D68 | Lateral recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0054 | C69 | Longitudinal measured distance | cm | numeric measurement |
-| QA_Monthly_0055 | D69 | Longitudinal recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_B7_0001 | C67 | Vertical measured distance | cm | numeric measurement |
+| QA_Monthly_B7_0002 | D67 | Vertical recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_B7_0003 | C68 | Lateral measured distance | cm | numeric measurement |
+| QA_Monthly_B7_0004 | D68 | Lateral recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_B7_0005 | C69 | Longitudinal measured distance | cm | numeric measurement |
+| QA_Monthly_B7_0006 | D69 | Longitudinal recorded outcome | Not applicable | recorded outcome |
 
 ### B9 · Radiation/light field coincidence
 draft for user review.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0056 | C84 | photon.6mv recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0057 | C86 | photon.10mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_B9_0001 | C84 | photon.6mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_B9_0002 | C86 | photon.10mv recorded outcome | Not applicable | recorded outcome |
 
 ### C2 · Photon flatness and symmetry
 draft for user review.
 - Five photon energies, including added 15 MV. R1: written flatness tolerance and formula threshold differ. Detector/baseline notes require compatibility review.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0060 | B13 | photon.6mv X flatness | % | numeric measurement |
-| QA_Monthly_0061 | C13 | photon.6mv X symmetry | % | numeric measurement |
-| QA_Monthly_0062 | D13 | photon.6mv Y flatness | % | numeric measurement |
-| QA_Monthly_0063 | E13 | photon.6mv Y symmetry | % | numeric measurement |
-| QA_Monthly_0080 | F29 | photon.6mv combined recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0064 | B14 | photon.6mv_fff X flatness | % | numeric measurement |
-| QA_Monthly_0065 | C14 | photon.6mv_fff X symmetry | % | numeric measurement |
-| QA_Monthly_0066 | D14 | photon.6mv_fff Y flatness | % | numeric measurement |
-| QA_Monthly_0067 | E14 | photon.6mv_fff Y symmetry | % | numeric measurement |
-| QA_Monthly_0081 | F30 | photon.6mv_fff combined recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0068 | B15 | photon.10mv X flatness | % | numeric measurement |
-| QA_Monthly_0069 | C15 | photon.10mv X symmetry | % | numeric measurement |
-| QA_Monthly_0070 | D15 | photon.10mv Y flatness | % | numeric measurement |
-| QA_Monthly_0071 | E15 | photon.10mv Y symmetry | % | numeric measurement |
-| QA_Monthly_0082 | F31 | photon.10mv combined recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0072 | B16 | photon.10mv_fff X flatness | % | numeric measurement |
-| QA_Monthly_0073 | C16 | photon.10mv_fff X symmetry | % | numeric measurement |
-| QA_Monthly_0074 | D16 | photon.10mv_fff Y flatness | % | numeric measurement |
-| QA_Monthly_0075 | E16 | photon.10mv_fff Y symmetry | % | numeric measurement |
-| QA_Monthly_0083 | F32 | photon.10mv_fff combined recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0076 | B17 | photon.15mv X flatness | % | numeric measurement |
-| QA_Monthly_0077 | C17 | photon.15mv X symmetry | % | numeric measurement |
-| QA_Monthly_0078 | D17 | photon.15mv Y flatness | % | numeric measurement |
-| QA_Monthly_0079 | E17 | photon.15mv Y symmetry | % | numeric measurement |
-| QA_Monthly_0084 | F33 | photon.15mv combined recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C2_0001 | B13 | photon.6mv X flatness | % | numeric measurement |
+| QA_Monthly_C2_0002 | C13 | photon.6mv X symmetry | % | numeric measurement |
+| QA_Monthly_C2_0003 | D13 | photon.6mv Y flatness | % | numeric measurement |
+| QA_Monthly_C2_0004 | E13 | photon.6mv Y symmetry | % | numeric measurement |
+| QA_Monthly_C2_0021 | F29 | photon.6mv combined recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C2_0005 | B14 | photon.6mv_fff X flatness | % | numeric measurement |
+| QA_Monthly_C2_0006 | C14 | photon.6mv_fff X symmetry | % | numeric measurement |
+| QA_Monthly_C2_0007 | D14 | photon.6mv_fff Y flatness | % | numeric measurement |
+| QA_Monthly_C2_0008 | E14 | photon.6mv_fff Y symmetry | % | numeric measurement |
+| QA_Monthly_C2_0022 | F30 | photon.6mv_fff combined recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C2_0009 | B15 | photon.10mv X flatness | % | numeric measurement |
+| QA_Monthly_C2_0010 | C15 | photon.10mv X symmetry | % | numeric measurement |
+| QA_Monthly_C2_0011 | D15 | photon.10mv Y flatness | % | numeric measurement |
+| QA_Monthly_C2_0012 | E15 | photon.10mv Y symmetry | % | numeric measurement |
+| QA_Monthly_C2_0023 | F31 | photon.10mv combined recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C2_0013 | B16 | photon.10mv_fff X flatness | % | numeric measurement |
+| QA_Monthly_C2_0014 | C16 | photon.10mv_fff X symmetry | % | numeric measurement |
+| QA_Monthly_C2_0015 | D16 | photon.10mv_fff Y flatness | % | numeric measurement |
+| QA_Monthly_C2_0016 | E16 | photon.10mv_fff Y symmetry | % | numeric measurement |
+| QA_Monthly_C2_0024 | F32 | photon.10mv_fff combined recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C2_0017 | B17 | photon.15mv X flatness | % | numeric measurement |
+| QA_Monthly_C2_0018 | C17 | photon.15mv X symmetry | % | numeric measurement |
+| QA_Monthly_C2_0019 | D17 | photon.15mv Y flatness | % | numeric measurement |
+| QA_Monthly_C2_0020 | E17 | photon.15mv Y symmetry | % | numeric measurement |
+| QA_Monthly_C2_0025 | F33 | photon.15mv combined recorded outcome | Not applicable | recorded outcome |
 
 ### C3 · Photon backup monitor
 draft for user review.
 - Track marked MU1/MU2 readings and recorded outcome per energy. Percent-difference cells are unmarked and are not additional trend series.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0085 | C40 | photon.6mv MU1 reading | MU | numeric measurement |
-| QA_Monthly_0086 | D40 | photon.6mv MU2 reading | MU | numeric measurement |
-| QA_Monthly_0087 | F40 | photon.6mv recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0088 | C41 | photon.6mv_fff MU1 reading | MU | numeric measurement |
-| QA_Monthly_0089 | D41 | photon.6mv_fff MU2 reading | MU | numeric measurement |
-| QA_Monthly_0090 | F41 | photon.6mv_fff recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0091 | C42 | photon.10mv MU1 reading | MU | numeric measurement |
-| QA_Monthly_0092 | D42 | photon.10mv MU2 reading | MU | numeric measurement |
-| QA_Monthly_0093 | F42 | photon.10mv recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0094 | C43 | photon.10mv_fff MU1 reading | MU | numeric measurement |
-| QA_Monthly_0095 | D43 | photon.10mv_fff MU2 reading | MU | numeric measurement |
-| QA_Monthly_0096 | F43 | photon.10mv_fff recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0097 | C44 | photon.15mv MU1 reading | MU | numeric measurement |
-| QA_Monthly_0098 | D44 | photon.15mv MU2 reading | MU | numeric measurement |
-| QA_Monthly_0099 | F44 | photon.15mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C3_0001 | C40 | photon.6mv MU1 reading | MU | numeric measurement |
+| QA_Monthly_C3_0002 | D40 | photon.6mv MU2 reading | MU | numeric measurement |
+| QA_Monthly_C3_0003 | F40 | photon.6mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C3_0004 | C41 | photon.6mv_fff MU1 reading | MU | numeric measurement |
+| QA_Monthly_C3_0005 | D41 | photon.6mv_fff MU2 reading | MU | numeric measurement |
+| QA_Monthly_C3_0006 | F41 | photon.6mv_fff recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C3_0007 | C42 | photon.10mv MU1 reading | MU | numeric measurement |
+| QA_Monthly_C3_0008 | D42 | photon.10mv MU2 reading | MU | numeric measurement |
+| QA_Monthly_C3_0009 | F42 | photon.10mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C3_0010 | C43 | photon.10mv_fff MU1 reading | MU | numeric measurement |
+| QA_Monthly_C3_0011 | D43 | photon.10mv_fff MU2 reading | MU | numeric measurement |
+| QA_Monthly_C3_0012 | F43 | photon.10mv_fff recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C3_0013 | C44 | photon.15mv MU1 reading | MU | numeric measurement |
+| QA_Monthly_C3_0014 | D44 | photon.15mv MU2 reading | MU | numeric measurement |
+| QA_Monthly_C3_0015 | F44 | photon.15mv recorded outcome | Not applicable | recorded outcome |
 
 ### C4 · Dose-rate output constancy
 draft for user review.
-- Only the marked first-rate reading and recorded outcome are tracked; second-rate readings and ratio columns are unmarked. The reading charge/unit needs confirmation. C53 is a selected blank while F53 records Yes: retain both and flag incomplete supporting data, never invent a value.
+- User changed selection from raw first-rate readings to dose-rate ratios E51/E52/E53/E56/E57. Unit is ratio; do not join the retired raw-reading series to these ratio series.
+- Conventional-beam ratios are 600/300 MU/min; FFF ratios are 1400/600 MU/min. Recorded outcome remains separate.
+- Update2 now supplies a numeric 15 MV ratio at E53; the prior blank C53 is no longer a tracked field. F53 is a literal recorded Yes, not proof of independent calculation verification.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0100 | C51 | photon.6mv first-rate reading | To confirm | numeric measurement |
-| QA_Monthly_0101 | F51 | photon.6mv recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0102 | C52 | photon.10mv first-rate reading | To confirm | numeric measurement |
-| QA_Monthly_0103 | F52 | photon.10mv recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0104 | C53 | photon.15mv first-rate reading | To confirm | numeric measurement — selected blank |
-| QA_Monthly_0105 | F53 | photon.15mv recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0106 | C56 | photon.6mv_fff first-rate reading | To confirm | numeric measurement |
-| QA_Monthly_0107 | F56 | photon.6mv_fff recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0108 | C57 | photon.10mv_fff first-rate reading | To confirm | numeric measurement |
-| QA_Monthly_0109 | F57 | photon.10mv_fff recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C4_0001 | E51 | photon.6mv dose-rate ratio | ratio | numeric measurement |
+| QA_Monthly_C4_0002 | F51 | photon.6mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C4_0003 | E52 | photon.10mv dose-rate ratio | ratio | numeric measurement |
+| QA_Monthly_C4_0004 | F52 | photon.10mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C4_0005 | E53 | photon.15mv dose-rate ratio | ratio | numeric measurement |
+| QA_Monthly_C4_0006 | F53 | photon.15mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C4_0007 | E56 | photon.6mv_fff dose-rate ratio | ratio | numeric measurement |
+| QA_Monthly_C4_0008 | F56 | photon.6mv_fff recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_C4_0009 | E57 | photon.10mv_fff dose-rate ratio | ratio | numeric measurement |
+| QA_Monthly_C4_0010 | F57 | photon.10mv_fff recorded outcome | Not applicable | recorded outcome |
 
 ### D1 · Electron flatness and symmetry
 grouping approved.
 - User approved grouping. R3 signed-difference rule and differing current/baseline depths/detector context remain unresolved; approval is not formula validation.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0112 | C13 | electron.6mev X flatness | % | numeric measurement |
-| QA_Monthly_0113 | D13 | electron.6mev X symmetry | % | numeric measurement |
-| QA_Monthly_0114 | E13 | electron.6mev Y flatness | % | numeric measurement |
-| QA_Monthly_0115 | F13 | electron.6mev Y symmetry | % | numeric measurement |
-| QA_Monthly_0128 | F31 | electron.6mev combined recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0116 | C14 | electron.9mev X flatness | % | numeric measurement |
-| QA_Monthly_0117 | D14 | electron.9mev X symmetry | % | numeric measurement |
-| QA_Monthly_0118 | E14 | electron.9mev Y flatness | % | numeric measurement |
-| QA_Monthly_0119 | F14 | electron.9mev Y symmetry | % | numeric measurement |
-| QA_Monthly_0129 | F32 | electron.9mev combined recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0120 | C15 | electron.12mev X flatness | % | numeric measurement |
-| QA_Monthly_0121 | D15 | electron.12mev X symmetry | % | numeric measurement |
-| QA_Monthly_0122 | E15 | electron.12mev Y flatness | % | numeric measurement |
-| QA_Monthly_0123 | F15 | electron.12mev Y symmetry | % | numeric measurement |
-| QA_Monthly_0130 | F33 | electron.12mev combined recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0124 | C16 | electron.15mev X flatness | % | numeric measurement |
-| QA_Monthly_0125 | D16 | electron.15mev X symmetry | % | numeric measurement |
-| QA_Monthly_0126 | E16 | electron.15mev Y flatness | % | numeric measurement |
-| QA_Monthly_0127 | F16 | electron.15mev Y symmetry | % | numeric measurement |
-| QA_Monthly_0131 | F34 | electron.15mev combined recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_D1_0001 | C13 | electron.6mev X flatness | % | numeric measurement |
+| QA_Monthly_D1_0002 | D13 | electron.6mev X symmetry | % | numeric measurement |
+| QA_Monthly_D1_0003 | E13 | electron.6mev Y flatness | % | numeric measurement |
+| QA_Monthly_D1_0004 | F13 | electron.6mev Y symmetry | % | numeric measurement |
+| QA_Monthly_D1_0017 | F31 | electron.6mev combined recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_D1_0005 | C14 | electron.9mev X flatness | % | numeric measurement |
+| QA_Monthly_D1_0006 | D14 | electron.9mev X symmetry | % | numeric measurement |
+| QA_Monthly_D1_0007 | E14 | electron.9mev Y flatness | % | numeric measurement |
+| QA_Monthly_D1_0008 | F14 | electron.9mev Y symmetry | % | numeric measurement |
+| QA_Monthly_D1_0018 | F32 | electron.9mev combined recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_D1_0009 | C15 | electron.12mev X flatness | % | numeric measurement |
+| QA_Monthly_D1_0010 | D15 | electron.12mev X symmetry | % | numeric measurement |
+| QA_Monthly_D1_0011 | E15 | electron.12mev Y flatness | % | numeric measurement |
+| QA_Monthly_D1_0012 | F15 | electron.12mev Y symmetry | % | numeric measurement |
+| QA_Monthly_D1_0019 | F33 | electron.12mev combined recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_D1_0013 | C16 | electron.15mev X flatness | % | numeric measurement |
+| QA_Monthly_D1_0014 | D16 | electron.15mev X symmetry | % | numeric measurement |
+| QA_Monthly_D1_0015 | E16 | electron.15mev Y flatness | % | numeric measurement |
+| QA_Monthly_D1_0016 | F16 | electron.15mev Y symmetry | % | numeric measurement |
+| QA_Monthly_D1_0020 | F34 | electron.15mev combined recorded outcome | Not applicable | recorded outcome |
 
 ### D2 · Electron backup monitor
 draft for user review.
 - Track marked MU1/MU2 readings and recorded outcome per energy. Percent-difference cells are unmarked and are not additional trend series.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0132 | C44 | electron.6mev MU1 reading | MU | numeric measurement |
-| QA_Monthly_0133 | D44 | electron.6mev MU2 reading | MU | numeric measurement |
-| QA_Monthly_0134 | F44 | electron.6mev recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0135 | C45 | electron.9mev MU1 reading | MU | numeric measurement |
-| QA_Monthly_0136 | D45 | electron.9mev MU2 reading | MU | numeric measurement |
-| QA_Monthly_0137 | F45 | electron.9mev recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0138 | C46 | electron.12mev MU1 reading | MU | numeric measurement |
-| QA_Monthly_0139 | D46 | electron.12mev MU2 reading | MU | numeric measurement |
-| QA_Monthly_0140 | F46 | electron.12mev recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0141 | C47 | electron.15mev MU1 reading | MU | numeric measurement |
-| QA_Monthly_0142 | D47 | electron.15mev MU2 reading | MU | numeric measurement |
-| QA_Monthly_0143 | F47 | electron.15mev recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_D2_0001 | C44 | electron.6mev MU1 reading | MU | numeric measurement |
+| QA_Monthly_D2_0002 | D44 | electron.6mev MU2 reading | MU | numeric measurement |
+| QA_Monthly_D2_0003 | F44 | electron.6mev recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_D2_0004 | C45 | electron.9mev MU1 reading | MU | numeric measurement |
+| QA_Monthly_D2_0005 | D45 | electron.9mev MU2 reading | MU | numeric measurement |
+| QA_Monthly_D2_0006 | F45 | electron.9mev recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_D2_0007 | C46 | electron.12mev MU1 reading | MU | numeric measurement |
+| QA_Monthly_D2_0008 | D46 | electron.12mev MU2 reading | MU | numeric measurement |
+| QA_Monthly_D2_0009 | F46 | electron.12mev recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_D2_0010 | C47 | electron.15mev MU1 reading | MU | numeric measurement |
+| QA_Monthly_D2_0011 | D47 | electron.15mev MU2 reading | MU | numeric measurement |
+| QA_Monthly_D2_0012 | F47 | electron.15mev recorded outcome | Not applicable | recorded outcome |
 
 ### E · Baseline-comparison output
 draft for user review.
 - User confirmed normalized ratio with reference 1.0. This revision has nine marked energy results including 15 MV; old eight-result coordinate mapping is superseded.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0146 | G34 | photon.6mv normalized output | ratio | numeric measurement |
-| QA_Monthly_0147 | H34 | photon.6mv recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0148 | G35 | photon.6mv_fff normalized output | ratio | numeric measurement |
-| QA_Monthly_0149 | H35 | photon.6mv_fff recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0150 | G36 | photon.10mv normalized output | ratio | numeric measurement |
-| QA_Monthly_0151 | H36 | photon.10mv recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0152 | G37 | photon.10mv_fff normalized output | ratio | numeric measurement |
-| QA_Monthly_0153 | H37 | photon.10mv_fff recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0154 | G38 | photon.15mv normalized output | ratio | numeric measurement |
-| QA_Monthly_0155 | H38 | photon.15mv recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0156 | G41 | electron.6mev normalized output | ratio | numeric measurement |
-| QA_Monthly_0157 | H41 | electron.6mev recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0158 | G42 | electron.9mev normalized output | ratio | numeric measurement |
-| QA_Monthly_0159 | H42 | electron.9mev recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0160 | G43 | electron.12mev normalized output | ratio | numeric measurement |
-| QA_Monthly_0161 | H43 | electron.12mev recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0162 | G44 | electron.15mev normalized output | ratio | numeric measurement |
-| QA_Monthly_0163 | H44 | electron.15mev recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_E_0001 | G34 | photon.6mv normalized output | ratio | numeric measurement |
+| QA_Monthly_E_0002 | H34 | photon.6mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_E_0003 | G35 | photon.6mv_fff normalized output | ratio | numeric measurement |
+| QA_Monthly_E_0004 | H35 | photon.6mv_fff recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_E_0005 | G36 | photon.10mv normalized output | ratio | numeric measurement |
+| QA_Monthly_E_0006 | H36 | photon.10mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_E_0007 | G37 | photon.10mv_fff normalized output | ratio | numeric measurement |
+| QA_Monthly_E_0008 | H37 | photon.10mv_fff recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_E_0009 | G38 | photon.15mv normalized output | ratio | numeric measurement |
+| QA_Monthly_E_0010 | H38 | photon.15mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_E_0011 | G41 | electron.6mev normalized output | ratio | numeric measurement |
+| QA_Monthly_E_0012 | H41 | electron.6mev recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_E_0013 | G42 | electron.9mev normalized output | ratio | numeric measurement |
+| QA_Monthly_E_0014 | H42 | electron.9mev recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_E_0015 | G43 | electron.12mev normalized output | ratio | numeric measurement |
+| QA_Monthly_E_0016 | H43 | electron.12mev recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_E_0017 | G44 | electron.15mev normalized output | ratio | numeric measurement |
+| QA_Monthly_E_0018 | H44 | electron.15mev recorded outcome | Not applicable | recorded outcome |
 
 ### F · Photon energy check
 draft for user review.
-- Proposed subgroup ID: source has no F1 label. Header G17 says percent, but G18/G26 formulas subtract PDD ratios without x100. Keep raw ratio differences; percentage display/scaling needs user agreement. Do not mix with electron shifts.
+- User changed selection to monthly PDD ratios E18/E20/E22/E24/E26, not differences G18/G20/G22/G24/G26. Unit is ratio; do not multiply by 100 or join these to historical difference-series data.
+- The recorded outcome in H still uses the baseline-difference logic in the workbook. Retain that status separately; it is not a direct pass/fail threshold on the PDD ratio alone.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0166 | G18 | photon.6mv PDD ratio difference | To confirm | numeric measurement |
-| QA_Monthly_0167 | H18 | photon.6mv recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0168 | G20 | photon.6mv_fff PDD ratio difference | To confirm | numeric measurement |
-| QA_Monthly_0169 | H20 | photon.6mv_fff recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0170 | G22 | photon.10mv PDD ratio difference | To confirm | numeric measurement |
-| QA_Monthly_0171 | H22 | photon.10mv recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0172 | G24 | photon.10mv_fff PDD ratio difference | To confirm | numeric measurement |
-| QA_Monthly_0173 | H24 | photon.10mv_fff recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0174 | G26 | photon.15mv PDD ratio difference | To confirm | numeric measurement |
-| QA_Monthly_0175 | H26 | photon.15mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_F_Photon_0001 | E18 | photon.6mv monthly PDD ratio | ratio | numeric measurement |
+| QA_Monthly_F_Photon_0002 | H18 | photon.6mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_F_Photon_0003 | E20 | photon.6mv_fff monthly PDD ratio | ratio | numeric measurement |
+| QA_Monthly_F_Photon_0004 | H20 | photon.6mv_fff recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_F_Photon_0005 | E22 | photon.10mv monthly PDD ratio | ratio | numeric measurement |
+| QA_Monthly_F_Photon_0006 | H22 | photon.10mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_F_Photon_0007 | E24 | photon.10mv_fff monthly PDD ratio | ratio | numeric measurement |
+| QA_Monthly_F_Photon_0008 | H24 | photon.10mv_fff recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_F_Photon_0009 | E26 | photon.15mv monthly PDD ratio | ratio | numeric measurement |
+| QA_Monthly_F_Photon_0010 | H26 | photon.15mv recorded outcome | Not applicable | recorded outcome |
 
 ### F · Electron energy check
 draft for user review.
 - Proposed subgroup ID: source has no F2 label. Track selected PDD shifts separately in mm; baseline offset table is context, not tracked series.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0176 | G30 | electron.6mev PDD shift | mm | numeric measurement |
-| QA_Monthly_0177 | H30 | electron.6mev recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0178 | G32 | electron.9mev PDD shift | mm | numeric measurement |
-| QA_Monthly_0179 | H32 | electron.9mev recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0180 | G34 | electron.12mev PDD shift | mm | numeric measurement |
-| QA_Monthly_0181 | H34 | electron.12mev recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0182 | G36 | electron.15mev PDD shift | mm | numeric measurement |
-| QA_Monthly_0183 | H36 | electron.15mev recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_F_Electron_0001 | G30 | electron.6mev PDD shift | mm | numeric measurement |
+| QA_Monthly_F_Electron_0002 | H30 | electron.6mev recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_F_Electron_0003 | G32 | electron.9mev PDD shift | mm | numeric measurement |
+| QA_Monthly_F_Electron_0004 | H32 | electron.9mev recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_F_Electron_0005 | G34 | electron.12mev PDD shift | mm | numeric measurement |
+| QA_Monthly_F_Electron_0006 | H34 | electron.12mev recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_F_Electron_0007 | G36 | electron.15mev PDD shift | mm | numeric measurement |
+| QA_Monthly_F_Electron_0008 | H36 | electron.15mev recorded outcome | Not applicable | recorded outcome |
 
 ### G · EDW wedge factor
 draft for user review.
 - Only measured/standard ratios and the adjacent recorded outcomes are selected; unmarked summary PASS and raw readings are not added.
 
-| Excel name | Initial cell | Proposed item | Unit | Type |
+| Excel name | Initial cell | Item | Unit | Type |
 |---|---|---|---|---|
-| QA_Monthly_0186 | I22 | photon.6mv measured/standard factor | ratio | numeric measurement |
-| QA_Monthly_0187 | J22 | photon.6mv recorded outcome | Not applicable | recorded outcome |
-| QA_Monthly_0188 | I23 | photon.10mv measured/standard factor | ratio | numeric measurement |
-| QA_Monthly_0189 | J23 | photon.10mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_G_0001 | I22 | photon.6mv measured/standard factor | ratio | numeric measurement |
+| QA_Monthly_G_0002 | J22 | photon.6mv recorded outcome | Not applicable | recorded outcome |
+| QA_Monthly_G_0003 | I23 | photon.10mv measured/standard factor | ratio | numeric measurement |
+| QA_Monthly_G_0004 | J23 | photon.10mv recorded outcome | Not applicable | recorded outcome |
 
-## Context bindings
-| Worksheet | Name | Initial cell | Purpose |
+## Shared context registry
+| Worksheet | Name | Initial cell | Meaning |
 |---|---|---|---|
-| A. Safety Tests | QA_Monthly_0001 | B3 | Measurement date |
-| A. Safety Tests | QA_Monthly_0002 | B4 | Recorded physicist |
-| A. Safety Tests | QA_Monthly_0003 | B5 | Machine identity |
-| B. Mechanical Tests | QA_Monthly_0008 | B3 | Measurement date |
-| B. Mechanical Tests | QA_Monthly_0009 | B4 | Recorded physicist |
-| C. Photon Tests | QA_Monthly_0058 | B3 | Measurement date |
-| C. Photon Tests | QA_Monthly_0059 | B4 | Recorded physicist |
-| D. Electron Tests | QA_Monthly_0110 | B3 | Measurement date |
-| D. Electron Tests | QA_Monthly_0111 | B4 | Recorded physicist |
-| E. Output (BaselineCompare) | QA_Monthly_0144 | B3 | Measurement date |
-| E. Output (BaselineCompare) | QA_Monthly_0145 | B4 | Recorded physicist |
-| F. Energy (scanning and markus) | QA_Monthly_0164 | B3 | Measurement date |
-| F. Energy (scanning and markus) | QA_Monthly_0165 | B4 | Recorded physicist |
-| G. EDW | QA_Monthly_0184 | B3 | Measurement date |
-| G. EDW | QA_Monthly_0185 | B4 | Recorded physicist |
+| A. Safety Tests | QA_Monthly_A_META_0001 | B3 | Measurement date |
+| A. Safety Tests | QA_Monthly_A_META_0002 | B4 | Recorded physicist |
+| A. Safety Tests | QA_Monthly_A_META_0003 | B5 | Machine identity |
+| B. Mechanical Tests | QA_Monthly_B_META_0001 | B3 | Measurement date |
+| B. Mechanical Tests | QA_Monthly_B_META_0002 | B4 | Recorded physicist |
+| C. Photon Tests | QA_Monthly_C_META_0001 | B3 | Measurement date |
+| C. Photon Tests | QA_Monthly_C_META_0002 | B4 | Recorded physicist |
+| D. Electron Tests | QA_Monthly_D_META_0001 | B3 | Measurement date |
+| D. Electron Tests | QA_Monthly_D_META_0002 | B4 | Recorded physicist |
+| E. Output (BaselineCompare) | QA_Monthly_E_META_0001 | B3 | Measurement date |
+| E. Output (BaselineCompare) | QA_Monthly_E_META_0002 | B4 | Recorded physicist |
+| F. Energy (scanning and markus) | QA_Monthly_F_META_0001 | B3 | Measurement date |
+| F. Energy (scanning and markus) | QA_Monthly_F_META_0002 | B4 | Recorded physicist |
+| G. EDW | QA_Monthly_G_META_0001 | B3 | Measurement date |
+| G. EDW | QA_Monthly_G_META_0002 | B4 | Recorded physicist |
 
-## Verification performed
-- Checked all 189 catalog bindings against the actual defined names in the named workbook and the user-selected registry; no duplicates or omissions.
-- Confirmed 19 group definitions and the 174/15 result/context split; selected blank preserved and unmarked groups excluded.
-- Inspected current source headings, beam/axis/setup labels and relevant formulas; unit ambiguities remain explicitly pending.
-- Verified source and named-copy hashes unchanged. No live import, two-period trend, new Excel recalculation or application feature was run.
+## Verification
+- Native Excel resolved all 193 names; names are unique and suffixes are contiguous from 0001 within each namespace in this one-time migration.
+- All 19 groups’ date/person links resolve to the selected date/physicist cells on the correct source worksheet; all fields appear once in the result/context catalog.
+- Row insertion, column insertion, cut/move, save/reopen and deletion-to-#REF! passed on a disposable copy. Copy/paste replacement still needs semantic validation.
+- Only workbook defined-name XML differs between Update2 and the delivered named copy. All other ZIP parts, including cells/formulas/caches/styles/controls/images/external links, are byte-identical. Update2 and prior workbooks remain unchanged.
+- No formula repair, clinical validation, live import or trend/report UI implementation was performed.
 
-Machine-readable draft: [MONTHLY_TEST_CATALOG_DRAFT.json](MONTHLY_TEST_CATALOG_DRAFT.json). Approved D1 structure: [D1_GROUPING_DRAFT.md](D1_GROUPING_DRAFT.md). Existing source issues: [WORKBOOK_REVIEW.md](WORKBOOK_REVIEW.md).
+Files: [machine-readable catalog](MONTHLY_TEST_CATALOG_DRAFT.json), [selection/name registry](PURPLE_MONTHLY_SELECTION.json), [naming guide](TRACKING_NAMING_CONVENTION.md), [tolerance/setup explanation](SOURCE_TOLERANCE_SETUP_REVIEW.md).

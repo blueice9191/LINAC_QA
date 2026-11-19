@@ -1,6 +1,6 @@
 # D1 grouping draft
 
-November 18, 2026. Prepared at the user’s request for visible grouping review. **Grouping approved by the user November 18, 2026.** This does not approve source tolerance logic or implement an importer/trend dashboard. No workbook names, values or formulas are changed.
+Updated November 19, 2026 with section-based v2 names and explicit report-context links. Originally prepared November 18 at the user’s request. **Grouping approved by the user November 18, 2026.** This does not approve source tolerance logic or implement an importer/trend dashboard. The new named workbook uses the user-requested section-based names; no source values or formulas were changed.
 
 ## Proposed presentation
 **Monthly QA → D. Electron Tests → D1. Electron flatness and symmetry → energy → measurement.**
@@ -11,12 +11,12 @@ For historical review, propose four metric charts: X flatness, X symmetry, Y fla
 
 | Energy | X flatness | X symmetry | Y flatness | Y symmetry | Recorded outcome |
 |---|---|---|---|---|---|
-| 6 MeV | QA_Monthly_0112 (C13) | QA_Monthly_0113 (D13) | QA_Monthly_0114 (E13) | QA_Monthly_0115 (F13) | QA_Monthly_0128 (F31) |
-| 9 MeV | QA_Monthly_0116 (C14) | QA_Monthly_0117 (D14) | QA_Monthly_0118 (E14) | QA_Monthly_0119 (F14) | QA_Monthly_0129 (F32) |
-| 12 MeV | QA_Monthly_0120 (C15) | QA_Monthly_0121 (D15) | QA_Monthly_0122 (E15) | QA_Monthly_0123 (F15) | QA_Monthly_0130 (F33) |
-| 15 MeV | QA_Monthly_0124 (C16) | QA_Monthly_0125 (D16) | QA_Monthly_0126 (E16) | QA_Monthly_0127 (F16) | QA_Monthly_0131 (F34) |
+| 6 MeV | QA_Monthly_D1_0001 (C13) | QA_Monthly_D1_0002 (D13) | QA_Monthly_D1_0003 (E13) | QA_Monthly_D1_0004 (F13) | QA_Monthly_D1_0017 (F31) |
+| 9 MeV | QA_Monthly_D1_0005 (C14) | QA_Monthly_D1_0006 (D14) | QA_Monthly_D1_0007 (E14) | QA_Monthly_D1_0008 (F14) | QA_Monthly_D1_0018 (F32) |
+| 12 MeV | QA_Monthly_D1_0009 (C15) | QA_Monthly_D1_0010 (D15) | QA_Monthly_D1_0011 (E15) | QA_Monthly_D1_0012 (F15) | QA_Monthly_D1_0019 (F33) |
+| 15 MeV | QA_Monthly_D1_0013 (C16) | QA_Monthly_D1_0014 (D16) | QA_Monthly_D1_0015 (E16) | QA_Monthly_D1_0016 (F16) | QA_Monthly_D1_0020 (F34) |
 
-**20 D1 result fields:** 16 numeric measurements and 4 recorded outcomes. Two already-selected fields are shared worksheet context rather than D1-only results: measurement date (`QA_Monthly_0110`, B3) and recorded physicist (`QA_Monthly_0111`, B4). Existing names stay unchanged. Original addresses are provenance only; future imports resolve names.
+**20 D1 result fields:** 16 numeric measurements and 4 recorded outcomes. Two already-selected fields are shared worksheet context rather than D1-only results: measurement date (`QA_Monthly_D_META_0001`, B3) and recorded physicist (`QA_Monthly_D_META_0002`, B4). Names were migrated to section scheme v2 at the user’s request on November 19, 2026; future additions must not renumber them. Original addresses are provenance only; future imports resolve names.
 
 ## Explicit boundaries
 - 6, 9, 12 and 15 MeV are the purple-selected D1 energies. The unmarked 18 and 20 MeV rows are explicitly decommissioned in this source. Do not add their apparently populated formula outcomes to this group.
@@ -35,3 +35,5 @@ For historical review, propose four metric charts: X flatness, X symmetry, Y fla
 - Excluded all D2 members and unmarked baseline/difference values from tracking. Verified source and named-copy hashes remain unchanged. No new recalculation or application changes were performed.
 
 Machine-readable draft: [D1_GROUPING_DRAFT.json](D1_GROUPING_DRAFT.json). Registry: [PURPLE_TRACKING_NAMES.md](PURPLE_TRACKING_NAMES.md). Source issues: [WORKBOOK_REVIEW.md](WORKBOOK_REVIEW.md).
+
+Reporting links: D1 uses QA_Monthly_D_META_0001 (measurement date) and QA_Monthly_D_META_0002 (recorded physicist). Source tolerance/setup issues are explained in SOURCE_TOLERANCE_SETUP_REVIEW.md.

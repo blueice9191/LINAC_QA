@@ -1,8 +1,9 @@
 # Tasks and current status
 
-Updated November 18, 2026. Revised workbook-centered documents approved. Monthly assessment/native Excel verification and extraction design completed; no application transition or source workbook changes made.
+Updated November 19, 2026. Revised workbook-centered documents approved. Monthly assessment/native Excel verification and extraction design completed; no application transition or source workbook changes made.
 
 ## Current priority
+- [x] November 19 Update2: 193 selected fields renamed by section on a separate copy; B2/B4.1 cm and C4/PDD ratio selections applied; four added laser outcomes included. All 193 names and all 19 date/person link pairs validated; native structural-move checks and package preservation passed. Catalog, convention guide, v1/v2 crosswalk and source-rule explanation updated.
 - [x] User-authorized removal of Mapping review and Instruments: routes/navigation and obsolete selection code removed; 6 instruments / 6 calibrations archived exactly in immutable audit history; two inventory tables and obsolete permission/content-type rows removed. Existing QA/entry/lock payloads and audit rows verified unchanged. 32 regression tests plus final retirement checks passed; browser checks and pre/post backup restores verified.
 - [x] Prepare visible D1 electron flatness/symmetry grouping draft: 16 selected percentage metrics and 4 per-energy recorded outcomes; validate all 20 against actual Excel names, keep two shared context fields separate, flag R3/setup differences. See docs/D1_GROUPING_DRAFT.md.
 - [x] User approved D1 grouping and requested the same grouping pattern for the remaining selected fields.
@@ -10,7 +11,7 @@ Updated November 18, 2026. Revised workbook-centered documents approved. Monthly
 - [ ] Review the remaining 18 draft groupings and unresolved units before implementing trial import/trends; D1 alone is grouping-approved.
 - [x] Received Purple_Monthly_Updated.xlsx with the additional energy. Explicit purple selection supersedes previous inferred fields: 213 positions / 189 merged-aware fields across seven worksheets.
 - [x] Added 189 workbook-scoped names on a separate delivered copy. Native Excel resolved all names; row/column insertion, cut/move, save/reopen and broken-reference-on-delete checks passed on a disposable copy. Every package part except workbook defined-name XML is byte-identical. See docs/PURPLE_TRACKING_NAMES.md.
-- [ ] Implement extraction by stable name using docs/PURPLE_MONTHLY_SELECTION.json; verify missing/broken/duplicate names, identity/unit semantics and selected blank C53 before publishing trends.
+- [ ] Implement extraction/discovery using v2 section names and docs/PURPLE_MONTHLY_SELECTION.json; validate new field metadata, broken/duplicate names, ratio versus retired metric histories and report_context links before publishing. Update2 no longer tracks raw C53; its selected E53 ratio is populated.
 - [x] Superseded Mapping review replacement with user-authorized page retirement. Catalog review continues through the draft documents.
 - [x] Administrator-only Mapping review page: Safety/output source preview with clickable cell highlighting, explicit proposal status and no mutation endpoint. All 43 tests passed (including 5 new focused tests); browser interaction and desktop/tablet/mobile inspection passed; source hash unchanged.
 - [x] Superseded guessed Safety selections with the user’s explicit purple-marking workflow. Unmarked cells are excluded from tracking; labels/units may be read for context.

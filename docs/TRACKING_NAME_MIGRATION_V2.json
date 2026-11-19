@@ -1,0 +1,1267 @@
+{
+  "from_source_sha256": "c53e04bda329c5108138a46615b27a2f5a5ef9c28c9390bf77315aa6e7ab67a4",
+  "to_source_sha256": "b517e53e973bbab19a49f81fc29fefff450d464896ee134c15263ecfe631a9e8",
+  "status": "User-authorized naming scheme v2 migration; previous workbook and identities remain historical.",
+  "continued_fields": [
+    {
+      "sheet": "A. Safety Tests",
+      "initial_cell": "B3",
+      "old_name": "QA_Monthly_0001",
+      "new_name": "QA_Monthly_A_META_0001"
+    },
+    {
+      "sheet": "A. Safety Tests",
+      "initial_cell": "B4",
+      "old_name": "QA_Monthly_0002",
+      "new_name": "QA_Monthly_A_META_0002"
+    },
+    {
+      "sheet": "A. Safety Tests",
+      "initial_cell": "B5",
+      "old_name": "QA_Monthly_0003",
+      "new_name": "QA_Monthly_A_META_0003"
+    },
+    {
+      "sheet": "A. Safety Tests",
+      "initial_cell": "C9",
+      "old_name": "QA_Monthly_0004",
+      "new_name": "QA_Monthly_A_0001"
+    },
+    {
+      "sheet": "A. Safety Tests",
+      "initial_cell": "C11",
+      "old_name": "QA_Monthly_0005",
+      "new_name": "QA_Monthly_A_0002"
+    },
+    {
+      "sheet": "A. Safety Tests",
+      "initial_cell": "C13",
+      "old_name": "QA_Monthly_0006",
+      "new_name": "QA_Monthly_A_0003"
+    },
+    {
+      "sheet": "A. Safety Tests",
+      "initial_cell": "C15",
+      "old_name": "QA_Monthly_0007",
+      "new_name": "QA_Monthly_A_0004"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "B3",
+      "old_name": "QA_Monthly_0008",
+      "new_name": "QA_Monthly_B_META_0001"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "B4",
+      "old_name": "QA_Monthly_0009",
+      "new_name": "QA_Monthly_B_META_0002"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "B11",
+      "old_name": "QA_Monthly_0010",
+      "new_name": "QA_Monthly_B1_0001"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "C11",
+      "old_name": "QA_Monthly_0011",
+      "new_name": "QA_Monthly_B1_0002"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D11",
+      "old_name": "QA_Monthly_0012",
+      "new_name": "QA_Monthly_B1_0003"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "E11",
+      "old_name": "QA_Monthly_0013",
+      "new_name": "QA_Monthly_B1_0004"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D18",
+      "old_name": "QA_Monthly_0014",
+      "new_name": "QA_Monthly_B2_0001"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "E18",
+      "old_name": "QA_Monthly_0015",
+      "new_name": "QA_Monthly_B2_0002"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "F18",
+      "old_name": "QA_Monthly_0016",
+      "new_name": "QA_Monthly_B2_0003"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D19",
+      "old_name": "QA_Monthly_0017",
+      "new_name": "QA_Monthly_B2_0004"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "E19",
+      "old_name": "QA_Monthly_0018",
+      "new_name": "QA_Monthly_B2_0005"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "F19",
+      "old_name": "QA_Monthly_0019",
+      "new_name": "QA_Monthly_B2_0006"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D26",
+      "old_name": "QA_Monthly_0020",
+      "new_name": "QA_Monthly_B3_0001"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "E26",
+      "old_name": "QA_Monthly_0021",
+      "new_name": "QA_Monthly_B3_0002"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "F26",
+      "old_name": "QA_Monthly_0022",
+      "new_name": "QA_Monthly_B3_0003"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "G26",
+      "old_name": "QA_Monthly_0023",
+      "new_name": "QA_Monthly_B3_0004"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D27",
+      "old_name": "QA_Monthly_0024",
+      "new_name": "QA_Monthly_B3_0005"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "E27",
+      "old_name": "QA_Monthly_0025",
+      "new_name": "QA_Monthly_B3_0006"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "F27",
+      "old_name": "QA_Monthly_0026",
+      "new_name": "QA_Monthly_B3_0007"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "G27",
+      "old_name": "QA_Monthly_0027",
+      "new_name": "QA_Monthly_B3_0008"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D37",
+      "old_name": "QA_Monthly_0028",
+      "new_name": "QA_Monthly_B4_1_0001"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "G37",
+      "old_name": "QA_Monthly_0029",
+      "new_name": "QA_Monthly_B4_1_0002"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D38",
+      "old_name": "QA_Monthly_0030",
+      "new_name": "QA_Monthly_B4_1_0003"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "G38",
+      "old_name": "QA_Monthly_0031",
+      "new_name": "QA_Monthly_B4_1_0004"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "C43",
+      "old_name": "QA_Monthly_0032",
+      "new_name": "QA_Monthly_B4_2_0001"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "F43",
+      "old_name": "QA_Monthly_0033",
+      "new_name": "QA_Monthly_B4_2_0002"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "C44",
+      "old_name": "QA_Monthly_0034",
+      "new_name": "QA_Monthly_B4_2_0003"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "F44",
+      "old_name": "QA_Monthly_0035",
+      "new_name": "QA_Monthly_B4_2_0004"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "C53",
+      "old_name": "QA_Monthly_0036",
+      "new_name": "QA_Monthly_B5_0001"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D53",
+      "old_name": "QA_Monthly_0037",
+      "new_name": "QA_Monthly_B5_0002"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "E53",
+      "old_name": "QA_Monthly_0038",
+      "new_name": "QA_Monthly_B5_0003"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "F53",
+      "old_name": "QA_Monthly_0039",
+      "new_name": "QA_Monthly_B5_0004"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "C54",
+      "old_name": "QA_Monthly_0040",
+      "new_name": "QA_Monthly_B5_0005"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D54",
+      "old_name": "QA_Monthly_0041",
+      "new_name": "QA_Monthly_B5_0006"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "E54",
+      "old_name": "QA_Monthly_0042",
+      "new_name": "QA_Monthly_B5_0007"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "F54",
+      "old_name": "QA_Monthly_0043",
+      "new_name": "QA_Monthly_B5_0008"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "C60",
+      "old_name": "QA_Monthly_0044",
+      "new_name": "QA_Monthly_B6_0001"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D60",
+      "old_name": "QA_Monthly_0045",
+      "new_name": "QA_Monthly_B6_0002"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "E60",
+      "old_name": "QA_Monthly_0046",
+      "new_name": "QA_Monthly_B6_0003"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "C61",
+      "old_name": "QA_Monthly_0047",
+      "new_name": "QA_Monthly_B6_0004"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D61",
+      "old_name": "QA_Monthly_0048",
+      "new_name": "QA_Monthly_B6_0005"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "E61",
+      "old_name": "QA_Monthly_0049",
+      "new_name": "QA_Monthly_B6_0006"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "C67",
+      "old_name": "QA_Monthly_0050",
+      "new_name": "QA_Monthly_B7_0001"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D67",
+      "old_name": "QA_Monthly_0051",
+      "new_name": "QA_Monthly_B7_0002"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "C68",
+      "old_name": "QA_Monthly_0052",
+      "new_name": "QA_Monthly_B7_0003"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D68",
+      "old_name": "QA_Monthly_0053",
+      "new_name": "QA_Monthly_B7_0004"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "C69",
+      "old_name": "QA_Monthly_0054",
+      "new_name": "QA_Monthly_B7_0005"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D69",
+      "old_name": "QA_Monthly_0055",
+      "new_name": "QA_Monthly_B7_0006"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "C84",
+      "old_name": "QA_Monthly_0056",
+      "new_name": "QA_Monthly_B9_0001"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "C86",
+      "old_name": "QA_Monthly_0057",
+      "new_name": "QA_Monthly_B9_0002"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "B3",
+      "old_name": "QA_Monthly_0058",
+      "new_name": "QA_Monthly_C_META_0001"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "B4",
+      "old_name": "QA_Monthly_0059",
+      "new_name": "QA_Monthly_C_META_0002"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "B13",
+      "old_name": "QA_Monthly_0060",
+      "new_name": "QA_Monthly_C2_0001"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C13",
+      "old_name": "QA_Monthly_0061",
+      "new_name": "QA_Monthly_C2_0002"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "D13",
+      "old_name": "QA_Monthly_0062",
+      "new_name": "QA_Monthly_C2_0003"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "E13",
+      "old_name": "QA_Monthly_0063",
+      "new_name": "QA_Monthly_C2_0004"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "B14",
+      "old_name": "QA_Monthly_0064",
+      "new_name": "QA_Monthly_C2_0005"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C14",
+      "old_name": "QA_Monthly_0065",
+      "new_name": "QA_Monthly_C2_0006"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "D14",
+      "old_name": "QA_Monthly_0066",
+      "new_name": "QA_Monthly_C2_0007"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "E14",
+      "old_name": "QA_Monthly_0067",
+      "new_name": "QA_Monthly_C2_0008"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "B15",
+      "old_name": "QA_Monthly_0068",
+      "new_name": "QA_Monthly_C2_0009"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C15",
+      "old_name": "QA_Monthly_0069",
+      "new_name": "QA_Monthly_C2_0010"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "D15",
+      "old_name": "QA_Monthly_0070",
+      "new_name": "QA_Monthly_C2_0011"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "E15",
+      "old_name": "QA_Monthly_0071",
+      "new_name": "QA_Monthly_C2_0012"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "B16",
+      "old_name": "QA_Monthly_0072",
+      "new_name": "QA_Monthly_C2_0013"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C16",
+      "old_name": "QA_Monthly_0073",
+      "new_name": "QA_Monthly_C2_0014"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "D16",
+      "old_name": "QA_Monthly_0074",
+      "new_name": "QA_Monthly_C2_0015"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "E16",
+      "old_name": "QA_Monthly_0075",
+      "new_name": "QA_Monthly_C2_0016"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "B17",
+      "old_name": "QA_Monthly_0076",
+      "new_name": "QA_Monthly_C2_0017"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C17",
+      "old_name": "QA_Monthly_0077",
+      "new_name": "QA_Monthly_C2_0018"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "D17",
+      "old_name": "QA_Monthly_0078",
+      "new_name": "QA_Monthly_C2_0019"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "E17",
+      "old_name": "QA_Monthly_0079",
+      "new_name": "QA_Monthly_C2_0020"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F29",
+      "old_name": "QA_Monthly_0080",
+      "new_name": "QA_Monthly_C2_0021"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F30",
+      "old_name": "QA_Monthly_0081",
+      "new_name": "QA_Monthly_C2_0022"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F31",
+      "old_name": "QA_Monthly_0082",
+      "new_name": "QA_Monthly_C2_0023"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F32",
+      "old_name": "QA_Monthly_0083",
+      "new_name": "QA_Monthly_C2_0024"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F33",
+      "old_name": "QA_Monthly_0084",
+      "new_name": "QA_Monthly_C2_0025"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C40",
+      "old_name": "QA_Monthly_0085",
+      "new_name": "QA_Monthly_C3_0001"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "D40",
+      "old_name": "QA_Monthly_0086",
+      "new_name": "QA_Monthly_C3_0002"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F40",
+      "old_name": "QA_Monthly_0087",
+      "new_name": "QA_Monthly_C3_0003"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C41",
+      "old_name": "QA_Monthly_0088",
+      "new_name": "QA_Monthly_C3_0004"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "D41",
+      "old_name": "QA_Monthly_0089",
+      "new_name": "QA_Monthly_C3_0005"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F41",
+      "old_name": "QA_Monthly_0090",
+      "new_name": "QA_Monthly_C3_0006"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C42",
+      "old_name": "QA_Monthly_0091",
+      "new_name": "QA_Monthly_C3_0007"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "D42",
+      "old_name": "QA_Monthly_0092",
+      "new_name": "QA_Monthly_C3_0008"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F42",
+      "old_name": "QA_Monthly_0093",
+      "new_name": "QA_Monthly_C3_0009"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C43",
+      "old_name": "QA_Monthly_0094",
+      "new_name": "QA_Monthly_C3_0010"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "D43",
+      "old_name": "QA_Monthly_0095",
+      "new_name": "QA_Monthly_C3_0011"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F43",
+      "old_name": "QA_Monthly_0096",
+      "new_name": "QA_Monthly_C3_0012"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C44",
+      "old_name": "QA_Monthly_0097",
+      "new_name": "QA_Monthly_C3_0013"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "D44",
+      "old_name": "QA_Monthly_0098",
+      "new_name": "QA_Monthly_C3_0014"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F44",
+      "old_name": "QA_Monthly_0099",
+      "new_name": "QA_Monthly_C3_0015"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F51",
+      "old_name": "QA_Monthly_0101",
+      "new_name": "QA_Monthly_C4_0002"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F52",
+      "old_name": "QA_Monthly_0103",
+      "new_name": "QA_Monthly_C4_0004"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F53",
+      "old_name": "QA_Monthly_0105",
+      "new_name": "QA_Monthly_C4_0006"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F56",
+      "old_name": "QA_Monthly_0107",
+      "new_name": "QA_Monthly_C4_0008"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "F57",
+      "old_name": "QA_Monthly_0109",
+      "new_name": "QA_Monthly_C4_0010"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "B3",
+      "old_name": "QA_Monthly_0110",
+      "new_name": "QA_Monthly_D_META_0001"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "B4",
+      "old_name": "QA_Monthly_0111",
+      "new_name": "QA_Monthly_D_META_0002"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "C13",
+      "old_name": "QA_Monthly_0112",
+      "new_name": "QA_Monthly_D1_0001"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "D13",
+      "old_name": "QA_Monthly_0113",
+      "new_name": "QA_Monthly_D1_0002"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "E13",
+      "old_name": "QA_Monthly_0114",
+      "new_name": "QA_Monthly_D1_0003"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "F13",
+      "old_name": "QA_Monthly_0115",
+      "new_name": "QA_Monthly_D1_0004"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "C14",
+      "old_name": "QA_Monthly_0116",
+      "new_name": "QA_Monthly_D1_0005"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "D14",
+      "old_name": "QA_Monthly_0117",
+      "new_name": "QA_Monthly_D1_0006"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "E14",
+      "old_name": "QA_Monthly_0118",
+      "new_name": "QA_Monthly_D1_0007"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "F14",
+      "old_name": "QA_Monthly_0119",
+      "new_name": "QA_Monthly_D1_0008"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "C15",
+      "old_name": "QA_Monthly_0120",
+      "new_name": "QA_Monthly_D1_0009"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "D15",
+      "old_name": "QA_Monthly_0121",
+      "new_name": "QA_Monthly_D1_0010"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "E15",
+      "old_name": "QA_Monthly_0122",
+      "new_name": "QA_Monthly_D1_0011"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "F15",
+      "old_name": "QA_Monthly_0123",
+      "new_name": "QA_Monthly_D1_0012"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "C16",
+      "old_name": "QA_Monthly_0124",
+      "new_name": "QA_Monthly_D1_0013"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "D16",
+      "old_name": "QA_Monthly_0125",
+      "new_name": "QA_Monthly_D1_0014"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "E16",
+      "old_name": "QA_Monthly_0126",
+      "new_name": "QA_Monthly_D1_0015"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "F16",
+      "old_name": "QA_Monthly_0127",
+      "new_name": "QA_Monthly_D1_0016"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "F31",
+      "old_name": "QA_Monthly_0128",
+      "new_name": "QA_Monthly_D1_0017"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "F32",
+      "old_name": "QA_Monthly_0129",
+      "new_name": "QA_Monthly_D1_0018"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "F33",
+      "old_name": "QA_Monthly_0130",
+      "new_name": "QA_Monthly_D1_0019"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "F34",
+      "old_name": "QA_Monthly_0131",
+      "new_name": "QA_Monthly_D1_0020"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "C44",
+      "old_name": "QA_Monthly_0132",
+      "new_name": "QA_Monthly_D2_0001"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "D44",
+      "old_name": "QA_Monthly_0133",
+      "new_name": "QA_Monthly_D2_0002"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "F44",
+      "old_name": "QA_Monthly_0134",
+      "new_name": "QA_Monthly_D2_0003"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "C45",
+      "old_name": "QA_Monthly_0135",
+      "new_name": "QA_Monthly_D2_0004"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "D45",
+      "old_name": "QA_Monthly_0136",
+      "new_name": "QA_Monthly_D2_0005"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "F45",
+      "old_name": "QA_Monthly_0137",
+      "new_name": "QA_Monthly_D2_0006"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "C46",
+      "old_name": "QA_Monthly_0138",
+      "new_name": "QA_Monthly_D2_0007"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "D46",
+      "old_name": "QA_Monthly_0139",
+      "new_name": "QA_Monthly_D2_0008"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "F46",
+      "old_name": "QA_Monthly_0140",
+      "new_name": "QA_Monthly_D2_0009"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "C47",
+      "old_name": "QA_Monthly_0141",
+      "new_name": "QA_Monthly_D2_0010"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "D47",
+      "old_name": "QA_Monthly_0142",
+      "new_name": "QA_Monthly_D2_0011"
+    },
+    {
+      "sheet": "D. Electron Tests",
+      "initial_cell": "F47",
+      "old_name": "QA_Monthly_0143",
+      "new_name": "QA_Monthly_D2_0012"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "B3",
+      "old_name": "QA_Monthly_0144",
+      "new_name": "QA_Monthly_E_META_0001"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "B4",
+      "old_name": "QA_Monthly_0145",
+      "new_name": "QA_Monthly_E_META_0002"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "G34",
+      "old_name": "QA_Monthly_0146",
+      "new_name": "QA_Monthly_E_0001"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "H34",
+      "old_name": "QA_Monthly_0147",
+      "new_name": "QA_Monthly_E_0002"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "G35",
+      "old_name": "QA_Monthly_0148",
+      "new_name": "QA_Monthly_E_0003"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "H35",
+      "old_name": "QA_Monthly_0149",
+      "new_name": "QA_Monthly_E_0004"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "G36",
+      "old_name": "QA_Monthly_0150",
+      "new_name": "QA_Monthly_E_0005"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "H36",
+      "old_name": "QA_Monthly_0151",
+      "new_name": "QA_Monthly_E_0006"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "G37",
+      "old_name": "QA_Monthly_0152",
+      "new_name": "QA_Monthly_E_0007"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "H37",
+      "old_name": "QA_Monthly_0153",
+      "new_name": "QA_Monthly_E_0008"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "G38",
+      "old_name": "QA_Monthly_0154",
+      "new_name": "QA_Monthly_E_0009"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "H38",
+      "old_name": "QA_Monthly_0155",
+      "new_name": "QA_Monthly_E_0010"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "G41",
+      "old_name": "QA_Monthly_0156",
+      "new_name": "QA_Monthly_E_0011"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "H41",
+      "old_name": "QA_Monthly_0157",
+      "new_name": "QA_Monthly_E_0012"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "G42",
+      "old_name": "QA_Monthly_0158",
+      "new_name": "QA_Monthly_E_0013"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "H42",
+      "old_name": "QA_Monthly_0159",
+      "new_name": "QA_Monthly_E_0014"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "G43",
+      "old_name": "QA_Monthly_0160",
+      "new_name": "QA_Monthly_E_0015"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "H43",
+      "old_name": "QA_Monthly_0161",
+      "new_name": "QA_Monthly_E_0016"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "G44",
+      "old_name": "QA_Monthly_0162",
+      "new_name": "QA_Monthly_E_0017"
+    },
+    {
+      "sheet": "E. Output (BaselineCompare)",
+      "initial_cell": "H44",
+      "old_name": "QA_Monthly_0163",
+      "new_name": "QA_Monthly_E_0018"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "B3",
+      "old_name": "QA_Monthly_0164",
+      "new_name": "QA_Monthly_F_META_0001"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "B4",
+      "old_name": "QA_Monthly_0165",
+      "new_name": "QA_Monthly_F_META_0002"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "H18",
+      "old_name": "QA_Monthly_0167",
+      "new_name": "QA_Monthly_F_Photon_0002"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "H20",
+      "old_name": "QA_Monthly_0169",
+      "new_name": "QA_Monthly_F_Photon_0004"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "H22",
+      "old_name": "QA_Monthly_0171",
+      "new_name": "QA_Monthly_F_Photon_0006"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "H24",
+      "old_name": "QA_Monthly_0173",
+      "new_name": "QA_Monthly_F_Photon_0008"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "H26",
+      "old_name": "QA_Monthly_0175",
+      "new_name": "QA_Monthly_F_Photon_0010"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "G30",
+      "old_name": "QA_Monthly_0176",
+      "new_name": "QA_Monthly_F_Electron_0001"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "H30",
+      "old_name": "QA_Monthly_0177",
+      "new_name": "QA_Monthly_F_Electron_0002"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "G32",
+      "old_name": "QA_Monthly_0178",
+      "new_name": "QA_Monthly_F_Electron_0003"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "H32",
+      "old_name": "QA_Monthly_0179",
+      "new_name": "QA_Monthly_F_Electron_0004"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "G34",
+      "old_name": "QA_Monthly_0180",
+      "new_name": "QA_Monthly_F_Electron_0005"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "H34",
+      "old_name": "QA_Monthly_0181",
+      "new_name": "QA_Monthly_F_Electron_0006"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "G36",
+      "old_name": "QA_Monthly_0182",
+      "new_name": "QA_Monthly_F_Electron_0007"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "H36",
+      "old_name": "QA_Monthly_0183",
+      "new_name": "QA_Monthly_F_Electron_0008"
+    },
+    {
+      "sheet": "G. EDW",
+      "initial_cell": "B3",
+      "old_name": "QA_Monthly_0184",
+      "new_name": "QA_Monthly_G_META_0001"
+    },
+    {
+      "sheet": "G. EDW",
+      "initial_cell": "B4",
+      "old_name": "QA_Monthly_0185",
+      "new_name": "QA_Monthly_G_META_0002"
+    },
+    {
+      "sheet": "G. EDW",
+      "initial_cell": "I22",
+      "old_name": "QA_Monthly_0186",
+      "new_name": "QA_Monthly_G_0001"
+    },
+    {
+      "sheet": "G. EDW",
+      "initial_cell": "J22",
+      "old_name": "QA_Monthly_0187",
+      "new_name": "QA_Monthly_G_0002"
+    },
+    {
+      "sheet": "G. EDW",
+      "initial_cell": "I23",
+      "old_name": "QA_Monthly_0188",
+      "new_name": "QA_Monthly_G_0003"
+    },
+    {
+      "sheet": "G. EDW",
+      "initial_cell": "J23",
+      "old_name": "QA_Monthly_0189",
+      "new_name": "QA_Monthly_G_0004"
+    }
+  ],
+  "removed_fields": [
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C51",
+      "old_name": "QA_Monthly_0100",
+      "status": "not selected in Update2; historical identity retained in prior revision"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C52",
+      "old_name": "QA_Monthly_0102",
+      "status": "not selected in Update2; historical identity retained in prior revision"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C53",
+      "old_name": "QA_Monthly_0104",
+      "status": "not selected in Update2; historical identity retained in prior revision"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C56",
+      "old_name": "QA_Monthly_0106",
+      "status": "not selected in Update2; historical identity retained in prior revision"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "C57",
+      "old_name": "QA_Monthly_0108",
+      "status": "not selected in Update2; historical identity retained in prior revision"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "G18",
+      "old_name": "QA_Monthly_0166",
+      "status": "not selected in Update2; historical identity retained in prior revision"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "G20",
+      "old_name": "QA_Monthly_0168",
+      "status": "not selected in Update2; historical identity retained in prior revision"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "G22",
+      "old_name": "QA_Monthly_0170",
+      "status": "not selected in Update2; historical identity retained in prior revision"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "G24",
+      "old_name": "QA_Monthly_0172",
+      "status": "not selected in Update2; historical identity retained in prior revision"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "G26",
+      "old_name": "QA_Monthly_0174",
+      "status": "not selected in Update2; historical identity retained in prior revision"
+    }
+  ],
+  "new_fields": [
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "B12",
+      "new_name": "QA_Monthly_B1_0005"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "C12",
+      "new_name": "QA_Monthly_B1_0006"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "D12",
+      "new_name": "QA_Monthly_B1_0007"
+    },
+    {
+      "sheet": "B. Mechanical Tests",
+      "initial_cell": "E12",
+      "new_name": "QA_Monthly_B1_0008"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "E51",
+      "new_name": "QA_Monthly_C4_0001"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "E52",
+      "new_name": "QA_Monthly_C4_0003"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "E53",
+      "new_name": "QA_Monthly_C4_0005"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "E56",
+      "new_name": "QA_Monthly_C4_0007"
+    },
+    {
+      "sheet": "C. Photon Tests",
+      "initial_cell": "E57",
+      "new_name": "QA_Monthly_C4_0009"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "E18",
+      "new_name": "QA_Monthly_F_Photon_0001"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "E20",
+      "new_name": "QA_Monthly_F_Photon_0003"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "E22",
+      "new_name": "QA_Monthly_F_Photon_0005"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "E24",
+      "new_name": "QA_Monthly_F_Photon_0007"
+    },
+    {
+      "sheet": "F. Energy (scanning and markus)",
+      "initial_cell": "E26",
+      "new_name": "QA_Monthly_F_Photon_0009"
+    }
+  ],
+  "metric_replacements": [
+    {
+      "old_name": "QA_Monthly_0100",
+      "new_name": "QA_Monthly_C4_0001",
+      "reason": "Raw reading replaced by dose-rate ratio; different metric/unit, do not concatenate histories."
+    },
+    {
+      "old_name": "QA_Monthly_0102",
+      "new_name": "QA_Monthly_C4_0003",
+      "reason": "Raw reading replaced by dose-rate ratio; different metric/unit, do not concatenate histories."
+    },
+    {
+      "old_name": "QA_Monthly_0104",
+      "new_name": "QA_Monthly_C4_0005",
+      "reason": "Raw reading replaced by dose-rate ratio; different metric/unit, do not concatenate histories."
+    },
+    {
+      "old_name": "QA_Monthly_0106",
+      "new_name": "QA_Monthly_C4_0007",
+      "reason": "Raw reading replaced by dose-rate ratio; different metric/unit, do not concatenate histories."
+    },
+    {
+      "old_name": "QA_Monthly_0108",
+      "new_name": "QA_Monthly_C4_0009",
+      "reason": "Raw reading replaced by dose-rate ratio; different metric/unit, do not concatenate histories."
+    },
+    {
+      "old_name": "QA_Monthly_0166",
+      "new_name": "QA_Monthly_F_Photon_0001",
+      "reason": "PDD ratio difference replaced by monthly PDD ratio; different metric, do not concatenate histories."
+    },
+    {
+      "old_name": "QA_Monthly_0168",
+      "new_name": "QA_Monthly_F_Photon_0003",
+      "reason": "PDD ratio difference replaced by monthly PDD ratio; different metric, do not concatenate histories."
+    },
+    {
+      "old_name": "QA_Monthly_0170",
+      "new_name": "QA_Monthly_F_Photon_0005",
+      "reason": "PDD ratio difference replaced by monthly PDD ratio; different metric, do not concatenate histories."
+    },
+    {
+      "old_name": "QA_Monthly_0172",
+      "new_name": "QA_Monthly_F_Photon_0007",
+      "reason": "PDD ratio difference replaced by monthly PDD ratio; different metric, do not concatenate histories."
+    },
+    {
+      "old_name": "QA_Monthly_0174",
+      "new_name": "QA_Monthly_F_Photon_0009",
+      "reason": "PDD ratio difference replaced by monthly PDD ratio; different metric, do not concatenate histories."
+    }
+  ]
+}
