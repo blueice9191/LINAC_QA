@@ -1,6 +1,6 @@
 {
   "catalog_version": 1,
-  "status": "DRAFT \u2014 user grouping review pending; not an implemented importer",
+  "status": "Grouping approved by user November 18, 2026; not an implemented importer or clinical formula approval",
   "group_id": "monthly.D1.electron_flatness_symmetry",
   "display_label": "D1 \u00b7 Electron flatness and symmetry",
   "parent_section": "D \u00b7 Electron Tests",

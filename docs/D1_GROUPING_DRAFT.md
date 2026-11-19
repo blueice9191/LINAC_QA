@@ -1,6 +1,6 @@
 # D1 grouping draft
 
-November 18, 2026. Prepared at the user’s request for visible grouping review. **Draft only: not approved and not an implemented importer or trend dashboard.** No workbook names, values or formulas are changed.
+November 18, 2026. Prepared at the user’s request for visible grouping review. **Grouping approved by the user November 18, 2026.** This does not approve source tolerance logic or implement an importer/trend dashboard. No workbook names, values or formulas are changed.
 
 ## Proposed presentation
 **Monthly QA → D. Electron Tests → D1. Electron flatness and symmetry → energy → measurement.**
@@ -27,7 +27,7 @@ For historical review, propose four metric charts: X flatness, X symmetry, Y fla
 ## Decisions / warnings
 1. **Tolerance discrepancy R3 remains unresolved.** Source F31 compares each signed difference with <=1; it does not apply an absolute-value check despite the written symmetry ±1% wording. Preserve the source outcome as recorded. No repaired formula, recalculated clinical judgment or new tolerance band is proposed.
 2. **Measurement context differs.** Current-depth cells B13:B16 differ from baseline-depth cells F22:F25. Setup text mentions MapCheck, while B28 notes an IC Profiler baseline update. Preserve and flag this context before treating periods as comparable; this draft does not determine whether the configurations are clinically equivalent.
-3. **Grouping approval pending.** Confirm the four measurements plus one outcome per energy before building a trial import/trend. Source outcome labels and unresolved errors/missing data remain explicit.
+3. **Grouping approved.** The user confirmed four measurements plus one outcome per energy. Trial import/trend implementation remains pending. Source outcome labels and unresolved errors/missing data remain explicit.
 
 ## Validation performed
 - Resolved all 20 draft result members against the actual defined names in the delivered named workbook; checked group uniqueness and the user’s purple-selection registry.

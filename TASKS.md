@@ -4,7 +4,9 @@ Updated November 18, 2026. Revised workbook-centered documents approved. Monthly
 
 ## Current priority
 - [x] Prepare visible D1 electron flatness/symmetry grouping draft: 16 selected percentage metrics and 4 per-energy recorded outcomes; validate all 20 against actual Excel names, keep two shared context fields separate, flag R3/setup differences. See docs/D1_GROUPING_DRAFT.md.
-- [ ] Review/approve D1 grouping with the user before implementing its trial import and grouped trends.
+- [x] User approved D1 grouping and requested the same grouping pattern for the remaining selected fields.
+- [x] Prepare the complete monthly catalog draft: all 189 existing names assigned exactly once, 174 result fields / 19 groups and 15 shared metadata fields. Verify actual bindings and unchanged source hashes. See docs/MONTHLY_TEST_CATALOG_DRAFT.md.
+- [ ] Review the remaining 18 draft groupings and unresolved units before implementing trial import/trends; D1 alone is grouping-approved.
 - [x] Received Purple_Monthly_Updated.xlsx with the additional energy. Explicit purple selection supersedes previous inferred fields: 213 positions / 189 merged-aware fields across seven worksheets.
 - [x] Added 189 workbook-scoped names on a separate delivered copy. Native Excel resolved all names; row/column insertion, cut/move, save/reopen and broken-reference-on-delete checks passed on a disposable copy. Every package part except workbook defined-name XML is byte-identical. See docs/PURPLE_TRACKING_NAMES.md.
 - [ ] Implement extraction by stable name using docs/PURPLE_MONTHLY_SELECTION.json; verify missing/broken/duplicate names, identity/unit semantics and selected blank C53 before publishing trends.

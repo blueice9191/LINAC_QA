@@ -1,5 +1,11 @@
 # Changelog and decisions
 
+## November 18, 2026 — approved D1 pattern and complete grouping draft
+- User approved D1 grouping and requested drafts for the rest. Added a full monthly test catalog covering all 189 selected names exactly once: 174 result members in 19 groups plus 15 shared metadata fields. Remaining 18 groups are drafts, not approved mappings.
+- Grouped by worksheet test, then energy/setup/axis as appropriate, separating numeric trends from recorded outcomes and retaining existing Excel identities. Unmarked source metrics and excluded sections were not added.
+- Flagged ODI/field-width units, dose-rate reading units, photon-energy percentage scaling and selected blank C53 with recorded Yes, alongside existing tolerance/setup discrepancies. No conversion, source repair, group PASS or clinical validation is inferred.
+- Verified every member against the actual named workbook, registry uniqueness/coverage and unchanged source hashes. Documentation only; no application or spreadsheet changes or trial trends implemented.
+
 ## November 18, 2026 — D1 test-catalog grouping draft
 - Prepared a user-requested D1 electron flatness/symmetry proposal: four energies, each with four percentage metrics and one separately recorded combined outcome. Date and physicist remain shared worksheet context; D2 and unmarked baseline/difference metrics are not added.
 - Verified all 20 result members against the actual named workbook and purple registry. Source and named-copy hashes remain unchanged; no application or spreadsheet edits were made.

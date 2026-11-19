@@ -1,0 +1,2919 @@
+{
+  "catalog_version": 1,
+  "status": "D1 grouping approved; remaining 18 groups are drafts for review. No importer or dashboard implemented.",
+  "selection_registry": "PURPLE_MONTHLY_SELECTION.json",
+  "workbook_sha256": "ab5cd4888c3bc37496e9394ee72e4bdc4281e4c910ad7f2ac4b371e4054f4c19",
+  "rules": [
+    "Resolve original stable names; initial addresses are provenance only.",
+    "All 189 purple-selected logical fields appear exactly once: 174 grouped result members and 15 shared-context members.",
+    "No unmarked cells become tracked fields. Labels/baselines/setup may be read for interpretation.",
+    "Trend series stay separate by linac, group, metric, energy/setup, unit and method version.",
+    "Recorded outcomes are source records, not independently verified clinical judgments. Do not infer group PASS.",
+    "Preserve blanks/errors and identify incomplete evidence.",
+    "No tolerance bands or automatic unit conversions until discrepancies are resolved.",
+    "Copy master catalog identities across compatible machines. Explicit new names/energy definitions are required for added fields; preserve retired history."
+  ],
+  "shared_worksheet_context": [
+    {
+      "source_sheet": "A. Safety Tests",
+      "excel_name": "QA_Monthly_0001",
+      "initial_cell": "B3",
+      "label": "Measurement date",
+      "metric_id": "measurement_date",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "numeric or date",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "A. Safety Tests",
+      "excel_name": "QA_Monthly_0002",
+      "initial_cell": "B4",
+      "label": "Recorded physicist",
+      "metric_id": "recorded_physicist",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "text",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "A. Safety Tests",
+      "excel_name": "QA_Monthly_0003",
+      "initial_cell": "B5",
+      "label": "Machine identity",
+      "metric_id": "machine_identity",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "text",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "B. Mechanical Tests",
+      "excel_name": "QA_Monthly_0008",
+      "initial_cell": "B3",
+      "label": "Measurement date",
+      "metric_id": "measurement_date",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "numeric or date",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "B. Mechanical Tests",
+      "excel_name": "QA_Monthly_0009",
+      "initial_cell": "B4",
+      "label": "Recorded physicist",
+      "metric_id": "recorded_physicist",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "text",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "C. Photon Tests",
+      "excel_name": "QA_Monthly_0058",
+      "initial_cell": "B3",
+      "label": "Measurement date",
+      "metric_id": "measurement_date",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "numeric or date",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "C. Photon Tests",
+      "excel_name": "QA_Monthly_0059",
+      "initial_cell": "B4",
+      "label": "Recorded physicist",
+      "metric_id": "recorded_physicist",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "text",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "D. Electron Tests",
+      "excel_name": "QA_Monthly_0110",
+      "initial_cell": "B3",
+      "label": "Measurement date",
+      "metric_id": "measurement_date",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "numeric or date",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "D. Electron Tests",
+      "excel_name": "QA_Monthly_0111",
+      "initial_cell": "B4",
+      "label": "Recorded physicist",
+      "metric_id": "recorded_physicist",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "text",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "E. Output (BaselineCompare)",
+      "excel_name": "QA_Monthly_0144",
+      "initial_cell": "B3",
+      "label": "Measurement date",
+      "metric_id": "measurement_date",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "numeric or date",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "E. Output (BaselineCompare)",
+      "excel_name": "QA_Monthly_0145",
+      "initial_cell": "B4",
+      "label": "Recorded physicist",
+      "metric_id": "recorded_physicist",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "text",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "F. Energy (scanning and markus)",
+      "excel_name": "QA_Monthly_0164",
+      "initial_cell": "B3",
+      "label": "Measurement date",
+      "metric_id": "measurement_date",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "numeric or date",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "F. Energy (scanning and markus)",
+      "excel_name": "QA_Monthly_0165",
+      "initial_cell": "B4",
+      "label": "Recorded physicist",
+      "metric_id": "recorded_physicist",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "text",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "G. EDW",
+      "excel_name": "QA_Monthly_0184",
+      "initial_cell": "B3",
+      "label": "Measurement date",
+      "metric_id": "measurement_date",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "numeric or date",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    },
+    {
+      "source_sheet": "G. EDW",
+      "excel_name": "QA_Monthly_0185",
+      "initial_cell": "B4",
+      "label": "Recorded physicist",
+      "metric_id": "recorded_physicist",
+      "dimensions": {},
+      "role": "supporting context",
+      "unit": null,
+      "unit_status": "not applicable",
+      "source_category": "text",
+      "missing_policy": "preserve blank/error; never infer zero or PASS"
+    }
+  ],
+  "groups": [
+    {
+      "group_id": "monthly.A.safety",
+      "display_label": "A \u00b7 Safety outcomes",
+      "source_sheet": "A. Safety Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0004",
+          "initial_cell": "C9",
+          "label": "Warning lights",
+          "metric_id": "safety_outcome",
+          "dimensions": {
+            "test": "Warning lights"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0005",
+          "initial_cell": "C11",
+          "label": "Intercom",
+          "metric_id": "safety_outcome",
+          "dimensions": {
+            "test": "Intercom"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0006",
+          "initial_cell": "C13",
+          "label": "Video monitor",
+          "metric_id": "safety_outcome",
+          "dimensions": {
+            "test": "Video monitor"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0007",
+          "initial_cell": "C15",
+          "label": "Door interlock",
+          "metric_id": "safety_outcome",
+          "dimensions": {
+            "test": "Door interlock"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.B1.lasers",
+      "display_label": "B1 \u00b7 Laser alignment",
+      "source_sheet": "B. Mechanical Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0010",
+          "initial_cell": "B11",
+          "label": "Ceiling variation",
+          "metric_id": "laser_variation",
+          "dimensions": {
+            "laser": "Ceiling"
+          },
+          "role": "numeric measurement",
+          "unit": "mm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0011",
+          "initial_cell": "C11",
+          "label": "Sagittal variation",
+          "metric_id": "laser_variation",
+          "dimensions": {
+            "laser": "Sagittal"
+          },
+          "role": "numeric measurement",
+          "unit": "mm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0012",
+          "initial_cell": "D11",
+          "label": "Left variation",
+          "metric_id": "laser_variation",
+          "dimensions": {
+            "laser": "Left"
+          },
+          "role": "numeric measurement",
+          "unit": "mm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0013",
+          "initial_cell": "E11",
+          "label": "Right variation",
+          "metric_id": "laser_variation",
+          "dimensions": {
+            "laser": "Right"
+          },
+          "role": "numeric measurement",
+          "unit": "mm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [
+        "Only four marked variations are tracked; unmarked PASS cells are not added. Existing discrepancy R2 concerns the source signed-comparison rule."
+      ],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.B2.odi",
+      "display_label": "B2 \u00b7 Optical distance indicator",
+      "source_sheet": "B. Mechanical Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0014",
+          "initial_cell": "D18",
+          "label": "Optical distance at source setting 110",
+          "metric_id": "optical_distance",
+          "dimensions": {
+            "source_setting": "110"
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "unresolved distance scale",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0017",
+          "initial_cell": "D19",
+          "label": "Recorded outcome at source setting 110",
+          "metric_id": "outcome",
+          "dimensions": {
+            "source_setting": "110"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0015",
+          "initial_cell": "E18",
+          "label": "Optical distance at source setting 100",
+          "metric_id": "optical_distance",
+          "dimensions": {
+            "source_setting": "100"
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "unresolved distance scale",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0018",
+          "initial_cell": "E19",
+          "label": "Recorded outcome at source setting 100",
+          "metric_id": "outcome",
+          "dimensions": {
+            "source_setting": "100"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0016",
+          "initial_cell": "F18",
+          "label": "Optical distance at source setting 95",
+          "metric_id": "optical_distance",
+          "dimensions": {
+            "source_setting": "95"
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "unresolved distance scale",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0019",
+          "initial_cell": "F19",
+          "label": "Recorded outcome at source setting 95",
+          "metric_id": "outcome",
+          "dimensions": {
+            "source_setting": "95"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [
+        "Source labels distance as mm, while setup values 110/100/95 suggest a scale/unit question. Preserve raw units and confirm before comparing or converting."
+      ],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.B3.crosshair",
+      "display_label": "B3 \u00b7 Crosshair centricity",
+      "source_sheet": "B. Mechanical Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0020",
+          "initial_cell": "D26",
+          "label": "Back difference",
+          "metric_id": "crosshair_difference",
+          "dimensions": {
+            "side": "Back"
+          },
+          "role": "numeric measurement",
+          "unit": "mm",
+          "unit_status": "inferred from source tolerance; confirm",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0024",
+          "initial_cell": "D27",
+          "label": "Back recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "side": "Back"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0021",
+          "initial_cell": "E26",
+          "label": "Front difference",
+          "metric_id": "crosshair_difference",
+          "dimensions": {
+            "side": "Front"
+          },
+          "role": "numeric measurement",
+          "unit": "mm",
+          "unit_status": "inferred from source tolerance; confirm",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0025",
+          "initial_cell": "E27",
+          "label": "Front recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "side": "Front"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0022",
+          "initial_cell": "F26",
+          "label": "Left difference",
+          "metric_id": "crosshair_difference",
+          "dimensions": {
+            "side": "Left"
+          },
+          "role": "numeric measurement",
+          "unit": "mm",
+          "unit_status": "inferred from source tolerance; confirm",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0026",
+          "initial_cell": "F27",
+          "label": "Left recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "side": "Left"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0023",
+          "initial_cell": "G26",
+          "label": "Right difference",
+          "metric_id": "crosshair_difference",
+          "dimensions": {
+            "side": "Right"
+          },
+          "role": "numeric measurement",
+          "unit": "mm",
+          "unit_status": "inferred from source tolerance; confirm",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0027",
+          "initial_cell": "G27",
+          "label": "Right recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "side": "Right"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.B4_1.symmetric_field",
+      "display_label": "B4.1 \u00b7 Symmetric field size",
+      "source_sheet": "B. Mechanical Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0028",
+          "initial_cell": "D37",
+          "label": "Y width at 4 x 4",
+          "metric_id": "jaw_pair_width",
+          "dimensions": {
+            "field_size_label": "4 x 4",
+            "axis": "Y"
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "length unit to confirm",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0029",
+          "initial_cell": "G37",
+          "label": "X width at 4 x 4",
+          "metric_id": "jaw_pair_width",
+          "dimensions": {
+            "field_size_label": "4 x 4",
+            "axis": "X"
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "length unit to confirm",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0030",
+          "initial_cell": "D38",
+          "label": "Y width at 20 x 20",
+          "metric_id": "jaw_pair_width",
+          "dimensions": {
+            "field_size_label": "20 x 20",
+            "axis": "Y"
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "length unit to confirm",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0031",
+          "initial_cell": "G38",
+          "label": "X width at 20 x 20",
+          "metric_id": "jaw_pair_width",
+          "dimensions": {
+            "field_size_label": "20 x 20",
+            "axis": "X"
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "length unit to confirm",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [
+        "Only selected X1+X2/Y1+Y2 totals are tracked. Header mentions field area (cm2), while selected sums represent widths; confirm length units before plotting."
+      ],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.B4_2.asymmetric_jaws",
+      "display_label": "B4.2 \u00b7 Asymmetric jaw positioning",
+      "source_sheet": "B. Mechanical Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0032",
+          "initial_cell": "C43",
+          "label": "X1 measured position",
+          "metric_id": "jaw_position",
+          "dimensions": {
+            "jaw": "X1",
+            "source_setting_cm": "+2.1"
+          },
+          "role": "numeric measurement",
+          "unit": "cm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0033",
+          "initial_cell": "F43",
+          "label": "X2 measured position",
+          "metric_id": "jaw_position",
+          "dimensions": {
+            "jaw": "X2",
+            "source_setting_cm": "-2.1"
+          },
+          "role": "numeric measurement",
+          "unit": "cm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0034",
+          "initial_cell": "C44",
+          "label": "Y1 measured position",
+          "metric_id": "jaw_position",
+          "dimensions": {
+            "jaw": "Y1",
+            "source_setting_cm": "+10.1"
+          },
+          "role": "numeric measurement",
+          "unit": "cm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0035",
+          "initial_cell": "F44",
+          "label": "Y2 measured position",
+          "metric_id": "jaw_position",
+          "dimensions": {
+            "jaw": "Y2",
+            "source_setting_cm": "-10.1"
+          },
+          "role": "numeric measurement",
+          "unit": "cm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.B5.gantry_angle",
+      "display_label": "B5 \u00b7 Gantry rotation",
+      "source_sheet": "B. Mechanical Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0036",
+          "initial_cell": "C53",
+          "label": "Measured angle at 0 degrees",
+          "metric_id": "measured_angle",
+          "dimensions": {
+            "set_angle_deg": 0
+          },
+          "role": "numeric measurement",
+          "unit": "deg",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0040",
+          "initial_cell": "C54",
+          "label": "Recorded outcome at 0 degrees",
+          "metric_id": "outcome",
+          "dimensions": {
+            "set_angle_deg": 0
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0037",
+          "initial_cell": "D53",
+          "label": "Measured angle at 90 degrees",
+          "metric_id": "measured_angle",
+          "dimensions": {
+            "set_angle_deg": 90
+          },
+          "role": "numeric measurement",
+          "unit": "deg",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0041",
+          "initial_cell": "D54",
+          "label": "Recorded outcome at 90 degrees",
+          "metric_id": "outcome",
+          "dimensions": {
+            "set_angle_deg": 90
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0038",
+          "initial_cell": "E53",
+          "label": "Measured angle at 180 degrees",
+          "metric_id": "measured_angle",
+          "dimensions": {
+            "set_angle_deg": 180
+          },
+          "role": "numeric measurement",
+          "unit": "deg",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0042",
+          "initial_cell": "E54",
+          "label": "Recorded outcome at 180 degrees",
+          "metric_id": "outcome",
+          "dimensions": {
+            "set_angle_deg": 180
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0039",
+          "initial_cell": "F53",
+          "label": "Measured angle at 270 degrees",
+          "metric_id": "measured_angle",
+          "dimensions": {
+            "set_angle_deg": 270
+          },
+          "role": "numeric measurement",
+          "unit": "deg",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0043",
+          "initial_cell": "F54",
+          "label": "Recorded outcome at 270 degrees",
+          "metric_id": "outcome",
+          "dimensions": {
+            "set_angle_deg": 270
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.B6.collimator_angle",
+      "display_label": "B6 \u00b7 Collimator rotation",
+      "source_sheet": "B. Mechanical Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0044",
+          "initial_cell": "C60",
+          "label": "Measured angle at 0 degrees",
+          "metric_id": "measured_angle",
+          "dimensions": {
+            "set_angle_deg": 0
+          },
+          "role": "numeric measurement",
+          "unit": "deg",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0047",
+          "initial_cell": "C61",
+          "label": "Recorded outcome at 0 degrees",
+          "metric_id": "outcome",
+          "dimensions": {
+            "set_angle_deg": 0
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0045",
+          "initial_cell": "D60",
+          "label": "Measured angle at 90 degrees",
+          "metric_id": "measured_angle",
+          "dimensions": {
+            "set_angle_deg": 90
+          },
+          "role": "numeric measurement",
+          "unit": "deg",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0048",
+          "initial_cell": "D61",
+          "label": "Recorded outcome at 90 degrees",
+          "metric_id": "outcome",
+          "dimensions": {
+            "set_angle_deg": 90
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0046",
+          "initial_cell": "E60",
+          "label": "Measured angle at 270 degrees",
+          "metric_id": "measured_angle",
+          "dimensions": {
+            "set_angle_deg": 270
+          },
+          "role": "numeric measurement",
+          "unit": "deg",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0049",
+          "initial_cell": "E61",
+          "label": "Recorded outcome at 270 degrees",
+          "metric_id": "outcome",
+          "dimensions": {
+            "set_angle_deg": 270
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.B7.couch",
+      "display_label": "B7 \u00b7 Couch position indicators",
+      "source_sheet": "B. Mechanical Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0050",
+          "initial_cell": "C67",
+          "label": "Vertical measured distance",
+          "metric_id": "measured_distance",
+          "dimensions": {
+            "motion": "Vertical"
+          },
+          "role": "numeric measurement",
+          "unit": "cm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0051",
+          "initial_cell": "D67",
+          "label": "Vertical recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "motion": "Vertical"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0052",
+          "initial_cell": "C68",
+          "label": "Lateral measured distance",
+          "metric_id": "measured_distance",
+          "dimensions": {
+            "motion": "Lateral"
+          },
+          "role": "numeric measurement",
+          "unit": "cm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0053",
+          "initial_cell": "D68",
+          "label": "Lateral recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "motion": "Lateral"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0054",
+          "initial_cell": "C69",
+          "label": "Longitudinal measured distance",
+          "metric_id": "measured_distance",
+          "dimensions": {
+            "motion": "Longitudinal"
+          },
+          "role": "numeric measurement",
+          "unit": "cm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0055",
+          "initial_cell": "D69",
+          "label": "Longitudinal recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "motion": "Longitudinal"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [
+        "Measured distances are in cm; source tolerance is in mm. Do not convert tolerance bands or manufacture deviations from untracked references."
+      ],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.B9.light_radiation",
+      "display_label": "B9 \u00b7 Radiation/light field coincidence",
+      "source_sheet": "B. Mechanical Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0056",
+          "initial_cell": "C84",
+          "label": "photon.6mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.6mv",
+            "field_size": "10 x 10"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0057",
+          "initial_cell": "C86",
+          "label": "photon.10mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.10mv",
+            "field_size": "10 x 10"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.C2.photon_flatness_symmetry",
+      "display_label": "C2 \u00b7 Photon flatness and symmetry",
+      "source_sheet": "C. Photon Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0060",
+          "initial_cell": "B13",
+          "label": "photon.6mv X flatness",
+          "metric_id": "x_flatness",
+          "dimensions": {
+            "energy_id": "photon.6mv"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0061",
+          "initial_cell": "C13",
+          "label": "photon.6mv X symmetry",
+          "metric_id": "x_symmetry",
+          "dimensions": {
+            "energy_id": "photon.6mv"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0062",
+          "initial_cell": "D13",
+          "label": "photon.6mv Y flatness",
+          "metric_id": "y_flatness",
+          "dimensions": {
+            "energy_id": "photon.6mv"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0063",
+          "initial_cell": "E13",
+          "label": "photon.6mv Y symmetry",
+          "metric_id": "y_symmetry",
+          "dimensions": {
+            "energy_id": "photon.6mv"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0080",
+          "initial_cell": "F29",
+          "label": "photon.6mv combined recorded outcome",
+          "metric_id": "combined_outcome",
+          "dimensions": {
+            "energy_id": "photon.6mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0064",
+          "initial_cell": "B14",
+          "label": "photon.6mv_fff X flatness",
+          "metric_id": "x_flatness",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0065",
+          "initial_cell": "C14",
+          "label": "photon.6mv_fff X symmetry",
+          "metric_id": "x_symmetry",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0066",
+          "initial_cell": "D14",
+          "label": "photon.6mv_fff Y flatness",
+          "metric_id": "y_flatness",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0067",
+          "initial_cell": "E14",
+          "label": "photon.6mv_fff Y symmetry",
+          "metric_id": "y_symmetry",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0081",
+          "initial_cell": "F30",
+          "label": "photon.6mv_fff combined recorded outcome",
+          "metric_id": "combined_outcome",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0068",
+          "initial_cell": "B15",
+          "label": "photon.10mv X flatness",
+          "metric_id": "x_flatness",
+          "dimensions": {
+            "energy_id": "photon.10mv"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0069",
+          "initial_cell": "C15",
+          "label": "photon.10mv X symmetry",
+          "metric_id": "x_symmetry",
+          "dimensions": {
+            "energy_id": "photon.10mv"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0070",
+          "initial_cell": "D15",
+          "label": "photon.10mv Y flatness",
+          "metric_id": "y_flatness",
+          "dimensions": {
+            "energy_id": "photon.10mv"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0071",
+          "initial_cell": "E15",
+          "label": "photon.10mv Y symmetry",
+          "metric_id": "y_symmetry",
+          "dimensions": {
+            "energy_id": "photon.10mv"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0082",
+          "initial_cell": "F31",
+          "label": "photon.10mv combined recorded outcome",
+          "metric_id": "combined_outcome",
+          "dimensions": {
+            "energy_id": "photon.10mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0072",
+          "initial_cell": "B16",
+          "label": "photon.10mv_fff X flatness",
+          "metric_id": "x_flatness",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0073",
+          "initial_cell": "C16",
+          "label": "photon.10mv_fff X symmetry",
+          "metric_id": "x_symmetry",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0074",
+          "initial_cell": "D16",
+          "label": "photon.10mv_fff Y flatness",
+          "metric_id": "y_flatness",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0075",
+          "initial_cell": "E16",
+          "label": "photon.10mv_fff Y symmetry",
+          "metric_id": "y_symmetry",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0083",
+          "initial_cell": "F32",
+          "label": "photon.10mv_fff combined recorded outcome",
+          "metric_id": "combined_outcome",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0076",
+          "initial_cell": "B17",
+          "label": "photon.15mv X flatness",
+          "metric_id": "x_flatness",
+          "dimensions": {
+            "energy_id": "photon.15mv"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0077",
+          "initial_cell": "C17",
+          "label": "photon.15mv X symmetry",
+          "metric_id": "x_symmetry",
+          "dimensions": {
+            "energy_id": "photon.15mv"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0078",
+          "initial_cell": "D17",
+          "label": "photon.15mv Y flatness",
+          "metric_id": "y_flatness",
+          "dimensions": {
+            "energy_id": "photon.15mv"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0079",
+          "initial_cell": "E17",
+          "label": "photon.15mv Y symmetry",
+          "metric_id": "y_symmetry",
+          "dimensions": {
+            "energy_id": "photon.15mv"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0084",
+          "initial_cell": "F33",
+          "label": "photon.15mv combined recorded outcome",
+          "metric_id": "combined_outcome",
+          "dimensions": {
+            "energy_id": "photon.15mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [
+        "Five photon energies, including added 15 MV. R1: written flatness tolerance and formula threshold differ. Detector/baseline notes require compatibility review."
+      ],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.C3.photon_backup",
+      "display_label": "C3 \u00b7 Photon backup monitor",
+      "source_sheet": "C. Photon Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0085",
+          "initial_cell": "C40",
+          "label": "photon.6mv MU1 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "photon.6mv",
+            "channel": "MU1"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0086",
+          "initial_cell": "D40",
+          "label": "photon.6mv MU2 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "photon.6mv",
+            "channel": "MU2"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0087",
+          "initial_cell": "F40",
+          "label": "photon.6mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.6mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0088",
+          "initial_cell": "C41",
+          "label": "photon.6mv_fff MU1 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff",
+            "channel": "MU1"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0089",
+          "initial_cell": "D41",
+          "label": "photon.6mv_fff MU2 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff",
+            "channel": "MU2"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0090",
+          "initial_cell": "F41",
+          "label": "photon.6mv_fff recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0091",
+          "initial_cell": "C42",
+          "label": "photon.10mv MU1 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "photon.10mv",
+            "channel": "MU1"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0092",
+          "initial_cell": "D42",
+          "label": "photon.10mv MU2 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "photon.10mv",
+            "channel": "MU2"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0093",
+          "initial_cell": "F42",
+          "label": "photon.10mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.10mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0094",
+          "initial_cell": "C43",
+          "label": "photon.10mv_fff MU1 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff",
+            "channel": "MU1"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0095",
+          "initial_cell": "D43",
+          "label": "photon.10mv_fff MU2 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff",
+            "channel": "MU2"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0096",
+          "initial_cell": "F43",
+          "label": "photon.10mv_fff recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0097",
+          "initial_cell": "C44",
+          "label": "photon.15mv MU1 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "photon.15mv",
+            "channel": "MU1"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0098",
+          "initial_cell": "D44",
+          "label": "photon.15mv MU2 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "photon.15mv",
+            "channel": "MU2"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0099",
+          "initial_cell": "F44",
+          "label": "photon.15mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.15mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [
+        "Track marked MU1/MU2 readings and recorded outcome per energy. Percent-difference cells are unmarked and are not additional trend series."
+      ],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.C4.dose_rate",
+      "display_label": "C4 \u00b7 Dose-rate output constancy",
+      "source_sheet": "C. Photon Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0100",
+          "initial_cell": "C51",
+          "label": "photon.6mv first-rate reading",
+          "metric_id": "first_rate_reading",
+          "dimensions": {
+            "energy_id": "photon.6mv",
+            "dose_rate_mu_per_min": 300
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "reading unit to confirm",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0101",
+          "initial_cell": "F51",
+          "label": "photon.6mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.6mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0102",
+          "initial_cell": "C52",
+          "label": "photon.10mv first-rate reading",
+          "metric_id": "first_rate_reading",
+          "dimensions": {
+            "energy_id": "photon.10mv",
+            "dose_rate_mu_per_min": 300
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "reading unit to confirm",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0103",
+          "initial_cell": "F52",
+          "label": "photon.10mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.10mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0104",
+          "initial_cell": "C53",
+          "label": "photon.15mv first-rate reading",
+          "metric_id": "first_rate_reading",
+          "dimensions": {
+            "energy_id": "photon.15mv",
+            "dose_rate_mu_per_min": 300
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "reading unit to confirm",
+          "source_category": "blank",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0105",
+          "initial_cell": "F53",
+          "label": "photon.15mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.15mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0106",
+          "initial_cell": "C56",
+          "label": "photon.6mv_fff first-rate reading",
+          "metric_id": "first_rate_reading",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff",
+            "dose_rate_mu_per_min": 600
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "reading unit to confirm",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0107",
+          "initial_cell": "F56",
+          "label": "photon.6mv_fff recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0108",
+          "initial_cell": "C57",
+          "label": "photon.10mv_fff first-rate reading",
+          "metric_id": "first_rate_reading",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff",
+            "dose_rate_mu_per_min": 600
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "reading unit to confirm",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0109",
+          "initial_cell": "F57",
+          "label": "photon.10mv_fff recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [
+        "Only the marked first-rate reading and recorded outcome are tracked; second-rate readings and ratio columns are unmarked. The reading charge/unit needs confirmation. C53 is a selected blank while F53 records Yes: retain both and flag incomplete supporting data, never invent a value."
+      ],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.D1.electron_flatness_symmetry",
+      "display_label": "D1 \u00b7 Electron flatness and symmetry",
+      "source_sheet": "D. Electron Tests",
+      "status": "grouping approved",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0112",
+          "initial_cell": "C13",
+          "label": "electron.6mev X flatness",
+          "metric_id": "x_flatness",
+          "dimensions": {
+            "energy_id": "electron.6mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0113",
+          "initial_cell": "D13",
+          "label": "electron.6mev X symmetry",
+          "metric_id": "x_symmetry",
+          "dimensions": {
+            "energy_id": "electron.6mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0114",
+          "initial_cell": "E13",
+          "label": "electron.6mev Y flatness",
+          "metric_id": "y_flatness",
+          "dimensions": {
+            "energy_id": "electron.6mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0115",
+          "initial_cell": "F13",
+          "label": "electron.6mev Y symmetry",
+          "metric_id": "y_symmetry",
+          "dimensions": {
+            "energy_id": "electron.6mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0128",
+          "initial_cell": "F31",
+          "label": "electron.6mev combined recorded outcome",
+          "metric_id": "combined_outcome",
+          "dimensions": {
+            "energy_id": "electron.6mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0116",
+          "initial_cell": "C14",
+          "label": "electron.9mev X flatness",
+          "metric_id": "x_flatness",
+          "dimensions": {
+            "energy_id": "electron.9mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0117",
+          "initial_cell": "D14",
+          "label": "electron.9mev X symmetry",
+          "metric_id": "x_symmetry",
+          "dimensions": {
+            "energy_id": "electron.9mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0118",
+          "initial_cell": "E14",
+          "label": "electron.9mev Y flatness",
+          "metric_id": "y_flatness",
+          "dimensions": {
+            "energy_id": "electron.9mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0119",
+          "initial_cell": "F14",
+          "label": "electron.9mev Y symmetry",
+          "metric_id": "y_symmetry",
+          "dimensions": {
+            "energy_id": "electron.9mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0129",
+          "initial_cell": "F32",
+          "label": "electron.9mev combined recorded outcome",
+          "metric_id": "combined_outcome",
+          "dimensions": {
+            "energy_id": "electron.9mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0120",
+          "initial_cell": "C15",
+          "label": "electron.12mev X flatness",
+          "metric_id": "x_flatness",
+          "dimensions": {
+            "energy_id": "electron.12mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0121",
+          "initial_cell": "D15",
+          "label": "electron.12mev X symmetry",
+          "metric_id": "x_symmetry",
+          "dimensions": {
+            "energy_id": "electron.12mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0122",
+          "initial_cell": "E15",
+          "label": "electron.12mev Y flatness",
+          "metric_id": "y_flatness",
+          "dimensions": {
+            "energy_id": "electron.12mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0123",
+          "initial_cell": "F15",
+          "label": "electron.12mev Y symmetry",
+          "metric_id": "y_symmetry",
+          "dimensions": {
+            "energy_id": "electron.12mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0130",
+          "initial_cell": "F33",
+          "label": "electron.12mev combined recorded outcome",
+          "metric_id": "combined_outcome",
+          "dimensions": {
+            "energy_id": "electron.12mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0124",
+          "initial_cell": "C16",
+          "label": "electron.15mev X flatness",
+          "metric_id": "x_flatness",
+          "dimensions": {
+            "energy_id": "electron.15mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0125",
+          "initial_cell": "D16",
+          "label": "electron.15mev X symmetry",
+          "metric_id": "x_symmetry",
+          "dimensions": {
+            "energy_id": "electron.15mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0126",
+          "initial_cell": "E16",
+          "label": "electron.15mev Y flatness",
+          "metric_id": "y_flatness",
+          "dimensions": {
+            "energy_id": "electron.15mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0127",
+          "initial_cell": "F16",
+          "label": "electron.15mev Y symmetry",
+          "metric_id": "y_symmetry",
+          "dimensions": {
+            "energy_id": "electron.15mev"
+          },
+          "role": "numeric measurement",
+          "unit": "%",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0131",
+          "initial_cell": "F34",
+          "label": "electron.15mev combined recorded outcome",
+          "metric_id": "combined_outcome",
+          "dimensions": {
+            "energy_id": "electron.15mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [
+        "User approved grouping. R3 signed-difference rule and differing current/baseline depths/detector context remain unresolved; approval is not formula validation."
+      ],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.D2.electron_backup",
+      "display_label": "D2 \u00b7 Electron backup monitor",
+      "source_sheet": "D. Electron Tests",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0132",
+          "initial_cell": "C44",
+          "label": "electron.6mev MU1 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "electron.6mev",
+            "channel": "MU1"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0133",
+          "initial_cell": "D44",
+          "label": "electron.6mev MU2 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "electron.6mev",
+            "channel": "MU2"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0134",
+          "initial_cell": "F44",
+          "label": "electron.6mev recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "electron.6mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0135",
+          "initial_cell": "C45",
+          "label": "electron.9mev MU1 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "electron.9mev",
+            "channel": "MU1"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0136",
+          "initial_cell": "D45",
+          "label": "electron.9mev MU2 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "electron.9mev",
+            "channel": "MU2"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0137",
+          "initial_cell": "F45",
+          "label": "electron.9mev recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "electron.9mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0138",
+          "initial_cell": "C46",
+          "label": "electron.12mev MU1 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "electron.12mev",
+            "channel": "MU1"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0139",
+          "initial_cell": "D46",
+          "label": "electron.12mev MU2 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "electron.12mev",
+            "channel": "MU2"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0140",
+          "initial_cell": "F46",
+          "label": "electron.12mev recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "electron.12mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0141",
+          "initial_cell": "C47",
+          "label": "electron.15mev MU1 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "electron.15mev",
+            "channel": "MU1"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0142",
+          "initial_cell": "D47",
+          "label": "electron.15mev MU2 reading",
+          "metric_id": "monitor_reading",
+          "dimensions": {
+            "energy_id": "electron.15mev",
+            "channel": "MU2"
+          },
+          "role": "numeric measurement",
+          "unit": "MU",
+          "unit_status": "source MU reading label; confirm display unit",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0143",
+          "initial_cell": "F47",
+          "label": "electron.15mev recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "electron.15mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [
+        "Track marked MU1/MU2 readings and recorded outcome per energy. Percent-difference cells are unmarked and are not additional trend series."
+      ],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.E.output",
+      "display_label": "E \u00b7 Baseline-comparison output",
+      "source_sheet": "E. Output (BaselineCompare)",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0146",
+          "initial_cell": "G34",
+          "label": "photon.6mv normalized output",
+          "metric_id": "normalized_output",
+          "dimensions": {
+            "energy_id": "photon.6mv"
+          },
+          "role": "numeric measurement",
+          "unit": "ratio",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0147",
+          "initial_cell": "H34",
+          "label": "photon.6mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.6mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0148",
+          "initial_cell": "G35",
+          "label": "photon.6mv_fff normalized output",
+          "metric_id": "normalized_output",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff"
+          },
+          "role": "numeric measurement",
+          "unit": "ratio",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0149",
+          "initial_cell": "H35",
+          "label": "photon.6mv_fff recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0150",
+          "initial_cell": "G36",
+          "label": "photon.10mv normalized output",
+          "metric_id": "normalized_output",
+          "dimensions": {
+            "energy_id": "photon.10mv"
+          },
+          "role": "numeric measurement",
+          "unit": "ratio",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0151",
+          "initial_cell": "H36",
+          "label": "photon.10mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.10mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0152",
+          "initial_cell": "G37",
+          "label": "photon.10mv_fff normalized output",
+          "metric_id": "normalized_output",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff"
+          },
+          "role": "numeric measurement",
+          "unit": "ratio",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0153",
+          "initial_cell": "H37",
+          "label": "photon.10mv_fff recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0154",
+          "initial_cell": "G38",
+          "label": "photon.15mv normalized output",
+          "metric_id": "normalized_output",
+          "dimensions": {
+            "energy_id": "photon.15mv"
+          },
+          "role": "numeric measurement",
+          "unit": "ratio",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0155",
+          "initial_cell": "H38",
+          "label": "photon.15mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.15mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0156",
+          "initial_cell": "G41",
+          "label": "electron.6mev normalized output",
+          "metric_id": "normalized_output",
+          "dimensions": {
+            "energy_id": "electron.6mev"
+          },
+          "role": "numeric measurement",
+          "unit": "ratio",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0157",
+          "initial_cell": "H41",
+          "label": "electron.6mev recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "electron.6mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0158",
+          "initial_cell": "G42",
+          "label": "electron.9mev normalized output",
+          "metric_id": "normalized_output",
+          "dimensions": {
+            "energy_id": "electron.9mev"
+          },
+          "role": "numeric measurement",
+          "unit": "ratio",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0159",
+          "initial_cell": "H42",
+          "label": "electron.9mev recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "electron.9mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0160",
+          "initial_cell": "G43",
+          "label": "electron.12mev normalized output",
+          "metric_id": "normalized_output",
+          "dimensions": {
+            "energy_id": "electron.12mev"
+          },
+          "role": "numeric measurement",
+          "unit": "ratio",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0161",
+          "initial_cell": "H43",
+          "label": "electron.12mev recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "electron.12mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0162",
+          "initial_cell": "G44",
+          "label": "electron.15mev normalized output",
+          "metric_id": "normalized_output",
+          "dimensions": {
+            "energy_id": "electron.15mev"
+          },
+          "role": "numeric measurement",
+          "unit": "ratio",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0163",
+          "initial_cell": "H44",
+          "label": "electron.15mev recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "electron.15mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [
+        "User confirmed normalized ratio with reference 1.0. This revision has nine marked energy results including 15 MV; old eight-result coordinate mapping is superseded."
+      ],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.F.photon_energy",
+      "display_label": "F \u00b7 Photon energy check",
+      "source_sheet": "F. Energy (scanning and markus)",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0166",
+          "initial_cell": "G18",
+          "label": "photon.6mv PDD ratio difference",
+          "metric_id": "pdd_ratio_difference",
+          "dimensions": {
+            "energy_id": "photon.6mv"
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "ratio-difference versus percent scaling unresolved",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0167",
+          "initial_cell": "H18",
+          "label": "photon.6mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.6mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0168",
+          "initial_cell": "G20",
+          "label": "photon.6mv_fff PDD ratio difference",
+          "metric_id": "pdd_ratio_difference",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff"
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "ratio-difference versus percent scaling unresolved",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0169",
+          "initial_cell": "H20",
+          "label": "photon.6mv_fff recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.6mv_fff"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0170",
+          "initial_cell": "G22",
+          "label": "photon.10mv PDD ratio difference",
+          "metric_id": "pdd_ratio_difference",
+          "dimensions": {
+            "energy_id": "photon.10mv"
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "ratio-difference versus percent scaling unresolved",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0171",
+          "initial_cell": "H22",
+          "label": "photon.10mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.10mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0172",
+          "initial_cell": "G24",
+          "label": "photon.10mv_fff PDD ratio difference",
+          "metric_id": "pdd_ratio_difference",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff"
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "ratio-difference versus percent scaling unresolved",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0173",
+          "initial_cell": "H24",
+          "label": "photon.10mv_fff recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.10mv_fff"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0174",
+          "initial_cell": "G26",
+          "label": "photon.15mv PDD ratio difference",
+          "metric_id": "pdd_ratio_difference",
+          "dimensions": {
+            "energy_id": "photon.15mv"
+          },
+          "role": "numeric measurement",
+          "unit": null,
+          "unit_status": "ratio-difference versus percent scaling unresolved",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0175",
+          "initial_cell": "H26",
+          "label": "photon.15mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.15mv"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [
+        "Proposed subgroup ID: source has no F1 label. Header G17 says percent, but G18/G26 formulas subtract PDD ratios without x100. Keep raw ratio differences; percentage display/scaling needs user agreement. Do not mix with electron shifts."
+      ],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.F.electron_energy",
+      "display_label": "F \u00b7 Electron energy check",
+      "source_sheet": "F. Energy (scanning and markus)",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0176",
+          "initial_cell": "G30",
+          "label": "electron.6mev PDD shift",
+          "metric_id": "pdd_shift",
+          "dimensions": {
+            "energy_id": "electron.6mev"
+          },
+          "role": "numeric measurement",
+          "unit": "mm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0177",
+          "initial_cell": "H30",
+          "label": "electron.6mev recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "electron.6mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0178",
+          "initial_cell": "G32",
+          "label": "electron.9mev PDD shift",
+          "metric_id": "pdd_shift",
+          "dimensions": {
+            "energy_id": "electron.9mev"
+          },
+          "role": "numeric measurement",
+          "unit": "mm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0179",
+          "initial_cell": "H32",
+          "label": "electron.9mev recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "electron.9mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0180",
+          "initial_cell": "G34",
+          "label": "electron.12mev PDD shift",
+          "metric_id": "pdd_shift",
+          "dimensions": {
+            "energy_id": "electron.12mev"
+          },
+          "role": "numeric measurement",
+          "unit": "mm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0181",
+          "initial_cell": "H34",
+          "label": "electron.12mev recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "electron.12mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0182",
+          "initial_cell": "G36",
+          "label": "electron.15mev PDD shift",
+          "metric_id": "pdd_shift",
+          "dimensions": {
+            "energy_id": "electron.15mev"
+          },
+          "role": "numeric measurement",
+          "unit": "mm",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0183",
+          "initial_cell": "H36",
+          "label": "electron.15mev recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "electron.15mev"
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [
+        "Proposed subgroup ID: source has no F2 label. Track selected PDD shifts separately in mm; baseline offset table is context, not tracked series."
+      ],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    },
+    {
+      "group_id": "monthly.G.edw",
+      "display_label": "G \u00b7 EDW wedge factor",
+      "source_sheet": "G. EDW",
+      "status": "draft for user review",
+      "members": [
+        {
+          "excel_name": "QA_Monthly_0186",
+          "initial_cell": "I22",
+          "label": "photon.6mv measured/standard factor",
+          "metric_id": "measured_standard_ratio",
+          "dimensions": {
+            "energy_id": "photon.6mv",
+            "wedge_angle_deg": 60
+          },
+          "role": "numeric measurement",
+          "unit": "ratio",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0187",
+          "initial_cell": "J22",
+          "label": "photon.6mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.6mv",
+            "wedge_angle_deg": 60
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0188",
+          "initial_cell": "I23",
+          "label": "photon.10mv measured/standard factor",
+          "metric_id": "measured_standard_ratio",
+          "dimensions": {
+            "energy_id": "photon.10mv",
+            "wedge_angle_deg": 60
+          },
+          "role": "numeric measurement",
+          "unit": "ratio",
+          "unit_status": "source-supported",
+          "source_category": "numeric or date",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        },
+        {
+          "excel_name": "QA_Monthly_0189",
+          "initial_cell": "J23",
+          "label": "photon.10mv recorded outcome",
+          "metric_id": "outcome",
+          "dimensions": {
+            "energy_id": "photon.10mv",
+            "wedge_angle_deg": 60
+          },
+          "role": "recorded outcome",
+          "unit": null,
+          "unit_status": "not applicable",
+          "source_category": "recorded status",
+          "missing_policy": "preserve blank/error; never infer zero or PASS"
+        }
+      ],
+      "notes": [
+        "Only measured/standard ratios and the adjacent recorded outcomes are selected; unmarked summary PASS and raw readings are not added."
+      ],
+      "presentation": "Grouped result table, separate numeric series by metric/dimension/unit and separate recorded-outcome timeline; no inferred overall group PASS."
+    }
+  ],
+  "excluded_unmarked_sections": [
+    "B8 accessories",
+    "H DMLC",
+    "I ISOCal",
+    "J Image QA",
+    "K Daily QA Review",
+    "L VisionRT",
+    "legacy alternate output/energy methods"
+  ],
+  "validation": {
+    "all_189_names_resolved_to_expected_cells": true,
+    "no_duplicate_assignments": true,
+    "source_and_named_workbooks_unchanged": true,
+    "semantic_clinical_validation": false
+  }
+}
