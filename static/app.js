@@ -67,3 +67,17 @@ document.querySelectorAll('[data-instrument-editor]').forEach(form=>{
     [chamber,electrometer,range,date].filter(Boolean).forEach(input=>input.addEventListener('change',update));update();
   }
 }
+
+{
+  const controls=[...document.querySelectorAll('[data-review-cells]')];
+  const cells=[...document.querySelectorAll('[data-source-cell]')];
+  controls.forEach(button=>button.addEventListener('click',()=>{
+    const addresses=new Set(button.dataset.reviewCells.split(' '));
+    controls.forEach(control=>control.setAttribute('aria-pressed',String(control===button)));
+    cells.forEach(cell=>cell.classList.toggle('mapping-highlight',addresses.has(cell.dataset.sourceCell)));
+    const selected=document.getElementById('mapping-selected');
+    selected.textContent=button.dataset.reviewLabel+' — '+button.dataset.reviewCells;
+    const first=cells.find(cell=>addresses.has(cell.dataset.sourceCell));
+    if(first)first.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  }));
+}

@@ -1,6 +1,6 @@
 # Architecture and data model
 
-Status: Revised workbook-centered design approved November 18, 2026. Existing Django/PostgreSQL application remains unchanged.
+Status: Revised workbook-centered design approved November 18, 2026. Existing Django/PostgreSQL records and workflows remain in place; an administrator-only read-only mapping review helper has been added.
 
 ## Responsibilities
 Browser → Django permissions/workflow → PostgreSQL metadata + versioned file storage. Desktop Excel edits and recalculates workbooks. The platform reads validated saved results, not arbitrary executable Excel formulas. Keep Django, server-rendered screens and PostgreSQL; replace future web-form expansion with workbook management.
@@ -46,3 +46,5 @@ An isolated DICOM/pylinac job path receives session-linked images and stores sou
 Requirements: [PRD.md](PRD.md). Verification sequence: [PLAN.md](PLAN.md).
 
 Pilot evidence and agreed normalized-ratio mapping: [docs/MONTHLY_PILOT_ASSESSMENT.md](docs/MONTHLY_PILOT_ASSESSMENT.md). Native Excel verification covers the selected eight output results; save/reimport and trends remain unverified.
+
+Mapping review reads the fixed project-local monthly source through ZIP/XML, validates its expected SHA-256 and escapes cell text through Django templates. It has administrator-only GET access, whitelisted worksheet choices and no mutation endpoint. It shows saved values, not recalculation, and omits drawings/Excel-native controls. This review helper does not change the organizer/import implementation status.

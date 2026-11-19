@@ -1,5 +1,11 @@
 # Changelog and decisions
 
+## November 18, 2026 — visible worksheet mapping review
+- User requested a shared, page-by-page review instead of an opaque inventory. Added an administrator-only Mapping review page for Safety Tests and baseline-comparison output, with saved source-cell preview and clickable proposed-field highlighting.
+- Safety proposals cover four recorded outcomes, their comments and date/physicist/machine context. No mapping is approved or persisted by clicking; decisions remain pending conversation review. Cover/checklist pages remain administrative context; further clinical worksheets follow one at a time.
+- Source parsing is read-only, fixed-path and hash-checked. The page escapes workbook text, rejects unauthorized/mutation requests and reports unavailable/changed source files. It is not embedded Excel, recalculation or an implemented production importer.
+- Browser checks verified safety/output highlighting and worksheet switching. Desktop/tablet/mobile inspection passed with zero failures or warnings; source SHA-256 stayed unchanged. Test results are recorded in TASKS.md.
+
 ## November 18, 2026 — output item inventory and worksheet coverage
 - User authorized output-first item inventory followed by worksheet order, with separate handling of picture evidence.
 - Added the output sheet's logical fields and all ten energy rows, classifying trends, statuses, references, supporting data and instructions. Eight output result/status pairs retain prior native verification; other fields are inventoried, not verified extraction.

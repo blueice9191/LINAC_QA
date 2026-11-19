@@ -63,3 +63,6 @@ The download helper obtains official PostgreSQL 17 portable Windows binaries. Ne
 
 ## Project documents
 [PRD.md](PRD.md) owns requirements, [ARCHITECTURE.md](ARCHITECTURE.md) owns design, [PLAN.md](PLAN.md) owns delivery criteria, [TASKS.md](TASKS.md) records progress, and [CHANGELOG.md](CHANGELOG.md) records decisions. [AGENTS.md](AGENTS.md) defines the development workflow.
+
+## Mapping review pilot
+Administrators can open **Mapping review** in the navigation, starting with Safety Tests. Saved source cells appear beside proposed tracking fields; click a field to highlight its cells. Use the worksheet selector for baseline-comparison output. Discuss changes in the conversation before accepting a mapping. This is a read-only cell preview, not embedded Excel or an implemented importer; workbook formatting/pictures/native controls are not reproduced. The fixed source workbook must match the assessed hash.

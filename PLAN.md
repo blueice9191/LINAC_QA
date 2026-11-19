@@ -27,3 +27,5 @@ Proceed one testable task at a time. Update [TASKS.md](TASKS.md), relevant ownin
 Pilot evidence and agreed normalized-ratio mapping: [docs/MONTHLY_PILOT_ASSESSMENT.md](docs/MONTHLY_PILOT_ASSESSMENT.md). Native Excel verification covers the selected eight output results; save/reimport and trends remain unverified.
 
 Item coverage: start with the complete output item inventory, then review the remaining tabs in source order. Use [docs/MONTHLY_ITEM_INVENTORY.md](docs/MONTHLY_ITEM_INVENTORY.md) to distinguish indexed, inventoried and verified items; picture-based evidence requires separate reviewed data.
+
+User-authorized review helper acceptance: admin-only access, source/field highlighting, explicit draft status, safety/output worksheet navigation, graceful missing/changed-source handling, no write operations, and desktop/mobile browser verification. Review the four safety outcomes together before mapping further clinical worksheets.

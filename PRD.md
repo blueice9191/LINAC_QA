@@ -64,3 +64,6 @@ Review before implementation: per-linac master organization; initial extraction 
 Design: [ARCHITECTURE.md](ARCHITECTURE.md). Delivery: [PLAN.md](PLAN.md). Source issues: [docs/WORKBOOK_REVIEW.md](docs/WORKBOOK_REVIEW.md), whose page-translation mapping is historical after this pivot.
 
 Pilot evidence and agreed normalized-ratio mapping: [docs/MONTHLY_PILOT_ASSESSMENT.md](docs/MONTHLY_PILOT_ASSESSMENT.md). Native Excel verification covers the selected eight output results; save/reimport and trends remain unverified.
+
+## Shared mapping review
+User authorized a visible worksheet-by-worksheet review screen on November 18, 2026. Initial scope: administrator-only read-only source-cell preview and proposed field list for Safety Tests and baseline-comparison output. Selecting a field highlights its source cells. Proposals are not accepted mappings or clinical verification; discuss changes in the conversation, update documents after agreement, and review one worksheet at a time. No workbook edits, import execution or silent approval from page interaction.

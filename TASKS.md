@@ -3,6 +3,8 @@
 Updated November 18, 2026. Revised workbook-centered documents approved. Monthly assessment/native Excel verification and extraction design completed; no application transition or source workbook changes made.
 
 ## Current priority
+- [x] Administrator-only Mapping review page: Safety/output source preview with clickable cell highlighting, explicit proposal status and no mutation endpoint. All 43 tests passed (including 5 new focused tests); browser interaction and desktop/tablet/mobile inspection passed; source hash unchanged.
+- [ ] Review Safety Tests with the user: decide four outcome statuses, comments and identity/date context before accepting the mapping or moving to Mechanical Tests.
 - [x] Agree on Excel as the measurement/calculation workspace, platform as organizer, SharePoint target storage and desktop Excel primary editing.
 - [x] Select existing monthly workbook as pilot source: `TrueBeam_SN5717_Monthly_After2026Annual.xlsx`.
 - [x] Revise six project documents; preserve current prototype during evaluation.

@@ -49,6 +49,9 @@ No N_D,W_60, r_cav, explicit calibration-due dates or charge/current range selec
 | electron.18mev | A28:E28 | B43, C43, D43 | E43, F43, G43, H43 | Decommissioned annotation; retain error, exclude from numeric series |
 | electron.20mev | A29:E29 | B44, C44, D44 | E44, F44, G44, H44 | Decommissioned annotation; retain error, exclude from numeric series |
 
+## Shared Safety review
+The Mapping review page now shows A. Safety Tests and baseline-comparison output. Safety proposals: four recorded statuses C9/C11/C13/C15; separate comments E9/E11/E13/E15; measurement date B3, recorded physicist B4 and machine B5. All remain proposed pending the user’s page-by-page review. Source summary outcomes are not new QA, and no numeric safety trend is inferred. Cover/checklist pages remain administrative context.
+
 ## Next worksheets in source order
 All tabs remain in the retained workbook, including excluded legacy variants. The following section inventories candidate test families; it does not claim cell-by-cell semantic validation. Each energy, axis, setup, angle or repeated reading becomes a separate result key only after its mapping is verified.
 

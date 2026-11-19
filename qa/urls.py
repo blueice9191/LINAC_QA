@@ -2,6 +2,7 @@ from django.urls import path
 from . import views
 from .directory import directory_view
 from .instrument_views import catalog,worksheet_picker
+from .mapping_review import mapping_review
 urlpatterns = [path('', views.dashboard, name='dashboard'),
     path('machines/<int:machine_id>/new/', views.new_session,name='new_session'),
     path('machines/<int:machine_id>/baseline/<str:frequency>/',views.baseline,name='baseline'),
@@ -15,4 +16,5 @@ urlpatterns = [path('', views.dashboard, name='dashboard'),
     path('sites/<int:site_id>/instruments/',catalog,name='instruments'),
     path('sites/<int:site_id>/instruments/<int:instrument_id>/',catalog,name='instrument'),
     path('configuration/accounts/',directory_view,name='accounts'),
+    path('configuration/mapping-review/',mapping_review,name='mapping_review'),
     path('configuration/templates/',views.templates,name='templates')]
