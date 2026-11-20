@@ -106,6 +106,14 @@ class WorkbookImport(models.Model):
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
     created_at = models.DateTimeField(auto_now_add=True)
 
+class WorkbookCompletion(models.Model):
+    record = models.ForeignKey(WorkbookQARecord,on_delete=models.PROTECT,related_name='completions')
+    imported = models.OneToOneField(WorkbookImport,on_delete=models.PROTECT,related_name='completion')
+    previous = models.ForeignKey('self',on_delete=models.PROTECT,null=True,blank=True,related_name='+')
+    reason = models.TextField()
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+
 class QASession(models.Model):
     machine = models.ForeignKey(Machine, on_delete=models.PROTECT, related_name='qa_sessions')
     baseline = models.ForeignKey(BaselineVersion, on_delete=models.PROTECT)

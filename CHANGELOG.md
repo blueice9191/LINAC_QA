@@ -1,5 +1,9 @@
 # Changelog and decisions
 
+## November 19, 2026 — Completed monthly trend sources
+- Implemented task 3: explicit primary-editor/admin completion selects one returned/imported revision per run. New drafts do not replace completed sources; new completions retain previous immutable records. Acknowledgement/reason, stale-revision checks and identity mismatch blocking apply.
+- Monthly dataset includes every completed run within inclusive QA-month bounds, independent of performer and section measurement dates. Repeats remain separate, revisions never double-count. Four focused dataset/history tests and negative/positive browser completion checks passed.
+
 ## November 19, 2026 — Named monthly import preview
 - Implemented task 2: revision-bound named saved-value extraction, immutable catalog/import snapshots, grouped value/status/context previews and explicit missing/cache/error/name/identity diagnostics. Source files are never recalculated or rewritten by the reader.
 - Native desktop Excel recalculation comparison matched all 193 selected source values on a disposable read-only copy; links/macros/events disabled, file hashes unchanged. Five focused reader/history tests and browser D1 preview passed. Combined backup restored 28 tables and 13 retained workbook files.

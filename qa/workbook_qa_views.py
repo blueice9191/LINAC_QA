@@ -57,13 +57,16 @@ def detail(request,pk):
             except ValidationError as exc:form.add_error(None,exc)
     versions=record.file_versions.select_related('created_by').order_by('-number')
     latest=versions.first();imported=latest.imports.select_related('mapping').order_by('-pk').first() if latest else None
+    completion=record.completions.select_related('imported__revision').order_by('-pk').first()
+    from .workbook_trend_forms import CompletionForm
+    completion_form=CompletionForm(prefix='completion',initial={'revision':record.revision,'imported':imported.pk}) if can_edit and imported and not (completion and completion.imported.revision_id==latest.pk) else None
     groups=[]
     if imported:
         for group in imported.mapping.catalog['groups']:
             context={key:imported.payload['fields'].get(ref.get('excel_name'),{}) for key,ref in group['report_context'].items() if isinstance(ref,dict)}
             groups.append({'label':group['display_label'],'context':context,'rows':[
                 {'field':field,'result':imported.payload['fields'][field['excel_name']]} for field in group['members']]})
-    return render(request,'qa/workbook_qa_detail.html',{'record':record,'versions':versions,'latest':latest,'form':form,'can_edit':can_edit,'imported':imported,'groups':groups,
+    return render(request,'qa/workbook_qa_detail.html',{'record':record,'versions':versions,'latest':latest,'form':form,'can_edit':can_edit,'imported':imported,'groups':groups,'completion':completion,'completion_form':completion_form,
         'events':AuditEvent.objects.filter(target=f'workbook-qa:{record.pk}').select_related('actor')})
 
 
@@ -80,6 +83,24 @@ def read_results(request,pk):
     except (ValueError,ValidationError) as exc:
         messages.error(request,'; '.join(exc.messages) if isinstance(exc,ValidationError) else 'Choose a saved workbook version.')
     return redirect('workbook_qa',pk=record.pk)
+
+
+@login_required
+@require_POST
+def complete(request,pk):
+    from .workbook_trend_forms import CompletionForm
+    from .workbook_trend_services import complete_revision
+    record=get_object_or_404(WorkbookQARecord.objects.select_related('machine__site'),pk=pk)
+    authorize_run(request.user,record,write=True)
+    form=CompletionForm(request.POST,prefix='completion')
+    if form.is_valid():
+        values=form.cleaned_data
+        try:
+            complete_revision(request.user,record_id=pk,revision=values['revision'],import_id=values['imported'],reason=values['reason'],acknowledged=values['acknowledged'])
+            messages.success(request,'This revision is completed for monthly trends. Earlier sources remain retained; completion is not clinical PASS or locking.')
+        except ValidationError as exc:messages.error(request,'; '.join(exc.messages))
+    else:messages.error(request,'Review the results, confirm the acknowledgement and enter a completion note.')
+    return redirect('workbook_qa',pk=pk)
 
 
 @login_required

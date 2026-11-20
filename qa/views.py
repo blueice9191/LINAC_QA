@@ -31,10 +31,12 @@ def show_error(request, error):
 @login_required
 def dashboard(request):
     from .workbook_services import permitted_machines
-    from .models import WorkbookQARecord
+    from .models import WorkbookQARecord,WorkbookCompletion
+    from django.db.models import Count,OuterRef,Subquery
     machines = permitted_machines(request.user)
     sessions = QASession.objects.filter(machine__in=(Machine.objects.all() if request.user.is_superuser else request.user.qa_machines.all())).select_related('machine','editor').order_by('-updated_at')[:15]
-    runs=WorkbookQARecord.objects.filter(machine__in=machines).select_related('machine__site','editor').order_by('-period','-run_date','-pk')
+    completed=WorkbookCompletion.objects.filter(record=OuterRef('pk')).order_by('-pk').values('imported__revision__number')[:1]
+    runs=WorkbookQARecord.objects.filter(machine__in=machines).annotate(file_count=Count('file_versions'),completed_number=Subquery(completed)).select_related('machine__site','editor').order_by('-period','-run_date','-pk')
     if request.GET.get('linac'):
         try:machine_id=int(request.GET['linac'])
         except ValueError:raise Http404('Invalid linac.')
