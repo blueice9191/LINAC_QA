@@ -1,6 +1,6 @@
 # Architecture and data model
 
-Status: Revised workbook-centered design approved November 18, 2026. Existing Django/PostgreSQL records and workflows remain in place; an administrator-only read-only mapping review helper has been added.
+Status: Workbook-centered design approved; Templates library implemented and Mapping review retired. The next monthly QA/import/report design below is proposed for review.
 
 ## Responsibilities
 Browser → Django permissions/workflow → PostgreSQL metadata + versioned file storage. Desktop Excel edits and recalculates workbooks. The platform reads validated saved results, not arbitrary executable Excel formulas. Keep Django, server-rendered screens and PostgreSQL; replace future web-form expansion with workbook management.
@@ -61,3 +61,22 @@ Section naming v2: QA_Monthly_<section>_<sequence>, with a per-section, zero-pad
 Retain legacy GoldenTemplate/BaselineVersion JSON records for existing QA. New WorkbookTemplate records own scope (golden or machine), frequency, display name, optimistic revision, retirement state and initial source-version lineage. Immutable WorkbookTemplateVersion records store relative private file path, exact SHA-256/size, original filename, version number, actor and timestamp. TemplateWorkspace maps each machine to its stable relative siteName_LinacName folder. Protected FKs and database immutability guards preserve referenced versions; no live inventory or mapping-review pages are restored.
 
 Transactions lock template/machine/workspace identities, enforce scope and stale revisions, and audit every content mutation. Validate XLSX packages/size without evaluating formulas. Files live in ignored project-local storage and are served only after record authorization. Atomic unique file writes and rollback cleanup prevent overwrites; no browser-supplied paths are accepted. Golden retirement is admin-only; regular machine access requires both approved site membership and assigned machine. Local Edit is download/edit/re-upload; SharePoint remains a later adapter. Backup verification must include retained template files as well as database rows.
+
+## Proposed monthly QA/import/report slice
+Use separate workbook entities without repurposing legacy QASession data:
+
+| Entity | Responsibility / invariants |
+|---|---|
+| WorkbookQARecord | Machine, QA month (normalized first day), run date, label, primary editor, source WorkbookTemplateVersion, workflow state and optimistic revision. No unique month constraint. |
+| WorkbookQARevision | Sequential exact file versions with hash/size/path, uploader/time, previous revision and save acknowledgement. First revision copies the master exactly. |
+| ExtractionMappingVersion | Immutable catalog snapshot/hash, stable names, types, units, dimensions and report_context references. |
+| ImportRun / ExtractedResult | Exact revision/mapping, resolved names/cells, typed values or explicit missing/blank/error states, diagnostics, actor/time and linked context. |
+| Completion / TrendReportSnapshot | Explicit completed revision per run; report records inclusive month bounds, sections, source run/revision/import IDs, mapping versions, actor/time and issues. Earlier reports keep their original sources. |
+
+Proposed workflow: draft master copy → returned revision → explicit primary-editor completion. Completion requires a returned file and reviewed diagnostics/save acknowledgement; it is not clinical validation or immutable clinical locking. Later uploads remain draft until completed; use the last completed revision per run for new reports. Administrator correction requires a reason and preserves earlier completions. Review these new rules before implementation.
+
+Store immutable QA revision files under the stable linac workspace in `qa/monthly/YYYY-MM/run-ID`, through private authorized routes. Extend file/database backup to all QA revisions and report sources. Lock mutations and reject stale saves; authorize both site and linac for creation, upload, download, extraction and reports.
+
+Resolve workbook-scoped stable names from saved XLSX ZIP/XML values without executing formulas or re-saving workbooks. Explicitly flag missing/broken/duplicate names, external or multi-cell targets, unknown metadata, formula errors and missing caches. Preserve numeric values separately from date/percentage display formats. Catalog mappings define group/metric/energy/unit and section date/person attribution. Verify representative extracted results against desktop Excel before report implementation.
+
+Trend queries filter QA month inclusively and select one completed revision per run, independent of performer. Repeats remain individual observations labeled by run/date; never average or double-count revisions. Split incompatible metrics/units/methods. Plot/table rendering shares one revision-bound dataset; missing/error observations produce visible gaps and diagnostics. Save source snapshots so later uploads cannot silently change previously generated reports. Annual extraction, clinical locking and SharePoint remain later slices.

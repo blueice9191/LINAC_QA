@@ -5,6 +5,7 @@
 - Current status: original prototype approved November 17, 2026. Workbook-centered direction agreed November 18, 2026; revised PRD.md, ARCHITECTURE.md and PLAN.md approved November 18, 2026. Monthly assessment, native Excel verification and extraction design authorized; normalized-ratio units confirmed. User authorized immediate Mapping review and Instruments retirement November 18, 2026; broader workflow replacement still requires pilot acceptance. Implement one verified task at a time after the applicable approval.
 - Ask before making consequential assumptions. Mark proposals and unresolved questions explicitly.
 - November 19: user authorized the Templates workspace, per-linac master folders, inherited copies and role-scoped management. Current monthly golden is the user-corrected named workbook under outputs; retain its bytes and document remaining source discrepancies. Annual tracking remains pending.
+- November 19 follow-up: QA month tags and inclusive monthly trends agreed; concrete lifecycle/import/report design drafted in PRD/ARCHITECTURE/PLAN for review. Repeat runs remain separate; section dates are report context, not month filters. Proposed completion/revision rules require plan review. Navigation reorder is separately authorized.
 
 ## Consult and maintain
 - Read PRD.md for product scope and permissions, ARCHITECTURE.md for design and data integrity, PLAN.md for phases and acceptance criteria, and TASKS.md for the next authorized task.

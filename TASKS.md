@@ -3,6 +3,12 @@
 Updated November 19, 2026. Templates workspace implemented after explicit user authorization; broader QA/import/trend transition remains pending. Source workbook bytes were preserved.
 
 ## Current priority
+- [x] Agree QA month/year tags, multiple independent runs per month, inclusive month filtering regardless of performer, and no averaging; draft monthly QA/import/report plan.
+- [ ] Review proposed completion/revision/report-snapshot rules in PRD/ARCHITECTURE/PLAN, then implement monthly task 1: exact master-to-run copy, period/date/label, download/upload/history, access and backup. New monthly workflow implementation has not begun.
+- [ ] Monthly task 2: name-based import and diagnostic preview validated against saved Excel results.
+- [ ] Monthly task 3: completed revisions and inclusive month-filtered dataset.
+- [ ] Monthly task 4: section-grouped plots/status tables and printable source-traceable reports.
+- [x] Reorder main navigation to Linac & User, Templates, Machines & QA (November 19 request).
 - [x] Implement user-authorized Templates workspace with golden monthly/annual files, site/assigned-linac three-column browser, inherit/duplicate/edit/confirmed delete, managed siteName_LinacName storage, retained versions, secure links and server-side permissions. Use user-corrected named monthly workbook; annual source is provided annual workbook, tracking configuration pending.
 - [x] November 19 Update2: 193 selected fields renamed by section on a separate copy; B2/B4.1 cm and C4/PDD ratio selections applied; four added laser outcomes included. All 193 names and all 19 date/person link pairs validated; native structural-move checks and package preservation passed. Catalog, convention guide, v1/v2 crosswalk and source-rule explanation updated.
 - [x] User-authorized removal of Mapping review and Instruments: routes/navigation and obsolete selection code removed; 6 instruments / 6 calibrations archived exactly in immutable audit history; two inventory tables and obsolete permission/content-type rows removed. Existing QA/entry/lock payloads and audit rows verified unchanged. 32 regression tests plus final retirement checks passed; browser checks and pre/post backup restores verified.

@@ -1,6 +1,6 @@
 # Product requirements
 
-Status: Revised workbook-centered requirements approved November 18, 2026. Assessment and extraction design completed; no application transition implemented.
+Status: Workbook-centered direction approved; Templates library implemented. Month-tagged QA/trend behavior agreed November 19; concrete next-slice plan drafted for review.
 
 ## Purpose
 Organize monthly and annual linac QA for about 30 machines and 30–40 staff. Excel owns measurement entry, workbook calculations, instruments, calibration factors, machine energies and baselines. The platform owns authorized access, workbook lineage, QA periods, revision tracking, review, extracted trends and future DICOM analysis. Data contains machine measurements and staff details, never patient information. English UI; local testing first, eventual internal hosting.
@@ -84,3 +84,14 @@ Dedicated managed storage contains golden files and one linac workspace folder i
 Initial monthly golden is the user-corrected Purple_Monthly_Updated2_Named.xlsx under outputs; initial annual golden uses the supplied Truebeam1_AnnualQA_2025_Final.xlsx (annual tracking not configured). Keep supplied values/formulas intact; this does not certify clinical readiness or clear sample measurements. No SharePoint/save synchronization is claimed.
 
 User identified setup notes as outdated and excluded them from trending reports. Verify formula corrections without silently repairing the workbook. ODI heading is now 0.2 cm, but its formula still compares against 2; retain that documented issue separately from template file management.
+
+## Month-tagged QA workbooks and trends
+Machines & QA will create separate monthly QA workbooks from a selected authorized linac template. Each run has a required QA month/year, run date, distinguishing label and primary editor. Multiple runs in one month are valid, such as November 3 and November 25, 2026. Preserve exact master-version lineage; later master changes never alter existing runs. Primary editors download, edit/recalculate/save in Excel and upload retained revisions. Supplied example values are not newly performed QA.
+
+Trend report selects a linac and inclusive From month / To month, optionally filtered by section. Include every completed run tagged within the selected months, regardless of performer. Month tags control inclusion; run dates, upload dates and section-specific dates do not. Keep repeats separate, never averaged. Group stable-name numeric series by test section, metric, energy and unit; present recorded outcomes as tables/timelines. Show linked section date/physicist as details. Exclude outdated setup notes.
+
+Proposed completion rule for review: primary editor explicitly completes a returned revision after reviewing import diagnostics and acknowledging Excel save/recalculation. Completion is not PASS or clinical locking. Use the latest explicitly completed revision per run; uploading a draft replacement does not erase the prior completed revision. Revisions are not extra measurement points. Administrator corrections retain previous files/results and require a reason. Previously generated reports retain their exact source revisions.
+
+Printable web reports include plots where appropriate, outcome tables, source links and diagnostic summaries. Missing/broken names, blanks, errors, absent caches and unknown/incompatible fields remain visible; never substitute zero/PASS. New names need semantic catalog metadata. Preserve ratio/display conventions and separate retired raw/difference series from replacements. Saved values are not proof of fresh recalculation; no server formula execution or invented tolerance bands. Annual trends, SharePoint and DICOM remain separate scope. Legacy QA history stays accessible during transition.
+
+Navigation order requested November 19: Linac & User, Templates, Machines & QA.

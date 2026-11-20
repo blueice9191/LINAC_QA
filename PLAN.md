@@ -43,3 +43,15 @@ Update2 acceptance: exactly the revised purple selections receive unique per-sec
 Templates slice acceptance: top golden files + lower site/linac/template workspace, regular-user site/machine isolation on lists/direct requests/downloads/mutations, administrator golden management, exact-byte inheritance/duplication, version-preserving replacement and confirmed soft delete, stale-form conflicts, safe per-linac folders, initial monthly/annual source copies, browser role/workflow checks and file/database restore verification. This slice is explicitly authorized; implement without waiting for remaining catalog review.
 
 Templates slice completed November 19: 41 tests passed, role-based browser workflows and desktop/mobile layouts verified, and backup restored 24 tables plus seven retained workbook revisions with matching hashes. Continue with the separately listed QA-copy/import pilot; template management does not imply trend extraction or SharePoint synchronization is complete.
+
+## Next slice: monthly QA workbooks and trend reports
+Month tags, repeat runs and inclusive month filtering were agreed November 19. Review the proposed completion/revision rules in PRD.md and entity/report-snapshot design in ARCHITECTURE.md before implementation.
+
+| Task | Deliverable | Acceptance |
+|---|---|---|
+| 1 | Monthly run creation from a linac master; period, date/label, download/upload/history | Two November runs coexist; exact source hash/lineage; master edits leave runs unchanged; site/linac permissions on all routes; primary editor/stale-save rules; retained files restored by backup. |
+| 2 | Named-field extraction and visible diagnostics | All 193 known names resolved or explicitly flagged; numeric/status/context roles preserved; structural moves supported; blank/zero/error/cache/name/format cases tested; representative saved results verified in Excel. |
+| 3 | Explicit completed revisions and monthly trend dataset | March–November includes both November runs regardless of performer or section dates; draft revisions excluded; revisions never double-count runs; new completion preserves earlier report sources; invalid ranges/access rejected. |
+| 4 | Grouped printable trend reports | D1 first, then catalog sections; separate repeat observations, compatible numeric plots and status tables; missing/error summary and source links; attribution dates/persons shown without controlling filtering; reproducible source snapshot; desktop/mobile/print checks. |
+
+Implement one task at a time after approval, verify it, update owning documents and create a Git checkpoint. Use labeled synthetic trial values, never fabricated clinical history. Keep legacy QA available. Annual import, SharePoint, clinical locking and DICOM require separate scope.

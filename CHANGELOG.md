@@ -1,5 +1,11 @@
 # Changelog and decisions
 
+## November 19, 2026 — Monthly QA/trend plan and navigation
+- Agreed month/year-tagged QA runs, multiple runs per month, inclusive month filtering independent of performer/section dates, and separate repeat observations without averaging.
+- Drafted master-to-run lifecycle, stable-name import, explicit completed revisions and grouped printable reports with retained source provenance. Completion/revision details remain proposed for review; no new QA/import/report application code implemented.
+- Reordered main navigation: Linac & User, Templates, Machines & QA. Templates and existing QA behavior remain intact.
+- Verified rendered link order on all three pages for administrator and regular accounts; refreshed the local preview. Documentation/navigation change only; no workbook, model or migration changes.
+
 ## November 19, 2026 — Update2 section naming, ratio selections and reporting links
 - User confirmed ODI and symmetric widths in cm, changed dose-rate selections to ratios and photon energy to monthly PDD ratios, and requested section-based names with explicit report attribution links.
 - Scanned 217 purple positions / 193 logical fields. Added four marked laser outcomes; retired five raw-reading and five baseline-difference tracking selections in favor of ratios. Preserved a v1/v2 crosswalk and did not concatenate changed metrics into historical series.
