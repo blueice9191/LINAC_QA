@@ -35,6 +35,9 @@ def verify_workbooks(database):
         rows=c.execute('SELECT relative_path,sha256,size FROM qa_workbooktemplateversion ORDER BY id').fetchall()
         if c.execute("SELECT to_regclass('public.qa_workbookqarevision')").fetchone()[0]:
             rows+=c.execute('SELECT relative_path,sha256,size FROM qa_workbookqarevision ORDER BY id').fetchall()
+        for table in ['qa_preparationsource','qa_preparedworkbook']:
+            if c.execute('SELECT to_regclass(%s)',('public.'+table,)).fetchone()[0]:
+                rows+=c.execute(sql.SQL('SELECT relative_path,sha256,size FROM {} ORDER BY id').format(sql.Identifier(table))).fetchall()
     file_root=Path(os.environ.get('WORKBOOK_TEMPLATE_ROOT',str(runtime/'template_library'))).resolve()
     file_archive=archive.with_suffix('.workbooks.zip')
     manifest=[]

@@ -1,5 +1,7 @@
 # Monthly test catalog draft — Update2
 
+**November 20 update:** the red/purple revision now has 27 workbook-defined sections and 219 tracked fields. See [MONTHLY_MARKED_CATALOG.md](MONTHLY_MARKED_CATALOG.md) for the current label/field bindings and exclusions. The 193-field tables below remain the legacy fallback for earlier workbooks without embedded catalogs.
+
 Updated November 19, 2026. The user reviewed the catalog as generally correct and authorized corrected units, revised purple selections, section-based names and explicit date/physicist links. D1 grouping remains approved. Remaining group details and source-rule questions remain review items; the local monthly importer/report prototype is implemented; clinical validation is not claimed.
 
 ## What changed

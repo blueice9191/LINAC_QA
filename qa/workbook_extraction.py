@@ -20,6 +20,28 @@ def current_catalog():
     return json.loads((settings.BASE_DIR/'docs/MONTHLY_TEST_CATALOG_DRAFT.json').read_text(encoding='utf-8'))
 
 
+def catalog_for_workbook(data):
+    from copy import deepcopy
+    from .marked_workbooks import embedded_catalog,package_data,heading
+    catalog=embedded_catalog(data)
+    if catalog is None:return current_catalog()
+    catalog=deepcopy(catalog);sheets,_,bindings,_=package_data(data)
+    by_sheet={s['name']:s for s in sheets};warnings=[]
+    for group in catalog['groups']:
+        name=group.get('label_name');binding=bindings.get(name)
+        if not binding or binding[0] not in by_sheet:
+            warnings.append(f'Section label {name} is missing/broken; the last registered label is shown.');continue
+        text=by_sheet[binding[0]]['text'].get(binding[1],'')
+        if not text:
+            warnings.append(f'Section label {name} is blank; the last registered label is shown.');continue
+        code,title=heading(text,group['naming_section'])
+        if group.get('source_heading') and heading(group['source_heading'],group['naming_section'])==heading(text,group['naming_section']):
+            title=group.get('short_label',title)
+        group['display_label']=code+' · '+title
+    catalog['source_diagnostics']=warnings
+    return catalog
+
+
 def catalog_fields(catalog):
     fields=list(catalog['shared_worksheet_context'])
     for group in catalog['groups']:fields+=group['members']
@@ -31,7 +53,8 @@ def catalog_fields(catalog):
 def read_xml(archive,path):
     data=archive.read(path)
     if b'<!DOCTYPE' in data or b'<!ENTITY' in data:raise ValidationError('Unsupported workbook XML declarations.')
-    return ET.fromstring(data)
+    try:return ET.fromstring(data)
+    except ET.ParseError as exc:raise ValidationError('Workbook XML cannot be parsed.') from exc
 
 
 def number_display(number,code):
@@ -78,6 +101,7 @@ def extract_saved(data,catalog):
                 warnings.append('External workbook links exist. Saved results may depend on unavailable or outdated sources; no links were refreshed.')
             warnings.append('Saved results only: Excel recalculation freshness is not independently verified.')
             warnings.append('Catalog units/methods are used. Changes to workbook labels, formulas or meaning need review; valid names alone do not prove semantic compatibility.')
+            warnings+=catalog.get('source_diagnostics',[])
             for field in definitions:
                 name=field['excel_name'];nodes=by_name.get(name.casefold(),[])
                 item={'state':'missing_name','value':None,'raw':None,'display':'—','source':None,'formula':False,'format':''}
@@ -128,7 +152,7 @@ def extract_saved(data,catalog):
                 elif field['role']=='recorded outcome':item.update(state='type_mismatch',display=raw)
                 else:
                     item.update(state='ok',value=numeric,display=number_display(number,item['format']))
-            known={f['excel_name'].casefold() for f in definitions}
+            known={f['excel_name'].casefold() for f in definitions}|{g['label_name'].casefold() for g in catalog['groups'] if g.get('label_name')}
             unknown=sorted({n.get('name') for n in names if n.get('name','').casefold().startswith('qa_monthly_') and n.get('name','').casefold() not in known})
             if unknown:warnings.append('Unregistered tracking names require catalog metadata before trending.')
             return {'fields':output,'counts':dict(Counter(x['state'] for x in output.values())),

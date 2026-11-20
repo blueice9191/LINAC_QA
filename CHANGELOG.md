@@ -1,5 +1,13 @@
 # Changelog and decisions
 
+## November 20, 2026 — Color-marked template preparation and workbook-specific sections
+- Added Templates → Prepare marked workbook: owner-scoped XLSX upload, merged-aware red-heading/purple-field scan, editable concise section labels and new-field metadata, accidental-mark exclusions and retained authenticated download. Golden/master publishing remains an explicit Add/Edit operation.
+- Preserve existing names through section renumbering, append new identities and create QA_Monthly_<section>_Label names. Clear only explicit marking fills; full text, values/formulas/caches and unrelated native parts remain intact. A standard Excel Custom XML part carries each workbook’s catalog; native save/reopen/re-preparation preserves it.
+- Import reads the embedded catalog and current named headings, with legacy fallback for older workbooks. Section choices are specific to the linac’s retained catalogs; prior immutable imports/reports remain unchanged. Unsupported/malformed metadata is rejected; unknown meanings/units remain reviewable.
+- Processed the supplied update into a separate local copy: 27 section labels, 219 tracked fields (193 existing + 26 new). User confirmed ISOCal C5, Image QA C3 and VisionRT C5 were accidental and excluded. Current bindings are in docs/MONTHLY_MARKED_CATALOG.md/json; old catalog remains a legacy reference.
+- Native Excel resolved all 246 names, marking fills cleared, worksheet/object counts retained, Custom XML survived save/reopen, and 12 affected sheet renderings were reviewed. Source and prepared hashes verified; combined backup restored 32 tables and 18 retained workbook files. Browser upload/review/exclusion/download checks passed.
+- 72 full-suite tests passed, including nine preparation cases. Reviewed labels survive description-only edits; repurposed section meanings require metadata review and stay separate from old trend semantics. Reopened preparation reviews retain prior field exclusions.
+
 ## November 19, 2026 — Printable monthly trend reports
 - Completed task 4: Trend report action on Machines & QA, inclusive month range and section picker, compatible numeric plots grouped by section/energy, recorded-outcome tables, section attribution, source links and issue summaries. Repeated runs remain individual observations; missing/error fields are gaps, never zero/PASS.
 - Immutable report snapshots retain exact completion/import/mapping/workbook sources. Later uploads/completions do not change prior report data. Tables batch four run columns for print; plot axes span the chosen month range and mobile plots support horizontal detail scrolling.

@@ -1,7 +1,7 @@
 from django.urls import path
 from . import views
 from .directory import directory_view
-from . import workbook_views, workbook_qa_views, workbook_report_views
+from . import workbook_views, workbook_qa_views, workbook_report_views,preparation_views
 urlpatterns = [path('', views.dashboard, name='dashboard'),
     path('machines/<int:machine_id>/workbooks/new/',workbook_qa_views.new_run,name='new_workbook_qa'),
     path('workbook-qa/<int:pk>/',workbook_qa_views.detail,name='workbook_qa'),
@@ -19,4 +19,8 @@ urlpatterns = [path('', views.dashboard, name='dashboard'),
     path('sessions/<int:pk>/report/',views.report,name='report'),
     path('configuration/accounts/',directory_view,name='accounts'),
     path('configuration/templates/',workbook_views.templates,name='templates'),
+    path('configuration/templates/prepare/',preparation_views.upload,name='preparation_upload'),
+    path('configuration/templates/prepare/<int:pk>/',preparation_views.review,name='preparation_review'),
+    path('configuration/templates/prepared/<int:pk>/',preparation_views.result,name='prepared_workbook'),
+    path('configuration/templates/prepared/<int:pk>/download/',preparation_views.download,name='prepared_download'),
     path('configuration/template-files/<int:pk>/',workbook_views.download,name='workbook_download')]

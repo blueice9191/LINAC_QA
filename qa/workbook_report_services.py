@@ -20,6 +20,7 @@ def freeze_dataset(completions,sections):
         for group in imported.mapping.catalog['groups']:
             if sections and group['group_id'] not in sections:continue
             target=groups.setdefault(group['group_id'],{'id':group['group_id'],'label':group['display_label'],'status':group.get('status',''),'series':OrderedDict(),'contexts':{}})
+            target['label']=group['display_label'];target['status']=group.get('status','')
             context={}
             for key,ref in group.get('report_context',{}).items():
                 if not isinstance(ref,dict):continue

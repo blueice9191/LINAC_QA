@@ -124,6 +124,28 @@ class TrendReportSnapshot(models.Model):
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
     created_at = models.DateTimeField(auto_now_add=True)
 
+class PreparationSource(models.Model):
+    relative_path = models.CharField(max_length=400,unique=True)
+    sha256 = models.CharField(max_length=64)
+    size = models.PositiveIntegerField()
+    original_filename = models.CharField(max_length=200)
+    manifest = models.JSONField()
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+class PreparedWorkbook(models.Model):
+    source = models.ForeignKey(PreparationSource,on_delete=models.PROTECT,related_name='outputs')
+    number = models.PositiveIntegerField()
+    relative_path = models.CharField(max_length=400,unique=True)
+    sha256 = models.CharField(max_length=64)
+    size = models.PositiveIntegerField()
+    original_filename = models.CharField(max_length=200)
+    manifest = models.JSONField()
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['source','number'],name='unique_prepared_workbook_output')]
+
 class QASession(models.Model):
     machine = models.ForeignKey(Machine, on_delete=models.PROTECT, related_name='qa_sessions')
     baseline = models.ForeignKey(BaselineVersion, on_delete=models.PROTECT)

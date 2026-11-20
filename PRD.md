@@ -97,3 +97,10 @@ Printable web reports include plots where appropriate, outcome tables, source li
 Navigation order requested November 19: Linac & User, Templates, Machines & QA.
 
 Monthly prototype status: all four approved tasks are implemented (run lifecycle, named-result preview, explicit completed revisions, inclusive month reports). Annual extraction, clinical review/locking and SharePoint remain later scope.
+
+## Color-marked template preparation (authorized November 20, 2026)
+Templates provides Prepare marked workbook for signed-in users: upload their own monthly XLSX, preview/edit concise red-heading labels and new-field metadata, then download a separate named copy with the explicit red/purple marking fills removed. Solid red FF0000 selects section-heading cells; solid purple 7030A0 selects tracked values/context, merged-aware. Conditional formatting and other colors do not select fields. Full worksheet heading sentences remain unchanged; descriptions are omitted only from report labels.
+
+Preserve every existing stable tracking name, even when heading numbering changes; append unused suffixes for new fields. Name red labels QA_Monthly_<section>_Label. Workbook-specific metadata explicitly links fields to red sections, date/person context and reviewed units/roles, supporting different linac types without a fixed 19-section layout. Existing names may have historical prefixes that differ from a renamed section. Show uncertain labels/units for review; never invent clinical tolerances or numerical conversions.
+
+Preparation does not publish or replace golden/linac templates. Existing Add/Edit permissions apply when uploading the downloaded copy. Preserve formulas, saved values, pictures, controls, links and unrelated formatting. Retain exact source/output bytes with actor/hash provenance; users can access only their own preparation jobs, administrators all. Old QA/import/report snapshots remain unchanged.

@@ -1,8 +1,10 @@
 # Tasks and current status
 
-Updated November 19, 2026. Templates workspace implemented after explicit user authorization; the approved monthly workbook/import/trend prototype is now implemented. Annual/SharePoint/clinical locking remain pending. Source workbook bytes were preserved.
+Updated November 20, 2026. Monthly workbook/import/trend prototype and marked-template preparation are implemented. Annual/SharePoint/clinical locking remain pending. Original source workbook bytes were preserved.
 
 ## Current priority
+- [x] November 20: red-label/purple-field preparation, editable label/new-field review with accidental-mark exclusions, workbook-specific catalog and linac-specific report choices implemented. Supplied copy: 27 sections, 219 fields (193 preserved + 26 added); three accidental blanks excluded. Native Excel resolved 246 names, retained catalog after save/reopen, preserved worksheet/object counts; 12 affected sheet previews reviewed. Updated catalog: docs/MONTHLY_MARKED_CATALOG.md.
+- [x] Preparation verification: 72 full-suite tests passed; browser upload/review/exclusion/download and native round-trip/re-preparation checks passed. Backup restored 32 tables and 18 retained workbook files. Source file unchanged; existing published golden/master versions were not replaced.
 - [x] Agree QA month/year tags, multiple independent runs per month, inclusive month filtering regardless of performer, and no averaging; draft monthly QA/import/report plan.
 - [x] User explicitly approved monthly requirements, architecture, plan and completion/revision/report-snapshot rule on November 19.
 - [x] Monthly task 1: exact master-to-run copy, period/date/label, download/upload/history, access and backup. 49 tests passed (8 new); browser verified two November runs and returned version history on desktop/mobile. Backup restored 26 tables and 13 workbook revisions. Completion/import/trend UI remains subsequent tasks.

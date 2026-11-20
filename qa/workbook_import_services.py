@@ -7,7 +7,7 @@ from .models import WorkbookQARecord,WorkbookQARevision,ExtractionMappingVersion
 from .services import audit
 from .workbook_services import read_version
 from .workbook_qa_services import authorize_run
-from .workbook_extraction import current_catalog,extract_saved
+from .workbook_extraction import current_catalog,extract_saved,catalog_for_workbook
 
 
 def identity_matches(serial,value):
@@ -24,7 +24,10 @@ def import_revision(user,*,record_id,version_id):
     authorize_run(user,record,write=True)
     version=WorkbookQARevision.objects.filter(pk=version_id,record=record).first()
     if not version or not version.returned:raise ValidationError('Upload a saved QA workbook before reading results.')
-    catalog=current_catalog();payload=extract_saved(read_version(version),catalog)
+    data=read_version(version)
+    from .marked_workbooks import embedded_catalog
+    catalog=catalog_for_workbook(data) if embedded_catalog(data) is not None else current_catalog()
+    payload=extract_saved(data,catalog)
     identity=next((payload['fields'][f['excel_name']] for f in catalog['shared_worksheet_context'] if f.get('metric_id')=='machine_identity'),None)
     if identity and identity['state']=='ok':
         if not identity_matches(record.machine.serial,identity['value']):
