@@ -6,7 +6,7 @@ from django.db.models import OuterRef, Subquery
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404,redirect,render
 from django.utils import timezone
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET,require_POST
 from .models import Machine,WorkbookTemplate,WorkbookTemplateVersion,WorkbookQARecord,WorkbookQARevision,AuditEvent
 from .workbook_services import authorize_machine,folder_component,read_version,MAX_FILE_BYTES
 from .workbook_qa_forms import StartWorkbookForm,UploadWorkbookForm
@@ -52,12 +52,34 @@ def detail(request,pk):
             try:
                 upload_workbook(request.user,record_id=record.pk,revision=data['revision'],data=upload.read(MAX_FILE_BYTES+1),
                     filename=upload.name,reason=data['reason'],excel_saved=data['excel_saved'])
-                messages.success(request,'Workbook revision saved. Earlier files are retained. Completion and trend extraction are not enabled yet.')
+                messages.success(request,'Workbook revision saved. Earlier files are retained. Read named results to review this version.')
                 return redirect('workbook_qa',pk=record.pk)
             except ValidationError as exc:form.add_error(None,exc)
     versions=record.file_versions.select_related('created_by').order_by('-number')
-    return render(request,'qa/workbook_qa_detail.html',{'record':record,'versions':versions,'latest':versions.first(),'form':form,
+    latest=versions.first();imported=latest.imports.select_related('mapping').order_by('-pk').first() if latest else None
+    groups=[]
+    if imported:
+        for group in imported.mapping.catalog['groups']:
+            context={key:imported.payload['fields'].get(ref.get('excel_name'),{}) for key,ref in group['report_context'].items() if isinstance(ref,dict)}
+            groups.append({'label':group['display_label'],'context':context,'rows':[
+                {'field':field,'result':imported.payload['fields'][field['excel_name']]} for field in group['members']]})
+    return render(request,'qa/workbook_qa_detail.html',{'record':record,'versions':versions,'latest':latest,'form':form,'can_edit':can_edit,'imported':imported,'groups':groups,
         'events':AuditEvent.objects.filter(target=f'workbook-qa:{record.pk}').select_related('actor')})
+
+
+@login_required
+@require_POST
+def read_results(request,pk):
+    from .workbook_import_services import import_revision
+    record=get_object_or_404(WorkbookQARecord.objects.select_related('machine__site'),pk=pk)
+    authorize_run(request.user,record,write=True)
+    try:
+        version_id=int(request.POST.get('version','0'))
+        import_revision(request.user,record_id=record.pk,version_id=version_id)
+        messages.success(request,'Named saved results read. Review values and issues below; this does not complete the QA run.')
+    except (ValueError,ValidationError) as exc:
+        messages.error(request,'; '.join(exc.messages) if isinstance(exc,ValidationError) else 'Choose a saved workbook version.')
+    return redirect('workbook_qa',pk=record.pk)
 
 
 @login_required

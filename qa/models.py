@@ -93,6 +93,19 @@ class WorkbookQARevision(models.Model):
     class Meta:
         constraints=[models.UniqueConstraint(fields=['record','number'],name='unique_qa_workbook_revision')]
 
+class ExtractionMappingVersion(models.Model):
+    sha256 = models.CharField(max_length=64,unique=True)
+    catalog = models.JSONField()
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+class WorkbookImport(models.Model):
+    revision = models.ForeignKey(WorkbookQARevision,on_delete=models.PROTECT,related_name='imports')
+    mapping = models.ForeignKey(ExtractionMappingVersion,on_delete=models.PROTECT)
+    payload = models.JSONField()
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+
 class QASession(models.Model):
     machine = models.ForeignKey(Machine, on_delete=models.PROTECT, related_name='qa_sessions')
     baseline = models.ForeignKey(BaselineVersion, on_delete=models.PROTECT)

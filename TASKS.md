@@ -6,7 +6,7 @@ Updated November 19, 2026. Templates workspace implemented after explicit user a
 - [x] Agree QA month/year tags, multiple independent runs per month, inclusive month filtering regardless of performer, and no averaging; draft monthly QA/import/report plan.
 - [x] User explicitly approved monthly requirements, architecture, plan and completion/revision/report-snapshot rule on November 19.
 - [x] Monthly task 1: exact master-to-run copy, period/date/label, download/upload/history, access and backup. 49 tests passed (8 new); browser verified two November runs and returned version history on desktop/mobile. Backup restored 26 tables and 13 workbook revisions. Completion/import/trend UI remains subsequent tasks.
-- [ ] Monthly task 2: name-based import and diagnostic preview validated against saved Excel results.
+- [x] Monthly task 2: name-based saved-result import and grouped diagnostic preview; all 193 source values matched native Excel on an isolated read-only copy. Stable/missing/conflicting names, cache/error/blank/zero, date/percentage handling and immutable import history tested. Completion/trends follow in tasks 3–4.
 - [ ] Monthly task 3: completed revisions and inclusive month-filtered dataset.
 - [ ] Monthly task 4: section-grouped plots/status tables and printable source-traceable reports.
 - [x] Reorder main navigation to Linac & User, Templates, Machines & QA (November 19 request).

@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 19, 2026 — Named monthly import preview
+- Implemented task 2: revision-bound named saved-value extraction, immutable catalog/import snapshots, grouped value/status/context previews and explicit missing/cache/error/name/identity diagnostics. Source files are never recalculated or rewritten by the reader.
+- Native desktop Excel recalculation comparison matched all 193 selected source values on a disposable read-only copy; links/macros/events disabled, file hashes unchanged. Five focused reader/history tests and browser D1 preview passed. Combined backup restored 28 tables and 13 retained workbook files.
+- Excel save acknowledgement is not independent freshness proof. Workbook label/formula semantic changes still require review; no automatically inferred tolerance bands or PASS.
+
 ## November 19, 2026 — Monthly workbook lifecycle
 - User approved the monthly QA/import/report plan and completed-revision rule. Implemented task 1: independent month-tagged runs from a linac master, run dates/labels, exact downloads, returned uploads and immutable file history. Repeat runs per month are allowed.
 - Primary editor or administrator can upload with save acknowledgement/change reason; other assigned staff can read. Site/machine permissions, stale saves and retired-linac read-only history enforced. Legacy QA remains under a history section.
