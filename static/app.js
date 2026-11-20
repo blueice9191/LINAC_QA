@@ -25,3 +25,4 @@ document.querySelectorAll('[data-assignment-site]').forEach(group=>{
 document.querySelectorAll('[data-template-selection]').forEach(form=>{
   form.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>form.requestSubmit()));
 });
+document.querySelectorAll('[data-print-report]').forEach(button=>button.addEventListener('click',()=>window.print()));

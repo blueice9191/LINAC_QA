@@ -1,13 +1,15 @@
 from django.urls import path
 from . import views
 from .directory import directory_view
-from . import workbook_views, workbook_qa_views
+from . import workbook_views, workbook_qa_views, workbook_report_views
 urlpatterns = [path('', views.dashboard, name='dashboard'),
     path('machines/<int:machine_id>/workbooks/new/',workbook_qa_views.new_run,name='new_workbook_qa'),
     path('workbook-qa/<int:pk>/',workbook_qa_views.detail,name='workbook_qa'),
     path('workbook-qa/<int:pk>/read-results/',workbook_qa_views.read_results,name='workbook_qa_import'),
     path('workbook-qa/<int:pk>/complete/',workbook_qa_views.complete,name='workbook_qa_complete'),
     path('workbook-qa/files/<int:pk>/',workbook_qa_views.download,name='workbook_qa_download'),
+    path('machines/<int:machine_id>/trends/',workbook_report_views.choose,name='workbook_trend_choose'),
+    path('trend-reports/<int:pk>/',workbook_report_views.report,name='workbook_trend_report'),
     path('machines/<int:machine_id>/new/', views.new_session,name='new_session'),
     path('machines/<int:machine_id>/baseline/<str:frequency>/',views.baseline,name='baseline'),
     path('machines/<int:machine_id>/copy-template/',views.copy_template,name='copy_template'),

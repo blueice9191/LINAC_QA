@@ -35,6 +35,12 @@ def named_workbook(ref="'Sheet 1'!$A$1",value='<c r="A1" s="1"><f>1/2</f><v>0.5<
 class SavedValueReaderTests(SimpleTestCase):
     def read(self,**kwargs):return extract_saved(named_workbook(**kwargs),sample_catalog())
 
+    def test_machine_serial_does_not_match_a_longer_serial_by_substring(self):
+        from .workbook_import_services import identity_matches
+        self.assertFalse(identity_matches('123','SN1234'))
+        self.assertTrue(identity_matches('5717','TrueBeam SN5717'))
+        self.assertTrue(identity_matches('C-123','SN C-123'))
+
     def test_raw_ratio_display_status_and_date_are_distinct(self):
         fields=self.read()['fields'];self.assertEqual(fields['QA_Monthly_D1_0001']['value'],0.5)
         self.assertEqual(fields['QA_Monthly_D1_0001']['display'],'50.00%')

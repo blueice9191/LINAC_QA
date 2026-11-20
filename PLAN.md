@@ -1,6 +1,6 @@
 # Phased roadmap
 
-Status: Revised workbook-centered requirements, architecture and pilot plan approved November 18, 2026. User also approved native Excel verification and extraction design. The assessment used an isolated read-only copy; application transition is not implemented.
+Status: All four approved monthly workbook/import/trend tasks implemented and verified November 19, 2026. Annual extraction, clinical locking, SharePoint and DICOM remain separate scope.
 
 | Phase | Deliverable | Acceptance criteria |
 |---|---|---|
@@ -57,3 +57,5 @@ Month tags, repeat runs and inclusive month filtering were agreed November 19. U
 Implement one task at a time after approval, verify it, update owning documents and create a Git checkpoint. Use labeled synthetic trial values, never fabricated clinical history. Keep legacy QA available. Annual import, SharePoint, clinical locking and DICOM require separate scope.
 
 Monthly task 1 completed: 49 tests passed, two November browser runs and retained upload history verified, and combined backup restored 26 tables/13 workbook files. Proceed to name-based import and diagnostics as task 2; no additional approval is needed within this approved plan.
+
+Monthly task 2 completed: immutable name-based import/diagnostics, 193 saved source values matched native Excel. Task 3 completed: explicit immutable completions and inclusive monthly dataset. Task 4 completed: grouped printable reports, immutable source snapshots, repeat runs, compatible-unit series and visible missing/error evidence; browser checks cover all 19 sections, two trial periods and two November repeats. Full verification and backup counts are recorded in TASKS.md.

@@ -1,6 +1,6 @@
 # Monthly test catalog draft — Update2
 
-Updated November 19, 2026. The user reviewed the catalog as generally correct and authorized corrected units, revised purple selections, section-based names and explicit date/physicist links. D1 grouping remains approved. Remaining group details and source-rule questions remain review items; no production importer or report engine is claimed.
+Updated November 19, 2026. The user reviewed the catalog as generally correct and authorized corrected units, revised purple selections, section-based names and explicit date/physicist links. D1 grouping remains approved. Remaining group details and source-rule questions remain review items; the local monthly importer/report prototype is implemented; clinical validation is not claimed.
 
 ## What changed
 - B2 ODI and B4.1 symmetric field widths use **cm**, as confirmed by the user.
@@ -16,7 +16,7 @@ Updated November 19, 2026. The user reviewed the catalog as generally correct an
 - `F_Photon` and `F_Electron` separate the two energy groups without pretending the source has F1/F2 test labels.
 - `A_META` through `G_META` hold worksheet-level date/person data; Safety also has the marked machine identity.
 
-**Future discovery:** the name tells the importer which section a candidate belongs to, but cannot tell it the measurement label, unit, energy/axis or whether it is a result versus status. Register that metadata before publishing a new series. Known sections may inherit their configured date/person links. New sections, broken names and conflicting names must be flagged. This discovery behavior is specified for the future importer; it is not live in the current platform.
+**Future discovery:** the name tells the importer which section a candidate belongs to, but cannot tell it the measurement label, unit, energy/axis or whether it is a result versus status. Register that metadata before publishing a new series. Known sections may inherit their configured date/person links. New sections, broken names and conflicting names must be flagged. Name-based preview and unknown-name discovery are implemented. Unknown candidates are flagged for metadata registration, not automatically added to trends.
 
 ## Group overview
 | Group | Naming section | Numeric / ratio members | Recorded outcomes | Review |
@@ -425,3 +425,6 @@ Files: [machine-readable catalog](MONTHLY_TEST_CATALOG_DRAFT.json), [selection/n
 
 ## Current monthly golden revision
 The user subsequently edited the named output and designated it the monthly golden. Current SHA-256: `81511e867da9f624ffb15cbb7e27cd76a3b55a2aaf96e654b0e24526d4888090`. All 193 tracking names remain. The earlier names-only package comparison describes initial generation, not these later user formula/heading edits. See source review above; no formula was changed by the Templates implementation.
+
+## Local report implementation
+Machines & QA now imports registered stable names from returned files, shows grouped previews/issues, selects explicit completed revisions and generates retained monthly trend reports. D1 grouping is approved; other groupings retain their draft labels. The initial names-only verification above is historical; no workbook was edited by the importer/report implementation.

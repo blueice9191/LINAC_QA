@@ -10,6 +10,14 @@ from .workbook_qa_services import authorize_run
 from .workbook_extraction import current_catalog,extract_saved
 
 
+def identity_matches(serial,value):
+    serial=re.sub(r'[^a-z0-9]','',serial.casefold())
+    raw=str(value).casefold();recorded=re.sub(r'[^a-z0-9]','',raw)
+    if not serial:return True
+    if serial.isdigit():return re.search(r'(?<!\d)'+re.escape(serial)+r'(?!\d)',raw) is not None
+    return recorded in {serial,'sn'+serial,'serial'+serial}
+
+
 @transaction.atomic
 def import_revision(user,*,record_id,version_id):
     record=WorkbookQARecord.objects.select_for_update(of=('self',)).select_related('machine__site').get(pk=record_id)
@@ -19,9 +27,7 @@ def import_revision(user,*,record_id,version_id):
     catalog=current_catalog();payload=extract_saved(read_version(version),catalog)
     identity=next((payload['fields'][f['excel_name']] for f in catalog['shared_worksheet_context'] if f.get('metric_id')=='machine_identity'),None)
     if identity and identity['state']=='ok':
-        serial=re.sub(r'[^a-z0-9]','',record.machine.serial.casefold())
-        recorded=re.sub(r'[^a-z0-9]','',str(identity['value']).casefold())
-        if serial and serial not in recorded:
+        if not identity_matches(record.machine.serial,identity['value']):
             payload['identity_mismatch']=True
             payload['warnings'].append('Workbook machine identity does not match this linac serial. Verify/correct the workbook before completion.')
     digest=sha256(json.dumps(catalog,sort_keys=True,separators=(',',':')).encode()).hexdigest()

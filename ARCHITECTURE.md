@@ -62,7 +62,7 @@ Retain legacy GoldenTemplate/BaselineVersion JSON records for existing QA. New W
 
 Transactions lock template/machine/workspace identities, enforce scope and stale revisions, and audit every content mutation. Validate XLSX packages/size without evaluating formulas. Files live in ignored project-local storage and are served only after record authorization. Atomic unique file writes and rollback cleanup prevent overwrites; no browser-supplied paths are accepted. Golden retirement is admin-only; regular machine access requires both approved site membership and assigned machine. Local Edit is download/edit/re-upload; SharePoint remains a later adapter. Backup verification must include retained template files as well as database rows.
 
-## Proposed monthly QA/import/report slice
+## Monthly QA/import/report slice
 Use separate workbook entities without repurposing legacy QASession data:
 
 | Entity | Responsibility / invariants |
@@ -73,7 +73,7 @@ Use separate workbook entities without repurposing legacy QASession data:
 | ImportRun / ExtractedResult | Exact revision/mapping, resolved names/cells, typed values or explicit missing/blank/error states, diagnostics, actor/time and linked context. |
 | Completion / TrendReportSnapshot | Explicit completed revision per run; report records inclusive month bounds, sections, source run/revision/import IDs, mapping versions, actor/time and issues. Earlier reports keep their original sources. |
 
-Proposed workflow: draft master copy → returned revision → explicit primary-editor completion. Completion requires a returned file and reviewed diagnostics/save acknowledgement; it is not clinical validation or immutable clinical locking. Later uploads remain draft until completed; use the last completed revision per run for new reports. Administrator correction requires a reason and preserves earlier completions. Review these new rules before implementation.
+Implemented workflow: draft master copy → returned revision → explicit primary-editor completion. Completion requires a returned file and reviewed diagnostics/save acknowledgement; it is not clinical validation or immutable clinical locking. Later uploads remain draft until completed; use the last completed revision per run for new reports. Administrator correction requires a reason and preserves earlier completions. These rules were approved November 19, 2026.
 
 Store immutable QA revision files under the stable linac workspace in `qa/monthly/YYYY-MM/run-ID`, through private authorized routes. Extend file/database backup to all QA revisions and report sources. Lock mutations and reject stale saves; authorize both site and linac for creation, upload, download, extraction and reports.
 
@@ -82,3 +82,5 @@ Resolve workbook-scoped stable names from saved XLSX ZIP/XML values without exec
 Trend queries filter QA month inclusively and select one completed revision per run, independent of performer. Repeats remain individual observations labeled by run/date; never average or double-count revisions. Split incompatible metrics/units/methods. Plot/table rendering shares one revision-bound dataset; missing/error observations produce visible gaps and diagnostics. Save source snapshots so later uploads cannot silently change previously generated reports. Annual extraction, clinical locking and SharePoint remain later slices.
 
 Implemented import representation: ExtractionMappingVersion stores the exact catalog JSON/hash. WorkbookImport stores revision-bound typed ExtractedResult entries as immutable JSON keyed by stable name, plus issues and reader version; no separate row per field is needed at this pilot scale. Database triggers prevent rewriting mapping/import history. Known names resolve current cells; unknown names remain candidates. Serial/recorded identity mismatches block later completion; other cache/semantic limitations are visible. Unsupported formatting falls back to a labeled raw representation rather than changing values.
+
+Report implementation: TrendReportSnapshot retains exact run/completion/import/mapping/file IDs and hashes, selected months/sections and typed report data, protected by a database immutability trigger. A single query selects completed sources consistently. Rendering groups comparable series by energy/unit/method, shows repeat offsets within month, preserves error gaps and batches table columns for print. Report access rechecks current site/linac authorization, including read-only historical access to retired linacs.

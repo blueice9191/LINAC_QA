@@ -114,6 +114,16 @@ class WorkbookCompletion(models.Model):
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
     created_at = models.DateTimeField(auto_now_add=True)
 
+class TrendReportSnapshot(models.Model):
+    machine = models.ForeignKey(Machine,on_delete=models.PROTECT,related_name='trend_reports')
+    from_month = models.DateField()
+    to_month = models.DateField()
+    sections = models.JSONField(default=list)
+    payload = models.JSONField()
+    renderer_version = models.CharField(max_length=40,default='monthly-report-v1')
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+
 class QASession(models.Model):
     machine = models.ForeignKey(Machine, on_delete=models.PROTECT, related_name='qa_sessions')
     baseline = models.ForeignKey(BaselineVersion, on_delete=models.PROTECT)

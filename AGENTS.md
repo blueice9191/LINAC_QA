@@ -39,3 +39,6 @@
 - Preserve prior locked revisions through administrator corrections. Never erase historical results when an energy, account, or instrument is retired.
 - Prevent silent overwrites during collaborative entry. Keep credentials and generated local data out of Git.
 - Follow the proposed architecture only after approval; no dependencies or infrastructure should be installed merely to prepare these drafts.
+
+## Completed monthly prototype
+All four monthly plan tasks are implemented: workbook lifecycle, name-based preview, explicit completed revisions and retained monthly reports. Preserve immutable revision/import/completion/report history. Annual extraction, clinical locking, SharePoint and DICOM remain separate unimplemented scope. Never treat current saved results as independently verified clinical PASS.

@@ -34,7 +34,8 @@ def dashboard(request):
     from .models import WorkbookQARecord,WorkbookCompletion
     from django.db.models import Count,OuterRef,Subquery
     machines = permitted_machines(request.user)
-    sessions = QASession.objects.filter(machine__in=(Machine.objects.all() if request.user.is_superuser else request.user.qa_machines.all())).select_related('machine','editor').order_by('-updated_at')[:15]
+    history_machines=Machine.objects.all() if request.user.is_superuser else request.user.qa_machines.filter(site__members=request.user)
+    sessions = QASession.objects.filter(machine__in=history_machines).select_related('machine','editor').order_by('-updated_at')[:15]
     completed=WorkbookCompletion.objects.filter(record=OuterRef('pk')).order_by('-pk').values('imported__revision__number')[:1]
     runs=WorkbookQARecord.objects.filter(machine__in=machines).annotate(file_count=Count('file_versions'),completed_number=Subquery(completed)).select_related('machine__site','editor').order_by('-period','-run_date','-pk')
     if request.GET.get('linac'):

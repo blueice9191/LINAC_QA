@@ -1,6 +1,6 @@
 {
   "catalog_version": 2,
-  "status": "User reviewed catalog as generally correct; Update2 unit/selection/naming/context revisions applied. D1 grouping remains approved; other detailed group definitions remain drafts. No importer/dashboard implemented.",
+  "status": "Prototype name-based import and monthly reports implemented. D1 grouping approved; other detailed group definitions remain labeled drafts for review. New field semantics require catalog registration.",
   "selection_registry": "PURPLE_MONTHLY_SELECTION.json",
   "workbook_sha256": "81511e867da9f624ffb15cbb7e27cd76a3b55a2aaf96e654b0e24526d4888090",
   "rules": [
@@ -3343,7 +3343,7 @@
     "next_example": "QA_Monthly_B6_0007",
     "do_not_reuse_retired_suffixes": true,
     "new_name_behavior": "Discover as a candidate under its recognized section; require metric label, role, unit, dimensions and reporting-context inheritance/override before publishing results. Unknown sections or broken/multiple-name conflicts must be flagged.",
-    "implementation_status": "Design only; no live importer or automatic discovery has been implemented."
+    "implementation_status": "Named-field preview and unknown-name discovery implemented; unregistered fields require semantic catalog metadata before publication."
   },
   "initial_named_output_sha256": "0dd95610b0b29959b1fa2628b3e4eadf3a5661a8d08d6bf0914eee309a6c219c",
   "current_source": "outputs/01a1eaec-87d7-7953-a5f3-b58413208a05/Purple_Monthly_Updated2_Named.xlsx",

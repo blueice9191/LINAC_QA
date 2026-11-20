@@ -1,5 +1,11 @@
 # Changelog and decisions
 
+## November 19, 2026 — Printable monthly trend reports
+- Completed task 4: Trend report action on Machines & QA, inclusive month range and section picker, compatible numeric plots grouped by section/energy, recorded-outcome tables, section attribution, source links and issue summaries. Repeated runs remain individual observations; missing/error fields are gaps, never zero/PASS.
+- Immutable report snapshots retain exact completion/import/mapping/workbook sources. Later uploads/completions do not change prior report data. Tables batch four run columns for print; plot axes span the chosen month range and mobile plots support horizontal detail scrolling.
+- Verified 63 tests, native Excel agreement for all 193 selected source values, browser rendering of all 19 sections and a two-period synthetic trial with two November repeats. Desktop/tablet/mobile and print checked; final restore verified 30 tables/16 file revisions. Temporary trial directory records retired, history preserved. No source workbook edits or GitHub push.
+- Remaining boundaries: saved-cache freshness and workbook semantic changes need human review; completion is not clinical PASS/locking. Annual extraction, SharePoint and DICOM remain separate scope.
+
 ## November 19, 2026 — Completed monthly trend sources
 - Implemented task 3: explicit primary-editor/admin completion selects one returned/imported revision per run. New drafts do not replace completed sources; new completions retain previous immutable records. Acknowledgement/reason, stale-revision checks and identity mismatch blocking apply.
 - Monthly dataset includes every completed run within inclusive QA-month bounds, independent of performer and section measurement dates. Repeats remain separate, revisions never double-count. Four focused dataset/history tests and negative/positive browser completion checks passed.
