@@ -4,7 +4,8 @@ Updated November 19, 2026. Templates workspace implemented after explicit user a
 
 ## Current priority
 - [x] Agree QA month/year tags, multiple independent runs per month, inclusive month filtering regardless of performer, and no averaging; draft monthly QA/import/report plan.
-- [ ] Review proposed completion/revision/report-snapshot rules in PRD/ARCHITECTURE/PLAN, then implement monthly task 1: exact master-to-run copy, period/date/label, download/upload/history, access and backup. New monthly workflow implementation has not begun.
+- [x] User explicitly approved monthly requirements, architecture, plan and completion/revision/report-snapshot rule on November 19.
+- [x] Monthly task 1: exact master-to-run copy, period/date/label, download/upload/history, access and backup. 49 tests passed (8 new); browser verified two November runs and returned version history on desktop/mobile. Backup restored 26 tables and 13 workbook revisions. Completion/import/trend UI remains subsequent tasks.
 - [ ] Monthly task 2: name-based import and diagnostic preview validated against saved Excel results.
 - [ ] Monthly task 3: completed revisions and inclusive month-filtered dataset.
 - [ ] Monthly task 4: section-grouped plots/status tables and printable source-traceable reports.

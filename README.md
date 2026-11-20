@@ -25,7 +25,12 @@ The database runs only on loopback port 55432, with no Windows service. To stop 
 - Monthly overview, four safety checks, baseline-comparison output for every active energy, save/resume, task timestamps, preliminary printable report and session audit history.
 - Server-side locks and administrator correction services, immutable database history, baseline snapshots, and stale-save detection are tested. Full QA locking is intentionally unavailable in the UI until every required page is implemented and reviewed.
 
-## Templates
+## Monthly workbook runs
+On **Machines & QA**, choose **New monthly QA** for an assigned linac with a monthly master. Select its QA month, run date and label. Multiple runs in the same month stay separate. Download the workbook, work/recalculate/save in Excel, then return it through **Save workbook revision**. The primary editor and administrators can upload; other assigned users can read. Previous files remain available in Workbook history, with audit provenance. Master edits/retirement do not alter existing run copies. Retired linacs are read-only.
+
+This lifecycle slice does not yet complete/import/trend a workbook. Every run remains draft; cached source/example results are not newly performed QA. Legacy web-entry records remain under the history section on Machines & QA.
+
+## Templates library
 Open **Templates** for golden monthly/annual workbooks and the site → linac → template lists. Regular users see only approved sites and assigned linacs within them; administrators see all. Inherit makes an independent copy for the selected linac. Select a linac template to use the shared Duplicate, Edit or Delete controls. Golden management is administrator-only. Deletion requires confirmation and retains file versions and audit history.
 
 Edit supports renaming and replacement upload: download the workbook, edit/save it in desktop Excel, then upload it through Edit. Each upload retains a new version; there is no automatic Excel save synchronization. Annual tracking configuration remains pending. Supplied measurements are retained, so review inherited masters before starting new QA.

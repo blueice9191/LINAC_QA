@@ -1,6 +1,6 @@
 # Architecture and data model
 
-Status: Workbook-centered design approved; Templates library implemented and Mapping review retired. The next monthly QA/import/report design below is proposed for review.
+Status: Workbook-centered design approved; Templates library implemented and Mapping review retired. Monthly QA/import/report design and completion/revision rule approved November 19, 2026; implement phased tasks in PLAN.md.
 
 ## Responsibilities
 Browser → Django permissions/workflow → PostgreSQL metadata + versioned file storage. Desktop Excel edits and recalculates workbooks. The platform reads validated saved results, not arbitrary executable Excel formulas. Keep Django, server-rendered screens and PostgreSQL; replace future web-form expansion with workbook management.

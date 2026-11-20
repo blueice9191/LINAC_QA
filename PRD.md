@@ -1,6 +1,6 @@
 # Product requirements
 
-Status: Workbook-centered direction approved; Templates library implemented. Month-tagged QA/trend behavior agreed November 19; concrete next-slice plan drafted for review.
+Status: Workbook-centered direction and Templates library approved. Monthly QA/trend requirements, architecture, plan and completion/revision rule explicitly approved November 19, 2026.
 
 ## Purpose
 Organize monthly and annual linac QA for about 30 machines and 30–40 staff. Excel owns measurement entry, workbook calculations, instruments, calibration factors, machine energies and baselines. The platform owns authorized access, workbook lineage, QA periods, revision tracking, review, extracted trends and future DICOM analysis. Data contains machine measurements and staff details, never patient information. English UI; local testing first, eventual internal hosting.

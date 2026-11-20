@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 19, 2026 — Monthly workbook lifecycle
+- User approved the monthly QA/import/report plan and completed-revision rule. Implemented task 1: independent month-tagged runs from a linac master, run dates/labels, exact downloads, returned uploads and immutable file history. Repeat runs per month are allowed.
+- Primary editor or administrator can upload with save acknowledgement/change reason; other assigned staff can read. Site/machine permissions, stale saves and retired-linac read-only history enforced. Legacy QA remains under a history section.
+- Added backup coverage for QA revision files. Verified 49 tests, desktop/mobile browser creation/upload/repeat workflows, and restore of 26 tables plus 13 retained files. No extraction, completion or trend report is enabled by this slice.
+
 ## November 19, 2026 — Monthly QA/trend plan and navigation
 - Agreed month/year-tagged QA runs, multiple runs per month, inclusive month filtering independent of performer/section dates, and separate repeat observations without averaging.
 - Drafted master-to-run lifecycle, stable-name import, explicit completed revisions and grouped printable reports with retained source provenance. Completion/revision details remain proposed for review; no new QA/import/report application code implemented.

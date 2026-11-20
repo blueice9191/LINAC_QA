@@ -1,0 +1,75 @@
+from io import BytesIO
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db.models import OuterRef, Subquery
+from django.http import FileResponse
+from django.shortcuts import get_object_or_404,redirect,render
+from django.utils import timezone
+from django.views.decorators.http import require_GET
+from .models import Machine,WorkbookTemplate,WorkbookTemplateVersion,WorkbookQARecord,WorkbookQARevision,AuditEvent
+from .workbook_services import authorize_machine,folder_component,read_version,MAX_FILE_BYTES
+from .workbook_qa_forms import StartWorkbookForm,UploadWorkbookForm
+from .workbook_qa_services import authorize_run,start_workbook,upload_workbook
+
+
+def monthly_sources(machine):
+    latest=WorkbookTemplateVersion.objects.filter(template=OuterRef('pk')).order_by('-number').values('pk')[:1]
+    masters=WorkbookTemplate.objects.filter(machine=machine,frequency='monthly',is_deleted=False).annotate(latest=Subquery(latest))
+    return WorkbookTemplateVersion.objects.filter(pk__in=masters.values('latest')).select_related('template').order_by('template__name','pk')
+
+
+@login_required
+def new_run(request,machine_id):
+    machine=get_object_or_404(Machine.objects.select_related('site'),pk=machine_id)
+    authorize_machine(request.user,machine)
+    sources=monthly_sources(machine);today=timezone.localdate()
+    form=StartWorkbookForm(request.POST if request.method=='POST' else None,sources=sources,
+        initial={'period':today.strftime('%Y-%m'),'run_date':today,'label':today.strftime('%B %d, %Y'),'source':sources.first()})
+    if request.method=='POST' and form.is_valid():
+        data=form.cleaned_data
+        try:
+            record=start_workbook(request.user,machine_id=machine.pk,source_id=data['source'].pk,
+                period=data['period'],run_date=data['run_date'],label=data['label'])
+            messages.success(request,'Monthly QA workbook created. Source values are retained; review them in Excel before entering new QA.')
+            return redirect('workbook_qa',pk=record.pk)
+        except ValidationError as exc:form.add_error(None,exc)
+    return render(request,'qa/workbook_qa_new.html',{'machine':machine,'form':form,'has_sources':sources.exists()})
+
+
+@login_required
+def detail(request,pk):
+    record=get_object_or_404(WorkbookQARecord.objects.select_related('machine__site','editor','source_version__template'),pk=pk)
+    authorize_run(request.user,record)
+    try:authorize_run(request.user,record,write=True);can_edit=True
+    except PermissionDenied:can_edit=False
+    form=UploadWorkbookForm(request.POST if request.method=='POST' else None,request.FILES if request.method=='POST' else None,
+        initial={'revision':record.revision}) if can_edit else None
+    if request.method=='POST':
+        authorize_run(request.user,record,write=True)
+        if form.is_valid():
+            data=form.cleaned_data;upload=data['workbook']
+            try:
+                upload_workbook(request.user,record_id=record.pk,revision=data['revision'],data=upload.read(MAX_FILE_BYTES+1),
+                    filename=upload.name,reason=data['reason'],excel_saved=data['excel_saved'])
+                messages.success(request,'Workbook revision saved. Earlier files are retained. Completion and trend extraction are not enabled yet.')
+                return redirect('workbook_qa',pk=record.pk)
+            except ValidationError as exc:form.add_error(None,exc)
+    versions=record.file_versions.select_related('created_by').order_by('-number')
+    return render(request,'qa/workbook_qa_detail.html',{'record':record,'versions':versions,'latest':versions.first(),'form':form,
+        'events':AuditEvent.objects.filter(target=f'workbook-qa:{record.pk}').select_related('actor')})
+
+
+@login_required
+@require_GET
+def download(request,pk):
+    version=get_object_or_404(WorkbookQARevision.objects.select_related('record__machine__site'),pk=pk)
+    authorize_run(request.user,version.record)
+    try:data=read_version(version)
+    except ValidationError as exc:
+        messages.error(request,'; '.join(exc.messages));return redirect('workbook_qa',pk=version.record_id)
+    response=FileResponse(BytesIO(data),as_attachment=True,
+        filename=f'{version.record.period:%Y-%m}_{folder_component(version.record.label)}_v{version.number}.xlsx',
+        content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+    response['Cache-Control']='private, no-store';response['X-Content-Type-Options']='nosniff'
+    return response

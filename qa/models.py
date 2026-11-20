@@ -64,6 +64,35 @@ class WorkbookTemplateVersion(models.Model):
     class Meta:
         constraints=[models.UniqueConstraint(fields=['template','number'],name='unique_workbook_template_version')]
 
+class WorkbookQARecord(models.Model):
+    machine = models.ForeignKey(Machine,on_delete=models.PROTECT,related_name='workbook_runs')
+    period = models.DateField()
+    run_date = models.DateField()
+    label = models.CharField(max_length=160)
+    editor = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    source_version = models.ForeignKey(WorkbookTemplateVersion,on_delete=models.PROTECT,related_name='qa_runs')
+    revision = models.PositiveIntegerField(default=1)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    class Meta:
+        constraints=[models.CheckConstraint(condition=models.Q(period__day=1),name='qa_workbook_period_first_day')]
+
+class WorkbookQARevision(models.Model):
+    record = models.ForeignKey(WorkbookQARecord,on_delete=models.PROTECT,related_name='file_versions')
+    number = models.PositiveIntegerField()
+    previous = models.ForeignKey('self',on_delete=models.PROTECT,null=True,blank=True,related_name='+')
+    relative_path = models.CharField(max_length=400,unique=True)
+    sha256 = models.CharField(max_length=64)
+    size = models.PositiveIntegerField()
+    original_filename = models.CharField(max_length=200)
+    returned = models.BooleanField(default=False)
+    excel_saved = models.BooleanField(default=False)
+    reason = models.TextField()
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['record','number'],name='unique_qa_workbook_revision')]
+
 class QASession(models.Model):
     machine = models.ForeignKey(Machine, on_delete=models.PROTECT, related_name='qa_sessions')
     baseline = models.ForeignKey(BaselineVersion, on_delete=models.PROTECT)

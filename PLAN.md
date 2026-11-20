@@ -45,7 +45,7 @@ Templates slice acceptance: top golden files + lower site/linac/template workspa
 Templates slice completed November 19: 41 tests passed, role-based browser workflows and desktop/mobile layouts verified, and backup restored 24 tables plus seven retained workbook revisions with matching hashes. Continue with the separately listed QA-copy/import pilot; template management does not imply trend extraction or SharePoint synchronization is complete.
 
 ## Next slice: monthly QA workbooks and trend reports
-Month tags, repeat runs and inclusive month filtering were agreed November 19. Review the proposed completion/revision rules in PRD.md and entity/report-snapshot design in ARCHITECTURE.md before implementation.
+Month tags, repeat runs and inclusive month filtering were agreed November 19. User explicitly approved the concrete PRD/ARCHITECTURE/PLAN and completion/revision/report-snapshot rule. Implement the tasks below in order, with verification and checkpoints.
 
 | Task | Deliverable | Acceptance |
 |---|---|---|
@@ -55,3 +55,5 @@ Month tags, repeat runs and inclusive month filtering were agreed November 19. R
 | 4 | Grouped printable trend reports | D1 first, then catalog sections; separate repeat observations, compatible numeric plots and status tables; missing/error summary and source links; attribution dates/persons shown without controlling filtering; reproducible source snapshot; desktop/mobile/print checks. |
 
 Implement one task at a time after approval, verify it, update owning documents and create a Git checkpoint. Use labeled synthetic trial values, never fabricated clinical history. Keep legacy QA available. Annual import, SharePoint, clinical locking and DICOM require separate scope.
+
+Monthly task 1 completed: 49 tests passed, two November browser runs and retained upload history verified, and combined backup restored 26 tables/13 workbook files. Proceed to name-based import and diagnostics as task 2; no additional approval is needed within this approved plan.

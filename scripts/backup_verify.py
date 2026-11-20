@@ -33,6 +33,8 @@ def verify_workbooks(database):
     with connect(database) as c:
         if not c.execute("SELECT to_regclass('public.qa_workbooktemplateversion')").fetchone()[0]:return 0,None
         rows=c.execute('SELECT relative_path,sha256,size FROM qa_workbooktemplateversion ORDER BY id').fetchall()
+        if c.execute("SELECT to_regclass('public.qa_workbookqarevision')").fetchone()[0]:
+            rows+=c.execute('SELECT relative_path,sha256,size FROM qa_workbookqarevision ORDER BY id').fetchall()
     file_root=Path(os.environ.get('WORKBOOK_TEMPLATE_ROOT',str(runtime/'template_library'))).resolve()
     file_archive=archive.with_suffix('.workbooks.zip')
     manifest=[]

@@ -30,9 +30,18 @@ def show_error(request, error):
 
 @login_required
 def dashboard(request):
-    machines = machines_for(request.user).select_related('site')
+    from .workbook_services import permitted_machines
+    from .models import WorkbookQARecord
+    machines = permitted_machines(request.user)
     sessions = QASession.objects.filter(machine__in=(Machine.objects.all() if request.user.is_superuser else request.user.qa_machines.all())).select_related('machine','editor').order_by('-updated_at')[:15]
-    return render(request, 'qa/dashboard.html', {'machines': machines, 'sessions': sessions})
+    runs=WorkbookQARecord.objects.filter(machine__in=machines).select_related('machine__site','editor').order_by('-period','-run_date','-pk')
+    if request.GET.get('linac'):
+        try:machine_id=int(request.GET['linac'])
+        except ValueError:raise Http404('Invalid linac.')
+        if not machines.filter(pk=machine_id).exists():raise PermissionDenied('This linac is not assigned to you.')
+        runs=runs.filter(machine_id=machine_id)
+    else:machine_id=None
+    return render(request, 'qa/workbook_qa_dashboard.html', {'machines': machines, 'sessions': sessions,'runs':runs,'selected_machine':machine_id})
 
 @login_required
 def new_session(request, machine_id):
