@@ -1,5 +1,9 @@
 # Changelog and decisions
 
+## November 21, 2026 — Drifting mathematical background
+- Added native typeset π/e constants, E = mc², Euler identity and randomized two-decimal values from 0.00 to 100.00. Randomized slow upward/sideways paths and recurring bottom arrivals share the existing background switch and theme colors.
+- Capped population, expired-node cleanup, hidden-tab pause and reduced-motion stationary fallback. Browser verified formatting/range, movement/arrivals, cleanup, simulated visibility pause and three-theme desktop/phone layouts. No dependency, data or QA calculation changes.
+
 ## November 21, 2026 — Lower login sweep aim
 - Shifted lighthouse angles down by 13 degrees, keeping the target fixed. Refreshed browser geometry confirms the rightward beam crosses the login panel upper third at desktop reference size; presentation only.
 
