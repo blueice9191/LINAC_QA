@@ -65,3 +65,5 @@ Latest combined restore: 32 tables / 43 managed files (`20261121T211814Z-ff278f`
 - [x] Lowered sweep by 13 degrees without moving target. Browser verified refreshed endpoint angle 78 degrees; beam center crosses login at y305 within measured upper-third y166–367 (1440×1000).
 
 - [x] Decorative MathML equations and randomized 0.00–100.00 values: randomized positions/durations and upward/sideways drift, recurring bottom arrivals, 14-element desktop/8-element phone cap. Browser verified superscripts, two-decimal range, movement/new arrivals, completed-element cleanup, simulated hidden-tab pause and six theme/width layouts. Reduced motion uses four stationary equations; existing background-off omits the entire layer.
+
+- [x] Two-slot branding with one radio-switched preview/upload/removal set. 83 tests passed including independent revisions/files, admin-only changes, validation and confirmed removal, header icon/login named-logo placement. Browser checked both radio choices and desktop/phone layout without editing live branding. Combined restore matched 32 tables/43 files (`20261121T215224Z-90f173`); no schema change.

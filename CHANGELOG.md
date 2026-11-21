@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 21, 2026 — Separate named logo and header icon
+- Renamed the existing slot Organization Logo with Name and added independent Logo Icon. Radio selection shares one preview/upload/confirmed removal control set; both slots retain admin-only writes, sanitized raster validation, independent revision checks and audit records under Logo.
+- Login keeps the existing named image. Header uses only the new icon slot between the target and QA Platform; no placeholder image is copied from live branding.
+- 83 tests, desktop/phone radio-control review and 32-table/43-file backup restoration passed. Live branding unchanged; no schema migration.
+
 ## November 21, 2026 — Drifting mathematical background
 - Added native typeset π/e constants, E = mc², Euler identity and randomized two-decimal values from 0.00 to 100.00. Randomized slow upward/sideways paths and recurring bottom arrivals share the existing background switch and theme colors.
 - Capped population, expired-node cleanup, hidden-tab pause and reduced-motion stationary fallback. Browser verified formatting/range, movement/arrivals, cleanup, simulated visibility pause and three-theme desktop/phone layouts. No dependency, data or QA calculation changes.

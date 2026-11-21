@@ -20,15 +20,24 @@ class LogoForm(forms.Form):
     revision=forms.IntegerField(min_value=1,widget=forms.HiddenInput)
 
 
+LOGO_SLOTS={'organization':(1,'Organization Logo with Name'),'icon':(2,'Logo Icon')}
+
 def context(request):
-    logo=OrganizationBranding.objects.filter(pk=1).first()
+    logos={row.pk:row for row in OrganizationBranding.objects.filter(pk__in=[1,2])}
+    logo=logos.get(1);icon=logos.get(2)
+    kind=request.GET.get('logo_kind','organization')
+    if kind not in LOGO_SLOTS:kind='organization'
+    selected=logos.get(LOGO_SLOTS[kind][0])
     preference=UserPreference.objects.filter(user=request.user).first() if request.user.is_authenticated else None
     return {'background_motion':preference.background_motion if preference else True,'ui_theme':preference.theme if preference else 'charcoal','theme_choices':UserPreference._meta.get_field('theme').choices,'organization_logo':logo if logo and logo.relative_path else None,
-        'logo_form':LogoForm(initial={'revision':logo.revision if logo else 1})}
+        'logo_icon':icon if icon and icon.relative_path else None,'selected_logo':selected if selected and selected.relative_path else None,'logo_kind':kind,'logo_label':LOGO_SLOTS[kind][1],
+        'logo_form':LogoForm(initial={'revision':selected.revision if selected else 1})}
 
 
-def change_logo(user,*,revision,data=None,confirmed=False):
+def change_logo(user,*,revision,data=None,confirmed=False,kind="organization"):
     if not user.is_superuser:raise PermissionDenied('Only administrators can change the organization logo.')
+    if kind not in LOGO_SLOTS:raise ValidationError("Choose a valid logo type.")
+    slot_id,label=LOGO_SLOTS[kind]
     prepared=None
     if data is not None:
         if not data or len(data)>5*1024*1024:raise ValidationError('Choose a PNG, JPEG or WebP image up to 5 MB.')
@@ -45,18 +54,18 @@ def change_logo(user,*,revision,data=None,confirmed=False):
     written=None
     try:
         with transaction.atomic():
-            logo,_=OrganizationBranding.objects.get_or_create(pk=1)
-            logo=OrganizationBranding.objects.select_for_update().get(pk=1)
+            logo,_=OrganizationBranding.objects.get_or_create(pk=slot_id)
+            logo=OrganizationBranding.objects.select_for_update().get(pk=slot_id)
             if logo.revision!=revision:raise ValidationError('The logo changed in another tab. Reload Setting before saving.')
             before={'path':logo.relative_path,'sha256':logo.sha256,'revision':logo.revision}
             old=logo.relative_path
             if prepared is not None:
-                logo.relative_path='Logo/logo_'+uuid.uuid4().hex+'.png';written=private_path(logo.relative_path)
+                logo.relative_path='Logo/'+kind+'_'+uuid.uuid4().hex+'.png';written=private_path(logo.relative_path)
                 written.parent.mkdir(parents=True,exist_ok=True);written.write_bytes(prepared)
                 logo.sha256=sha256(prepared).hexdigest();logo.size=len(prepared);logo.content_type='image/png'
             else:logo.relative_path='';logo.sha256='';logo.size=0;logo.content_type=''
             logo.revision+=1;logo.save()
-            audit(user,'branding.updated' if prepared is not None else 'branding.removed','organization-logo',before,
+            audit(user,'branding.updated' if prepared is not None else 'branding.removed','organization-logo' if kind=='organization' else 'logo-icon',before,
                 {'path':logo.relative_path,'sha256':logo.sha256,'revision':logo.revision})
             if old:transaction.on_commit(lambda:private_path(old).unlink(missing_ok=True),robust=True)
             return logo
@@ -69,22 +78,27 @@ def change_logo(user,*,revision,data=None,confirmed=False):
 @require_POST
 def manage(request):
     if not request.user.is_superuser:raise PermissionDenied('Administrator access required.')
+    kind=request.POST.get('logo_kind','organization')
     try:
+        if kind not in LOGO_SLOTS:raise ValidationError('Choose a valid logo type.')
         if request.POST.get('action')=='remove':
-            change_logo(request.user,revision=int(request.POST.get('revision','0')),confirmed=request.POST.get('confirm')=='on')
+            change_logo(request.user,revision=int(request.POST.get('revision','0')),confirmed=request.POST.get('confirm')=='on',kind=kind)
         else:
             form=LogoForm(request.POST,request.FILES)
             if not form.is_valid():raise ValidationError('Choose a logo image and reload the page if it changed.')
             upload=form.cleaned_data['logo']
-            change_logo(request.user,revision=form.cleaned_data['revision'],data=upload.read(5*1024*1024+1))
-        messages.success(request,'Organization logo saved.')
+            change_logo(request.user,revision=form.cleaned_data['revision'],data=upload.read(5*1024*1024+1),kind=kind)
+        messages.success(request,LOGO_SLOTS[kind][1]+' saved.')
     except (ValidationError,ValueError) as exc:messages.error(request,'; '.join(exc.messages) if isinstance(exc,ValidationError) else 'Invalid logo revision.')
-    return redirect('accounts')
+    from django.urls import reverse
+    return redirect(reverse('accounts')+('?logo_kind=icon' if kind=='icon' else ''))
 
 
 @require_GET
 def image(request):
-    logo=OrganizationBranding.objects.filter(pk=1).first()
+    kind=request.GET.get('kind','organization')
+    if kind not in LOGO_SLOTS:raise Http404()
+    logo=OrganizationBranding.objects.filter(pk=LOGO_SLOTS[kind][0]).first()
     if not logo or not logo.relative_path:raise Http404()
     try:data=read_version(logo)
     except ValidationError:raise Http404()

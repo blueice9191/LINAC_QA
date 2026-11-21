@@ -8,7 +8,7 @@ Organize monthly and annual QA for approximately 30 linacs and 30–40 staff. Ex
 Navigation: **Setting → Templates → QA**.
 
 ## Setting and permissions
-Setting contains an organization logo above the site/linac/user lists. Administrators upload/replace a validated raster image or remove it with confirmation. Below the logo, each signed-in user chooses White/silver, Crème or Dark charcoal (default); the theme persists in their own profile across pages and logins. The active logo appears above sign-in. Regular users see the logo without management controls.
+Setting contains Organization Logo with Name and Logo Icon slots above the site/linac/user lists, selected with radio controls sharing one preview/upload/removal interface. Administrators upload/replace a validated raster image or remove it with confirmation. Below the logo, each signed-in user chooses White/silver, Crème or Dark charcoal (default); the theme persists in their own profile across pages and logins. The named logo appears above sign-in; only Logo Icon appears beside the header title. Regular users see the logo without management controls.
 
 | Operation | Administrator | Regular user |
 |---|---|---|
@@ -61,3 +61,5 @@ Rebuild the presentation with floating translucent navigation, system typography
 Default-on per-user technical background animation with all-theme visibility and motion-off setting. Optional per-linac DICOM root, local Windows folder picker; regular users edit only assigned site/linac DICOM roots, admin edits identity too. QA DICOM Analysis is folder-selection UI only: repeat selections, future additive results and explicit replacement confirmation; no processing or report results yet.
 
 November 21 authorized refinement: fixed-origin lighthouse fan with widest aperture at mid-sweep; Dark charcoal default for new/unconfigured profiles and sign-in (saved choices preserved); uploaded organization logo beside the header target mark. Verified: fixed-target/aperture samples through both directions, logo loading, six theme/viewport layouts, reduced motion and charcoal sign-in default. 82 tests passed; existing saved choices preserved.
+
+Setting branding has two independent admin-managed slots: Organization Logo with Name (login) and Logo Icon (header, between target and title). A radio selector switches one shared preview/upload/confirmed removal control set; regular users view only.

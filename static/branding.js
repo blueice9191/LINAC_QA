@@ -1,0 +1,1 @@
+document.querySelectorAll('.logo-kind-picker').forEach(form=>{form.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>form.requestSubmit()));form.classList.add('auto-submit');});
