@@ -211,4 +211,4 @@ class SavedReportSource(models.Model):
 class UserPreference(models.Model):
     background_motion = models.BooleanField(default=True)
     user = models.OneToOneField(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='qa_preferences')
-    theme = models.CharField(max_length=10,default='silver',choices=[('silver','White / silver'),('creme','Crème'),('charcoal','Dark charcoal')])
+    theme = models.CharField(max_length=10,default='charcoal',choices=[('silver','White / silver'),('creme','Crème'),('charcoal','Dark charcoal')])

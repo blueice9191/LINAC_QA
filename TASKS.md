@@ -3,7 +3,7 @@
 Updated November 21, 2026. The requested theme/storage/master/QA/report follow-up is implemented and verified. Requirements: [PRD.md](PRD.md); design: [ARCHITECTURE.md](ARCHITECTURE.md); acceptance: [PLAN.md](PLAN.md).
 
 ## Current follow-up — complete
-- [x] Personal White/silver (default), Crème and Dark charcoal themes below the Setting logo; saved per profile, isolated between users and applied across pages.
+- [x] Personal White/silver, Crème and Dark charcoal themes below the Setting logo; saved per profile, isolated between users and applied across pages.
 - [x] Matching prepared-workbook Download / Save as Golden Template button backgrounds.
 - [x] Project-local `AllSites`: all 51 original sibling files and directories copied/verified; active root is `D:/Codex_Projects/QA_Platform/AllSites`. Old sibling moved into project-local rollback storage, with an audit/manifest. Entire AllSites excluded from Git and public static serving.
 - [x] Linac template shared Duplicate/Edit/Open/Download/Delete toolbar; remove per-row Download link. Open uses a mutable master, saved changes snapshot before QA copying/duplication; prior QA lineage remains unchanged. Downloads serve saved bytes through authenticated XLSX responses.
@@ -53,3 +53,7 @@ Evidence: 82 tests passed, including profile isolation/defaults, CSRF, forged id
 
 ## Authorized motion refinement — November 21
 - [x] Broad beam sweep, seamless left-to-right traveling waveforms and lower-right scanning detector lattice. Browser transform sampling confirmed beam/wave/detector/orbit motion; all three themes at desktop/phone widths passed overflow checks, reduced-motion freezes all elements. No data/backend changes; local checkpoint created.
+
+November 21 authorized refinement: fixed-origin lighthouse fan with widest aperture at mid-sweep; Dark charcoal default for new/unconfigured profiles and sign-in (saved choices preserved); uploaded organization logo beside the header target mark. Verified: fixed-target/aperture samples through both directions, logo loading, six theme/viewport layouts, reduced motion and charcoal sign-in default. 82 tests passed; existing saved choices preserved.
+
+Latest combined restore: 32 tables / 43 managed files (`20261121T211814Z-ff278f`); default-only migration does not overwrite existing profiles. Local Git checkpoint; no push.

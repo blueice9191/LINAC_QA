@@ -41,3 +41,5 @@ Completed and locally verified November 21: all three interface tasks passed; ev
 
 
 November 21 follow-up (implemented and verified): (1) preference-backed decorative technical SVG motion; (2) audited revision-checked linac root edits with disabled identity fields for regular users and local folder chooser; (3) per-run analysis dialog with repeated folder selection and explicit not-implemented processing state. Verify permissions, persistence, cancellation, themes/motion, regressions and backup restore before checkpoint.
+
+November 21 authorized refinement: fixed-origin lighthouse fan with widest aperture at mid-sweep; Dark charcoal default for new/unconfigured profiles and sign-in (saved choices preserved); uploaded organization logo beside the header target mark. Verified: fixed-target/aperture samples through both directions, logo loading, six theme/viewport layouts, reduced motion and charcoal sign-in default. 82 tests passed; existing saved choices preserved.

@@ -20,14 +20,14 @@ class WorkspaceFollowupTests(TestCase):
     start=qa_fixture.LocalWorkbookTests.start
     def test_personal_theme_defaults_validation_and_isolation(self):
         url=reverse('user_theme');settings=reverse('accounts')
-        self.assertContains(self.client.get(settings),'data-theme="silver"')
+        self.assertContains(self.client.get(settings),'data-theme="charcoal"')
         for theme in ['creme','charcoal','silver']:
             self.assertEqual(self.client.post(url,{'theme':theme,'user':self.peer.pk}).status_code,302)
             self.assertEqual(UserPreference.objects.get(user=self.user).theme,theme)
             self.assertContains(self.client.get(settings),f'data-theme="{theme}"')
         self.assertFalse(UserPreference.objects.filter(user=self.peer).exists())
         self.assertEqual(self.client.post(url,{'theme':'malicious'}).status_code,400)
-        self.client.force_login(self.peer);self.assertContains(self.client.get(settings),'data-theme="silver"')
+        self.client.force_login(self.peer);self.assertContains(self.client.get(settings),'data-theme="charcoal"')
         self.client.logout();self.assertEqual(self.client.post(url,{'theme':'creme'}).status_code,302)
     def test_master_open_saved_edits_snapshot_before_new_qa(self):
         first=self.start();original=read_version(latest_version(self.master))

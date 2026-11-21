@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 21, 2026 — Lighthouse sweep, charcoal default and header logo
+- Fixed the beam target and animated only its fan direction/aperture: narrow at left/right, widest at the center, with symmetric return. Existing background toggle and reduced-motion behavior retained.
+- Dark charcoal now defaults for sign-in and unconfigured/new profiles; saved personal choices remain unchanged. Added the current uploaded organization logo between the target icon and header name.
+- 82 tests passed. Browser sampled fixed target and aperture at both endpoints/midpoints through a full cycle; logo loading, three-theme desktop/mobile layouts, reduced motion and sign-in default verified. Backup/restore matched 32 tables/43 files.
+
 ## November 21, 2026 — Clearer technical background motion
 - Replaced small beam/wave drift with a broad sweeping beam and continuous left-to-right waveform travel. Added a lower-right detector lattice with a moving scan plane; retained the rotating circle, saved off switch and reduced-motion/print handling.
 - Browser samples confirmed movement in all four groups, six theme/width layouts had no page overflow, and reduced motion stopped every animation. Presentation-only; no database or workbook changes.
