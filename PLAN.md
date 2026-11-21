@@ -31,3 +31,10 @@ No clinical validation is inferred from these software checks. See TASKS.md for 
 3. Admin site tree, 12-at-a-time QA list, confirmed owner deletion and report run selection/deletion: clarify dependent-history policy, then verify permissions, snapshots, pagination and backup.
 
 Follow-up evidence: 79 automated tests, three-theme/three-width browser checks, native saved-master → new QA lineage, run selection/owner report deletion/admin cascade, full historical upgrade, and verified 32-table/55-file restore. All 51 original sibling files matched the project copy. See TASKS.md for current checkpoint and limits.
+
+## November 21 authorized interface rebuild
+1. Rebuild shell, grouped settings, login, tables/toolbars and three-theme tokens, preserving routes and controls.
+2. Add immediate press feedback, interruptible springs and mobile editor sheets, with keyboard and accessibility alternatives.
+3. Verify regression suite, both roles, three widths/themes, modal focus/dirty forms, reduced motion/contrast/transparency, responsive and print layouts; update docs and Git checkpoint. No data mutations in live-account testing.
+
+Completed and locally verified November 21: all three interface tasks passed; evidence and remaining platform limits are in TASKS.md.

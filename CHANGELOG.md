@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 21, 2026 — Apple-style interface
+- Rebuilt the presentation with system typography, floating translucent navigation, grouped settings, theme previews and consistent controls across Setting, Templates, QA and sign-in. All three personal themes and existing server permissions/workflows remain intact.
+- Added native, interruptible press/navigation springs and directly draggable mobile editor sheets. Keyboard/Cancel/Escape, focus return and dirty-form protection remain available; reduced-motion, solid-material, contrast and print fallbacks included. No animation dependency added.
+- Verified 79 regression tests, both roles, three widths/themes, theme persistence on an isolated account, modal motion/focus/dirty guards and report print output. Final layout inspector has no failures with the intentional system-font exception; compact secondary-text warning retained. Synthetic records retired; no live workbook/branding/preference changes. Combined restore verified 32 tables/42 managed files. Local Chromium checked; remote Excel and clinical acceptance remain outside this interface slice.
+
 ## November 20, 2026 — Personal themes, editable masters and QA/report controls
 - Added per-user White/silver, Crème and Dark charcoal themes below the logo, preserving other users' preferences and live branding. Prepared Download/Save as Golden Template buttons now share a background.
 - Corrected storage to the website project's AllSites directory; verified every one of 51 sibling files and moved the old sibling into project-local rollback storage. Whole directory is Git-ignored and remains behind authorized application file routes.

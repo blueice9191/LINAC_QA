@@ -29,3 +29,5 @@
 - Verify software changes with appropriate automated/browser/native checks and combined database/file backup restoration. Preserve rollback files during storage migration. Production clinical acceptance, shared-file concurrency, SharePoint, annual extraction and DICOM require their own reviewed scope.
 
 - Current follow-up authorizes personal themes, project-local storage, editable master Open, 12-at-a-time QA/admin browsing, owner report deletion and per-report run selection. User explicitly confirmed QA deletion must also purge affected reports/sources, including other authors; admins may delete any QA. Use the dedicated confirmation/journal service; preserve minimal audit and unrelated/shared configuration history.
+
+- November 21: user explicitly authorized an apple-design interface rebuild. Update the presentation/motion layer and relevant documentation while preserving current workflow, permissions, personal themes and workbook/data semantics.

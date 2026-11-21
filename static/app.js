@@ -11,8 +11,8 @@ document.querySelectorAll('[data-editor-dialog]').forEach(dialog=>{
 });
 document.querySelectorAll('[data-dirty-form]').forEach(form=>{
   let dirty=false;
-  form.addEventListener('input',event=>{dirty=true;event.target.classList.add('changed');});
-  form.addEventListener('submit',()=>{dirty=false;});
+  form.addEventListener('input',event=>{dirty=true;form.dataset.dirty='true';event.target.classList.add('changed');});
+  form.addEventListener('submit',()=>{dirty=false;form.dataset.dirty='false';});
   window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
 });
 document.querySelectorAll('[data-assignment-site]').forEach(group=>{

@@ -1,6 +1,6 @@
 # Tasks and current status
 
-Updated November 20, 2026. The requested theme/storage/master/QA/report follow-up is implemented and verified. Requirements: [PRD.md](PRD.md); design: [ARCHITECTURE.md](ARCHITECTURE.md); acceptance: [PLAN.md](PLAN.md).
+Updated November 21, 2026. The requested theme/storage/master/QA/report follow-up is implemented and verified. Requirements: [PRD.md](PRD.md); design: [ARCHITECTURE.md](ARCHITECTURE.md); acceptance: [PLAN.md](PLAN.md).
 
 ## Current follow-up — complete
 - [x] Personal White/silver (default), Crème and Dark charcoal themes below the Setting logo; saved per profile, isolated between users and applied across pages.
@@ -34,3 +34,10 @@ Updated November 20, 2026. The requested theme/storage/master/QA/report follow-u
 
 ## Limits
 Open launches Excel only on this Windows/loopback hosting computer. Users must save in Excel; cached values do not establish recalculation freshness. Working files are mutable, without per-cell web audit or clinical locks. Surviving reports retain exact snapshots; explicitly confirmed deletion can purge reports/evidence. Original supplied workbooks were not changed by implementation. Source discrepancies are never silently repaired.
+
+## November 21 Apple-style interface — complete
+- [x] New shell/system typography/materials/grouped controls across existing workflows.
+- [x] Interruptible spring feedback and mobile sheets with accessible fallbacks.
+- [x] Regression, role/viewport/theme/motion/keyboard/print verification and local checkpoint.
+
+Interface evidence: 79 regression tests passed; authenticated admin and isolated regular-user checks covered three themes at 1440/768/390px, persisted fixture preferences, native modal keyboard/focus return, direct/reversed/interrupted sheet dragging, dirty-form cancellation, reduced motion/transparency/contrast and printable reports. Synthetic directory records retired; live logo, preferences and workbook contents preserved. Final browser inspector has no failures (system-font exception follows the requested Apple direction); its compact secondary-text warning remains, with primary data/controls at readable sizes. Combined database/file restore verified 32 tables and 42 current managed files. No schema or backend workflow changes. Browser evidence is local Chromium; other browsers and production clinical acceptance remain unverified.

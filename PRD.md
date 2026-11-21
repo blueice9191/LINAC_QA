@@ -51,3 +51,6 @@ Direct Open is a local Windows/loopback feature. Remote Excel/SharePoint integra
 Excel Save does not prove calculation freshness or clinical correctness. No inferred clinical tolerances/PASS. Local working files remain editable and do not provide per-cell audit or accepted-file locking; reports retain snapshots. Source formula discrepancies require user review, not silent repair. Instruments/baselines are configured in Excel; any future calibration-warning extraction requires verified mappings (warn/allow use, yellow within a calendar month, red overdue).
 
 Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Acceptance: [PLAN.md](PLAN.md). Evidence/status: [TASKS.md](TASKS.md). Source review: [docs/WORKBOOK_REVIEW.md](docs/WORKBOOK_REVIEW.md).
+
+## November 21 — Apple-style interface, authorized
+Rebuild the presentation with floating translucent navigation, system typography, grouped surfaces, responsive editors and interruptible spring feedback. Preserve Setting → Templates → QA, all three personal themes, visible workflow controls and existing permissions/confirmation rules. Respect reduced motion, reduced transparency and increased contrast. No backend/data/workbook behavior changes.
