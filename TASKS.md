@@ -59,3 +59,5 @@ November 21 authorized refinement: fixed-origin lighthouse fan with widest apert
 Latest combined restore: 32 tables / 43 managed files (`20261121T211814Z-ff278f`); default-only migration does not overwrite existing profiles. Local Git checkpoint; no push.
 
 - [x] November 21 visual adjustment: fan projects upward from a fixed lower-center origin across the upper-middle field. Browser sampled both endpoints/midpoints through the return sweep: all point upward, target stays fixed, center aperture remains widest; reduced-motion check passed.
+
+- [x] Restored fixed left-side target (180,420), retained upward sweep angles, and added a stationary gradient mask fading waveforms to invisible before the right dashed line. Browser anchor/mask/reduced-motion checks and unobstructed visual review passed.

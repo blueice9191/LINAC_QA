@@ -1,5 +1,8 @@
 # Changelog and decisions
 
+## November 21, 2026 — Restore left target and fade waveforms
+- Restored the target to its previous left-side anchor without changing upward sweep angles. Added a fixed waveform fade ending before the right scan line, so traveling signals disappear rather than crossing into the detector area. Browser anchor/mask/reduced-motion checks and visual review passed; presentation only.
+
 ## November 21, 2026 — Upward lighthouse projection
 - Reoriented the fan upward from a stationary lower-center origin, sweeping across the upper field rather than the bottom. Preserved aperture timing, themes and motion controls. Browser samples through a full return cycle verified upward direction, fixed target and reduced-motion fallback. Presentation only.
 
