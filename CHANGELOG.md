@@ -1,5 +1,9 @@
 # Changelog and decisions
 
+## November 21, 2026 — Clearer technical background motion
+- Replaced small beam/wave drift with a broad sweeping beam and continuous left-to-right waveform travel. Added a lower-right detector lattice with a moving scan plane; retained the rotating circle, saved off switch and reduced-motion/print handling.
+- Browser samples confirmed movement in all four groups, six theme/width layouts had no page overflow, and reduced motion stopped every animation. Presentation-only; no database or workbook changes.
+
 ## November 21, 2026 — Precision background and DICOM preparation
 - Added slow metrology rings, beam lines, ruler/grid and signal curves using native SVG/CSS; default-on, saved per-user Setting toggle, all three themes, reduced-motion freeze and print exclusion.
 - Added optional per-linac DICOM Images Location, local Windows folder chooser, revision checks and audited edits. Regular users may change only the root of assigned site/linacs; linac identity edits now require admin.

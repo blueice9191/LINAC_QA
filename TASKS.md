@@ -50,3 +50,6 @@ Interface evidence: 79 regression tests passed; authenticated admin and isolated
 - [x] Tests, browser review, restore check and local checkpoint.
 
 Evidence: 82 tests passed, including profile isolation/defaults, CSRF, forged identity protection, audited DICOM edits, stale revisions, site/linac/editor access, configured/fallback paths and cancellation. Browser checked all themes at 1440/768/390px, animation movement/reduced-motion freeze, editor field and mocked repeated-folder/dedup/removal UI. Native Windows picker opened and cancelled successfully (empty result). No image contents were read. Live account theme/logo/workbooks were not edited. Additive migration applied with no pending schema changes; backup/restore matched 32 tables and 43 managed files (`20261121T210206Z-60d867`). Folder lists are temporary previews; processing, result merging/replacement and report integration remain unimplemented.
+
+## Authorized motion refinement — November 21
+- [x] Broad beam sweep, seamless left-to-right traveling waveforms and lower-right scanning detector lattice. Browser transform sampling confirmed beam/wave/detector/orbit motion; all three themes at desktop/phone widths passed overflow checks, reduced-motion freezes all elements. No data/backend changes; local checkpoint created.
