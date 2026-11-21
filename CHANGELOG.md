@@ -1,5 +1,8 @@
 # Changelog and decisions
 
+## November 21, 2026 — Lower login sweep aim
+- Shifted lighthouse angles down by 13 degrees, keeping the target fixed. Refreshed browser geometry confirms the rightward beam crosses the login panel upper third at desktop reference size; presentation only.
+
 ## November 21, 2026 — Restore left target and fade waveforms
 - Restored the target to its previous left-side anchor without changing upward sweep angles. Added a fixed waveform fade ending before the right scan line, so traveling signals disappear rather than crossing into the detector area. Browser anchor/mask/reduced-motion checks and visual review passed; presentation only.
 

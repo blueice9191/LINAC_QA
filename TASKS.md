@@ -61,3 +61,5 @@ Latest combined restore: 32 tables / 43 managed files (`20261121T211814Z-ff278f`
 - [x] November 21 visual adjustment: fan projects upward from a fixed lower-center origin across the upper-middle field. Browser sampled both endpoints/midpoints through the return sweep: all point upward, target stays fixed, center aperture remains widest; reduced-motion check passed.
 
 - [x] Restored fixed left-side target (180,420), retained upward sweep angles, and added a stationary gradient mask fading waveforms to invisible before the right dashed line. Browser anchor/mask/reduced-motion checks and unobstructed visual review passed.
+
+- [x] Lowered sweep by 13 degrees without moving target. Browser verified refreshed endpoint angle 78 degrees; beam center crosses login at y305 within measured upper-third y166–367 (1440×1000).
