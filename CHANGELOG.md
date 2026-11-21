@@ -1,5 +1,8 @@
 # Changelog and decisions
 
+## November 21, 2026 — Upward lighthouse projection
+- Reoriented the fan upward from a stationary lower-center origin, sweeping across the upper field rather than the bottom. Preserved aperture timing, themes and motion controls. Browser samples through a full return cycle verified upward direction, fixed target and reduced-motion fallback. Presentation only.
+
 ## November 21, 2026 — Lighthouse sweep, charcoal default and header logo
 - Fixed the beam target and animated only its fan direction/aperture: narrow at left/right, widest at the center, with symmetric return. Existing background toggle and reduced-motion behavior retained.
 - Dark charcoal now defaults for sign-in and unconfigured/new profiles; saved personal choices remain unchanged. Added the current uploaded organization logo between the target icon and header name.

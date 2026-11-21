@@ -57,3 +57,5 @@ Evidence: 82 tests passed, including profile isolation/defaults, CSRF, forged id
 November 21 authorized refinement: fixed-origin lighthouse fan with widest aperture at mid-sweep; Dark charcoal default for new/unconfigured profiles and sign-in (saved choices preserved); uploaded organization logo beside the header target mark. Verified: fixed-target/aperture samples through both directions, logo loading, six theme/viewport layouts, reduced motion and charcoal sign-in default. 82 tests passed; existing saved choices preserved.
 
 Latest combined restore: 32 tables / 43 managed files (`20261121T211814Z-ff278f`); default-only migration does not overwrite existing profiles. Local Git checkpoint; no push.
+
+- [x] November 21 visual adjustment: fan projects upward from a fixed lower-center origin across the upper-middle field. Browser sampled both endpoints/midpoints through the return sweep: all point upward, target stays fixed, center aperture remains widest; reduced-motion check passed.
