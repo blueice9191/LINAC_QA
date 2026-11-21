@@ -44,6 +44,7 @@ class TemplateWorkspace(models.Model):
         constraints=[models.UniqueConstraint(Lower('relative_folder'),name='unique_template_folder_casefold')]
 
 class WorkbookTemplate(models.Model):
+    working_path = models.CharField(max_length=400,unique=True,null=True,blank=True)
     machine = models.ForeignKey(Machine,on_delete=models.PROTECT,null=True,blank=True,related_name='workbook_templates')
     name = models.CharField(max_length=160)
     frequency = models.CharField(max_length=10,choices=[('monthly','Monthly'),('annual','Annual')])
@@ -205,3 +206,7 @@ class SavedReportSource(models.Model):
     payload = models.JSONField()
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
     created_at = models.DateTimeField(auto_now_add=True)
+
+class UserPreference(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='qa_preferences')
+    theme = models.CharField(max_length=10,default='silver',choices=[('silver','White / silver'),('creme','Crème'),('charcoal','Dark charcoal')])

@@ -53,7 +53,7 @@ def freeze_dataset(observations,sections):
         'machine':{'name':observations[0].record.machine.name} if observations else {}}
 
 
-def create_report(user,*,machine_id,from_month,to_month,sections):
+def create_report(user,*,machine_id,from_month,to_month,sections,included_runs=None):
     from datetime import date
     from hashlib import sha256
     from types import SimpleNamespace as N
@@ -65,7 +65,6 @@ def create_report(user,*,machine_id,from_month,to_month,sections):
     from .workbook_services import private_path
     from .workbook_extraction import catalog_for_workbook,extract_saved
     from .workbook_import_services import identity_matches
-    require_regular(user)
     machine=Machine.objects.select_related('site').get(pk=machine_id);authorize_history_machine(user,machine)
     if not isinstance(from_month,date) or not isinstance(to_month,date):raise ValidationError('Choose a month range.')
     lower=from_month.replace(day=1);upper=to_month.replace(day=1)
@@ -73,8 +72,13 @@ def create_report(user,*,machine_id,from_month,to_month,sections):
     written=[];observations=[];skipped=[]
     try:
         with transaction.atomic():
+            Machine.objects.select_for_update().get(pk=machine.pk)
             records=WorkbookQARecord.objects.filter(machine=machine,frequency='monthly',period__gte=lower,period__lte=upper).select_related('machine__site','editor','source_version').order_by('period','run_date','pk')
-            for record in records:
+            candidates=list(records)
+            selected={r.pk for r in candidates} if included_runs is None else set(included_runs)
+            if not selected.issubset({r.pk for r in candidates}):raise ValidationError('Selected workbooks must belong to this linac and month range. Refresh the workbook list.')
+            for record in candidates:
+                if record.pk not in selected:continue
                 if not record.working_path:
                     skipped.append(f'{record.label}: archived run has no working file. See its retained report.');continue
                 data,stat=stable_working_bytes(record);digest=sha256(data).hexdigest()
@@ -90,6 +94,7 @@ def create_report(user,*,machine_id,from_month,to_month,sections):
                 observations.append(N(record=record,source=source))
             payload=freeze_dataset(observations,sections);payload['warnings']+=skipped
             payload['rule']='Inclusive QA month; each saved working spreadsheet is a separate run. Untouched template copies excluded. No averaging.'
+            payload['selection']={'included':sorted(selected),'excluded':[r.pk for r in candidates if r.pk not in selected]}
             payload['range']={'from':lower.isoformat(),'to':upper.isoformat()}
             payload['machine']={'name':machine.name,'site':machine.site.name,'serial':machine.serial}
             payload['warnings'].append('Only saved Excel values are read. Formula-cache freshness and clinical correctness are not independently established.')

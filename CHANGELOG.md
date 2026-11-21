@@ -1,5 +1,13 @@
 # Changelog and decisions
 
+## November 20, 2026 — Personal themes, editable masters and QA/report controls
+- Added per-user White/silver, Crème and Dark charcoal themes below the logo, preserving other users' preferences and live branding. Prepared Download/Save as Golden Template buttons now share a background.
+- Corrected storage to the website project's AllSites directory; verified every one of 51 sibling files and moved the old sibling into project-local rollback storage. Whole directory is Git-ignored and remains behind authorized application file routes.
+- Linac master toolbar now has Duplicate/Edit/Open/Download/Delete, without row-level Download links. Mutable Excel masters capture immutable saved versions before new QA/duplication; explicit replacements retain old bytes and use a new working path. Added nested rollback tracking and historical upgrade compatibility.
+- QA lists load 12 newest at a time. Admins browse folded sites/linacs, Open all QA and may delete any task; regular users delete their own tasks. Creator-only direct report deletion and per-report workbook inclusion checklists added.
+- User explicitly chose QA deletion to purge dependent reports/sources, including reports by others. Confirmation previews/rechecks impact; transactions and a staged-file journal restore data/files on failure. Immutable updates/template/audit history remain protected; scoped deletion guard allows the authorized purge. Existing offline backups are not rewritten.
+- Verified 79 tests, full historical upgrade, native saved master 0.85 → new QA lineage, saved QA 0.91 → selected report, owner deletion/admin cross-author cascade and three-width theme/admin/report layouts. Synthetic records removed/retired; live themes/logo/QA contents untouched. Backup restore verified 32 tables and 55 managed files.
+
 ## November 20, 2026 — Local Excel organizer and AllSites storage
 - Renamed pages/navigation to Setting, Templates, QA. QA uses generic creation labels and monthly/annual masters; administrators see a regular-account reminder without machine/QA data.
 - Added AllSites/GoldenTemplates, site/linac/LinacTemplates, Logo and independent dated Monthly/Annual task folders with same-day suffixes. Copied/verified all retained bytes, preserved rollback originals and added a tested automatic upgrade path.

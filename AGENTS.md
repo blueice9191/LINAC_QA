@@ -9,8 +9,8 @@
 
 ## Current product direction
 - Setting → Templates → QA. Excel owns entry/calculations/instruments/baselines; platform organizes files and trends. Do not resume full worksheet-to-web translation or restore Instruments/Mapping review.
-- Default storage is ../AllSites; layout, safe migration and historical archive rules are in ARCHITECTURE.md. New QA tasks use retained working files and direct local desktop Excel Open/Save; return-upload/completion screens and their four active tables are retired.
-- Administrators manage configuration but use a regular assigned account for operational QA. Enforce site AND linac assignments and primary-editor Open on the server.
+- Default storage is project-local AllSites; layout, safe migration and historical archive rules are in ARCHITECTURE.md. New QA tasks use retained working files and direct local desktop Excel Open/Save; return-upload/completion screens and their four active tables are retired.
+- Latest user request supersedes admin-only reminder: administrators browse a collapsed site/linac QA tree and can Open records; regular access stays scoped. Enforce site AND linac assignments and primary-editor Open on the server.
 - Direct Open is Windows/loopback only and launches on the hosting computer. Do not claim remote Excel/SharePoint works. Annual copy/Open is supported; annual extraction remains pending.
 - Preserve source-master lineage, immutable report/template/preparation bytes and exact archived history. Directly edited working files are mutable, not clinically locked or per-cell audited. Source/example values are not newly performed QA.
 
@@ -24,6 +24,8 @@
 
 ## Engineering integrity
 - Enforce permissions, CSRF, server-selected paths, lifecycle rules and relevant record locks. Audit web mutations with actor/time, before/after and reasons where required. Reject stale configuration edits.
-- Template/master changes apply only to future copies. Existing report sources and historical revisions remain immutable; administrator correction never erases old evidence. Retiring an account/site/linac/energy does not erase history.
+- Template/master changes apply only to future copies. Surviving report sources and historical revisions remain immutable to edits. Explicitly confirmed QA/report deletion is the authorized exception; see PRD/ARCHITECTURE. Administrator corrections still preserve old evidence. Retiring an account/site/linac/energy does not erase history.
 - Treat active-user edits as authoritative. Use isolated synthetic records for browser/native verification, retire them with audit history, and never overwrite live logo/workbook changes during tests.
 - Verify software changes with appropriate automated/browser/native checks and combined database/file backup restoration. Preserve rollback files during storage migration. Production clinical acceptance, shared-file concurrency, SharePoint, annual extraction and DICOM require their own reviewed scope.
+
+- Current follow-up authorizes personal themes, project-local storage, editable master Open, 12-at-a-time QA/admin browsing, owner report deletion and per-report run selection. User explicitly confirmed QA deletion must also purge affected reports/sources, including other authors; admins may delete any QA. Use the dedicated confirmation/journal service; preserve minimal audit and unrelated/shared configuration history.

@@ -7,8 +7,11 @@ class TrendRangeForm(forms.Form):
     to_month=MonthField(label='To month')
     sections=forms.MultipleChoiceField(required=False,widget=forms.CheckboxSelectMultiple,label='Test sections',help_text='Choose sections, or leave all unchecked to include every catalog section.')
 
-    def __init__(self,*args,groups,**kwargs):
+    included_runs=forms.TypedMultipleChoiceField(coerce=int,required=False,widget=forms.CheckboxSelectMultiple,label='Workbooks to trend')
+
+    def __init__(self,*args,groups,runs=(),**kwargs):
         super().__init__(*args,**kwargs)
+        self.fields['included_runs'].choices=[(r.pk,f'{r.period:%Y-%m} · {r.label} · {r.run_date:%b %d, %Y} · {r.editor.get_full_name() or r.editor.username}') for r in runs]
         self.fields['sections'].choices=[(g['group_id'],g['display_label']) for g in groups]
 
     def clean(self):

@@ -8,7 +8,7 @@ Organize monthly and annual QA for approximately 30 linacs and 30–40 staff. Ex
 Navigation: **Setting → Templates → QA**.
 
 ## Setting and permissions
-Setting contains an organization logo above the site/linac/user lists. Administrators upload/replace a validated raster image or remove it with confirmation. The active logo appears above sign-in. Regular users see the logo without management controls.
+Setting contains an organization logo above the site/linac/user lists. Administrators upload/replace a validated raster image or remove it with confirmation. Below the logo, each signed-in user chooses White/silver (default), Crème or Dark charcoal; the theme persists in their own profile across pages and logins. The active logo appears above sign-in. Regular users see the logo without management controls.
 
 | Operation | Administrator | Regular user |
 |---|---|---|
@@ -21,23 +21,29 @@ Setting contains an organization logo above the site/linac/user lists. Administr
 | Request assignments through Edit User | Immediate | Self; administrator approval required |
 | Golden add/edit/duplicate/delete/publish prepared copy | Yes | No |
 | Inherit golden / manage linac masters | All active linacs | Assigned linacs within approved sites |
-| Operational QA creation/Open/new trends | Use regular account | Assigned sites AND linacs; Open limited to primary editor |
+| Create QA spreadsheet | Use regular account | Assigned sites AND linacs |
+| Browse/Open QA | All active sites/linacs | Assigned sites AND linacs; primary-editor Open |
+| Delete QA spreadsheet | Any, with confirmation | Own, with confirmation |
+| Generate trends / delete report | All active linacs / own reports only | Assigned linacs / own reports only |
 
 The directory lists active sites and users organization-wide; template/QA linac access remains assignment-scoped. Assignment pickers group all sites and their linacs. Pending requests never grant access; approval rechecks availability, account status and unchanged starting assignments. Creator gains assignment to a new linac at their own site. Termination/deletion preserves attribution and history; sites with active linacs cannot be deleted. Protect the last active administrator.
 
 ## Templates
-Top section lists versioned monthly/annual golden files. Lower site/linac/template lists show authorized linacs and their inherited masters, with one shared Duplicate/Edit/confirmed Delete toolbar. Inherit copies exact bytes to a chosen linac; published master changes affect future tasks only. Template Edit remains explicit replacement/upload, preserving earlier versions.
+Top section lists versioned monthly/annual golden files. Lower site/linac/template lists show authorized linacs and their inherited masters, with one shared Duplicate/Edit/Open/Download/confirmed Delete toolbar. Inherit copies exact bytes to a chosen linac; published master changes affect future tasks only. Open launches an editable linac master; users save in Excel. Saved master changes are captured as immutable snapshots before new QA copies or duplication, preserving earlier lineage. Edit changes text or publishes a replacement. Download serves the saved master through an authenticated application route with a friendly XLSX filename; disk paths are not public URLs.
 
-Prepare marked workbook reads solid red FF0000 section headings and purple 7030A0 fields. Review concise labels and new field role/meaning/unit; exclude accidental selections. Generate a separate named copy, clear only marking fills and preserve formulas, values, text and native objects. Administrators can **Save as Golden Template**, prompted for name, frequency and change note; download remains available.
+Prepare marked workbook reads solid red FF0000 section headings and purple 7030A0 fields. Review concise labels and new field role/meaning/unit; exclude accidental selections. Generate a separate named copy, clear only marking fills and preserve formulas, values, text and native objects. Administrators can **Save as Golden Template**, prompted for name, frequency and change note; download remains available. Both prepared-workbook action buttons use the same background style.
 
 Existing identities survive structural edits and section renumbering. New fields append never-used section suffixes; named headings use QA_Monthly_<section>_Label. The workbook carries its catalog and explicit section date/person references. Source files remain unchanged. Current reviewed copy: 219 fields and 27 label names; registry and provisional metadata: [docs/MONTHLY_MARKED_CATALOG.md](docs/MONTHLY_MARKED_CATALOG.md). Three accidental blank marks were excluded by user instruction. Legacy 193-field mappings remain available for old workbooks.
 
 ## QA
-Administrators see only a reminder to use a regular account; no machine/QA list. Regular users choose an assigned linac, **Create QA Spreadsheet**, select monthly or annual linac master, date and label, then **Open** on the same screen. Excel opens the retained working copy on this hosting computer. Users save/resume directly in Excel; no download/upload/revision/completion screen.
+Administrators see a collapsed site tree beside the QA list; expanding a site reveals all its active linacs. Selecting a linac shows its workbooks and enables trends. Regular users choose an assigned linac, **Create QA Spreadsheet**, select monthly or annual linac master, date and label, then **Open** on the same screen. Excel opens the retained working copy on this hosting computer. Users save/resume directly in Excel; no download/upload/revision/completion screen. The list starts with the newest 12 workbooks; More adds up to 12 further rows while retaining the current selection.
 
 Each task retains source-master lineage, primary editor, frequency and tagged period derived from run date. Multiple tasks per month/day are independent. Monthly/annual labels describe actual record types, not generic page actions. File organization is defined in ARCHITECTURE.md.
 
-Monthly trends filter inclusive From/To months, regardless of performer or section dates. Repeats stay separate, never averaged. Read the latest saved working bytes, excluding unchanged initial template copies; reject/flag invalid names, wrong machine, blanks/errors/missing caches and incompatible units/methods. Group numeric plots and outcome tables by workbook sections, retaining linked measurement date/person. Outdated setup notes are excluded. Each report freezes exact source bytes, catalog and extracted values; later Excel saves cannot alter it.
+Monthly trends filter inclusive From/To months, regardless of performer or section dates. Update workbook list after choosing months; all matching runs start checked. Uncheck individual workbooks to exclude them from this report only. The chosen/excluded IDs are frozen with the report; no permanent exclusion flag. Repeats stay separate, never averaged. Read the latest saved working bytes, excluding unchanged initial template copies; reject/flag invalid names, wrong machine, blanks/errors/missing caches and incompatible units/methods. Group numeric plots and outcome tables by workbook sections, retaining linked measurement date/person. Outdated setup notes are excluded. Each report freezes exact source bytes, catalog and extracted values; later Excel saves cannot alter it. Report creators, including admins, may delete their own report and its dedicated retained sources with confirmation.
+
+## Confirmed QA deletion
+A regular user may delete a QA task they created; admins may delete any task. Confirmation lists every dependent saved report, including other authors' reports. Deleting the task permanently removes its row, working file, associated archived task data, affected reports and their dedicated sources. Other QA working files, shared template history and audit entries remain. Recheck the affected-report list at submission; new reports require renewed review. Close an open workbook before deleting it; failure rolls back the database and restores staged files.
 
 ## Limits and later work
 Direct Open is a local Windows/loopback feature. Remote Excel/SharePoint integration, annual extraction, authenticated second sign-off, clinical locking/correction rules, automated DICOM/pylinac, Active Directory and cross-machine comparisons remain pending. No full spreadsheet-to-web conversion or server-side Excel recalculation.

@@ -7,7 +7,7 @@ Requirements, architecture and the current November 20 simplification are user-a
 | Read-only monthly feasibility | Complete | Source unchanged; workbook inventory, native Excel comparison and source discrepancies recorded |
 | Named fields and catalogs | Implemented; semantic review continues | Purple selections, stable names, red section labels, metadata and date/person links; native move/save/reopen verification |
 | Templates and access | Implemented | Golden/linac masters, exact inheritance, scoped management, assignment approval and retained versions |
-| Current local organizer | Implemented; final verification tracked in TASKS | Setting/Templates/QA; admin QA reminder; AllSites hierarchy; monthly/annual dated copies; same-day suffixes; primary-editor local Excel Open/Save |
+| Current local organizer | Implemented; final verification tracked in TASKS | Setting/Templates/QA; admin collapsed site/linac QA tree; AllSites hierarchy; monthly/annual dated copies; same-day suffixes; regular primary-editor/admin local Excel Open/Save |
 | Preparation publication / branding | Implemented | Administrator Save as Golden Template metadata prompt; logo upload/replace/confirmed removal and sign-in display; regular-user denial |
 | Saved monthly reports / retirement | Implemented | Inclusive months/repeats, direct saved-value extraction, untouched-copy exclusion, exact retained report sources; four obsolete workflow tables removed after exact archival |
 | Annual extraction | Pending | User-selected annual named fields/catalog and units reviewed; Excel comparison and annual report cases pass |
@@ -16,7 +16,7 @@ Requirements, architecture and the current November 20 simplification are user-a
 | DICOM/pylinac | Pending separate scope | Intake/tests/settings/software provenance and reviewed reference cases agreed and verified |
 
 ## Current slice verification
-- Exact-copy and folder allocation, collision/path handling, assignment and primary-editor checks, admin empty state and old-route retirement.
+- Exact-copy and folder allocation, collision/path handling, assignment and primary-editor checks, admin folded-tree/initially unselected state and old-route retirement.
 - Save prepared copy as golden with metadata, exact-byte identity and administrator enforcement.
 - Logo validation, stale edits, login image, confirmed removal and role restrictions.
 - Monthly reports retain independent repeats; typed missing/error states; immutable sources/reports and permission checks.
@@ -24,3 +24,10 @@ Requirements, architecture and the current November 20 simplification are user-a
 - Real browser desktop/tablet/phone/print checks and native Excel Open/Save-to-report test using isolated labeled synthetic data, retired afterward.
 
 No clinical validation is inferred from these software checks. See TASKS.md for measured outcomes and CHANGELOG.md for superseded workflow history.
+
+## Follow-up authorized tasks — implemented
+1. Personal themes and consistent prepared buttons: per-user persistence/default/validation, three-width theme checks.
+2. Project-local AllSites relocation and editable linac masters: full-tree hashes, preserved immutable lineage, scoped Open/download/QA-copy tests.
+3. Admin site tree, 12-at-a-time QA list, confirmed owner deletion and report run selection/deletion: clarify dependent-history policy, then verify permissions, snapshots, pagination and backup.
+
+Follow-up evidence: 79 automated tests, three-theme/three-width browser checks, native saved-master → new QA lineage, run selection/owner report deletion/admin cascade, full historical upgrade, and verified 32-table/55-file restore. All 51 original sibling files matched the project copy. See TASKS.md for current checkpoint and limits.

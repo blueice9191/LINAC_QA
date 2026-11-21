@@ -51,7 +51,7 @@ def open_file(request,pk):
         open_workbook(request.user,record,request.META.get('REMOTE_ADDR',''))
         messages.success(request,'Opened in desktop Excel. Save the spreadsheet in Excel when finished.')
     except ValidationError as exc:messages.error(request,'; '.join(exc.messages))
-    return redirect(reverse('new_workbook_qa',args=[record.machine_id])+f'?created={record.pk}')
+    return redirect(reverse('dashboard')+f'?linac={record.machine_id}')
 
 
 @login_required
@@ -69,3 +69,20 @@ def download(request,pk):
         content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
     response['Cache-Control']='private, no-store';response['X-Content-Type-Options']='nosniff'
     return response
+
+
+@login_required
+def delete(request,pk):
+    from django.core.exceptions import PermissionDenied
+    from .deletion_services import affected_reports,deletion_token,delete_qa
+    record=get_object_or_404(WorkbookQARecord.objects.select_related('machine__site'),pk=pk)
+    authorize_run(request.user,record)
+    if not request.user.is_superuser and record.editor_id!=request.user.pk:raise PermissionDenied('Delete only your own QA spreadsheets.')
+    affected=affected_reports(record);token=deletion_token(record,affected)
+    if request.method=='POST':
+        try:
+            delete_qa(request.user,pk,confirmed=request.POST.get('confirm')=='on',token=request.POST.get('token',''))
+            messages.success(request,'QA spreadsheet and dependent reports/sources deleted.')
+            return redirect(reverse('dashboard')+f'?linac={record.machine_id}')
+        except ValidationError as exc:messages.error(request,'; '.join(exc.messages))
+    return render(request,'qa/confirm_data_delete.html',{'object_label':record.label,'affected':affected,'token':token,'kind':'QA spreadsheet','cancel_url':reverse('dashboard')+f'?linac={record.machine_id}'})

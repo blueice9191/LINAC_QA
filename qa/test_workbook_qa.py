@@ -42,7 +42,7 @@ class LocalWorkbookTests(TestCase):
         run=self.start()
         with patch('qa.workbook_qa_services.os.startfile',create=True) as launch:
             open_workbook(self.user,run,'127.0.0.1');launch.assert_called_once_with(str(private_path(run.working_path)))
-            for actor,address in [(self.admin,'127.0.0.1'),(self.peer,'127.0.0.1'),(self.outside,'127.0.0.1')]:
+            for actor,address in [(self.peer,'127.0.0.1'),(self.outside,'127.0.0.1')]:
                 with self.assertRaises(PermissionDenied):open_workbook(actor,run,address)
             with self.assertRaises(ValidationError):open_workbook(self.user,run,'10.0.0.2')
         self.assertTrue(AuditEvent.objects.filter(action='workbook_qa.opened').exists())
@@ -56,7 +56,8 @@ class LocalWorkbookTests(TestCase):
         for tail in ['', 'read-results/','complete/']:
             self.assertEqual(self.client.get(f'/workbook-qa/{run.pk}/{tail}').status_code,404)
         self.client.force_login(self.admin);home=self.client.get(reverse('dashboard'))
-        self.assertContains(home,'regular user account');self.assertNotContains(home,self.machine.name)
+        self.assertContains(home,'All Sites');self.assertEqual(list(home.context['runs']),[])
+        self.assertContains(self.client.get(reverse('dashboard')+f'?linac={self.machine.pk}'),'HTTP')
         self.assertEqual(self.client.get(url).status_code,403)
     def test_invalid_creation_audit_rollback_and_stable_renames(self):
         before=set(Path(self.storage).rglob('*.xlsx'))

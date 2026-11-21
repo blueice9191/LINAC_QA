@@ -11,7 +11,7 @@ from django.http import Http404,HttpResponse
 from django.shortcuts import redirect
 from django.views.decorators.http import require_POST,require_GET
 from PIL import Image
-from .models import OrganizationBranding
+from .models import OrganizationBranding,UserPreference
 from .services import audit
 from .workbook_services import private_path,read_version
 
@@ -22,7 +22,8 @@ class LogoForm(forms.Form):
 
 def context(request):
     logo=OrganizationBranding.objects.filter(pk=1).first()
-    return {'organization_logo':logo if logo and logo.relative_path else None,
+    preference=UserPreference.objects.filter(user=request.user).first() if request.user.is_authenticated else None
+    return {'ui_theme':preference.theme if preference else 'silver','theme_choices':UserPreference._meta.get_field('theme').choices,'organization_logo':logo if logo and logo.relative_path else None,
         'logo_form':LogoForm(initial={'revision':logo.revision if logo else 1})}
 
 
@@ -89,3 +90,16 @@ def image(request):
     except ValidationError:raise Http404()
     response=HttpResponse(data,content_type='image/png');response['X-Content-Type-Options']='nosniff';response['Cache-Control']='no-store'
     return response
+
+
+@login_required
+@require_POST
+def theme(request):
+    value=request.POST.get('theme')
+    if value not in dict(UserPreference._meta.get_field('theme').choices):
+        return HttpResponse('Choose a valid theme.',status=400)
+    with transaction.atomic():
+        preference,_=UserPreference.objects.select_for_update().get_or_create(user=request.user)
+        before=preference.theme;preference.theme=value;preference.save(update_fields=['theme'])
+        audit(request.user,'profile.theme_changed',f'user:{request.user.pk}',{'theme':before},{'theme':value})
+    return redirect('accounts')

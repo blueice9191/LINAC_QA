@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404,redirect,render
 from django.utils import timezone
-from .models import Machine,TrendReportSnapshot,LegacyWorkbookArchive,WorkbookTemplate
+from .models import Machine,TrendReportSnapshot,LegacyWorkbookArchive,WorkbookTemplate,WorkbookQARecord
 from .workbook_extraction import current_catalog,catalog_for_workbook
 from .workbook_services import read_version
 from .workbook_trend_services import authorize_history_machine
@@ -31,15 +31,21 @@ def available_sections(machine):
 
 @login_required
 def choose(request,machine_id):
-    from .workbook_qa_services import require_regular
-    require_regular(request.user)
     machine=get_object_or_404(Machine.objects.select_related('site'),pk=machine_id)
     authorize_history_machine(request.user,machine)
     today=timezone.localdate()
     groups,issues=available_sections(machine)
     default='monthly.D1.electron_flatness_symmetry' if any(g['group_id']=='monthly.D1.electron_flatness_symmetry' for g in groups) else groups[0]['group_id'] if groups else None
-    form=TrendRangeForm(request.POST if request.method=='POST' else None,groups=groups,
-        initial={'from_month':f'{today.year}-01','to_month':today.strftime('%Y-%m'),'sections':[default] if default else []})
+    from datetime import datetime
+    data=request.POST if request.method=='POST' else request.GET
+    try:
+        lower=datetime.strptime(data.get('from_month',f'{today.year}-01'),'%Y-%m').date()
+        upper=datetime.strptime(data.get('to_month',today.strftime('%Y-%m')),'%Y-%m').date()
+    except ValueError:lower=today.replace(day=1);upper=lower
+    runs=list(WorkbookQARecord.objects.filter(machine=machine,frequency='monthly',period__gte=lower,period__lte=upper).select_related('editor').order_by('period','run_date','pk'))
+    form=TrendRangeForm(request.POST if request.method=='POST' else None,groups=groups,runs=runs,
+        initial={'from_month':data.get('from_month',f'{today.year}-01'),'to_month':data.get('to_month',today.strftime('%Y-%m')),
+            'sections':[default] if default else [],'included_runs':[r.pk for r in runs]})
     if request.method=='POST' and form.is_valid():
         try:
             report=create_report(request.user,machine_id=machine.pk,**form.cleaned_data)
@@ -68,3 +74,21 @@ def source_download(request,pk):
     response=FileResponse(BytesIO(data),as_attachment=True,filename='QA_report_source.xlsx',content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
     response['Cache-Control']='private, no-store';response['X-Content-Type-Options']='nosniff'
     return response
+
+
+@login_required
+def delete(request,pk):
+    from django.core.exceptions import PermissionDenied
+    from django.urls import reverse
+    from .deletion_services import delete_report
+    saved=get_object_or_404(TrendReportSnapshot.objects.select_related('machine__site'),pk=pk)
+    authorize_history_machine(request.user,saved.machine)
+    if saved.created_by_id!=request.user.pk:raise PermissionDenied('Delete only your own reports.')
+    cancel=reverse('workbook_trend_choose',args=[saved.machine_id])
+    if request.method=='POST':
+        try:
+            delete_report(request.user,pk,confirmed=request.POST.get('confirm')=='on')
+            messages.success(request,'Report and dedicated retained sources deleted.')
+            return redirect(cancel)
+        except ValidationError as exc:messages.error(request,'; '.join(exc.messages))
+    return render(request,'qa/confirm_data_delete.html',{'object_label':f'Report {saved.pk}','kind':'trend report','cancel_url':cancel})

@@ -1,5 +1,5 @@
 {% load static %}<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" data-theme="{{ ui_theme|default:'silver' }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}QA Platform{% endblock %}</title><link rel="stylesheet" href="{% static 'app.css' %}"><script src="{% static 'app.js' %}" defer></script></head>
 <body><header class="topbar"><div class="topinner"><a class="brand" href="{% url 'dashboard' %}"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="currentColor"/><path d="M14 0v9M14 19v9M0 14h9M19 14h9" stroke="currentColor"/><circle cx="14" cy="14" r="2"/></svg>QA Platform</a>
 {% if user.is_authenticated %}<nav aria-label="Main navigation"><a href="{% url 'accounts' %}">Setting</a><a href="{% url 'templates' %}">Templates</a><a href="{% url 'dashboard' %}">QA</a></nav><details class="account"><summary>{{ user.first_name|default:user.username }}</summary><div><a href="{% url 'password_change' %}">Change password</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form></div></details>{% endif %}</div></header>

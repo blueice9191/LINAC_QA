@@ -9,13 +9,13 @@ Django/PostgreSQL with desktop Excel as the QA workspace. Run on this Windows co
 Local evaluation credentials are in the ignored `.runtime/local-accounts.json`. Use the account menu to change your password; administrators manage accounts/resets in **Setting**. PostgreSQL uses loopback port 55432, without a Windows service.
 
 ## Workflow
-1. **Setting**: manage sites, linacs, accounts and approved assignments. Administrators can upload/update/remove the organization logo displayed above sign-in.
-2. **Templates**: administrators publish golden monthly/annual files; assigned regular staff inherit them to linac masters. Master Edit publishes a versioned replacement. Prepare marked workbook accepts red section headings and purple tracking cells; review metadata, generate a copy, download or (administrator) **Save as Golden Template**.
-3. **QA**: use a regular assigned account. Select **Create QA Spreadsheet**, choose a monthly/annual linac template, date and label. The same page enables **Open**. Work/save/resume directly in desktop Excel; no return-upload/completion page. Only the primary editor can Open.
-4. **Trend report**: save in Excel first, select inclusive months/sections, generate and print. Monthly repeats remain separate. Untouched initial template copies are excluded. Reports retain exact source bytes and saved values; future edits cannot change old reports.
+1. **Setting**: manage sites, linacs, accounts and approved assignments. Administrators can upload/update/remove the organization logo displayed above sign-in. Everyone can choose a personal White/silver, Crème or Dark charcoal theme below it.
+2. **Templates**: administrators publish golden monthly/annual files; assigned regular staff inherit them to linac masters. Select a linac template, then use the shared Duplicate/Edit/Open/Download/Delete toolbar. Open lets you save the master directly in Excel; new QA copies capture its saved version. Edit changes its name or publishes a replacement. Prepare marked workbook accepts red section headings and purple tracking cells; review metadata, generate a copy, download or (administrator) **Save as Golden Template**.
+3. **QA**: use a regular assigned account. Select **Create QA Spreadsheet**, choose a monthly/annual linac template, date and label. The same page enables **Open**. Work/save/resume directly in desktop Excel; no return-upload/completion page. Regular users Open their own tasks; admins can Open any QA. The list shows 12 newest tasks; More adds another batch. Admins browse a collapsed site/linac tree.
+4. **Trend report**: save in Excel first, select inclusive months/sections, generate and print. Monthly repeats remain separate. Untouched initial template copies are excluded. Use Update workbook list after choosing months, then uncheck runs to exclude from this report. Reports retain exact source bytes/selection and saved values; future edits cannot change surviving reports. You may delete your own reports with confirmation.
 
 ## Managed files and backups
-Default storage: `D:\Codex_Projects\AllSites`.
+Default storage: `D:\Codex_Projects\QA_Platform\AllSites`.
 
 ```text
 GoldenTemplates/
@@ -27,9 +27,12 @@ Logo/
 _History/
 ```
 
-Folder mappings remain stable if display names change. Existing files were copied with matching hashes; old `.runtime/template_library` remains a rollback copy. The obsolete upload/import/completion tables were archived before removal, preserving earlier report source links.
+Folder mappings remain stable if display names change. All 51 sibling AllSites files were copied/verified inside this website project; the former sibling folder is now `.runtime/AllSites-sibling-rollback-20261120`. The older `.runtime/template_library` rollback copy also remains. The obsolete upload/import/completion tables were archived before removal, preserving earlier report source links.
 
 Run `.\.venv\Scripts\python scripts/backup_verify.py` for combined database/file backup and isolated restore verification. Save/close Excel files before backing up. Git checkpoints back up code/docs, not workbooks, logo files, credentials or database records.
+
+## Deletion
+Regular users can delete QA tasks they created; admins can delete any task. The confirmation lists affected reports, including reports by other authors. Confirming deletes the task/workbook, those reports and their dedicated sources. Other QA files and audit entries remain. Close a workbook in Excel before deleting it. Direct report deletion is limited to its creator.
 
 ## Verification and limits
 Run `.\.venv\Scripts\python manage.py test qa --noinput`. Current evidence and pending review: [TASKS.md](TASKS.md); current requirements/design: [PRD.md](PRD.md), [ARCHITECTURE.md](ARCHITECTURE.md).

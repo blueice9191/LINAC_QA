@@ -15,6 +15,10 @@ class Command(BaseCommand):
         from django.db.migrations.executor import MigrationExecutor
         historical=MigrationExecutor(connection).loader.project_state([('qa','0023_immutable_saved_report_sources')]).apps
         WorkbookQARevision=historical.get_model('qa','WorkbookQARevision')
+        WorkbookTemplateVersion=historical.get_model('qa','WorkbookTemplateVersion')
+        WorkbookQARecord=historical.get_model('qa','WorkbookQARecord')
+        PreparationSource=historical.get_model('qa','PreparationSource')
+        PreparedWorkbook=historical.get_model('qa','PreparedWorkbook')
         if 'qa_workbookqarevision' not in connection.introspection.table_names():raise CommandError('Legacy storage migration already completed; no upload tables remain.')
         if WorkbookQARecord.objects.filter(working_path__isnull=False).exists():raise CommandError('Working copies already exist; refusing to repeat storage relocation.')
         old=Path(options['source']).resolve();new=storage_root()

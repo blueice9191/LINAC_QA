@@ -39,6 +39,14 @@ def stable_working_bytes(record):
 
 def start_workbook(user,*,machine_id,source_id,period=None,run_date,label):
     require_regular(user);written=None;folder=None
+    selected=WorkbookTemplateVersion.objects.select_related('template__machine__site').get(pk=source_id)
+    authorize_template(user,selected.template)
+    if selected.template.machine_id!=machine_id:raise ValidationError('Choose this linac’s template.')
+    if selected.template.working_path:
+        if selected.template.versions.order_by('-number').first().pk!=source_id:raise ValidationError('The template changed. Reload before creating QA.')
+        # Saved-master capture is an independent versioned operation, retained even if subsequent QA creation fails.
+        from .master_workbooks import master_working
+        source_id=master_working(user,selected.template_id,snapshot=True)[2].pk
     try:
         with transaction.atomic():
             machine=Machine.objects.select_for_update().select_related('site').get(pk=machine_id)
@@ -58,6 +66,7 @@ def start_workbook(user,*,machine_id,source_id,period=None,run_date,label):
             index=1
             while True:
                 relative=parent+'/'+stem+(f'_No{index}' if index>1 else '')
+                if WorkbookQARecord.objects.filter(working_path__iexact=relative+'/QA.xlsx').exists():index+=1;continue
                 folder=private_path(relative)
                 try:folder.mkdir();break
                 except FileExistsError:index+=1
@@ -79,12 +88,20 @@ def start_workbook(user,*,machine_id,source_id,period=None,run_date,label):
 
 
 def open_workbook(user,record,remote_address):
-    require_regular(user);authorize_run(user,record,write=True)
-    if not settings.LOCAL_EXCEL_OPEN or os.name!='nt' or remote_address not in {'127.0.0.1','::1'}:
-        raise ValidationError('Direct Excel Open is available only on the Windows computer hosting this local prototype.')
+    authorize_run(user,record,write=True)
     if not record.working_path:raise ValidationError('This archived run has no working copy.')
     path=private_path(record.working_path)
     if path.suffix.lower()!='.xlsx' or not path.is_file():raise ValidationError('The working spreadsheet is unavailable.')
+    launch_excel(path,remote_address)
+    audit(user,'workbook_qa.opened',f'workbook-qa:{record.pk}',after={'working_path':record.working_path})
+
+
+def check_local_open(remote_address):
+    if not settings.LOCAL_EXCEL_OPEN or os.name!='nt' or remote_address not in {'127.0.0.1','::1'}:
+        raise ValidationError('Direct Excel Open is available only on the Windows computer hosting this local prototype.')
+
+
+def launch_excel(path,remote_address):
+    check_local_open(remote_address)
     try:os.startfile(str(path))
     except OSError as exc:raise ValidationError('Excel could not open the file. Check that desktop Excel is installed and .xlsx files open with Excel.') from exc
-    audit(user,'workbook_qa.opened',f'workbook-qa:{record.pk}',after={'working_path':record.working_path})

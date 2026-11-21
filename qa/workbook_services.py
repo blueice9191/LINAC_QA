@@ -16,7 +16,7 @@ MAX_FILE_BYTES=25*1024*1024
 
 
 def storage_root():
-    return Path(getattr(settings,'WORKBOOK_TEMPLATE_ROOT',settings.RUNTIME/'template_library')).resolve()
+    return Path(getattr(settings,'WORKBOOK_TEMPLATE_ROOT',settings.BASE_DIR/'AllSites')).resolve()
 
 
 def private_path(relative):
@@ -138,6 +138,8 @@ def mutate_template(user,action,*,template_id=None,machine_id=None,revision=None
         with transaction.atomic():
             original=None
             if template_id:
+                owner_machine=WorkbookTemplate.objects.values_list('machine_id',flat=True).get(pk=template_id)
+                if owner_machine:Machine.objects.select_for_update().get(pk=owner_machine)
                 original=WorkbookTemplate.objects.select_for_update(of=('self',)).select_related('machine__site').get(pk=template_id)
                 authorize_template(user,original,write=action!='inherit')
                 if original.revision!=revision:raise ValidationError('This template changed in another tab. Reload before saving.')
@@ -164,9 +166,17 @@ def mutate_template(user,action,*,template_id=None,machine_id=None,revision=None
             if not name.strip() or len(name.strip())>160:raise ValidationError('Enter a template name of up to 160 characters.')
             source=None
             if original and action in {'duplicate','inherit'}:
-                source=latest_version(original);data=read_version(source);filename=source.original_filename
+                if original.machine_id and original.working_path:
+                    from .master_workbooks import master_working
+                    source=master_working(user,original.pk,snapshot=True,rollback_paths=written)[2]
+                else:source=latest_version(original)
+                data=read_version(source);filename=source.original_filename
                 frequency=original.frequency
             before=template_state(original) if action=='edit' else {}
+            if action=='edit' and data is not None and original.working_path:
+                from .master_workbooks import master_working
+                master_working(user,original.pk,snapshot=True,rollback_paths=written)
+                original.refresh_from_db()
             if action=='edit':
                 template=original;template.name=name.strip();template.revision+=1;template.save()
             else:
@@ -185,6 +195,11 @@ def mutate_template(user,action,*,template_id=None,machine_id=None,revision=None
                     temporary.unlink(missing_ok=True)
                 WorkbookTemplateVersion.objects.create(template=template,number=number,relative_path=relative,
                     sha256=sha256(data).hexdigest(),size=len(data),original_filename=Path(filename.replace('\\','/')).name[:200],created_by=user)
+            if data is not None and action=='edit' and template.working_path:
+                # Use a new working file; an already-open old master can no longer overwrite the replacement.
+                relative=ensure_workspace(target_machine).relative_folder+f'/LinacTemplates/Master_T{template.pk}_v{number}.xlsx'
+                destination=private_path(relative);destination.write_bytes(data);written.append(destination)
+                template.working_path=relative;template.save(update_fields=['working_path'])
             audit(user,'workbook_template.'+action,f'workbook-template:{template.pk}',before,template_state(template),reason)
             return template
     except Exception:

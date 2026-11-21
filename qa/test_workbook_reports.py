@@ -62,7 +62,6 @@ class SavedWorkbookReportTests(TestCase):
         source=SavedReportSource.objects.get();download=reverse('report_source_download',args=[source.pk])
         self.assertEqual(b''.join(self.client.get(download).streaming_content),read_version(source))
         self.client.force_login(self.outside);self.assertEqual(self.client.get(download).status_code,403)
-        with self.assertRaises(PermissionDenied):create_report(self.admin,machine_id=self.machine.pk,from_month=date(2026,1,1),to_month=date(2026,12,1),sections=[])
         with self.assertRaises(ValidationError):self.report(from_month=date(2027,1,1))
         files=set(private_path('_History').rglob('*.xlsx'))
         with patch('qa.workbook_report_services.audit',side_effect=RuntimeError('audit')):

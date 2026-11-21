@@ -40,10 +40,13 @@ def verify_workbooks(database):
                 rows+=c.execute(sql.SQL("SELECT relative_path,sha256,size FROM {} WHERE relative_path <> '' ORDER BY id").format(sql.Identifier(table))).fetchall()
         if c.execute("SELECT to_regclass('public.qa_legacyworkbookarchive')").fetchone()[0]:
             rows+=c.execute("SELECT data->>'relative_path', data->>'sha256', (data->>'size')::bigint FROM qa_legacyworkbookarchive WHERE kind='revision' ORDER BY id").fetchall()
+        if c.execute("SELECT column_name FROM information_schema.columns WHERE table_name='qa_workbooktemplate' AND column_name='working_path'").fetchone():
+            master_working=c.execute('SELECT working_path FROM qa_workbooktemplate WHERE working_path IS NOT NULL ORDER BY id').fetchall()
+        else:master_working=[]
         has_working=c.execute("SELECT column_name FROM information_schema.columns WHERE table_name='qa_workbookqarecord' AND column_name='working_path'").fetchone()
         working=c.execute('SELECT working_path FROM qa_workbookqarecord WHERE working_path IS NOT NULL ORDER BY id').fetchall() if has_working else []
-    file_root=Path(os.environ.get('WORKBOOK_TEMPLATE_ROOT',str(root.parent/'AllSites'))).resolve()
-    for (relative,) in working:
+    file_root=Path(os.environ.get('WORKBOOK_TEMPLATE_ROOT',str(root/'AllSites'))).resolve()
+    for (relative,) in working+master_working:
         path=(file_root/relative).resolve()
         if not path.is_relative_to(file_root):raise RuntimeError('Working path escapes storage.')
         before=path.stat();data=path.read_bytes();after=path.stat()

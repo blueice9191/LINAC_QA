@@ -2,13 +2,15 @@ from django.urls import path
 from . import views,branding
 from .directory import directory_view
 from . import workbook_views, workbook_qa_views, workbook_report_views,preparation_views
-urlpatterns = [path('organization-logo/',branding.image,name='organization_logo'),
+urlpatterns = [path('configuration/theme/',branding.theme,name='user_theme'),path('organization-logo/',branding.image,name='organization_logo'),
     path('configuration/logo/',branding.manage,name='manage_logo'),path('', views.dashboard, name='dashboard'),
     path('machines/<int:machine_id>/workbooks/new/',workbook_qa_views.new_run,name='new_workbook_qa'),
+    path('workbook-qa/<int:pk>/delete/',workbook_qa_views.delete,name='workbook_qa_delete'),
     path('workbook-qa/<int:pk>/open/',workbook_qa_views.open_file,name='workbook_qa_open'),
     path('workbook-qa/files/<int:pk>/',workbook_qa_views.download,name='workbook_qa_download'),
     path('machines/<int:machine_id>/trends/',workbook_report_views.choose,name='workbook_trend_choose'),
     path('report-sources/<int:pk>/',workbook_report_views.source_download,name='report_source_download'),
+    path('trend-reports/<int:pk>/delete/',workbook_report_views.delete,name='workbook_report_delete'),
     path('trend-reports/<int:pk>/',workbook_report_views.report,name='workbook_trend_report'),
     path('machines/<int:machine_id>/new/', views.new_session,name='new_session'),
     path('machines/<int:machine_id>/baseline/<str:frequency>/',views.baseline,name='baseline'),
@@ -24,4 +26,6 @@ urlpatterns = [path('organization-logo/',branding.image,name='organization_logo'
     path('configuration/templates/prepared/<int:pk>/',preparation_views.result,name='prepared_workbook'),
     path('configuration/templates/prepared/<int:pk>/golden/',preparation_views.save_golden,name='prepared_save_golden'),
     path('configuration/templates/prepared/<int:pk>/download/',preparation_views.download,name='prepared_download'),
+    path('configuration/linac-templates/<int:pk>/open/',workbook_views.open_master,name='master_open'),
+    path('configuration/linac-templates/<int:pk>/download/',workbook_views.download_master,name='master_download'),
     path('configuration/template-files/<int:pk>/',workbook_views.download,name='workbook_download')]

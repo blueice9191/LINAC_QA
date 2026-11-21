@@ -10,3 +10,5 @@ output/
 workbook_inventory.json
 
 .playwright-cli/
+
+AllSites/

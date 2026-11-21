@@ -26,3 +26,5 @@ document.querySelectorAll('[data-template-selection]').forEach(form=>{
   form.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>form.requestSubmit()));
 });
 document.querySelectorAll('[data-print-report]').forEach(button=>button.addEventListener('click',()=>window.print()));
+
+document.querySelectorAll('[data-refresh-runs]').forEach(button=>button.addEventListener('click',()=>{const form=button.closest('form');if(!form.reportValidity())return;const url=new URL(location.href);url.search='';for(const key of ['from_month','to_month'])url.searchParams.set(key,form.elements[key].value);location.assign(url.href);}));

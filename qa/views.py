@@ -30,19 +30,28 @@ def show_error(request, error):
 
 @login_required
 def dashboard(request):
-    if request.user.is_superuser:
-        return render(request,'qa/workbook_qa_dashboard.html',{'admin_only':True})
     from .workbook_services import permitted_machines
-    from .models import WorkbookQARecord
-    machines = permitted_machines(request.user)
-    runs=WorkbookQARecord.objects.filter(machine__in=machines).select_related('machine__site','editor').order_by('-period','-run_date','-pk')
-    if request.GET.get('linac'):
-        try:machine_id=int(request.GET['linac'])
-        except ValueError:raise Http404('Invalid linac.')
-        if not machines.filter(pk=machine_id).exists():raise PermissionDenied('This linac is not assigned to you.')
-        runs=runs.filter(machine_id=machine_id)
-    else:machine_id=None
-    return render(request, 'qa/workbook_qa_dashboard.html', {'machines': machines,'runs':runs,'selected_machine':machine_id})
+    from .models import WorkbookQARecord,Site
+    machines=permitted_machines(request.user)
+    try:
+        machine_id=int(request.GET['linac']) if request.GET.get('linac') else None
+        take=max(12,int(request.GET.get('take','12')))
+    except ValueError:raise Http404('Invalid selection.')
+    if machine_id and not machines.filter(pk=machine_id).exists():raise PermissionDenied('This linac is not assigned to you.')
+    runs=WorkbookQARecord.objects.filter(machine__in=machines).select_related('machine__site','editor').order_by('-created_at','-pk')
+    if machine_id:runs=runs.filter(machine_id=machine_id)
+    elif request.user.is_superuser:runs=runs.none()
+    take=min(take,max(12,runs.count()))
+    rows=list(runs[:take+1]);more=len(rows)>take
+    sites=[]
+    if request.user.is_superuser:
+        by_site={}
+        for linac in machines:by_site.setdefault(linac.site_id,[]).append(linac)
+        for site in Site.objects.filter(is_deleted=False).order_by('name','pk'):
+            site_linacs=by_site.get(site.pk,[])
+            sites.append({'site':site,'linacs':site_linacs,'selected':machine_id in [m.pk for m in site_linacs]})
+    return render(request,'qa/workbook_qa_dashboard.html',{'machines':machines,'runs':rows[:take],
+        'selected_machine':machine_id,'admin_tree':sites,'has_more':more,'next_take':take+12,'take':take})
 
 @login_required
 def new_session(request, machine_id):

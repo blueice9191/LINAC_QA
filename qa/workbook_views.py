@@ -6,11 +6,11 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.http import Http404, FileResponse
 from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET,require_POST
 from .models import Site, WorkbookTemplate, WorkbookTemplateVersion
 from .workbook_forms import TemplateForm
 from .workbook_services import (permitted_machines, authorize_template, mutate_template, read_version,
-                                 folder_component, MAX_FILE_BYTES)
+                                 folder_component, MAX_FILE_BYTES,latest_version)
 
 
 def workspace_url(**values):
@@ -68,7 +68,7 @@ def templates(request):
         versions=list(record.versions.all());latest=max(versions,key=lambda v:v.number,default=None)
         return {'record':record,'version':latest,'versions':sorted(versions,key=lambda v:-v.number)}
     return render(request,'qa/workbook_templates.html',dict(sites=sites,site=site,linacs=linacs,machine=machine,
-        golden=[row(t) for t in golden],local=[row(t) for t in local],selected=selected,form=form,action=action,original=original,
+        golden=[row(t) for t in golden],local=[row(t) for t in local],selected=selected,selected_version=latest_version(selected) if selected else None,form=form,action=action,original=original,
         cancel_url=workspace_url(site=site.pk if site else None,linac=machine.pk if machine else None,template=selected.pk if selected else None),
         versions=original.versions.order_by('-number') if original else []))
 
@@ -83,5 +83,39 @@ def download(request,pk):
         messages.error(request,'; '.join(exc.messages));return redirect('templates')
     response=FileResponse(BytesIO(data),as_attachment=True,filename=folder_component(version.template.name)+f'_v{version.number}.xlsx',
         content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+    response['Cache-Control']='private, no-store';response['X-Content-Type-Options']='nosniff'
+    return response
+
+
+@login_required
+@require_POST
+def open_master(request,pk):
+    from .master_workbooks import master_working
+    from .workbook_qa_services import launch_excel
+    try:
+        from .workbook_qa_services import check_local_open
+        check_local_open(request.META.get('REMOTE_ADDR',''))
+        template,path,version=master_working(request.user,pk)
+        launch_excel(path,request.META.get('REMOTE_ADDR',''))
+        from .services import audit
+        audit(request.user,'workbook_template.opened',f'workbook-template:{template.pk}',after={'working_path':template.working_path})
+        messages.success(request,'Linac template opened. Save your changes in Excel; future QA copies use the saved master.')
+    except ValidationError as exc:messages.error(request,'; '.join(exc.messages))
+    return redirect(workspace_url(template=pk,site=request.POST.get('site'),linac=request.POST.get('linac')))
+
+
+@login_required
+@require_GET
+def download_master(request,pk):
+    from .master_workbooks import master_working,stable_bytes
+    try:
+        template=get_object_or_404(WorkbookTemplate.objects.select_related('machine__site'),pk=pk)
+        authorize_template(request.user,template)
+        if not template.machine_id:raise ValidationError('Choose a linac template.')
+        from .workbook_services import private_path
+        data=stable_bytes(private_path(template.working_path)) if template.working_path else read_version(latest_version(template))
+    except ValidationError as exc:
+        messages.error(request,'; '.join(exc.messages));return redirect('templates')
+    response=FileResponse(BytesIO(data),as_attachment=True,filename=folder_component(template.name)+'.xlsx',content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
     response['Cache-Control']='private, no-store';response['X-Content-Type-Options']='nosniff'
     return response
