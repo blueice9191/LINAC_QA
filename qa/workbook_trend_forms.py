@@ -2,13 +2,6 @@ from django import forms
 from .workbook_qa_forms import MonthField
 
 
-class CompletionForm(forms.Form):
-    revision=forms.IntegerField(min_value=1,widget=forms.HiddenInput)
-    imported=forms.IntegerField(min_value=1,widget=forms.HiddenInput)
-    acknowledged=forms.BooleanField(label='I reviewed the imported values and issues, including workbook identity, saved results and catalog compatibility.')
-    reason=forms.CharField(label='Completion / correction note',widget=forms.Textarea(attrs={'rows':2}))
-
-
 class TrendRangeForm(forms.Form):
     from_month=MonthField(label='From month')
     to_month=MonthField(label='To month')

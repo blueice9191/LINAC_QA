@@ -92,6 +92,8 @@ def mutate_directory(actor,action,data,site_id=None,machine_id=None,user_id=None
     authorize(actor,action,site,machine,person)
     if action=='site_add':
         site=Site.objects.create(name=data['name'])
+        from .workbook_services import ensure_site_folder
+        ensure_site_folder(site)
         audit(actor,'site.created',f'site:{site.pk}',after=site_values(site))
         return {'site':site.pk}
     if action in {'site_edit','site_delete'}:

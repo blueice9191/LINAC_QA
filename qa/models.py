@@ -3,6 +3,7 @@ from django.db import models
 from django.db.models.functions import Lower
 
 class Site(models.Model):
+    storage_folder = models.CharField(max_length=100, unique=True, null=True, blank=True)
     name = models.CharField(max_length=160)
     is_deleted = models.BooleanField(default=False)
     revision = models.PositiveIntegerField(default=1)
@@ -65,6 +66,10 @@ class WorkbookTemplateVersion(models.Model):
         constraints=[models.UniqueConstraint(fields=['template','number'],name='unique_workbook_template_version')]
 
 class WorkbookQARecord(models.Model):
+    frequency = models.CharField(max_length=10, default='monthly', choices=[('monthly','Monthly'),('annual','Annual')])
+    working_path = models.CharField(max_length=400, blank=True, unique=True, null=True)
+    initial_sha256 = models.CharField(max_length=64, blank=True)
+    initial_mtime_ns = models.BigIntegerField(default=0)
     machine = models.ForeignKey(Machine,on_delete=models.PROTECT,related_name='workbook_runs')
     period = models.DateField()
     run_date = models.DateField()
@@ -77,42 +82,13 @@ class WorkbookQARecord(models.Model):
     class Meta:
         constraints=[models.CheckConstraint(condition=models.Q(period__day=1),name='qa_workbook_period_first_day')]
 
-class WorkbookQARevision(models.Model):
-    record = models.ForeignKey(WorkbookQARecord,on_delete=models.PROTECT,related_name='file_versions')
-    number = models.PositiveIntegerField()
-    previous = models.ForeignKey('self',on_delete=models.PROTECT,null=True,blank=True,related_name='+')
-    relative_path = models.CharField(max_length=400,unique=True)
-    sha256 = models.CharField(max_length=64)
-    size = models.PositiveIntegerField()
-    original_filename = models.CharField(max_length=200)
-    returned = models.BooleanField(default=False)
-    excel_saved = models.BooleanField(default=False)
-    reason = models.TextField()
-    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
-    created_at = models.DateTimeField(auto_now_add=True)
+class LegacyWorkbookArchive(models.Model):
+    kind = models.CharField(max_length=20)
+    legacy_id = models.PositiveBigIntegerField()
+    record = models.ForeignKey(WorkbookQARecord,on_delete=models.PROTECT,null=True,blank=True)
+    data = models.JSONField()
     class Meta:
-        constraints=[models.UniqueConstraint(fields=['record','number'],name='unique_qa_workbook_revision')]
-
-class ExtractionMappingVersion(models.Model):
-    sha256 = models.CharField(max_length=64,unique=True)
-    catalog = models.JSONField()
-    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-class WorkbookImport(models.Model):
-    revision = models.ForeignKey(WorkbookQARevision,on_delete=models.PROTECT,related_name='imports')
-    mapping = models.ForeignKey(ExtractionMappingVersion,on_delete=models.PROTECT)
-    payload = models.JSONField()
-    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-class WorkbookCompletion(models.Model):
-    record = models.ForeignKey(WorkbookQARecord,on_delete=models.PROTECT,related_name='completions')
-    imported = models.OneToOneField(WorkbookImport,on_delete=models.PROTECT,related_name='completion')
-    previous = models.ForeignKey('self',on_delete=models.PROTECT,null=True,blank=True,related_name='+')
-    reason = models.TextField()
-    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
-    created_at = models.DateTimeField(auto_now_add=True)
+        constraints=[models.UniqueConstraint(fields=['kind','legacy_id'],name='unique_legacy_workbook_archive')]
 
 class TrendReportSnapshot(models.Model):
     machine = models.ForeignKey(Machine,on_delete=models.PROTECT,related_name='trend_reports')
@@ -212,3 +188,20 @@ class AssignmentChangeRequest(models.Model):
     review_note = models.TextField(blank=True)
     class Meta:
         constraints=[models.UniqueConstraint(fields=['user'],condition=models.Q(status='pending'),name='one_pending_assignment_request')]
+
+class OrganizationBranding(models.Model):
+    relative_path = models.CharField(max_length=400, blank=True)
+    sha256 = models.CharField(max_length=64, blank=True)
+    size = models.PositiveIntegerField(default=0)
+    content_type = models.CharField(max_length=40, blank=True)
+    revision = models.PositiveIntegerField(default=1)
+
+class SavedReportSource(models.Model):
+    record = models.ForeignKey(WorkbookQARecord,on_delete=models.PROTECT,related_name='report_sources')
+    relative_path = models.CharField(max_length=400,unique=True)
+    sha256 = models.CharField(max_length=64)
+    size = models.PositiveIntegerField()
+    catalog = models.JSONField()
+    payload = models.JSONField()
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)

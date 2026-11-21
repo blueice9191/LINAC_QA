@@ -25,7 +25,7 @@ class RetiredPageTests(TestCase):
         home=self.client.get('/')
         self.assertNotContains(home,'Mapping review')
         self.assertNotContains(home,'>Instruments<')
-        self.assertContains(home,'Linac &amp; User')
+        self.assertContains(home,'Setting')
 
     def test_inventory_tables_removed_and_seed_does_not_recreate_them(self):
         tables=connection.introspection.table_names()

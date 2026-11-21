@@ -17,8 +17,7 @@ from .preparation_services import upload_marked,generate_prepared
 from .preparation_forms import PreparationReviewForm
 from .workbook_extraction import catalog_for_workbook,extract_saved
 from .workbook_services import mutate_template,latest_version,read_version
-from .workbook_qa_services import start_workbook,upload_workbook
-from .workbook_import_services import import_revision
+from .workbook_qa_services import start_workbook
 from .workbook_report_views import available_sections
 from .models import PreparationSource,PreparedWorkbook,Site,Machine,AuditEvent
 
@@ -150,9 +149,21 @@ class PreparationWorkflowTests(TestCase):
         master=mutate_template(self.user,'inherit',template_id=golden.pk,revision=1,machine_id=machine.pk,name='Own master',reason='Test')
         groups,_=available_sections(machine);self.assertEqual(len(groups),1)
         record=start_workbook(self.user,machine_id=machine.pk,source_id=latest_version(master).pk,period=date(2026,11,1),run_date=date(2026,11,20),label='Test')
-        upload_workbook(self.user,record_id=record.pk,revision=1,data=prepared,filename='Returned.xlsx',reason='Test',excel_saved=True)
-        imported=import_revision(self.user,record_id=record.pk,version_id=record.file_versions.get(number=2).pk)
-        self.assertEqual(len(imported.payload['fields']),4);self.assertEqual(imported.payload['unknown_names'],[])
-        self.assertEqual(len(imported.mapping.catalog['groups']),1)
+        from .workbook_extraction import extract_saved,catalog_for_workbook
+        payload=extract_saved(prepared,catalog_for_workbook(prepared))
+        self.assertEqual(len(payload['fields']),4);self.assertEqual(payload['unknown_names'],[])
+        self.assertEqual(len(catalog_for_workbook(prepared)['groups']),1)
         self.assertContains(self.client.get(reverse('workbook_trend_choose',args=[machine.pk])),'C1 · Flatness and Symmetry')
         self.assertNotContains(self.client.get(reverse('workbook_trend_choose',args=[machine.pk])),'G · EDW')
+    def test_prepared_to_golden_has_metadata_prompt_exact_bytes_and_admin_permission(self):
+        source=upload_marked(self.user,self.data,'Source.xlsx')
+        output=generate_prepared(self.user,source.pk,self.values(source.manifest))
+        url=reverse('prepared_save_golden',args=[output.pk])
+        self.assertEqual(self.client.get(url).status_code,403)
+        self.assertEqual(self.client.post(url,{'name':'Forbidden','frequency':'monthly','reason':'Test'}).status_code,403)
+        self.client.force_login(self.admin);self.assertContains(self.client.get(url),'Save as Golden Template')
+        self.assertEqual(self.client.post(url,{'name':'Published','frequency':'monthly','reason':'Reviewed template'}).status_code,302)
+        from .models import WorkbookTemplate
+        golden=WorkbookTemplate.objects.get(name='Published')
+        self.assertIsNone(golden.machine_id);self.assertEqual(read_version(latest_version(golden)),read_version(output))
+        self.assertTrue(latest_version(golden).relative_path.startswith('GoldenTemplates/'))

@@ -61,3 +61,25 @@ def download(request,pk):
         content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
     response['Cache-Control']='private, no-store';response['X-Content-Type-Options']='nosniff'
     return response
+
+
+@login_required
+def save_golden(request,pk):
+    from django.core.exceptions import PermissionDenied
+    from .workbook_forms import TemplateForm
+    from .workbook_services import mutate_template,permitted_machines
+    if not request.user.is_superuser:raise PermissionDenied('Only administrators can publish golden templates.')
+    output=get_object_or_404(PreparedWorkbook.objects.select_related('source'),pk=pk)
+    authorize_preparation(request.user,output.source)
+    form=TemplateForm(request.POST if request.method=='POST' else None,action='add',machines=permitted_machines(request.user),
+        initial={'name':output.original_filename.rsplit('.',1)[0],'frequency':'monthly','reason':'Publish prepared workbook as golden template.'})
+    form.fields.pop('workbook')
+    if request.method=='POST' and form.is_valid():
+        try:
+            mutate_template(request.user,'add',name=form.cleaned_data['name'],frequency=form.cleaned_data['frequency'],
+                reason=form.cleaned_data['reason'],data=read_version(output),filename=output.original_filename)
+            from django.contrib import messages
+            messages.success(request,'Prepared workbook saved as golden template.')
+            return redirect('templates')
+        except ValidationError as exc:form.add_error(None,exc)
+    return render(request,'qa/preparation_publish.html',{'output':output,'form':form})

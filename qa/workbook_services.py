@@ -9,7 +9,7 @@ from zipfile import ZipFile, BadZipFile
 from django.conf import settings
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction, IntegrityError
-from .models import Machine, TemplateWorkspace, WorkbookTemplate, WorkbookTemplateVersion
+from .models import Site, Machine, TemplateWorkspace, WorkbookTemplate, WorkbookTemplateVersion
 from .services import require_machine, require_site, audit
 
 MAX_FILE_BYTES=25*1024*1024
@@ -33,24 +33,32 @@ def folder_component(value):
 
 
 @transaction.atomic
+def ensure_site_folder(site):
+    site=Site.objects.select_for_update().get(pk=site.pk)
+    if not site.storage_folder:
+        stem=folder_component(site.name)
+        if stem.casefold() in {'goldentemplates','logo','_history'} or Site.objects.filter(storage_folder__iexact=stem).exclude(pk=site.pk).exists() or private_path(stem).exists():
+            stem+=f'__s{site.pk}'
+        site.storage_folder=stem;site.save(update_fields=['storage_folder'])
+    private_path(site.storage_folder).mkdir(parents=True,exist_ok=True)
+    return site.storage_folder
+
+
+@transaction.atomic
 def ensure_workspace(machine):
+    # All callers acquire the linac before its site, including creation and migration.
     machine=Machine.objects.select_for_update().select_related('site').get(pk=machine.pk)
+    parent=ensure_site_folder(machine.site)
     existing=TemplateWorkspace.objects.filter(machine=machine).first()
     if existing:
-        private_path(existing.relative_folder).mkdir(parents=True,exist_ok=True)
-        return existing
-    stem=folder_component(machine.site.name)+'_'+folder_component(machine.name)
-    relative='linacs/'+stem
-    if TemplateWorkspace.objects.filter(relative_folder__iexact=relative).exists() or private_path(relative).exists():
-        relative+=f'__s{machine.site_id}_l{machine.pk}'
-    try:
-        with transaction.atomic():
-            workspace=TemplateWorkspace.objects.create(machine=machine,relative_folder=relative)
-    except IntegrityError:
-        relative='linacs/'+stem+f'__s{machine.site_id}_l{machine.pk}'
-        workspace=TemplateWorkspace.objects.create(machine=machine,relative_folder=relative)
-    private_path(relative).mkdir(parents=True,exist_ok=True)
-    return workspace
+        relative=existing.relative_folder
+    else:
+        relative=parent+'/'+folder_component(machine.name)
+        if TemplateWorkspace.objects.filter(relative_folder__iexact=relative).exists() or private_path(relative).exists():
+            relative+=f'__l{machine.pk}'
+        existing=TemplateWorkspace.objects.create(machine=machine,relative_folder=relative)
+    private_path(relative+'/LinacTemplates').mkdir(parents=True,exist_ok=True)
+    return existing
 
 
 def permitted_machines(user):
@@ -166,9 +174,9 @@ def mutate_template(user,action,*,template_id=None,machine_id=None,revision=None
                     source_version=source,created_by=user)
             if data is not None:
                 validate_workbook(data,filename)
-                workspace=ensure_workspace(target_machine).relative_folder if target_machine else 'golden'
+                workspace=ensure_workspace(target_machine).relative_folder+'/LinacTemplates' if target_machine else 'GoldenTemplates'
                 number=(template.versions.order_by('-number').values_list('number',flat=True).first() or 0)+1
-                relative=f'{workspace}/template-{template.pk}/v{number:04d}_{uuid.uuid4().hex}.xlsx'
+                relative=f'{workspace}/{folder_component(template.name)}_T{template.pk}_v{number:04d}.xlsx'
                 destination=private_path(relative);destination.parent.mkdir(parents=True,exist_ok=True)
                 temporary=destination.with_suffix('.writing')
                 try:

@@ -29,7 +29,7 @@ class DirectoryTests(TestCase):
     def test_site_selection_filters_linacs_and_directory_is_open_to_regular(self):
         self.client.force_login(self.regular)
         response=self.client.get(self.url())
-        self.assertContains(response,'Linac &amp; User')
+        self.assertContains(response,'Setting')
         self.assertContains(response,'North linac')
         self.assertNotContains(response,'South linac')
         self.assertContains(response,'resident')

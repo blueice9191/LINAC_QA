@@ -6,11 +6,8 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.db import DatabaseError,transaction
 from django.test import TestCase,SimpleTestCase
-from .models import Site,Machine,WorkbookImport,ExtractionMappingVersion
 from .workbook_extraction import extract_saved,number_display
-from .workbook_import_services import import_revision
 from .workbook_services import mutate_template,latest_version
-from .workbook_qa_services import start_workbook,upload_workbook
 from datetime import date
 
 
@@ -72,24 +69,3 @@ class SavedValueReaderTests(SimpleTestCase):
         from decimal import Decimal
         self.assertEqual(number_display(Decimal('0.66192235479377382'),'0.0%'),'66.2%')
         self.assertEqual(number_display(Decimal('-1.005'),'0.00'),'-1.01')
-
-
-class ImportHistoryTests(TestCase):
-    def test_import_is_revision_bound_immutable_and_cannot_use_initial_master_copy(self):
-        self.enterContext(self.settings(WORKBOOK_TEMPLATE_ROOT=self.enterContext(TemporaryDirectory())))
-        user=get_user_model().objects.create_superuser('import-admin',password='ImportCheck!543')
-        site=Site.objects.create(name='Site');machine=Machine.objects.create(site=site,name='Linac',serial='123')
-        golden=mutate_template(user,'add',name='Golden',frequency='monthly',data=named_workbook(),filename='Master.xlsx',reason='Test')
-        master=mutate_template(user,'inherit',template_id=golden.pk,revision=1,machine_id=machine.pk,name='Master',reason='Test')
-        record=start_workbook(user,machine_id=machine.pk,source_id=latest_version(master).pk,period=date(2026,11,1),run_date=date(2026,11,3),label='Trial')
-        with self.assertRaises(ValidationError):import_revision(user,record_id=record.pk,version_id=record.file_versions.get().pk)
-        upload_workbook(user,record_id=record.pk,revision=1,data=named_workbook(),filename='Saved.xlsx',reason='Test',excel_saved=True)
-        version=record.file_versions.get(number=2)
-        from unittest.mock import patch
-        with patch('qa.workbook_import_services.current_catalog',return_value=sample_catalog()):
-            result=import_revision(user,record_id=record.pk,version_id=version.pk)
-            again=import_revision(user,record_id=record.pk,version_id=version.pk)
-        self.assertEqual(result.revision_id,version.pk);self.assertEqual(result.mapping_id,again.mapping_id)
-        self.assertEqual(ExtractionMappingVersion.objects.count(),1);self.assertEqual(WorkbookImport.objects.count(),2)
-        with self.assertRaises(DatabaseError),transaction.atomic():WorkbookImport.objects.filter(pk=result.pk).update(payload={})
-        with self.assertRaises(DatabaseError),transaction.atomic():ExtractionMappingVersion.objects.filter(pk=result.mapping_id).update(catalog={})

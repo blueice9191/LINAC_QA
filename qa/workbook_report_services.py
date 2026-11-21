@@ -1,23 +1,23 @@
 """Freeze a report's source dataset and render simple comparable numeric series."""
 from collections import OrderedDict,defaultdict
 import json,math
+from hashlib import sha256
 from django.db import transaction
 from .models import TrendReportSnapshot
 from .services import audit
-from .workbook_trend_services import monthly_dataset
 
 
-def freeze_dataset(completions,sections):
+def freeze_dataset(observations,sections):
     runs=[];groups=OrderedDict();issues=[];warnings=set()
-    for completion in completions:
-        record=completion.record;imported=completion.imported;version=imported.revision
+    for observation in observations:
+        record=observation.record;source=observation.source;catalog=source.catalog;result_payload=source.payload
         runs.append({'id':record.pk,'label':record.label,'period':record.period.isoformat(),'run_date':record.run_date.isoformat(),
-            'editor':record.editor.get_full_name() or record.editor.username,'completion':completion.pk,'import':imported.pk,
-            'file_revision':version.pk,'file_number':version.number,'sha256':version.sha256,'mapping':imported.mapping_id,
-            'mapping_hash':imported.mapping.sha256,'master_version':record.source_version_id})
-        warnings.update(imported.payload.get('warnings',[]))
-        for unknown in imported.payload.get('unknown_names',[]):issues.append({'run':record.pk,'item':unknown,'state':'unregistered name; excluded'})
-        for group in imported.mapping.catalog['groups']:
+            'editor':record.editor.get_full_name() or record.editor.username,'sha256':source.sha256,
+            'mapping_hash':sha256(json.dumps(catalog,sort_keys=True).encode()).hexdigest(),
+            'master_version':record.source_version_id,'saved_source':source.pk})
+        warnings.update(result_payload.get('warnings',[]))
+        for unknown in result_payload.get('unknown_names',[]):issues.append({'run':record.pk,'item':unknown,'state':'unregistered name; excluded'})
+        for group in catalog['groups']:
             if sections and group['group_id'] not in sections:continue
             target=groups.setdefault(group['group_id'],{'id':group['group_id'],'label':group['display_label'],'status':group.get('status',''),'series':OrderedDict(),'contexts':{}})
             target['label']=group['display_label'];target['status']=group.get('status','')
@@ -27,16 +27,16 @@ def freeze_dataset(completions,sections):
                 if not ref.get('excel_name'):
                     if key=='machine_identity':context[key]=record.machine.name
                     continue
-                result=imported.payload['fields'].get(ref.get('excel_name'),{})
+                result=result_payload['fields'].get(ref.get('excel_name'),{})
                 context[key]=result.get('display','—')
                 if result.get('state')!='ok':issues.append({'run':record.pk,'item':f'{group["display_label"]}: {key}','state':result.get('state','missing context')})
             target['contexts'][str(record.pk)]=context
             for field in group['members']:
                 signature={'name':field['excel_name'],'metric':field['metric_id'],'dimensions':field.get('dimensions',{}),
-                    'unit':field.get('unit'),'role':field['role'],'method':field.get('method_version',group.get('method_version','catalog-'+str(imported.mapping.catalog.get('catalog_version','unknown'))))}
+                    'unit':field.get('unit'),'role':field['role'],'method':field.get('method_version',group.get('method_version','catalog-'+str(catalog.get('catalog_version','unknown'))))}
                 key=json.dumps(signature,sort_keys=True)
                 series=target['series'].setdefault(key,signature|{'label':field['label'],'unit_status':field.get('unit_status',''),'points':{}})
-                result=imported.payload['fields'].get(field['excel_name'],{'state':'missing_name','value':None,'display':'—'})
+                result=result_payload['fields'].get(field['excel_name'],{'state':'missing_name','value':None,'display':'—'})
                 series['points'][str(record.pk)]={k:result.get(k) for k in ['state','value','display','source','raw']}
                 if result['state']!='ok':issues.append({'run':record.pk,'item':field['label'],'state':result['state']})
     for group in groups.values():
@@ -49,24 +49,56 @@ def freeze_dataset(completions,sections):
     if len({r['master_version'] for r in runs})>1:warnings.add('These runs use different master versions. Review source/configuration changes before interpreting drift.')
     if runs and not groups:warnings.add('No selected section is present in these source mappings.')
     return {'runs':runs,'groups':list(groups.values()),'issues':issues,'warnings':sorted(warnings),
-        'rule':'Inclusive QA month; one latest explicitly completed revision per run; repeats separate, no averaging.',
-        'machine':{'name':completions[0].record.machine.name} if completions else {}}
+        'rule':'Inclusive QA month; saved workbook per run; repeats separate, no averaging.',
+        'machine':{'name':observations[0].record.machine.name} if observations else {}}
 
 
-@transaction.atomic
 def create_report(user,*,machine_id,from_month,to_month,sections):
-    # Selection is one SQL snapshot over immutable completion/import/version rows.
-    # No machine/record locks are needed; avoiding inverted locks also keeps uploads independent.
-    machine,completions=monthly_dataset(user,machine_id=machine_id,from_month=from_month,to_month=to_month)
-    payload=freeze_dataset(completions,sections)
-    payload['range']={'from':from_month.replace(day=1).isoformat(),'to':to_month.replace(day=1).isoformat()}
-    payload['machine']={'name':machine.name,'site':machine.site.name,'serial':machine.serial}
-    report=TrendReportSnapshot.objects.create(machine=machine,from_month=from_month.replace(day=1),to_month=to_month.replace(day=1),
-        sections=sections,payload=payload,created_by=user)
-    audit(user,'workbook_qa.trend_report',f'trend-report:{report.pk}',after={
-        'machine':machine.pk,'from':str(report.from_month),'to':str(report.to_month),'runs':[r['id'] for r in payload['runs']],
-        'imports':[r['import'] for r in payload['runs']],'sections':sections})
-    return report
+    from datetime import date
+    from hashlib import sha256
+    from types import SimpleNamespace as N
+    import uuid
+    from django.core.exceptions import ValidationError
+    from .models import Machine,WorkbookQARecord,SavedReportSource
+    from .workbook_qa_services import require_regular,stable_working_bytes
+    from .workbook_trend_services import authorize_history_machine
+    from .workbook_services import private_path
+    from .workbook_extraction import catalog_for_workbook,extract_saved
+    from .workbook_import_services import identity_matches
+    require_regular(user)
+    machine=Machine.objects.select_related('site').get(pk=machine_id);authorize_history_machine(user,machine)
+    if not isinstance(from_month,date) or not isinstance(to_month,date):raise ValidationError('Choose a month range.')
+    lower=from_month.replace(day=1);upper=to_month.replace(day=1)
+    if lower>upper:raise ValidationError('From month must be on or before To month.')
+    written=[];observations=[];skipped=[]
+    try:
+        with transaction.atomic():
+            records=WorkbookQARecord.objects.filter(machine=machine,frequency='monthly',period__gte=lower,period__lte=upper).select_related('machine__site','editor','source_version').order_by('period','run_date','pk')
+            for record in records:
+                if not record.working_path:
+                    skipped.append(f'{record.label}: archived run has no working file. See its retained report.');continue
+                data,stat=stable_working_bytes(record);digest=sha256(data).hexdigest()
+                if digest==record.initial_sha256 and stat.st_mtime_ns==record.initial_mtime_ns:
+                    skipped.append(f'{record.label}: untouched template copy excluded. Save performed QA in Excel first.');continue
+                catalog=catalog_for_workbook(data);result=extract_saved(data,catalog)
+                identity=next((result['fields'].get(f['excel_name']) for f in catalog.get('shared_worksheet_context',[]) if f.get('metric_id')=='machine_identity'),None)
+                if identity and identity['state']=='ok' and not identity_matches(machine.serial,identity['value']):
+                    skipped.append(f'{record.label}: machine identity mismatch; excluded.');continue
+                relative=f'_History/ReportSources/{uuid.uuid4().hex}.xlsx';path=private_path(relative)
+                path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data);written.append(path)
+                source=SavedReportSource.objects.create(record=record,relative_path=relative,sha256=digest,size=len(data),catalog=catalog,payload=result,created_by=user)
+                observations.append(N(record=record,source=source))
+            payload=freeze_dataset(observations,sections);payload['warnings']+=skipped
+            payload['rule']='Inclusive QA month; each saved working spreadsheet is a separate run. Untouched template copies excluded. No averaging.'
+            payload['range']={'from':lower.isoformat(),'to':upper.isoformat()}
+            payload['machine']={'name':machine.name,'site':machine.site.name,'serial':machine.serial}
+            payload['warnings'].append('Only saved Excel values are read. Formula-cache freshness and clinical correctness are not independently established.')
+            report=TrendReportSnapshot.objects.create(machine=machine,from_month=lower,to_month=upper,sections=sections,payload=payload,renderer_version='saved-workbook-v2',created_by=user)
+            audit(user,'workbook_qa.trend_report',f'trend-report:{report.pk}',after={'machine':machine.pk,'runs':[r['id'] for r in payload['runs']],'sections':sections})
+            return report
+    except Exception:
+        for path in written:path.unlink(missing_ok=True)
+        raise
 
 
 COLORS=['#147d86','#b36a16','#3c5e9b','#4d5258']

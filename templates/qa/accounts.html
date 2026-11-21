@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
-{% block title %}Linac & User · QA Platform{% endblock %}
+{% block title %}Setting · QA Platform{% endblock %}
 {% block content %}
-<div class="title"><div><p class="meta">Organization directory</p><h1>Linac &amp; User</h1><p class="muted">Sites, linear accelerators and the people who work with them.</p></div>{% if user.is_superuser and pending_requests %}<a class="button" href="#assignment-requests">Review requests ({{ pending_requests|length }})</a>{% endif %}</div>
+<div class="title"><div><p class="meta">Organization directory</p><h1>Setting</h1><p class="muted">Sites, linear accelerators and the people who work with them.</p></div>{% if user.is_superuser and pending_requests %}<a class="button" href="#assignment-requests">Review requests ({{ pending_requests|length }})</a>{% endif %}</div>
+{% include 'qa/logo_setting.html' %}
 <div class="directory-grid">
 <section class="panel directory-column" aria-labelledby="sites-heading">
   <div class="directory-heading"><h2 id="sites-heading">Sites</h2><span class="meta">{{ sites|length }} site{{ sites|length|pluralize }}</span></div>

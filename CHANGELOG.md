@@ -1,5 +1,14 @@
 # Changelog and decisions
 
+## November 20, 2026 — Local Excel organizer and AllSites storage
+- Renamed pages/navigation to Setting, Templates, QA. QA uses generic creation labels and monthly/annual masters; administrators see a regular-account reminder without machine/QA data.
+- Added AllSites/GoldenTemplates, site/linac/LinacTemplates, Logo and independent dated Monthly/Annual task folders with same-day suffixes. Copied/verified all retained bytes, preserved rollback originals and added a tested automatic upgrade path.
+- Replaced return-upload/completion screens with same-page Create QA Spreadsheet/Open and direct local desktop Excel Save. Open is CSRF-protected, loopback/Windows-only, assignment-scoped and primary-editor-only. Remote-client integration remains pending.
+- Removed four upload/revision/mapping/completion tables and obsolete permissions after exact immutable archival; prior report/audit payloads and authorized source links preserved. New reports freeze saved working bytes/catalog/results; unchanged initial copies are excluded.
+- Prepared outputs now offer administrator Save as Golden Template with metadata prompt and exact-byte publishing. Added validated raster logo management, confirmation/revision checks and sign-in branding under Logo.
+- Verified 67 tests and clean schema, isolated full upgrade, exact comparison of 20 archived rows, browser role/publication/branding checks, three-width/print review and native Excel Open/Save-to-report value 0.75. Synthetic records retired. Current live organization logo preserved after overlapping user updates during testing.
+- Combined backup/restore verified 31 tables/44 managed files. Code/docs checkpoint is local; generated files/credentials/backups remain outside Git. Annual extraction, SharePoint, clinical locking and DICOM remain pending.
+
 ## November 20, 2026 — Color-marked template preparation and workbook-specific sections
 - Added Templates → Prepare marked workbook: owner-scoped XLSX upload, merged-aware red-heading/purple-field scan, editable concise section labels and new-field metadata, accidental-mark exclusions and retained authenticated download. Golden/master publishing remains an explicit Add/Edit operation.
 - Preserve existing names through section renumbering, append new identities and create QA_Monthly_<section>_Label names. Clear only explicit marking fills; full text, values/formulas/caches and unrelated native parts remain intact. A standard Excel Custom XML part carries each workbook’s catalog; native save/reopen/re-preparation preserves it.

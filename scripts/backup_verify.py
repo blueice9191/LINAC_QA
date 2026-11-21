@@ -35,10 +35,20 @@ def verify_workbooks(database):
         rows=c.execute('SELECT relative_path,sha256,size FROM qa_workbooktemplateversion ORDER BY id').fetchall()
         if c.execute("SELECT to_regclass('public.qa_workbookqarevision')").fetchone()[0]:
             rows+=c.execute('SELECT relative_path,sha256,size FROM qa_workbookqarevision ORDER BY id').fetchall()
-        for table in ['qa_preparationsource','qa_preparedworkbook']:
+        for table in ['qa_preparationsource','qa_preparedworkbook','qa_savedreportsource','qa_organizationbranding']:
             if c.execute('SELECT to_regclass(%s)',('public.'+table,)).fetchone()[0]:
-                rows+=c.execute(sql.SQL('SELECT relative_path,sha256,size FROM {} ORDER BY id').format(sql.Identifier(table))).fetchall()
-    file_root=Path(os.environ.get('WORKBOOK_TEMPLATE_ROOT',str(runtime/'template_library'))).resolve()
+                rows+=c.execute(sql.SQL("SELECT relative_path,sha256,size FROM {} WHERE relative_path <> '' ORDER BY id").format(sql.Identifier(table))).fetchall()
+        if c.execute("SELECT to_regclass('public.qa_legacyworkbookarchive')").fetchone()[0]:
+            rows+=c.execute("SELECT data->>'relative_path', data->>'sha256', (data->>'size')::bigint FROM qa_legacyworkbookarchive WHERE kind='revision' ORDER BY id").fetchall()
+        has_working=c.execute("SELECT column_name FROM information_schema.columns WHERE table_name='qa_workbookqarecord' AND column_name='working_path'").fetchone()
+        working=c.execute('SELECT working_path FROM qa_workbookqarecord WHERE working_path IS NOT NULL ORDER BY id').fetchall() if has_working else []
+    file_root=Path(os.environ.get('WORKBOOK_TEMPLATE_ROOT',str(root.parent/'AllSites'))).resolve()
+    for (relative,) in working:
+        path=(file_root/relative).resolve()
+        if not path.is_relative_to(file_root):raise RuntimeError('Working path escapes storage.')
+        before=path.stat();data=path.read_bytes();after=path.stat()
+        if (before.st_mtime_ns,before.st_size)!=(after.st_mtime_ns,after.st_size):raise RuntimeError('Excel is saving a working file; retry backup after saving.')
+        rows.append((relative,hashlib.sha256(data).hexdigest(),len(data)))
     file_archive=archive.with_suffix('.workbooks.zip')
     manifest=[]
     with ZipFile(file_archive,'w',compression=ZIP_DEFLATED) as output:
@@ -70,7 +80,7 @@ with connect('postgres') as admin:
             raise RuntimeError('Restore differs from source; do not edit records during verification.')
         file_count,file_archive=verify_workbooks(temporary)
         print(f'Backup and isolated restore verified across {len(original)} tables. Saved {archive.name}.')
-        if file_archive:print(f'{file_count} workbook revisions backed up and restored with matching hashes in {file_archive.name}.')
+        if file_archive:print(f'{file_count} managed files backed up and restored with matching hashes in {file_archive.name}.')
     finally:
         # Only the fresh database created above can be dropped by this script.
         admin.execute(sql.SQL('DROP DATABASE {}').format(sql.Identifier(temporary)))

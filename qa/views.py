@@ -30,21 +30,19 @@ def show_error(request, error):
 
 @login_required
 def dashboard(request):
+    if request.user.is_superuser:
+        return render(request,'qa/workbook_qa_dashboard.html',{'admin_only':True})
     from .workbook_services import permitted_machines
-    from .models import WorkbookQARecord,WorkbookCompletion
-    from django.db.models import Count,OuterRef,Subquery
+    from .models import WorkbookQARecord
     machines = permitted_machines(request.user)
-    history_machines=Machine.objects.all() if request.user.is_superuser else request.user.qa_machines.filter(site__members=request.user)
-    sessions = QASession.objects.filter(machine__in=history_machines).select_related('machine','editor').order_by('-updated_at')[:15]
-    completed=WorkbookCompletion.objects.filter(record=OuterRef('pk')).order_by('-pk').values('imported__revision__number')[:1]
-    runs=WorkbookQARecord.objects.filter(machine__in=machines).annotate(file_count=Count('file_versions'),completed_number=Subquery(completed)).select_related('machine__site','editor').order_by('-period','-run_date','-pk')
+    runs=WorkbookQARecord.objects.filter(machine__in=machines).select_related('machine__site','editor').order_by('-period','-run_date','-pk')
     if request.GET.get('linac'):
         try:machine_id=int(request.GET['linac'])
         except ValueError:raise Http404('Invalid linac.')
         if not machines.filter(pk=machine_id).exists():raise PermissionDenied('This linac is not assigned to you.')
         runs=runs.filter(machine_id=machine_id)
     else:machine_id=None
-    return render(request, 'qa/workbook_qa_dashboard.html', {'machines': machines, 'sessions': sessions,'runs':runs,'selected_machine':machine_id})
+    return render(request, 'qa/workbook_qa_dashboard.html', {'machines': machines,'runs':runs,'selected_machine':machine_id})
 
 @login_required
 def new_session(request, machine_id):

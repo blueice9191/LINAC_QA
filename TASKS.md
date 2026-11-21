@@ -1,63 +1,37 @@
 # Tasks and current status
 
-Updated November 20, 2026. Monthly workbook/import/trend prototype and marked-template preparation are implemented. Annual/SharePoint/clinical locking remain pending. Original source workbook bytes were preserved.
+Updated November 20, 2026. Current authorized organizer simplification is complete. Requirements: [PRD.md](PRD.md); design: [ARCHITECTURE.md](ARCHITECTURE.md); acceptance: [PLAN.md](PLAN.md).
 
-## Current priority
-- [x] November 20: red-label/purple-field preparation, editable label/new-field review with accidental-mark exclusions, workbook-specific catalog and linac-specific report choices implemented. Supplied copy: 27 sections, 219 fields (193 preserved + 26 added); three accidental blanks excluded. Native Excel resolved 246 names, retained catalog after save/reopen, preserved worksheet/object counts; 12 affected sheet previews reviewed. Updated catalog: docs/MONTHLY_MARKED_CATALOG.md.
-- [x] Preparation verification: 72 full-suite tests passed; browser upload/review/exclusion/download and native round-trip/re-preparation checks passed. Backup restored 32 tables and 18 retained workbook files. Source file unchanged; existing published golden/master versions were not replaced.
-- [x] Agree QA month/year tags, multiple independent runs per month, inclusive month filtering regardless of performer, and no averaging; draft monthly QA/import/report plan.
-- [x] User explicitly approved monthly requirements, architecture, plan and completion/revision/report-snapshot rule on November 19.
-- [x] Monthly task 1: exact master-to-run copy, period/date/label, download/upload/history, access and backup. 49 tests passed (8 new); browser verified two November runs and returned version history on desktop/mobile. Backup restored 26 tables and 13 workbook revisions. Completion/import/trend UI remains subsequent tasks.
-- [x] Monthly task 2: name-based saved-result import and grouped diagnostic preview; all 193 source values matched native Excel on an isolated read-only copy. Stable/missing/conflicting names, cache/error/blank/zero, date/percentage handling and immutable import history tested. Completion/trends follow in tasks 3–4.
-- [x] Monthly task 3: immutable explicit completions and inclusive month-filtered dataset. Repeat runs/performers included, draft replacements excluded, completed history preserved, mismatched identity blocked. Four focused dataset tests and browser negative/positive completion checks passed.
-- [x] Monthly task 4: section-grouped plots/status tables, inclusive month selection and printable retained-source reports. Browser verified all 19 sections, two tagged periods plus two November repeats; desktop/tablet/mobile and print reviewed.
-- [x] Reorder main navigation to Linac & User, Templates, Machines & QA (November 19 request).
-- [x] Implement user-authorized Templates workspace with golden monthly/annual files, site/assigned-linac three-column browser, inherit/duplicate/edit/confirmed delete, managed siteName_LinacName storage, retained versions, secure links and server-side permissions. Use user-corrected named monthly workbook; annual source is provided annual workbook, tracking configuration pending.
-- [x] November 19 Update2: 193 selected fields renamed by section on a separate copy; B2/B4.1 cm and C4/PDD ratio selections applied; four added laser outcomes included. All 193 names and all 19 date/person link pairs validated; native structural-move checks and package preservation passed. Catalog, convention guide, v1/v2 crosswalk and source-rule explanation updated.
-- [x] User-authorized removal of Mapping review and Instruments: routes/navigation and obsolete selection code removed; 6 instruments / 6 calibrations archived exactly in immutable audit history; two inventory tables and obsolete permission/content-type rows removed. Existing QA/entry/lock payloads and audit rows verified unchanged. 32 regression tests plus final retirement checks passed; browser checks and pre/post backup restores verified.
-- [x] Prepare visible D1 electron flatness/symmetry grouping draft: 16 selected percentage metrics and 4 per-energy recorded outcomes; validate all 20 against actual Excel names, keep two shared context fields separate, flag R3/setup differences. See docs/D1_GROUPING_DRAFT.md.
-- [x] User approved D1 grouping and requested the same grouping pattern for the remaining selected fields.
-- [x] Prepare the complete monthly catalog draft: all 189 existing names assigned exactly once, 174 result fields / 19 groups and 15 shared metadata fields. Verify actual bindings and unchanged source hashes. See docs/MONTHLY_TEST_CATALOG_DRAFT.md.
-- [ ] Review the remaining 18 draft groupings and provisional units using the new previews/reports; they retain draft labels. D1 alone has explicit grouping approval; no clinical validation is inferred from the working prototype.
-- [x] Received Purple_Monthly_Updated.xlsx with the additional energy. Explicit purple selection supersedes previous inferred fields: 213 positions / 189 merged-aware fields across seven worksheets.
-- [x] Added 189 workbook-scoped names on a separate delivered copy. Native Excel resolved all names; row/column insertion, cut/move, save/reopen and broken-reference-on-delete checks passed on a disposable copy. Every package part except workbook defined-name XML is byte-identical. See docs/PURPLE_TRACKING_NAMES.md.
-- [x] Implement extraction/discovery using v2 section names and docs/PURPLE_MONTHLY_SELECTION.json; validate new field metadata, broken/duplicate names, ratio versus retired metric histories and report_context links before publishing. Update2 no longer tracks raw C53; its selected E53 ratio is populated.
-- [x] Superseded Mapping review replacement with user-authorized page retirement. Catalog review continues through the draft documents.
-- [x] Administrator-only Mapping review page: Safety/output source preview with clickable cell highlighting, explicit proposal status and no mutation endpoint. All 43 tests passed (including 5 new focused tests); browser interaction and desktop/tablet/mobile inspection passed; source hash unchanged.
-- [x] Superseded guessed Safety selections with the user’s explicit purple-marking workflow. Unmarked cells are excluded from tracking; labels/units may be read for context.
-- [x] Agree on Excel as the measurement/calculation workspace, platform as organizer, SharePoint target storage and desktop Excel primary editing.
-- [x] Select existing monthly workbook as pilot source: `TrueBeam_SN5717_Monthly_After2026Annual.xlsx`.
-- [x] Revise six project documents; preserve current prototype during evaluation.
-- [x] Revised PRD.md, ARCHITECTURE.md and PLAN.md approved November 18, 2026.
-- [x] Read-only monthly inventory and native Excel verification on isolated copy; eight output results/statuses matched, hashes unchanged. External links/errors documented in docs/MONTHLY_PILOT_ASSESSMENT.md.
-- [x] Initial eight-result extraction design documented in docs/MONTHLY_OUTPUT_MAPPING.json; user confirmed normalized-ratio units. Future export-table implementation and save/reimport tests remain pending.
-- [x] Inventory baseline-comparison output items and index all 19 worksheet cells/test families; see docs/MONTHLY_ITEM_INVENTORY.md. Embedded-picture detail and legacy methods are explicitly separate.
-- [ ] Review meaning/units and source formula discrepancies for purple-selected fields only. Do not add unmarked outcomes/comments from the old inventory; retain unmarked context only as needed for validation.
-- [ ] Create isolated master/QA copies after approval; open, recalculate and save in desktop Excel; verify extracted results against visible Excel values.
-- [x] Demonstrate traceable trends across two labeled synthetic trial periods and November repeats; invalid/missing values remain explicit and incompatible units stay separate.
-- [ ] Review pilot findings and approve organizer transition.
-- [x] Implement monthly workbook lifecycle UI, named import and reports in separate verified checkpoints; annual extraction remains separate.
-- [x] Retired Instruments and Mapping review immediately at user request; other legacy web-entry replacement remains a separate transition task.
-- [ ] Extend validated extraction to annual workbook.
-- [ ] Verify SharePoint integration, exact versions, permissions, save detection and concurrency.
-- [ ] Implement accepted-file protection, review/correction and combined file/database backup/restore.
-- [ ] Define and approve DICOM/pylinac scope; implement a validated image-analysis slice.
+## Completed current slice
+- [x] Rename navigation/pages to Setting → Templates → QA; generic QA actions/headings support monthly and annual copies.
+- [x] Administrator QA page shows only the regular-account reminder; assigned regular-user and primary-editor access enforced on operational routes.
+- [x] Move retained files to ../AllSites with hash verification; provision GoldenTemplates, Logo, site/linac/LinacTemplates and dated monthly/annual task folders with same-day _No2/_No3 suffixes. Keep old storage for rollback.
+- [x] Same-screen Create QA Spreadsheet → enabled Open; visible desktop Excel opens the retained local working file. Save directly in Excel. Remove download/upload/revision/completion detail UI and backend mutations.
+- [x] Archive all 20 revision/mapping/import/completion rows exactly, remove four obsolete tables and permissions, preserve prior report links and audit records through immutable archival history.
+- [x] Add administrator Save as Golden Template prompt on prepared outputs (name/frequency/change note), exact copy and normal publishing permissions.
+- [x] Add Setting logo upload/update/preview/confirmed removal; sanitized raster file under Logo and image above sign-in. Preserve the current user-uploaded organization logo.
+- [x] Read saved working files directly for monthly reports; exclude untouched initial copies and identity mismatches; retain exact report-source bytes/catalog/results; no manual import/completion required.
+- [x] Refresh operating guide and six project documents; Git checkpoint after verification.
 
-## Current verification and checkpoints
-Templates: 41 automated tests passed, including nine workbook tests; schema check clean. Browser checks covered both roles, inherited copies, edit/upload/version history, shared selection, duplication, confirmed deletion and exact download bytes. Desktop/mobile layouts reviewed. Temporary verification records retired with audit history.
+## Verification
+- **67 automated tests passed**, covering role isolation, local-only primary-editor Open, monthly/annual and repeated-date folders, rollback, path containment, archived history/retired permissions, publication, logo validation/stale edits/removal/login, saved-value reports, missing/error states and immutable source integrity. Schema check: no changes pending.
+- Full upgrade from pre-change backup passed in an isolated database/storage folder: automatic relocation, eight working copies, 20 exact archived rows, four retired tables removed. Separate comparison verified every prior report and audit row unchanged.
+- Browser checks: administrator reminder, regular creation/Open, prepared publication prompt/save, logo/sign-in/removal and desktop/tablet/phone layouts. Print report generated/reviewed. Synthetic site/linac/account/templates retired with history retained.
+- Native Excel: browser Open launched the expected visible test workbook; Save wrote 0.75 into that working file, retained its embedded catalog, and the next web trend report displayed 0.75 without upload. Only the synthetic workbook was edited/closed.
+- Combined backup/isolated restore: **31 tables and 44 managed files**, matching hashes. Latest verified pair: `.runtime/backups/20261121T021132Z-262371.dump` / `.workbooks.zip`. Credentials, workbooks and backups remain outside Git.
 
-Latest monthly verification: 63 tests passed; all 193 selected source values matched native Excel on an isolated read-only copy. Desktop/tablet/mobile and print reviewed; all 19 sections rendered. Combined backup restored 30 tables and 16 retained workbook revisions with matching hashes. Synthetic trial site/linac/account retired with history intact. Local Edit remains download/edit/upload; annual tracking, clinical locking and SharePoint remain pending.
+## Retained earlier work
+- [x] Original monthly inventory, eight output comparisons and 193-field native Excel verification; source-rule discrepancies documented.
+- [x] Purple stable-name migration, D1 grouping approval and section date/person links; user-directed red/purple preparation now carries 219 tracked fields / 27 label names. Three accidental blanks excluded; registry: docs/MONTHLY_MARKED_CATALOG.md/json. Prior 193-field registry remains for legacy files.
+- [x] Assignment approval, versioned golden/linac master library, role-scoped management and template inheritance.
+- [x] Instruments and Mapping review retired; instrument/calibration JSON snapshots and audit archives preserved. Do not rebuild those pages.
 
-Legacy QA snapshots and baseline records remain intact. Instruments and Mapping review are retired, not active pages. The user corrected laser/D1 formulas and photon headings; ODI still compares against 2 despite the 0.2 cm heading. Setup notes are excluded from trend/report content.
+## Next work — requires its relevant review/scope
+- [ ] User review of remaining provisional catalog labels/units/source criteria; D1 has explicit grouping approval. No clinical validation inferred.
+- [ ] Annual selected fields/catalog, Excel value verification and annual trends. Annual copy/Open already works.
+- [ ] Real SharePoint/internal-hosting integration, authentication, remote Open/save detection and shared-file concurrency.
+- [ ] Clinical acceptance/locking/correction rules, authenticated second sign-off, failed/not-applicable handling and backup retention.
+- [ ] Active Directory/self-service account recovery, cross-machine comparisons and approved DICOM/pylinac slice.
 
-## Superseded roadmap
-Full monthly/annual worksheet-to-web-form translation is suspended. Do not continue that backlog or add competing web instrument configuration. Source formula discrepancies still require review where they affect extraction or result interpretation; see [docs/WORKBOOK_REVIEW.md](docs/WORKBOOK_REVIEW.md). That document's old page mapping describes the prior prototype.
-
-## Decisions remaining
-Per-linac masters confirmed. Remaining: extraction contract and freshness evidence; actual SharePoint library/authentication; failed/not-applicable completion and locking rules; optional verified second sign-off; backup retention; annual-baseline promotion; DICOM intake/tests.
-
-Requirements: [PRD.md](PRD.md). Design: [ARCHITECTURE.md](ARCHITECTURE.md). Acceptance: [PLAN.md](PLAN.md).
-
-## Monthly prototype operating limits
-- Reports read saved values; Excel save acknowledgement does not independently prove freshness. Catalog metadata defines meaning/units; altered workbook semantics still need review. Unknown new names are candidates, not automatically published metrics.
-- Completion selects a revision for trends; it is not clinical PASS or clinical locking. Annual extraction, SharePoint and DICOM are not implemented.
+## Operating limits
+Direct Open works only on the Windows/loopback hosting computer. Working files are mutable and lack per-cell web audit/clinical locks; reports retain exact snapshots. Saved caches do not establish recalculation freshness. Original supplied workbooks were not changed by this implementation. Old source-rule questions stay visible and are never silently repaired. See CHANGELOG.md for superseded return-upload workflow history.
