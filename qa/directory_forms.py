@@ -10,10 +10,21 @@ class SiteTextForm(forms.ModelForm):
         labels = {'name':'Site name'}
 
 class LinacTextForm(forms.ModelForm):
+    def __init__(self,*args,identity_editable=True,**kwargs):
+        super().__init__(*args,**kwargs)
+        if not identity_editable:
+            self.fields["name"].disabled=True; self.fields["serial"].disabled=True
+        self.fields["dicom_location"].widget.attrs.update({"data-dicom-location":"", "placeholder":"Optional — choose a folder"})
+
+    def clean_dicom_location(self):
+        value=self.cleaned_data["dicom_location"].strip()
+        if any(ord(c)<32 for c in value): raise forms.ValidationError("Use a folder path without control characters.")
+        return value
+
     class Meta:
         model = Machine
-        fields = ['name','serial']
-        labels = {'name':'Linac name','serial':'Serial number'}
+        fields = ['name','serial','dicom_location']
+        labels = {'name':'Linac name','serial':'Serial number','dicom_location':'DICOM Images Location'}
 
 class SiteLinacPicker:
     def __init__(self,*args,**kwargs):

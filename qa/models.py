@@ -11,6 +11,7 @@ class Site(models.Model):
     def __str__(self): return self.name
 
 class Machine(models.Model):
+    dicom_location = models.CharField(max_length=1000,blank=True,default="")
     site = models.ForeignKey(Site, on_delete=models.PROTECT)
     name = models.CharField(max_length=160)
     serial = models.CharField(max_length=80)
@@ -208,5 +209,6 @@ class SavedReportSource(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
 class UserPreference(models.Model):
+    background_motion = models.BooleanField(default=True)
     user = models.OneToOneField(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='qa_preferences')
     theme = models.CharField(max_length=10,default='silver',choices=[('silver','White / silver'),('creme','Crème'),('charcoal','Dark charcoal')])

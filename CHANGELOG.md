@@ -1,5 +1,11 @@
 # Changelog and decisions
 
+## November 21, 2026 — Precision background and DICOM preparation
+- Added slow metrology rings, beam lines, ruler/grid and signal curves using native SVG/CSS; default-on, saved per-user Setting toggle, all three themes, reduced-motion freeze and print exclusion.
+- Added optional per-linac DICOM Images Location, local Windows folder chooser, revision checks and audited edits. Regular users may change only the root of assigned site/linacs; linac identity edits now require admin.
+- QA rows offer DICOM Analysis between Open/Delete for primary editors/admins. Native folder browsing starts at the configured root or AllSites; multiple preview selections can be added/removed. No image processing, stored jobs/results or report modifications yet; future merges must ask before replacement.
+- Verified 82 tests, responsive theme/motion/dialog browser cases, native chooser open/cancel and 32-table/43-file backup restoration. Original workbooks and live preferences/branding unchanged.
+
 ## November 21, 2026 — Apple-style interface
 - Rebuilt the presentation with system typography, floating translucent navigation, grouped settings, theme previews and consistent controls across Setting, Templates, QA and sign-in. All three personal themes and existing server permissions/workflows remain intact.
 - Added native, interruptible press/navigation springs and directly draggable mobile editor sheets. Keyboard/Cancel/Escape, focus return and dirty-form protection remain available; reduced-motion, solid-material, contrast and print fallbacks included. No animation dependency added.

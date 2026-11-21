@@ -66,3 +66,9 @@ Accept bounded PNG/JPEG/WebP images through Pillow, reject malformed/oversized c
 
 ## Interface layer (November 21)
 Progressively enhance server-rendered Django screens with a dedicated Apple-style stylesheet and small native JavaScript spring controller. System fonts adapt to the platform; nav/toolbars use restrained translucent materials and solid reading surfaces. Motion carries current position/velocity on retarget, uses compositor transforms, and stops when settled. Mobile native dialogs remain focus-trapped sheets with optional drag dismissal; buttons/Cancel/Escape remain available. Dirty-form navigation protection remains authoritative. Reduced motion removes spatial animation; transparency/contrast preferences have solid fallbacks. Backend/storage APIs are unchanged.
+
+
+## DICOM preparation UI
+Store optional root on Machine and background preference on UserPreference. CSRF-protected authenticated native folder chooser uses server-selected linac/run context, loopback Windows only; no shell interpolation or image reads. No-root fallback is project AllSites. Folder selection is provisional UI state only, not a completed analysis. Future result identity/merge/overwrite requires its own reviewed processing design.
+
+The native picker is launched without shell interpolation, starts at an existing configured root or AllSites, and returns only a chosen directory path. A 180-second timeout cancels abandoned pickers. Selection never reads DICOM contents, starts analysis, writes results or persists a processing job. Current analysis access follows primary-editor/admin QA controls. Future additive/replacement processing remains pending.

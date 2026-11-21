@@ -41,3 +41,12 @@ Open launches Excel only on this Windows/loopback hosting computer. Users must s
 - [x] Regression, role/viewport/theme/motion/keyboard/print verification and local checkpoint.
 
 Interface evidence: 79 regression tests passed; authenticated admin and isolated regular-user checks covered three themes at 1440/768/390px, persisted fixture preferences, native modal keyboard/focus return, direct/reversed/interrupted sheet dragging, dirty-form cancellation, reduced motion/transparency/contrast and printable reports. Synthetic directory records retired; live logo, preferences and workbook contents preserved. Final browser inspector has no failures (system-font exception follows the requested Apple direction); its compact secondary-text warning remains, with primary data/controls at readable sizes. Combined database/file restore verified 32 tables and 42 current managed files. No schema or backend workflow changes. Browser evidence is local Chromium; other browsers and production clinical acceptance remain unverified.
+
+
+## November 21 background and DICOM preparation — complete
+- [x] Technical motion/background preference.
+- [x] Optional DICOM root and role-scoped editor/picker.
+- [x] QA analysis folder-selection UI; no analysis execution.
+- [x] Tests, browser review, restore check and local checkpoint.
+
+Evidence: 82 tests passed, including profile isolation/defaults, CSRF, forged identity protection, audited DICOM edits, stale revisions, site/linac/editor access, configured/fallback paths and cancellation. Browser checked all themes at 1440/768/390px, animation movement/reduced-motion freeze, editor field and mocked repeated-folder/dedup/removal UI. Native Windows picker opened and cancelled successfully (empty result). No image contents were read. Live account theme/logo/workbooks were not edited. Additive migration applied with no pending schema changes; backup/restore matched 32 tables and 43 managed files (`20261121T210206Z-60d867`). Folder lists are temporary previews; processing, result merging/replacement and report integration remain unimplemented.

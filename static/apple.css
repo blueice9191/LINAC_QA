@@ -43,3 +43,8 @@ dialog,.directory-dialog{width:min(640px,calc(100% - 40px));max-width:calc(100% 
 /* Readable supporting text; system typography follows the requested Apple direction. */
 .meta,small,.helptext,th{font-size:13px}.title .meta{font-size:13px;letter-spacing:0;text-transform:none}.theme-check svg{display:block}
 @media(max-width:620px){.title .meta{font-size:13px}.theme-name{font-size:12px}}
+
+/* Noninteractive metrology field: quiet at the edges, solid work surfaces above it. */
+body{isolation:isolate}.precision-background{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;color:#386a94;opacity:.32}.precision-background>svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1}.technical-grid{opacity:.2}.precision-orbit{opacity:.7}.orbit-turn{transform-origin:0 0;animation:precision-turn 160s linear infinite}.precision-signal{animation:precision-drift 44s ease-in-out infinite alternate}.precision-beam{animation:precision-beam 35s ease-in-out infinite alternate}.precision-scan{animation:precision-scan 65s ease-in-out infinite alternate}:root[data-theme=charcoal] .precision-background{color:#78b8df;opacity:.32}:root[data-theme=creme] .precision-background{color:#997648;opacity:.35}.dicom-path,[data-dicom-folders]{overflow-wrap:anywhere}[data-dicom-folders] li{padding:10px 0;border-bottom:1px solid var(--border)}
+@keyframes precision-turn{to{transform:rotate(360deg)}}@keyframes precision-drift{to{transform:translate(32px,-35px)}}@keyframes precision-beam{to{transform:translate(-25px,28px);opacity:.35}}@keyframes precision-scan{to{transform:translateX(180px)}}
+@media(prefers-reduced-motion:reduce){.precision-background *{animation:none!important}}@media print,(forced-colors:active){.precision-background{display:none}}

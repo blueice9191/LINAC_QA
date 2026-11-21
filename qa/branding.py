@@ -23,7 +23,7 @@ class LogoForm(forms.Form):
 def context(request):
     logo=OrganizationBranding.objects.filter(pk=1).first()
     preference=UserPreference.objects.filter(user=request.user).first() if request.user.is_authenticated else None
-    return {'ui_theme':preference.theme if preference else 'silver','theme_choices':UserPreference._meta.get_field('theme').choices,'organization_logo':logo if logo and logo.relative_path else None,
+    return {'background_motion':preference.background_motion if preference else True,'ui_theme':preference.theme if preference else 'silver','theme_choices':UserPreference._meta.get_field('theme').choices,'organization_logo':logo if logo and logo.relative_path else None,
         'logo_form':LogoForm(initial={'revision':logo.revision if logo else 1})}
 
 
@@ -102,4 +102,15 @@ def theme(request):
         preference,_=UserPreference.objects.select_for_update().get_or_create(user=request.user)
         before=preference.theme;preference.theme=value;preference.save(update_fields=['theme'])
         audit(request.user,'profile.theme_changed',f'user:{request.user.pk}',{'theme':before},{'theme':value})
+    return redirect('accounts')
+
+@login_required
+@require_POST
+def motion(request):
+    value=request.POST.get('background_motion')
+    if value not in {'on','off'}: return HttpResponse('Choose on or off.',status=400)
+    with transaction.atomic():
+        preference,_=UserPreference.objects.select_for_update().get_or_create(user=request.user)
+        before=preference.background_motion;preference.background_motion=value=='on';preference.save(update_fields=['background_motion'])
+        audit(request.user,'profile.background_changed',f'user:{request.user.pk}',{'enabled':before},{'enabled':preference.background_motion})
     return redirect('accounts')

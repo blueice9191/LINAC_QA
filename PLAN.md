@@ -38,3 +38,6 @@ Follow-up evidence: 79 automated tests, three-theme/three-width browser checks, 
 3. Verify regression suite, both roles, three widths/themes, modal focus/dirty forms, reduced motion/contrast/transparency, responsive and print layouts; update docs and Git checkpoint. No data mutations in live-account testing.
 
 Completed and locally verified November 21: all three interface tasks passed; evidence and remaining platform limits are in TASKS.md.
+
+
+November 21 follow-up (implemented and verified): (1) preference-backed decorative technical SVG motion; (2) audited revision-checked linac root edits with disabled identity fields for regular users and local folder chooser; (3) per-run analysis dialog with repeated folder selection and explicit not-implemented processing state. Verify permissions, persistence, cancellation, themes/motion, regressions and backup restore before checkpoint.

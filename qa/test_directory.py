@@ -55,7 +55,7 @@ class DirectoryTests(TestCase):
         m=Machine.objects.get(name='New North')
         self.assertTrue(m.users.filter(pk=self.regular.pk).exists())
         self.assertEqual(self.post('linac_edit',{'name':'North renamed','serial':'111','revision':1}).status_code,302)
-        self.machine.refresh_from_db();self.assertEqual(self.machine.name,'North renamed')
+        self.machine.refresh_from_db();self.assertEqual(self.machine.name,'North linac')
         self.assertEqual(self.post('linac_add',{'name':'Unauthorized','serial':'x'},site=self.foreign_site.pk,linac=self.foreign.pk).status_code,403)
         self.assertEqual(self.post('linac_edit',{'name':'Unauthorized','serial':'x','revision':1},site=self.foreign_site.pk,linac=self.foreign.pk).status_code,403)
         self.assertEqual(self.post('linac_delete',{'confirm':'on','revision':2}).status_code,403)

@@ -51,12 +51,13 @@ def handle_assignments(actor,person,data):
 def authorize(actor,action,site=None,machine=None,person=None):
     if action in ADMIN_ACTIONS and not actor.is_superuser: raise PermissionDenied('Administrator access is required.')
     if action=='linac_add': require_site(actor,site)
-    if action=='linac_edit': require_machine(actor,machine)
+    if action=='linac_edit':
+        require_machine(actor,machine); require_site(actor,machine.site)
     if action in {'user_edit','user_password'} and not actor.is_superuser and actor.pk!=person.pk:
         raise PermissionDenied('You can only edit your own account or change your own password.')
 
 def site_values(site): return {'name':site.name,'deleted':site.is_deleted}
-def linac_values(machine): return {'name':machine.name,'serial':machine.serial,'site':machine.site_id,'deleted':machine.is_deleted}
+def linac_values(machine): return {'name':machine.name,'serial':machine.serial,'site':machine.site_id,'deleted':machine.is_deleted,'dicom_location':machine.dicom_location}
 def user_values(user,state):
     return {'username':user.username,'first_name':user.first_name,'last_name':user.last_name,'email':user.email,
             'active':user.is_active,'administrator':user.is_superuser,'deleted':state.is_deleted,
@@ -108,7 +109,7 @@ def mutate_directory(actor,action,data,site_id=None,machine_id=None,user_id=None
         audit(actor,'site.deleted' if site.is_deleted else 'site.edited',f'site:{site.pk}',before,site_values(site))
         return {'site':None if site.is_deleted else site.pk}
     if action=='linac_add':
-        machine=Machine.objects.create(site=site,name=data['name'],serial=data['serial'])
+        machine=Machine.objects.create(site=site,name=data['name'],serial=data['serial'],dicom_location=data.get('dicom_location',''))
         if not actor.is_superuser: machine.users.add(actor)
         from .workbook_services import ensure_workspace
         ensure_workspace(machine)
@@ -118,7 +119,9 @@ def mutate_directory(actor,action,data,site_id=None,machine_id=None,user_id=None
         check_revision(machine.revision,data)
         before=linac_values(machine)
         if action=='linac_delete': machine.is_deleted=True
-        else: machine.name,machine.serial=data['name'],data['serial']
+        else:
+            if actor.is_superuser: machine.name,machine.serial=data['name'],data['serial']
+            machine.dicom_location=data.get('dicom_location',machine.dicom_location)
         machine.revision+=1; machine.save()
         audit(actor,'linac.deleted' if machine.is_deleted else 'linac.edited',f'machine:{machine.pk}',before,linac_values(machine))
         return {'site':machine.site_id,'linac':None if machine.is_deleted else machine.pk}

@@ -81,7 +81,7 @@ def directory_view(request):
             if action=='site_delete': explanation='Remove this site from the active directory. Historical records are retained. Sites with active linacs cannot be deleted.'
         elif action.startswith('linac_'):
             target=machine.name if machine and action!='linac_add' else site.name
-            form=ConfirmForm(data) if action=='linac_delete' else LinacTextForm(data,instance=machine if action=='linac_edit' else None)
+            form=ConfirmForm(data) if action=='linac_delete' else LinacTextForm(data,instance=machine if action=='linac_edit' else None,identity_editable=request.user.is_superuser or action=='linac_add')
             if action!='linac_add': with_revision(form,machine.revision)
             if action=='linac_add': explanation='The linac is created under this site. Configure its baselines after saving.'
             if action=='linac_delete': explanation='Remove this linac from the active directory and prevent new QA. Existing measurements, baselines and audit history are retained.'
@@ -142,7 +142,7 @@ def directory_view(request):
         'actions':actions,'cancel_url':directory_url(selection),'form':form,'action':action,'action_title':TITLES.get(action),
         'target':target,'explanation':explanation,'is_delete':action in {'site_delete','linac_delete','user_delete','user_terminate'},
         'can_add_linac':bool(site and (admin or site.pk in own_site_ids)),
-        'can_edit_linac':bool(machine and (admin or machine.pk in assigned_ids)),
+        'can_edit_linac':bool(machine and (admin or (machine.pk in assigned_ids and machine.site_id in own_site_ids))),
         'can_edit_user':bool(person and (admin or person.pk==request.user.pk)),
         'assignment_picker':action in {'user_add','user_edit','user_assign'},'assignment_self_request':not admin and action=='user_edit',
         'pending_requests':request_rows,'review_current':describe_assignments(current_assignments(person)) if pending else None,

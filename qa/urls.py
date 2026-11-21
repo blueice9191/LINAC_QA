@@ -1,8 +1,8 @@
 from django.urls import path
-from . import views,branding
+from . import views,branding,dicom_ui
 from .directory import directory_view
 from . import workbook_views, workbook_qa_views, workbook_report_views,preparation_views
-urlpatterns = [path('configuration/theme/',branding.theme,name='user_theme'),path('organization-logo/',branding.image,name='organization_logo'),
+urlpatterns = [path('configuration/background/',branding.motion,name='user_motion'),path('dicom/folders/pick/',dicom_ui.pick,name='dicom_pick'),path('workbook-qa/<int:pk>/dicom/',dicom_ui.analysis,name='dicom_analysis'),path('configuration/theme/',branding.theme,name='user_theme'),path('organization-logo/',branding.image,name='organization_logo'),
     path('configuration/logo/',branding.manage,name='manage_logo'),path('', views.dashboard, name='dashboard'),
     path('machines/<int:machine_id>/workbooks/new/',workbook_qa_views.new_run,name='new_workbook_qa'),
     path('workbook-qa/<int:pk>/delete/',workbook_qa_views.delete,name='workbook_qa_delete'),

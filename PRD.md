@@ -14,7 +14,8 @@ Setting contains an organization logo above the site/linac/user lists. Administr
 |---|---|---|
 | Add/edit/delete site | Yes | No |
 | Add linac | Any active site | Own approved sites |
-| Edit linac text | Any active linac | Assigned linacs |
+| Edit linac name/serial | Any active linac | No |
+| Edit DICOM Images Location | Any active linac | Assigned linacs within approved sites |
 | Delete linac | Yes | No |
 | Add/terminate/delete user, privilege/assignment changes | Yes | No |
 | Edit user text/reset password | Any user | Self; own password change requires current password |
@@ -54,3 +55,7 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). Acceptance: [PLAN.md](PLAN.md)
 
 ## November 21 — Apple-style interface, authorized
 Rebuild the presentation with floating translucent navigation, system typography, grouped surfaces, responsive editors and interruptible spring feedback. Preserve Setting → Templates → QA, all three personal themes, visible workflow controls and existing permissions/confirmation rules. Respect reduced motion, reduced transparency and increased contrast. No backend/data/workbook behavior changes.
+
+
+## Technical background and DICOM preparation
+Default-on per-user technical background animation with all-theme visibility and motion-off setting. Optional per-linac DICOM root, local Windows folder picker; regular users edit only assigned site/linac DICOM roots, admin edits identity too. QA DICOM Analysis is folder-selection UI only: repeat selections, future additive results and explicit replacement confirmation; no processing or report results yet.
