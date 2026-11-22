@@ -43,3 +43,24 @@ class DicomPreparationTests(TestCase):
         self.client.force_login(self.outside);self.assertEqual(self.client.get(url).status_code,403)
         self.client.force_login(self.admin);self.assertEqual(self.client.get(url).status_code,200)
         self.assertEqual(self.client.post(pick,{'run':run.pk},REMOTE_ADDR='192.0.2.2').status_code,400)
+
+    def test_mlc_choices_persist_audit_and_regular_identity_guard(self):
+        url=reverse('accounts')+f'?site={self.site.pk}&linac={self.machine.pk}&action=linac_edit'
+        self.assertEqual(self.machine.mlc_type,'')
+        self.client.force_login(self.admin)
+        for value in ['millennium120','hd120','dual_stack','other']:
+            self.machine.refresh_from_db()
+            response=self.client.post(url,{'name':self.machine.name,'serial':self.machine.serial,'revision':self.machine.revision,'mlc_type':value})
+            self.assertEqual(response.status_code,302)
+            self.machine.refresh_from_db();self.assertEqual(self.machine.mlc_type,value)
+            self.assertEqual(AuditEvent.objects.filter(action='linac.edited').latest('pk').after['mlc_type'],value)
+        response=self.client.post(url,{'name':'Changed','serial':'x','revision':self.machine.revision,'mlc_type':'unrecognized'})
+        self.assertEqual(response.status_code,200);self.assertTrue(response.context['form'].errors)
+        self.client.force_login(self.user)
+        self.assertTrue(self.client.get(url).context['form'].fields['mlc_type'].disabled)
+        response=self.client.post(url,{'name':'forged','serial':'forged','revision':self.machine.revision,'mlc_type':'hd120','dicom_location':'D:/Images'})
+        self.assertEqual(response.status_code,302);self.machine.refresh_from_db();self.assertEqual(self.machine.mlc_type,'other')
+
+        created=mutate_directory(self.admin,'linac_add',{'name':'New MLC linac','serial':'MLC123','mlc_type':'hd120'},site_id=self.site.pk)
+        from .models import Machine
+        self.assertEqual(Machine.objects.get(pk=created['linac']).mlc_type,'hd120')

@@ -13,7 +13,7 @@ class LinacTextForm(forms.ModelForm):
     def __init__(self,*args,identity_editable=True,**kwargs):
         super().__init__(*args,**kwargs)
         if not identity_editable:
-            self.fields["name"].disabled=True; self.fields["serial"].disabled=True
+            self.fields["name"].disabled=True; self.fields["serial"].disabled=True; self.fields["mlc_type"].disabled=True
         self.fields["dicom_location"].widget.attrs.update({"data-dicom-location":"", "placeholder":"Optional — choose a folder"})
 
     def clean_dicom_location(self):
@@ -23,8 +23,8 @@ class LinacTextForm(forms.ModelForm):
 
     class Meta:
         model = Machine
-        fields = ['name','serial','dicom_location']
-        labels = {'name':'Linac name','serial':'Serial number','dicom_location':'DICOM Images Location'}
+        fields = ['name','serial','mlc_type','dicom_location']
+        labels = {'name':'Linac name','serial':'Serial number','mlc_type':'MLC type','dicom_location':'DICOM Images Location'}
 
 class SiteLinacPicker:
     def __init__(self,*args,**kwargs):

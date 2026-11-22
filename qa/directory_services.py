@@ -57,7 +57,7 @@ def authorize(actor,action,site=None,machine=None,person=None):
         raise PermissionDenied('You can only edit your own account or change your own password.')
 
 def site_values(site): return {'name':site.name,'deleted':site.is_deleted}
-def linac_values(machine): return {'name':machine.name,'serial':machine.serial,'site':machine.site_id,'deleted':machine.is_deleted,'dicom_location':machine.dicom_location}
+def linac_values(machine): return {'name':machine.name,'serial':machine.serial,'site':machine.site_id,'deleted':machine.is_deleted,'dicom_location':machine.dicom_location,'mlc_type':machine.mlc_type}
 def user_values(user,state):
     return {'username':user.username,'first_name':user.first_name,'last_name':user.last_name,'email':user.email,
             'active':user.is_active,'administrator':user.is_superuser,'deleted':state.is_deleted,
@@ -109,7 +109,7 @@ def mutate_directory(actor,action,data,site_id=None,machine_id=None,user_id=None
         audit(actor,'site.deleted' if site.is_deleted else 'site.edited',f'site:{site.pk}',before,site_values(site))
         return {'site':None if site.is_deleted else site.pk}
     if action=='linac_add':
-        machine=Machine.objects.create(site=site,name=data['name'],serial=data['serial'],dicom_location=data.get('dicom_location',''))
+        machine=Machine.objects.create(site=site,name=data['name'],serial=data['serial'],mlc_type=data.get('mlc_type',''),dicom_location=data.get('dicom_location',''))
         if not actor.is_superuser: machine.users.add(actor)
         from .workbook_services import ensure_workspace
         ensure_workspace(machine)
@@ -120,7 +120,9 @@ def mutate_directory(actor,action,data,site_id=None,machine_id=None,user_id=None
         before=linac_values(machine)
         if action=='linac_delete': machine.is_deleted=True
         else:
-            if actor.is_superuser: machine.name,machine.serial=data['name'],data['serial']
+            if actor.is_superuser:
+                machine.name,machine.serial=data['name'],data['serial']
+                machine.mlc_type=data.get('mlc_type',machine.mlc_type)
             machine.dicom_location=data.get('dicom_location',machine.dicom_location)
         machine.revision+=1; machine.save()
         audit(actor,'linac.deleted' if machine.is_deleted else 'linac.edited',f'machine:{machine.pk}',before,linac_values(machine))

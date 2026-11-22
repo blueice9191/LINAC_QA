@@ -78,3 +78,5 @@ November 21 authorized refinement: fixed-origin lighthouse fan with widest apert
 Decorative equations use native MathML with CSS transform/opacity drift, randomized positions/values and bounded DOM population. Hidden tabs pause motion and stop arrivals; completed nodes are removed. Reduced motion shows four still equations; the existing background preference controls the entire layer. Numbers are decorative, never QA measurements.
 
 Branding slots use existing OrganizationBranding rows: pk1 named logo (legacy preserved), pk2 icon. Allowlisted kind selects slot, independent revision locks/audits/files under Logo. Both public raster routes remain bounded; backups include all branding rows/files. No migration or copying of the existing named logo into the icon slot.
+
+MLC type is optional, allowlisted Machine metadata, included in revision-checked directory audit snapshots; no implied QA method/analysis selection. Existing rows remain empty until configured. Physics equations are decorative MathML, including Hamiltonian operator notation, not executable calculations.

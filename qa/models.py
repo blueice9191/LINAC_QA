@@ -11,6 +11,7 @@ class Site(models.Model):
     def __str__(self): return self.name
 
 class Machine(models.Model):
+    mlc_type = models.CharField(max_length=20,blank=True,default="",choices=[("millennium120","Millennium 120 MLC"),("hd120","HD 120 MLC"),("dual_stack","Dual-Stack MLC"),("other","Other")])
     dicom_location = models.CharField(max_length=1000,blank=True,default="")
     site = models.ForeignKey(Site, on_delete=models.PROTECT)
     name = models.CharField(max_length=160)

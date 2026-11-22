@@ -14,7 +14,7 @@ Setting contains Organization Logo with Name and Logo Icon slots above the site/
 |---|---|---|
 | Add/edit/delete site | Yes | No |
 | Add linac | Any active site | Own approved sites |
-| Edit linac name/serial | Any active linac | No |
+| Edit linac name/serial/MLC type | Any active linac | No |
 | Edit DICOM Images Location | Any active linac | Assigned linacs within approved sites |
 | Delete linac | Yes | No |
 | Add/terminate/delete user, privilege/assignment changes | Yes | No |
@@ -63,3 +63,5 @@ Default-on per-user technical background animation with all-theme visibility and
 November 21 authorized refinement: fixed-origin lighthouse fan with widest aperture at mid-sweep; Dark charcoal default for new/unconfigured profiles and sign-in (saved choices preserved); uploaded organization logo beside the header target mark. Verified: fixed-target/aperture samples through both directions, logo loading, six theme/viewport layouts, reduced motion and charcoal sign-in default. 82 tests passed; existing saved choices preserved.
 
 Setting branding has two independent admin-managed slots: Organization Logo with Name (login) and Logo Icon (header, between target and title). A radio selector switches one shared preview/upload/confirmed removal control set; regular users view only.
+
+November 22 authorized: MLC type metadata with Millennium 120 MLC, HD 120 MLC, Dual-Stack MLC, Other. Existing unconfigured machines remain unspecified; follow identity edit permissions (admin edits, assigned users may choose on creation). Decorative target shifts left 44 SVG units; add five requested physics equations.

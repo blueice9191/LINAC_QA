@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 22, 2026 — MLC metadata and expanded scientific background
+- Added MLC type after serial number in Add/Edit Linac: Millennium 120 MLC, HD 120 MLC, Dual-Stack MLC, Other. Existing records remain unspecified; admin edits existing identity metadata, regular users retain DICOM-only edits. Choices persist in revision-checked audit snapshots; no analysis method inferred.
+- Shifted the stationary target left by its 44-unit circle diameter without changing beam angles. Added Schrödinger, Newton, Euler–Lagrange, wave and gravitation equations in native MathML, with the Hamiltonian operator correctly typeset. Expanded randomized equation selection while retaining two-decimal numeric values.
+- 84 tests and clean schema check passed; browser reviewed dropdown ordering/mobile layout and all nine equations. Backup/restore matched 32 tables/44 files. Live branding, profiles and workbooks untouched; code checkpoint local.
+
 ## November 21, 2026 — Separate named logo and header icon
 - Renamed the existing slot Organization Logo with Name and added independent Logo Icon. Radio selection shares one preview/upload/confirmed removal control set; both slots retain admin-only writes, sanitized raster validation, independent revision checks and audit records under Logo.
 - Login keeps the existing named image. Header uses only the new icon slot between the target and QA Platform; no placeholder image is copied from live branding.

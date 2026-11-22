@@ -47,3 +47,7 @@ November 21 authorized refinement: fixed-origin lighthouse fan with widest apert
 Authorized branding follow-up: shared radio-switched management of named/logo-icon slots; verify independent revisions, permission/validation/removal, header/login placement, browser layouts and restore.
 
 Branding follow-up complete: 83 tests, responsive shared-control review and combined restore passed; named logo preserved, icon initially empty.
+
+November 22 slice: additive MLC field/form/audit with permission checks; fixed target shift by one 44-unit circle diameter; five MathML equations. Verify persistence, invalid choices, edit permissions, formula rendering/random numeric pool, motion fallback and restore before checkpoint.
+
+November 22 slice complete: 84 tests, browser form/equation review, clean schema and combined backup restoration passed; existing MLC values remain unspecified until chosen.
