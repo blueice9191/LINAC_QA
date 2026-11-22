@@ -19,7 +19,7 @@ class YearShelfTests(TestCase):
         master=mutate_template(self.user,'inherit',template_id=golden.pk,revision=1,machine_id=self.machine.pk,name='Annual master',reason='Test')
         self.start(source_id=latest_version(master).pk,run_date=date(2026,5,10),label='Annual run')
         base=reverse('dashboard')+f'?linac={self.machine.pk}'
-        response=self.client.get(base);self.assertEqual(response.context['year_books'],[{'year':2026,'total':14},{'year':2025,'total':1}])
+        response=self.client.get(base);self.assertEqual({b.label:b.total for b in response.context['books']},{'2026':14,'2025':1})
         self.assertNotContains(response,'class="qa-page-card"')
         response=self.client.get(base+'&year=2026');self.assertEqual(len(response.context['runs']),12);self.assertTrue(response.context['has_more'])
         self.assertContains(response,'Annual');self.assertContains(response,'Open Spreadsheet');self.assertContains(response,'Open Folder')

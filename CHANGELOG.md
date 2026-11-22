@@ -1,5 +1,11 @@
 # Changelog and decisions
 
+## November 22, 2026 — Persistent books, two-page actions and book-level folders
+- Shelf now scrolls horizontally only, with centered two-page spreads and hidden open spines. Right page shows count and hover/keyboard/touch Monthly/Annual menu; a stationary touch target avoids accidental selection.
+- Added persistent empty books with unique per-linac custom edge labels, current-year default and duplicate-label validation. Labels do not alter QA reporting periods. Date dialogs automatically choose one active matching master; multiple require an explicit choice. Current regular-account QA creation rule remains.
+- New dated QA folders live under the book label. Migrated five existing working folders after verified backup, preserving hashes/mtime, exact rollback copies and frozen report/source/template/archive evidence. New backups preserve empty book directories and verify modification times.
+- 90 tests passed; isolated pre-book upgrade, nine theme/size layouts, crowded horizontal shelf, custom-book Monthly/Annual/multiple-source creation, keyboard/touch/no-JS/reduced motion/history and native folder Open verified. Synthetic records cleaned/retired. Final restore matched 33 tables/53 files; clinical workbook values and live branding/preferences unchanged.
+
 ## November 22, 2026 — Year-book QA shelf
 - Selected linacs now show physical year books grouped by tagged QA period. Opening a book pushes neighboring volumes aside with interruptible springs and reveals monthly/annual page icons below; selecting it again closes the collection. Repeats remain separate, with four desktop columns, two mobile columns and year-scoped More paging. No external VHS artwork or libraries used.
 - Hover, keyboard focus or touch exposes creation/editor details and permitted Open Spreadsheet, Open Folder, DICOM Analysis and confirmed Delete actions. Progressive server links work without JavaScript; stale fetches cannot replace newer year selections. Existing confirmation/cascade rules remain intact.

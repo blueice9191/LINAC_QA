@@ -37,8 +37,8 @@ def stable_working_bytes(record):
     return data,after
 
 
-def start_workbook(user,*,machine_id,source_id,period=None,run_date,label):
-    require_regular(user);written=None;folder=None
+def start_workbook(user,*,machine_id,source_id,period=None,run_date,label,book_id=None):
+    require_regular(user);written=None;folder=None;book_parent=None
     selected=WorkbookTemplateVersion.objects.select_related('template__machine__site').get(pk=source_id)
     authorize_template(user,selected.template)
     if selected.template.machine_id!=machine_id:raise ValidationError('Choose this linac’s template.')
@@ -61,7 +61,14 @@ def start_workbook(user,*,machine_id,source_id,period=None,run_date,label):
             if period is not None and period.replace(day=1)!=expected:raise ValidationError('QA period must match the run date.')
             label=label.strip()
             if not label or len(label)>160:raise ValidationError('Enter a run label of up to 160 characters.')
-            parent=ensure_workspace(machine).relative_folder
+            from .models import QABook
+            from .book_services import create_book
+            if book_id is None:book=create_book(user,machine.pk,str(expected.year),existing=True)
+            else:
+                book=QABook.objects.filter(pk=book_id,machine=machine).first()
+                if not book:raise ValidationError('Choose a book belonging to this linac.')
+            parent=book.relative_folder;book_parent=parent
+            private_path(parent).mkdir(parents=True,exist_ok=True)
             stem=f'{template.frequency.title()}_{run_date:%Y_%m_%d}'
             index=1
             while True:
@@ -72,11 +79,11 @@ def start_workbook(user,*,machine_id,source_id,period=None,run_date,label):
                 except FileExistsError:index+=1
             relative+='/QA.xlsx';written=private_path(relative)
             data=read_version(source);written.write_bytes(data)
-            record=WorkbookQARecord.objects.create(machine=machine,period=expected,run_date=run_date,label=label,editor=user,
+            record=WorkbookQARecord.objects.create(machine=machine,book=book,period=expected,run_date=run_date,label=label,editor=user,
                 source_version=source,frequency=template.frequency,working_path=relative,
                 initial_sha256=sha256(data).hexdigest(),initial_mtime_ns=written.stat().st_mtime_ns)
             audit(user,'workbook_qa.created',f'workbook-qa:{record.pk}',after={
-                'machine':machine.pk,'period':expected.isoformat(),'run_date':run_date.isoformat(),'label':label,
+                'machine':machine.pk,'book':book.pk,'period':expected.isoformat(),'run_date':run_date.isoformat(),'label':label,
                 'source_version':source.pk,'editor':user.pk,'working_path':relative,'sha256':record.initial_sha256})
             return record
     except Exception:
@@ -84,6 +91,11 @@ def start_workbook(user,*,machine_id,source_id,period=None,run_date,label):
         if folder:
             try:folder.rmdir()
             except OSError:pass
+        if book_parent:
+            from .models import QABook
+            if not QABook.objects.filter(relative_folder=book_parent).exists():
+                try:private_path(book_parent).rmdir()
+                except OSError:pass
         raise
 
 

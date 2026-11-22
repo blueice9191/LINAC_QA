@@ -31,7 +31,7 @@ class LocalWorkbookTests(TestCase):
         runs=[self.start() for _ in range(3)]
         for index,run in enumerate(runs,1):
             folder='Monthly_2026_11_20'+(f'_No{index}' if index>1 else '')
-            self.assertEqual(run.working_path,f'My site/My linac/{folder}/QA.xlsx')
+            self.assertEqual(run.working_path,f'My site/My linac/2026/{folder}/QA.xlsx')
             self.assertEqual(private_path(run.working_path).read_bytes(),read_version(latest_version(self.master)))
             self.assertFalse(WorkbookQARecord.objects.filter(pk=run.pk,working_path__isnull=True).exists())
         annual=mutate_template(self.admin,'add',name='Annual',frequency='annual',data=workbook_bytes(),filename='Annual.xlsx',reason='Test')

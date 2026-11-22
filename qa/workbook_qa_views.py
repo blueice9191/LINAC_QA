@@ -51,7 +51,7 @@ def open_file(request,pk):
         open_workbook(request.user,record,request.META.get('REMOTE_ADDR',''))
         messages.success(request,'Opened in desktop Excel. Save the spreadsheet in Excel when finished.')
     except ValidationError as exc:messages.error(request,'; '.join(exc.messages))
-    return redirect(reverse('dashboard')+f'?linac={record.machine_id}&year={record.period.year}')
+    return redirect(reverse('dashboard')+f'?linac={record.machine_id}&book={record.book_id}')
 
 
 @login_required
@@ -83,9 +83,9 @@ def delete(request,pk):
         try:
             delete_qa(request.user,pk,confirmed=request.POST.get('confirm')=='on',token=request.POST.get('token',''))
             messages.success(request,'QA spreadsheet and dependent reports/sources deleted.')
-            return redirect(reverse('dashboard')+f'?linac={record.machine_id}&year={record.period.year}')
+            return redirect(reverse('dashboard')+f'?linac={record.machine_id}&book={record.book_id}')
         except ValidationError as exc:messages.error(request,'; '.join(exc.messages))
-    return render(request,'qa/confirm_data_delete.html',{'object_label':record.label,'affected':affected,'token':token,'kind':'QA spreadsheet','cancel_url':reverse('dashboard')+f'?linac={record.machine_id}'})
+    return render(request,'qa/confirm_data_delete.html',{'object_label':record.label,'affected':affected,'token':token,'kind':'QA spreadsheet','cancel_url':reverse('dashboard')+f'?linac={record.machine_id}&book={record.book_id}'})
 
 
 @login_required
@@ -97,4 +97,4 @@ def open_folder(request,pk):
         open_workbook_folder(request.user,record,request.META.get('REMOTE_ADDR',''))
         messages.success(request,'Opened QA folder in Windows File Explorer.')
     except ValidationError as exc:messages.error(request,'; '.join(exc.messages))
-    return redirect(reverse('dashboard')+f'?linac={record.machine_id}&year={record.period.year}')
+    return redirect(reverse('dashboard')+f'?linac={record.machine_id}&book={record.book_id}')

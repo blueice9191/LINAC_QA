@@ -31,12 +31,13 @@ def show_error(request, error):
 @login_required
 def dashboard(request):
     from .workbook_services import permitted_machines
-    from .models import WorkbookQARecord,Site
+    from .models import WorkbookQARecord,Site,QABook
     machines=permitted_machines(request.user)
     try:
         machine_id=int(request.GET['linac']) if request.GET.get('linac') else None
         take=max(12,int(request.GET.get('take','12')))
         selected_year=int(request.GET['year']) if request.GET.get('year') else None
+        book_id=int(request.GET['book']) if request.GET.get('book') else None
         if selected_year is not None and not 1<=selected_year<=9999:raise ValueError()
     except ValueError:raise Http404('Invalid selection.')
     if machine_id and not machines.filter(pk=machine_id).exists():raise PermissionDenied('This linac is not assigned to you.')
@@ -44,10 +45,12 @@ def dashboard(request):
     if machine_id:runs=runs.filter(machine_id=machine_id)
     elif request.user.is_superuser:runs=runs.none()
     from django.db.models import Count
-    from django.db.models.functions import ExtractYear
-    years=list(runs.annotate(year=ExtractYear('period')).values('year').annotate(total=Count('pk')).order_by('-year')) if machine_id else []
-    if selected_year is not None and not machine_id:raise Http404('Choose a linac before a year.')
-    if selected_year:runs=runs.filter(period__year=selected_year)
+    books=QABook.objects.filter(machine_id=machine_id).annotate(total=Count('runs')).order_by('-created_at','-pk') if machine_id else QABook.objects.none()
+    if (selected_year is not None or book_id is not None) and not machine_id:raise Http404('Choose a linac before a book.')
+    selected_book=None
+    if book_id is not None:selected_book=get_object_or_404(books,pk=book_id)
+    elif selected_year:selected_book=books.filter(label=str(selected_year)).first()
+    if selected_book:runs=runs.filter(book=selected_book)
     take=min(take,max(12,runs.count()))
     rows=list(runs[:take+1]);more=len(rows)>take
     sites=[]
@@ -58,7 +61,7 @@ def dashboard(request):
             site_linacs=by_site.get(site.pk,[])
             sites.append({'site':site,'linacs':site_linacs,'selected':machine_id in [m.pk for m in site_linacs]})
     return render(request,'qa/workbook_qa_dashboard.html',{'machines':machines,'runs':rows[:take],
-        'selected_year':selected_year,'year_books':years,'selected_linac':machines.filter(pk=machine_id).first() if machine_id else None,'selected_machine':machine_id,'admin_tree':sites,'has_more':more,'next_take':take+12,'take':take})
+        'selected_year':selected_year,'books':books,'selected_book':selected_book,'selected_book_id':selected_book.pk if selected_book else None,'selected_linac':machines.filter(pk=machine_id).first() if machine_id else None,'selected_machine':machine_id,'admin_tree':sites,'has_more':more,'next_take':take+12,'take':take})
 
 @login_required
 def new_session(request, machine_id):

@@ -11,7 +11,7 @@ Local evaluation credentials are in the ignored `.runtime/local-accounts.json`. 
 ## Workflow
 1. **Setting**: manage sites, linacs, accounts and approved assignments. Administrators can upload/update/remove the organization logo displayed above sign-in. Everyone can choose a personal White/silver, Crème or Dark charcoal theme below it.
 2. **Templates**: administrators publish golden monthly/annual files; assigned regular staff inherit them to linac masters. Select a linac template, then use the shared Duplicate/Edit/Open/Download/Delete toolbar. Open lets you save the master directly in Excel; new QA copies capture its saved version. Edit changes its name or publishes a replacement. Prepare marked workbook accepts red section headings and purple tracking cells; review metadata, generate a copy, download or (administrator) **Save as Golden Template**.
-3. **QA**: use a regular assigned account. Select **Create QA Spreadsheet**, choose a monthly/annual linac template, date and label. The same page enables **Open**. Work/save/resume directly in desktop Excel; no return-upload/completion page. Regular users Open their own tasks; admins can Open any QA. Select a linac, then a year book on the shelf to show its monthly/annual QA page icons. Click the open book again to close it. Hover, focus or tap a page for creation/editor details and **Open Spreadsheet**, **Open Folder**, DICOM Analysis and confirmed Delete (subject to permissions). Four pages fit each desktop row, two on phones; More adds another batch of 12 within that year. Admins use the collapsed site/linac tree to reach the same shelf.
+3. **QA**: use a regular assigned account. Select **Create QA Spreadsheet**, choose a monthly/annual linac template, date and label. The same page enables **Open**. Work/save/resume directly in desktop Excel; no return-upload/completion page. Regular users Open their own tasks; admins can Open any QA. Select a linac, then a book on the shelf to show its monthly/annual QA page icons. Click the open book again to close it. Hover, focus or tap a page for creation/editor details and **Open Spreadsheet**, **Open Folder**, DICOM Analysis and confirmed Delete (subject to permissions). Four pages fit each desktop row, two on phones; More adds another batch of 12 within that book. Use **Add new Book** for a unique edge label (current year by default). On an open book’s right page, hover or use **Add QA** to choose Monthly/Annual. Choose month/year and run date; a single matching template is automatic, otherwise select one. Empty books persist; files live below the book label folder. Admins use the collapsed site/linac tree to reach the same shelf.
 4. **Trend report**: save in Excel first, select inclusive months/sections, generate and print. Monthly repeats remain separate. Untouched initial template copies are excluded. Use Update workbook list after choosing months, then uncheck runs to exclude from this report. Reports retain exact source bytes/selection and saved values; future edits cannot change surviving reports. You may delete your own reports with confirmation.
 
 ## Managed files and backups
@@ -21,9 +21,9 @@ Default storage: `D:\Codex_Projects\QA_Platform\AllSites`.
 GoldenTemplates/
 Logo/
 {Site}/{Linac}/LinacTemplates/
-{Site}/{Linac}/Monthly_YYYY_MM_DD/QA.xlsx
-{Site}/{Linac}/Monthly_YYYY_MM_DD_No2/QA.xlsx
-{Site}/{Linac}/Annual_YYYY_MM_DD/QA.xlsx
+{Site}/{Linac}/{Book edge text}/Monthly_YYYY_MM_DD/QA.xlsx
+{Site}/{Linac}/{Book edge text}/Monthly_YYYY_MM_DD_No2/QA.xlsx
+{Site}/{Linac}/{Book edge text}/Annual_YYYY_MM_DD/QA.xlsx
 _History/
 ```
 

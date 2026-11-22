@@ -1,8 +1,8 @@
 from django.urls import path
-from . import views,branding,dicom_ui
+from . import views,branding,dicom_ui,book_views
 from .directory import directory_view
 from . import workbook_views, workbook_qa_views, workbook_report_views,preparation_views
-urlpatterns = [path('configuration/background/',branding.motion,name='user_motion'),path('dicom/folders/pick/',dicom_ui.pick,name='dicom_pick'),path('workbook-qa/<int:pk>/dicom/',dicom_ui.analysis,name='dicom_analysis'),path('configuration/theme/',branding.theme,name='user_theme'),path('organization-logo/',branding.image,name='organization_logo'),
+urlpatterns = [path('machines/<int:machine_id>/books/new/',book_views.add,name='qa_book_add'),path('qa-books/<int:pk>/new/<str:frequency>/',book_views.new_qa,name='qa_book_new_qa'),path('configuration/background/',branding.motion,name='user_motion'),path('dicom/folders/pick/',dicom_ui.pick,name='dicom_pick'),path('workbook-qa/<int:pk>/dicom/',dicom_ui.analysis,name='dicom_analysis'),path('configuration/theme/',branding.theme,name='user_theme'),path('organization-logo/',branding.image,name='organization_logo'),
     path('configuration/logo/',branding.manage,name='manage_logo'),path('', views.dashboard, name='dashboard'),
     path('machines/<int:machine_id>/workbooks/new/',workbook_qa_views.new_run,name='new_workbook_qa'),
     path('workbook-qa/<int:pk>/delete/',workbook_qa_views.delete,name='workbook_qa_delete'),

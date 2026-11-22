@@ -76,3 +76,22 @@ body{isolation:isolate}.precision-background{position:fixed;inset:0;z-index:-1;p
 .qa-page-card.is-dismissed .qa-card-details{visibility:hidden;opacity:0}
 
 .qa-library{font-variant-numeric:tabular-nums}.qa-book-spine>span,.qa-book-spine small,.qa-book-cover small,.qa-book-cover i{font-size:11px;letter-spacing:0;line-height:1.25}.qa-paper-top,.qa-paper-bottom{font-size:11px;letter-spacing:0}.qa-paper,.qa-book-cover{border-color:var(--border)}
+
+/* Shelf remains one row; only horizontal overflow may scroll. */
+.qa-bookshelf{overflow-x:auto;overflow-y:hidden;padding-bottom:4px}
+
+/* Open volumes present two facing pages; the narrow spine belongs only to closed books. */
+.qa-book-row{min-height:250px;padding-top:26px}.qa-book-slot.is-open{flex-basis:340px;width:340px}.qa-book-slot.is-open .qa-year-book{width:170px}.qa-book-slot.is-open .qa-book-spine{visibility:hidden}.qa-book-cover{left:0;width:170px;border-radius:7px 0 0 7px;border-left:1px solid var(--border);border-right:1px solid var(--control);transform:perspective(650px) rotateY(calc(-86deg + var(--book-open)*86deg));padding:22px 18px}.qa-book-cover strong{font-size:27px;overflow-wrap:anywhere;line-height:1.2}.qa-book-spine strong{font-size:25px;max-height:135px;overflow:hidden;text-overflow:ellipsis}.qa-book-right{position:absolute;left:170px;top:0;width:170px;height:210px;box-sizing:border-box;border:1px solid var(--border);border-radius:0 7px 7px 0;background:var(--surface);box-shadow:6px 5px 16px #0002;opacity:var(--book-open);transform-origin:left center;transform:perspective(650px) rotateY(calc(86deg - var(--book-open)*86deg));visibility:hidden;color:var(--text);padding:22px 18px}.qa-book-slot.is-open .qa-book-right{visibility:visible}.qa-book-right-info{display:flex;flex-direction:column;height:100%;justify-content:space-between}.qa-book-right-info small{font-size:11px;line-height:1.2}.qa-book-right-info strong{font:48px Georgia,serif}.qa-book-right-info>span{font-size:13px}.qa-book-menu{position:absolute;inset:0;padding:22px 14px;background:var(--surface);border-radius:0 7px 7px 0;display:flex;flex-direction:column;justify-content:center;gap:10px;visibility:hidden;opacity:0}.qa-book-menu-title{font-size:12px;color:var(--muted)}.qa-book-menu>a,.qa-book-menu>button{font-size:12px;line-height:1.4;display:block;padding:10px 8px;border:1px solid var(--border);border-radius:8px;text-align:left;background:var(--secondary);color:var(--text);text-decoration:none}.qa-book-right:is(:hover,:focus-within,.menu-open) .qa-book-menu{visibility:visible;opacity:1}.qa-book-menu-trigger{position:absolute;inset:0;width:100%;height:100%;opacity:0;background:transparent!important}.qa-book-right:is(:hover,:focus-within,.menu-open) .qa-book-menu-trigger{inset:auto 8px 6px auto;width:auto;height:auto;min-height:24px;opacity:1;font-size:11px;padding:4px 6px}.qa-book-right:is(:hover,:focus-within,.menu-open) .qa-book-right-info{visibility:hidden}.qa-library-heading{flex-wrap:wrap}.qa-library-heading>div{margin-right:auto}.qa-library-heading>.button{font-size:13px}.qa-book-right:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){.qa-book-row{gap:18px}.qa-library-heading>.button{margin-top:12px}.qa-book-slot.is-open{flex-basis:340px;width:340px}}
+
+.book-draft-preview{position:relative;width:64px;height:160px;margin:10px auto 20px}.book-draft-preview .qa-book-spine strong{font-size:21px;max-height:92px}
+
+.qa-bookshelf{padding-bottom:16px}
+
+.qa-shelf-track{width:max-content;min-width:100%}
+@media(max-width:760px){.qa-book-slot.is-open{flex-basis:300px;width:300px}.qa-book-slot.is-open .qa-year-book{width:150px}.qa-book-cover{width:150px;padding:18px 14px}.qa-book-right{left:150px;width:150px;padding:18px 14px}.qa-book-cover strong{font-size:25px}}
+
+.qa-book-menu-trigger{z-index:2}.qa-book-menu{z-index:1}
+
+/* A stationary touch/keyboard target must not jump onto a menu choice on focus. */
+.qa-book-menu-trigger,.qa-book-right:is(:hover,:focus-within,.menu-open) .qa-book-menu-trigger{inset:auto 8px 6px auto;width:auto;height:auto;min-height:26px;opacity:1;font-size:11px;padding:5px 8px;background:var(--secondary)!important}.qa-book-right-info{padding-bottom:30px}

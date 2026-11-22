@@ -68,7 +68,18 @@ class WorkbookTemplateVersion(models.Model):
     class Meta:
         constraints=[models.UniqueConstraint(fields=['template','number'],name='unique_workbook_template_version')]
 
+class QABook(models.Model):
+    machine = models.ForeignKey(Machine,on_delete=models.PROTECT,related_name='qa_books')
+    label = models.CharField(max_length=64)
+    relative_folder = models.CharField(max_length=400,unique=True)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT,null=True,blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(Lower('label'),'machine',name='unique_qa_book_label_casefold')]
+    def __str__(self):return self.label
+
 class WorkbookQARecord(models.Model):
+    book = models.ForeignKey(QABook,on_delete=models.PROTECT,null=True,blank=True,related_name="runs")
     frequency = models.CharField(max_length=10, default='monthly', choices=[('monthly','Monthly'),('annual','Annual')])
     working_path = models.CharField(max_length=400, blank=True, unique=True, null=True)
     initial_sha256 = models.CharField(max_length=64, blank=True)

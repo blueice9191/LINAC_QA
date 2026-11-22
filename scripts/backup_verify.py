@@ -45,6 +45,7 @@ def verify_workbooks(database):
         else:master_working=[]
         has_working=c.execute("SELECT column_name FROM information_schema.columns WHERE table_name='qa_workbookqarecord' AND column_name='working_path'").fetchone()
         working=c.execute('SELECT working_path FROM qa_workbookqarecord WHERE working_path IS NOT NULL ORDER BY id').fetchall() if has_working else []
+        book_folders=c.execute('SELECT relative_folder FROM qa_qabook ORDER BY id').fetchall() if c.execute("SELECT to_regclass('public.qa_qabook')").fetchone()[0] else []
     file_root=Path(os.environ.get('WORKBOOK_TEMPLATE_ROOT',str(root/'AllSites'))).resolve()
     for (relative,) in working+master_working:
         path=(file_root/relative).resolve()
@@ -54,21 +55,33 @@ def verify_workbooks(database):
         rows.append((relative,hashlib.sha256(data).hexdigest(),len(data)))
     file_archive=archive.with_suffix('.workbooks.zip')
     manifest=[]
+    directories=[relative for (relative,) in book_folders]
     with ZipFile(file_archive,'w',compression=ZIP_DEFLATED) as output:
+        for relative in directories:
+            if not (file_root/relative).resolve().is_relative_to(file_root):raise RuntimeError('Book folder escapes configured storage.')
+            output.writestr(relative.rstrip('/')+'/',b'')
+        output.writestr('_directories.json',json.dumps(directories))
         for relative,expected,size in rows:
             path=(file_root/relative).resolve()
             if not path.is_relative_to(file_root):raise RuntimeError('Workbook path escapes configured storage.')
             data=path.read_bytes()
             if len(data)!=size or hashlib.sha256(data).hexdigest()!=expected:
                 raise RuntimeError('A retained workbook is missing or changed; file backup is not verified.')
-            output.writestr(relative,data);manifest.append({'path':relative,'sha256':expected,'size':size})
+            output.writestr(relative,data);manifest.append({'path':relative,'sha256':expected,'size':size,'mtime_ns':path.stat().st_mtime_ns})
         output.writestr('_manifest.json',json.dumps(manifest,indent=2))
     with TemporaryDirectory(prefix='qa_file_restore_',dir=runtime) as temporary_files,ZipFile(file_archive) as saved:
         restore_root=Path(temporary_files).resolve()
+        for relative in directories:
+            folder=(restore_root/relative).resolve()
+            if not folder.is_relative_to(restore_root):raise RuntimeError('Book folder escapes restore root.')
+            folder.mkdir(parents=True,exist_ok=True)
+            if not folder.is_dir():raise RuntimeError('Book folder restore failed.')
         for item in manifest:
             target=(restore_root/item['path']).resolve()
             if not target.is_relative_to(restore_root):raise RuntimeError('Unsafe workbook restore path.')
             target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(saved.read(item['path']))
+            os.utime(target,ns=(item['mtime_ns'],item['mtime_ns']))
+            if target.stat().st_mtime_ns!=item['mtime_ns']:raise RuntimeError('Restored modification time differs from the source.')
             if hashlib.sha256(target.read_bytes()).hexdigest()!=item['sha256']:
                 raise RuntimeError('Restored workbook file differs from the saved revision.')
     return len(rows),file_archive

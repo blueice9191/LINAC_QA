@@ -36,3 +36,5 @@
 - Latest authorized slice adds default-on background motion and DICOM folder-selection UI only. Regular users may edit DICOM roots on assigned site/linacs; name/serial edits are administrator-only. Do not claim images processed or reports updated.
 
 - November 22 year-shelf/Open Folder slice is authorized. Keep year collections based on tagged QA period, retain repeat runs and accessible keyboard/touch fallbacks; folder Open follows existing primary-editor/admin and local-host restrictions. See PRD/ARCHITECTURE for details.
+
+- Latest book-management follow-up supports unique custom labels and duplicate calendar years; labels organize folders, not reporting dates. Persist empty books, use scoped date/template creation dialogs and preserve migration rollback copies. Storage migration 0033 requires paired database/files restoration for reversal; see ARCHITECTURE/TASKS.

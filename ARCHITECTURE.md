@@ -12,9 +12,10 @@ AllSites/
   {Site Name}/
     {Linac Name}/
       LinacTemplates/                 editable linac masters and immutable saved versions
-      Monthly_YYYY_MM_DD/QA.xlsx
-      Monthly_YYYY_MM_DD_No2/QA.xlsx   independent same-day repeat
-      Annual_YYYY_MM_DD/QA.xlsx        annual uses the same numbering rule
+      {Book edge text}/
+        Monthly_YYYY_MM_DD/QA.xlsx
+        Monthly_YYYY_MM_DD_No2/QA.xlsx independent same-day repeat
+        Annual_YYYY_MM_DD/QA.xlsx      annual uses the same numbering rule
   _History/                           prior sources, preparation and report snapshots
 ```
 
@@ -30,13 +31,14 @@ Upgrade copies retained files, verifies hashes/sizes, updates location-only meta
 | Site / Machine / directory state / assignment request | Names, lifecycle, approved access and pending changes; preserve attribution on retirement |
 | TemplateWorkspace | Stable per-linac folder mapping |
 | WorkbookTemplate / WorkbookTemplateVersion | Golden or linac-owned frequency/name/lifecycle, source lineage, separate mutable linac working path, and immutable exact versions with hash/size/actor/time |
-| WorkbookQARecord | Machine/editor, frequency/period/date/label, source version, mutable working path, initial hash/time for untouched-copy exclusion |
+| QABook | Persistent empty/custom collection, unique case-insensitive label per linac, stable private folder and creator; label does not define QA period |
+| WorkbookQARecord | Protected book, machine/editor, frequency/period/date/label, source version, mutable working path, initial hash/time for untouched-copy exclusion |
 | SavedReportSource | Immutable exact saved workbook bytes, catalog, typed extracted results, hash/size/actor/time |
 | TrendReportSnapshot | Immutable machine/month bounds/sections/rendering version and complete source-bound report dataset |
 | PreparationSource / PreparedWorkbook | Immutable marked upload, reviewed plan/catalog and prepared output versions |
 | LegacyWorkbookArchive | Exact JSON rows/IDs/relationships for retired revision/mapping/import/completion tables; historical file links remain authorized |
 | UserPreference | One-to-one personal silver/creme/charcoal theme; independent of directory/assignment revisions |
-| OrganizationBranding | Singleton active raster path/hash/type/size/revision; administrator mutations audited |
+| OrganizationBranding | Named-logo and icon slots with independent raster path/hash/type/size/revision; administrator mutations audited |
 | AuditEvent | Immutable actor/time/action/target/reason/before/after |
 
 Legacy QASession/SectionEntry/LockedRevision/baseline JSON remains historical prototype data. Instruments and Mapping review are retired; do not restore competing inventory/configuration pages.
@@ -81,4 +83,8 @@ Branding slots use existing OrganizationBranding rows: pk1 named logo (legacy pr
 
 MLC type is optional, allowlisted Machine metadata, included in revision-checked directory audit snapshots; no implied QA method/analysis selection. Existing rows remain empty until configured. Physics equations are decorative MathML, including Hamiltonian operator notation, not executable calculations.
 
-Year shelf derives counts from authorized WorkbookQARecord.period years, not creation dates. Server GET renders progressive-enhancement links; year filtering precedes paging. Native springs animate books/neighbors; abortable navigation cannot render stale year contents. Open Folder is CSRF-protected, scoped like spreadsheet Open, using only private_path(record.working_path).parent on local Windows/loopback; missing/archived records fail, never client-supplied paths. No schema/workbook changes.
+Book shelf counts explicit authorized WorkbookQARecord.book membership. Initial legacy books use period-year labels; custom labels remain independent of reporting dates. Server GET renders progressive-enhancement links; year filtering precedes paging. Native springs animate books/neighbors; abortable navigation cannot render stale year contents. Open Folder is CSRF-protected, scoped like spreadsheet Open, using only private_path(record.working_path).parent on local Windows/loopback; missing/archived records fail, never client-supplied paths. No schema/workbook changes.
+
+QABook persists an empty/custom-labeled collection with immutable label/folder identity, case-insensitive uniqueness per linac. WorkbookQARecord has a protected book link. New QA paths: Linac/{book label}/Monthly_or_Annual_YYYY_MM_DD[_NoN]/QA.xlsx. Dates/periods remain independent of organizational label. Migrate existing runs into default period-year books with verified whole-folder copies, location-only metadata updates, hash/mtime verification, collision refusal and reversible file journal; immutable report/template/archived evidence unchanged.
+
+Book-folder upgrade uses migrations 0032/0033 and `qa/book_storage.py`. Five live working folders were moved with hash checks; exact rollback copies/manifests remain under `.runtime/book-layout-rollback`. Files retain modification times; frozen report/source/template/archive rows are untouched. Pre-upgrade verified backup: `20261122T172950Z-d50a54`. New backups include empty book-directory entries and restore/verify file modification times as well as hashes. Reversing the storage migration requires the paired database/file backup, not an ordinary reverse migration.
