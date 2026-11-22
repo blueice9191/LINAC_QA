@@ -28,3 +28,11 @@ class BookQAForm(forms.Form):
                 self.add_error('run_date','Choose a run date in the selected QA year.')
             data['label']=data.get('label') or run_date.strftime('%B %d, %Y')
         return data
+
+
+class EditBookForm(BookForm):
+    revision=forms.IntegerField(min_value=1,widget=forms.HiddenInput)
+
+class DeleteBookForm(forms.Form):
+    token=forms.CharField(widget=forms.HiddenInput)
+    confirm=forms.BooleanField(label='I confirm permanent deletion of this entire book folder, its files, QA records and affected reports.')

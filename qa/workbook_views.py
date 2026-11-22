@@ -119,3 +119,18 @@ def download_master(request,pk):
     response=FileResponse(BytesIO(data),as_attachment=True,filename=folder_component(template.name)+'.xlsx',content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
     response['Cache-Control']='private, no-store';response['X-Content-Type-Options']='nosniff'
     return response
+
+
+@login_required
+@require_POST
+def activation(request,pk):
+    from .workbook_services import set_template_active
+    template=get_object_or_404(WorkbookTemplate.objects.select_related('machine__site'),pk=pk)
+    if not template.machine_id:raise Http404('Choose a linac template.')
+    authorize_template(request.user,template,write=True)
+    try:
+        if request.POST.get('active') not in {'on','off'}:raise ValidationError('Choose activate or deactivate.')
+        set_template_active(request.user,pk,revision=int(request.POST.get('revision','0')),active=request.POST['active']=='on')
+        messages.success(request,'Template activated.' if request.POST['active']=='on' else 'Template deactivated. Existing QA files are unchanged.')
+    except (ValidationError,ValueError) as exc:messages.error(request,'; '.join(exc.messages) if isinstance(exc,ValidationError) else 'Invalid template revision.')
+    return redirect(workspace_url(site=template.machine.site_id if template.machine_id else None,linac=template.machine_id,template=pk))

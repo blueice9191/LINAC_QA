@@ -46,6 +46,7 @@ class TemplateWorkspace(models.Model):
         constraints=[models.UniqueConstraint(Lower('relative_folder'),name='unique_template_folder_casefold')]
 
 class WorkbookTemplate(models.Model):
+    is_active = models.BooleanField(default=True)
     working_path = models.CharField(max_length=400,unique=True,null=True,blank=True)
     machine = models.ForeignKey(Machine,on_delete=models.PROTECT,null=True,blank=True,related_name='workbook_templates')
     name = models.CharField(max_length=160)
@@ -69,6 +70,7 @@ class WorkbookTemplateVersion(models.Model):
         constraints=[models.UniqueConstraint(fields=['template','number'],name='unique_workbook_template_version')]
 
 class QABook(models.Model):
+    revision = models.PositiveIntegerField(default=1)
     machine = models.ForeignKey(Machine,on_delete=models.PROTECT,related_name='qa_books')
     label = models.CharField(max_length=64)
     relative_folder = models.CharField(max_length=400,unique=True)

@@ -27,7 +27,7 @@ class YearShelfTests(TestCase):
         response=self.client.get(base+'&year=2026&take=24');self.assertEqual(len(response.context['runs']),14);self.assertFalse(response.context['has_more'])
         response=self.client.get(base+'&year=2025');self.assertEqual(len(response.context['runs']),1);self.assertContains(response,'Prior year')
         self.assertEqual(self.client.get(base+'&year=bad').status_code,404)
-        self.assertEqual(self.client.get(reverse('dashboard')+'?year=2026').status_code,404)
+        self.assertEqual(self.client.get(reverse('dashboard')+'?year=2026').context['selected_machine'],self.machine.pk)
         self.client.force_login(self.outside);self.assertEqual(self.client.get(base).status_code,403)
     def test_open_folder_uses_retained_parent_and_rejects_unauthorized_remote_missing(self):
         run=self.start();url=reverse('workbook_qa_folder',args=[run.pk])

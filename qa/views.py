@@ -40,16 +40,24 @@ def dashboard(request):
         book_id=int(request.GET['book']) if request.GET.get('book') else None
         if selected_year is not None and not 1<=selected_year<=9999:raise ValueError()
     except ValueError:raise Http404('Invalid selection.')
+    if machine_id is None and not request.user.is_superuser:
+        first=machines.first();machine_id=first.pk if first else None
     if machine_id and not machines.filter(pk=machine_id).exists():raise PermissionDenied('This linac is not assigned to you.')
     runs=WorkbookQARecord.objects.filter(machine__in=machines).select_related('machine__site','editor').order_by('-created_at','-pk')
     if machine_id:runs=runs.filter(machine_id=machine_id)
     elif request.user.is_superuser:runs=runs.none()
-    from django.db.models import Count
-    books=QABook.objects.filter(machine_id=machine_id).annotate(total=Count('runs')).order_by('-created_at','-pk') if machine_id else QABook.objects.none()
+    from django.db.models import Count,Q
+    books=QABook.objects.filter(machine_id=machine_id).annotate(total=Count('runs'),foreign_runs=Count('runs',filter=~Q(runs__editor=request.user))).order_by('-created_at','-pk') if machine_id else QABook.objects.none()
     if (selected_year is not None or book_id is not None) and not machine_id:raise Http404('Choose a linac before a book.')
+    books=list(books)
+    for book in books:
+        book.can_edit=request.user.is_superuser or book.created_by_id==request.user.pk
+        book.can_delete=book.can_edit and (request.user.is_superuser or not book.foreign_runs)
     selected_book=None
-    if book_id is not None:selected_book=get_object_or_404(books,pk=book_id)
-    elif selected_year:selected_book=books.filter(label=str(selected_year)).first()
+    if book_id is not None:
+        selected_book=next((b for b in books if b.pk==book_id),None)
+        if not selected_book:raise Http404('Book unavailable for this linac.')
+    elif selected_year:selected_book=next((b for b in books if b.label==str(selected_year)),None)
     if selected_book:runs=runs.filter(book=selected_book)
     take=min(take,max(12,runs.count()))
     rows=list(runs[:take+1]);more=len(rows)>take

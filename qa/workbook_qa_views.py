@@ -16,7 +16,7 @@ from .workbook_qa_services import authorize_run,start_workbook
 
 def qa_sources(machine):
     latest=WorkbookTemplateVersion.objects.filter(template=OuterRef('pk')).order_by('-number').values('pk')[:1]
-    masters=WorkbookTemplate.objects.filter(machine=machine,is_deleted=False).annotate(latest=Subquery(latest))
+    masters=WorkbookTemplate.objects.filter(machine=machine,is_deleted=False,is_active=True).annotate(latest=Subquery(latest))
     return WorkbookTemplateVersion.objects.filter(pk__in=masters.values('latest')).select_related('template').order_by('template__name','pk')
 
 

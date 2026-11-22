@@ -127,7 +127,7 @@ def latest_version(template):
 def template_state(template):
     version=template.versions.order_by('-number').first()
     return {'id':template.pk,'machine':template.machine_id,'name':template.name,'frequency':template.frequency,
-            'revision':template.revision,'deleted':template.is_deleted,'source_version':template.source_version_id,
+            'revision':template.revision,'active':template.is_active,'deleted':template.is_deleted,'source_version':template.source_version_id,
             'version':version.pk if version else None,'sha256':version.sha256 if version else None}
 
 
@@ -205,3 +205,16 @@ def mutate_template(user,action,*,template_id=None,machine_id=None,revision=None
     except Exception:
         for path in written:path.unlink(missing_ok=True)
         raise
+
+
+@transaction.atomic
+def set_template_active(user,pk,*,revision,active):
+    initial=WorkbookTemplate.objects.get(pk=pk)
+    if not initial.machine_id:raise ValidationError('Activation applies only to linac templates.')
+    Machine.objects.select_for_update().get(pk=initial.machine_id)
+    template=WorkbookTemplate.objects.select_for_update(of=('self',)).select_related('machine__site').get(pk=pk)
+    authorize_template(user,template,write=True)
+    if template.revision!=revision:raise ValidationError('This template changed in another tab. Reload before changing activation.')
+    before=template_state(template);template.is_active=bool(active);template.revision+=1;template.save(update_fields=['is_active','revision'])
+    audit(user,'workbook_template.activated' if active else 'workbook_template.deactivated',f'workbook-template:{pk}',before,template_state(template),'Template availability for future QA only.')
+    return template

@@ -40,3 +40,41 @@ def new_qa(request,pk,frequency):
             return redirect(cancel)
         except ValidationError as exc:form.add_error(None,exc)
     return render(request,'qa/book_dialog.html',{'form':form,'title':'Add new '+frequency.title(),'machine':book.machine,'book':book,'cancel_url':cancel,'no_sources':not sources.exists(),'single_source':sources.first() if sources.count()==1 else None,'frequency_label':frequency})
+
+
+@login_required
+def edit(request,pk):
+    from .book_lifecycle import authorize_book,rename_book
+    from .book_forms import EditBookForm
+    book=get_object_or_404(QABook.objects.select_related('machine__site'),pk=pk);authorize_book(request.user,book)
+    form=EditBookForm(request.POST if request.method=='POST' else None,initial={'label':book.label,'revision':book.revision})
+    cancel=reverse('dashboard')+f'?linac={book.machine_id}&book={pk}'
+    if request.method=='POST' and form.is_valid():
+        try:
+            rename_book(request.user,pk,label=form.cleaned_data['label'],revision=form.cleaned_data['revision']);messages.success(request,'Book and folder renamed.')
+            return redirect(cancel)
+        except ValidationError as exc:
+            if not QABook.objects.filter(pk=pk).exists():
+                messages.info(request,'This book has already been removed.');return redirect(reverse('dashboard')+f'?linac={book.machine_id}')
+            form.add_error(None,exc)
+    return render(request,'qa/book_dialog.html',{'form':form,'title':'Edit Book','machine':book.machine,'book':book,'cancel_url':cancel,'edit_book':True})
+
+@login_required
+def delete(request,pk):
+    from .book_lifecycle import authorize_book,deletion_preview,delete_book
+    from .book_forms import DeleteBookForm
+    book=get_object_or_404(QABook.objects.select_related('machine__site'),pk=pk);authorize_book(request.user,book,delete=True)
+    preview=deletion_preview(book);cancel=reverse('dashboard')+f'?linac={book.machine_id}&book={pk}'
+    form=DeleteBookForm(request.POST if request.method=='POST' else None,initial={'token':preview['token']})
+    if request.method=='POST' and form.is_valid():
+        try:
+            result=delete_book(request.user,pk,confirmed=form.cleaned_data['confirm'],token=form.cleaned_data['token'])
+            if result['pending']:messages.warning(request,'Book removed from the shelf. Some staged files could not yet be erased; an administrator must retry file cleanup. No staged files are publicly accessible.')
+            else:messages.success(request,'Book, folder contents and affected QA reports permanently deleted.')
+            return redirect(reverse('dashboard')+f'?linac={book.machine_id}')
+        except ValidationError as exc:
+            if not QABook.objects.filter(pk=pk).exists():
+                messages.info(request,'This book has already been removed.');return redirect(reverse('dashboard')+f'?linac={book.machine_id}')
+            book.refresh_from_db();preview=deletion_preview(book)
+            form=DeleteBookForm({'token':preview['token']});form.is_valid();form.add_error(None,exc)
+    return render(request,'qa/book_delete.html',{'book':book,'preview':preview,'form':form,'cancel_url':cancel})

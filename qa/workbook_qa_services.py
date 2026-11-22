@@ -41,6 +41,7 @@ def start_workbook(user,*,machine_id,source_id,period=None,run_date,label,book_i
     require_regular(user);written=None;folder=None;book_parent=None
     selected=WorkbookTemplateVersion.objects.select_related('template__machine__site').get(pk=source_id)
     authorize_template(user,selected.template)
+    if not selected.template.is_active:raise ValidationError('This linac template is deactivated. Activate it before creating QA.')
     if selected.template.machine_id!=machine_id:raise ValidationError('Choose this linac’s template.')
     if selected.template.working_path:
         if selected.template.versions.order_by('-number').first().pk!=source_id:raise ValidationError('The template changed. Reload before creating QA.')
@@ -54,6 +55,7 @@ def start_workbook(user,*,machine_id,source_id,period=None,run_date,label,book_i
             source=WorkbookTemplateVersion.objects.select_related('template__machine__site').get(pk=source_id)
             template=WorkbookTemplate.objects.select_for_update(of=('self',)).get(pk=source.template_id)
             authorize_template(user,template)
+            if not template.is_active:raise ValidationError('This linac template is deactivated. Activate it before creating QA.')
             if template.machine_id!=machine.pk:raise ValidationError('Choose this linac’s template.')
             if template.versions.order_by('-number').first().pk!=source.pk:raise ValidationError('The template changed. Reload before creating QA.')
             if not isinstance(run_date,date):raise ValidationError('Choose a run date.')

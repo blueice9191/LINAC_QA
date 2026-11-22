@@ -1,5 +1,11 @@
 # Changelog and decisions
 
+## November 22, 2026 — Thick books, explicit lifecycle and template activation
+- Added visible right-side page thickness/cover depth and first-page number. Left-page hover/focus/touch menu supplies Close/Edit/Delete; open-cover clicks no longer close. Regular QA now defaults to the first permitted linac.
+- Creator/admin rename moves the folder, updates live paths/revisions, guards unique labels/open files and restores old locations on failure. Creator deletion is restricted to books containing only their QA; admins may delete any scoped book. Confirmation includes full nested/unmanaged tree, QA and dependent reports/sources. One file journal restores failed purges; committed cleanup failures are warned and safely retryable. Frozen evidence survives rename; unrelated configuration/history survives deletion.
+- Linac templates default activated and show status/toggle. Inactive templates remain manageable but cannot be selected or posted directly for new QA. Changes are revision-checked and audited; existing workbooks and versions stay unchanged.
+- 97 tests passed, including mixed ownership, report cascades, readonly/nested files, stale reconfirmation, busy/audit rollback and retry. Browser verified themes/sizes, activation/picker, explicit close, keyboard/touch/no-JS, native locked rename then successful retry, and confirmed whole-book deletion preserving siblings. Synthetic fixtures retired; final backup restored 33 tables/57 files with directory/mtime verification.
+
 ## November 22, 2026 — Persistent books, two-page actions and book-level folders
 - Shelf now scrolls horizontally only, with centered two-page spreads and hidden open spines. Right page shows count and hover/keyboard/touch Monthly/Annual menu; a stationary touch target avoids accidental selection.
 - Added persistent empty books with unique per-linac custom edge labels, current-year default and duplicate-label validation. Labels do not alter QA reporting periods. Date dialogs automatically choose one active matching master; multiple require an explicit choice. Current regular-account QA creation rule remains.

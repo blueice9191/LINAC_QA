@@ -38,3 +38,5 @@
 - November 22 year-shelf/Open Folder slice is authorized. Keep year collections based on tagged QA period, retain repeat runs and accessible keyboard/touch fallbacks; folder Open follows existing primary-editor/admin and local-host restrictions. See PRD/ARCHITECTURE for details.
 
 - Latest book-management follow-up supports unique custom labels and duplicate calendar years; labels organize folders, not reporting dates. Persist empty books, use scoped date/template creation dialogs and preserve migration rollback copies. Storage migration 0033 requires paired database/files restoration for reversal; see ARCHITECTURE/TASKS.
+
+- Latest authorized lifecycle: explicit Close Book only; owner/admin rename, creator deletion only when all contained QA is theirs (admin bypass). Renames move whole folders with stale/open-file guards; confirmed deletes include unmanaged contents and dependent reports via one journal. For book deletion, never claim erasure if committed cleanup is pending. Inactive linac templates stay visible/editable but cannot create QA. See PRD/ARCHITECTURE for ownership and cleanup rules.
