@@ -105,3 +105,14 @@ def launch_excel(path,remote_address):
     check_local_open(remote_address)
     try:os.startfile(str(path))
     except OSError as exc:raise ValidationError('Excel could not open the file. Check that desktop Excel is installed and .xlsx files open with Excel.') from exc
+
+
+def open_workbook_folder(user,record,remote_address):
+    authorize_run(user,record,write=True)
+    if not record.working_path:raise ValidationError('This archived run has no working folder.')
+    path=private_path(record.working_path)
+    if path.suffix.lower()!='.xlsx' or not path.is_file():raise ValidationError('The working spreadsheet folder is unavailable.')
+    check_local_open(remote_address)
+    try:os.startfile(str(path.parent))
+    except OSError as exc:raise ValidationError('Windows could not open the QA folder.') from exc
+    audit(user,'workbook_qa.folder_opened',f'workbook-qa:{record.pk}',after={'working_folder':str(path.parent.relative_to(settings.WORKBOOK_TEMPLATE_ROOT))})

@@ -1,5 +1,11 @@
 # Changelog and decisions
 
+## November 22, 2026 — Year-book QA shelf
+- Selected linacs now show physical year books grouped by tagged QA period. Opening a book pushes neighboring volumes aside with interruptible springs and reveals monthly/annual page icons below; selecting it again closes the collection. Repeats remain separate, with four desktop columns, two mobile columns and year-scoped More paging. No external VHS artwork or libraries used.
+- Hover, keyboard focus or touch exposes creation/editor details and permitted Open Spreadsheet, Open Folder, DICOM Analysis and confirmed Delete actions. Progressive server links work without JavaScript; stale fetches cannot replace newer year selections. Existing confirmation/cascade rules remain intact.
+- Added CSRF-protected primary-editor/admin folder opening, deriving the retained working parent on the local Windows host. No client-controlled folder path or remote launch. QA Open/Delete redirects retain the tagged year.
+- 86 tests passed; browser verified roles, nine theme/width layouts, motion interruption, close/reset, paging, touch/keyboard/reduced-motion and no-JS fallback. Native Explorer opened the synthetic folder. Layout inspection passed with intentional book/background allowances. Test QA removed and fixtures retired; live data unchanged. Restore matched 32 tables/48 files; no schema change.
+
 ## November 22, 2026 — MLC metadata and expanded scientific background
 - Added MLC type after serial number in Add/Edit Linac: Millennium 120 MLC, HD 120 MLC, Dual-Stack MLC, Other. Existing records remain unspecified; admin edits existing identity metadata, regular users retain DICOM-only edits. Choices persist in revision-checked audit snapshots; no analysis method inferred.
 - Shifted the stationary target left by its 44-unit circle diameter without changing beam angles. Added Schrödinger, Newton, Euler–Lagrange, wave and gravitation equations in native MathML, with the Hamiltonian operator correctly typeset. Expanded randomized equation selection while retaining two-decimal numeric values.

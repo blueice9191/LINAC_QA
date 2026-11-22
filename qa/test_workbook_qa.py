@@ -57,7 +57,7 @@ class LocalWorkbookTests(TestCase):
             self.assertEqual(self.client.get(f'/workbook-qa/{run.pk}/{tail}').status_code,404)
         self.client.force_login(self.admin);home=self.client.get(reverse('dashboard'))
         self.assertContains(home,'All Sites');self.assertEqual(list(home.context['runs']),[])
-        self.assertContains(self.client.get(reverse('dashboard')+f'?linac={self.machine.pk}'),'HTTP')
+        self.assertContains(self.client.get(reverse('dashboard')+f'?linac={self.machine.pk}&year=2026'),'HTTP')
         self.assertEqual(self.client.get(url).status_code,403)
     def test_invalid_creation_audit_rollback_and_stable_renames(self):
         before=set(Path(self.storage).rglob('*.xlsx'))

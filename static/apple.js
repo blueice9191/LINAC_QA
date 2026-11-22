@@ -23,6 +23,7 @@
       }else this.frame=requestAnimationFrame(t=>this.tick(t));
     }
   }
+  window.QAInterface={...(window.QAInterface||{}),Spring};
   reduced.addEventListener('change',()=>{if(reduced.matches)for(const spring of [...active]){const done=spring.done;spring.set(spring.target);if(done)done();}});
 
   // Native navigation and forms remain in charge; only the press surface is enhanced.

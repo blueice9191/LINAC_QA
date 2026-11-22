@@ -51,3 +51,7 @@ Branding follow-up complete: 83 tests, responsive shared-control review and comb
 November 22 slice: additive MLC field/form/audit with permission checks; fixed target shift by one 44-unit circle diameter; five MathML equations. Verify persistence, invalid choices, edit permissions, formula rendering/random numeric pool, motion fallback and restore before checkpoint.
 
 November 22 slice complete: 84 tests, browser form/equation review, clean schema and combined backup restoration passed; existing MLC values remain unspecified until chosen.
+
+Authorized shelf slice: server year grouping and progressive-enhancement UI, physical year books with interruptible spring spacing/opening, responsive page cards and accessible disclosures, local folder-open service. Verify years/repeats/pagination, role/CSRF/path guards, rapid toggling, keyboard/touch/reduced motion/themes and backup restore; local checkpoint.
+
+Year-shelf slice complete November 22: acceptance verified by 86 tests, role/theme/viewport/motion/keyboard/touch/no-JS browser checks, native Explorer parent-folder check and combined restore. Evidence/limits in TASKS.md.

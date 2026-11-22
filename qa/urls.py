@@ -6,6 +6,7 @@ urlpatterns = [path('configuration/background/',branding.motion,name='user_motio
     path('configuration/logo/',branding.manage,name='manage_logo'),path('', views.dashboard, name='dashboard'),
     path('machines/<int:machine_id>/workbooks/new/',workbook_qa_views.new_run,name='new_workbook_qa'),
     path('workbook-qa/<int:pk>/delete/',workbook_qa_views.delete,name='workbook_qa_delete'),
+    path('workbook-qa/<int:pk>/folder/',workbook_qa_views.open_folder,name='workbook_qa_folder'),
     path('workbook-qa/<int:pk>/open/',workbook_qa_views.open_file,name='workbook_qa_open'),
     path('workbook-qa/files/<int:pk>/',workbook_qa_views.download,name='workbook_qa_download'),
     path('machines/<int:machine_id>/trends/',workbook_report_views.choose,name='workbook_trend_choose'),

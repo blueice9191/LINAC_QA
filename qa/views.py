@@ -36,11 +36,18 @@ def dashboard(request):
     try:
         machine_id=int(request.GET['linac']) if request.GET.get('linac') else None
         take=max(12,int(request.GET.get('take','12')))
+        selected_year=int(request.GET['year']) if request.GET.get('year') else None
+        if selected_year is not None and not 1<=selected_year<=9999:raise ValueError()
     except ValueError:raise Http404('Invalid selection.')
     if machine_id and not machines.filter(pk=machine_id).exists():raise PermissionDenied('This linac is not assigned to you.')
     runs=WorkbookQARecord.objects.filter(machine__in=machines).select_related('machine__site','editor').order_by('-created_at','-pk')
     if machine_id:runs=runs.filter(machine_id=machine_id)
     elif request.user.is_superuser:runs=runs.none()
+    from django.db.models import Count
+    from django.db.models.functions import ExtractYear
+    years=list(runs.annotate(year=ExtractYear('period')).values('year').annotate(total=Count('pk')).order_by('-year')) if machine_id else []
+    if selected_year is not None and not machine_id:raise Http404('Choose a linac before a year.')
+    if selected_year:runs=runs.filter(period__year=selected_year)
     take=min(take,max(12,runs.count()))
     rows=list(runs[:take+1]);more=len(rows)>take
     sites=[]
@@ -51,7 +58,7 @@ def dashboard(request):
             site_linacs=by_site.get(site.pk,[])
             sites.append({'site':site,'linacs':site_linacs,'selected':machine_id in [m.pk for m in site_linacs]})
     return render(request,'qa/workbook_qa_dashboard.html',{'machines':machines,'runs':rows[:take],
-        'selected_machine':machine_id,'admin_tree':sites,'has_more':more,'next_take':take+12,'take':take})
+        'selected_year':selected_year,'year_books':years,'selected_linac':machines.filter(pk=machine_id).first() if machine_id else None,'selected_machine':machine_id,'admin_tree':sites,'has_more':more,'next_take':take+12,'take':take})
 
 @login_required
 def new_session(request, machine_id):
