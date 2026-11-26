@@ -12,3 +12,5 @@
 @media(max-width:620px){.login-intro-visual{width:min(92vw,calc(78svh * .5625))}.login-intro-skip{right:18px;bottom:max(100px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.login-intro-stage{display:none!important}.login-intro-pending [data-login-panel]{visibility:visible;opacity:1;pointer-events:auto;transition:none}}
 @media print{.login-intro-stage{display:none!important}[data-login-panel]{visibility:visible!important;opacity:1!important}}
+
+.login [data-intro-return]{display:flex;justify-content:center;width:100%;margin-top:24px}

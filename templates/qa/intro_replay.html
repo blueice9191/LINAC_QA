@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}QA Platform · Intro{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'login-intro.css' %}">{% include 'registration/login_intro_bootstrap.html' %}<script src="{% static 'login-intro.js' %}" defer></script>{% endblock %}
+{% block content %}
+{% include 'registration/intro_stage.html' %}
+<section class="login panel" data-login-panel>
+  <div class="login-heading">{% if organization_logo %}<img class="organization-logo login-logo" src="{% url 'organization_logo' %}?v={{ organization_logo.revision }}" alt="Organization logo">{% endif %}
+    <h1>QA Platform</h1><p class="muted">Signed in as {{ user.get_full_name|default:user.username }}.</p>
+  </div>
+  <a class="button primary" href="{% url 'dashboard' %}" data-intro-return>Continue to QA</a>
+</section>
+{% endblock %}

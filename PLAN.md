@@ -73,3 +73,5 @@ DICOM pilot: verify current release/Python dependencies; inventory/classify inpu
 
 ## Scene2 login intro - authorized November 26
 Integrate the reviewed alpha asset; preserve technical background and login behavior. Verify centered feathering/sequential reveal at desktop/mobile widths and themes, real playback/alpha, skip, repeat entry, invalid login, reduced motion, media failure and no-JS. Update docs and create local checkpoint; no random scene selection yet.
+
+Theme/replay follow-up: generate and verify three alpha variants; choose by theme; route logo to repeatable intro while preserving authentication; verify palette/brightness, repeated clicks, both roles and access fallbacks; maintain docs and checkpoint.

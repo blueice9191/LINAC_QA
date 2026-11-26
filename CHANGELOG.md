@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 26, 2026 - Theme-matched sketches and logo replay
+- Replaced the bright blue Scene2 asset with three palette/alpha-calibrated transparent variants. Charcoal, silver and creme now use the same RGB as their technical background and substantially reduced opacity; only the current asset downloads (~1 MB).
+- Header logo/title replays via /intro/ every click. Signed-in users keep their theme/session and continue to QA afterward; anonymous users return to explicit-replay sign-in. Session replay bypass does not disable reduced-motion/error/no-JS safeguards.
+- Added routing/session/preference tests and real-browser checks of three theme assets, repeated clicks, playback completion/return, mobile and fallback behavior. Source frames and generated review evidence remain local. See docs/LOGIN_INTRO.md.
+
 ## November 26, 2026 - Scene2 login intro trial
 - Integrated the user-reviewed transparent linac edge clip, centered with four-sided feathering above the existing technical background. Playback ends with a sequential image fade-out/sign-in fade-in. Only Scene2 is enabled; random four-scene selection remains pending.
 - Intro runs once per tab session. Skip/Escape, reduced motion, no JavaScript, unsupported alpha, load/decoder errors and a separate watchdog preserve access. Failed logins do not replay; normal logo/authentication form and background remain intact.

@@ -44,3 +44,5 @@
 - November 25 DICOM integration is authorized: scoped primary-editor/admin dialog, shared revision-checked linac defaults, recursive isolated PyLinac processing and new PDF beside each QA spreadsheet with local Open. Retain warnings/missing/ambiguous tests and hashes; no clinical acceptance or workbook writes. Active jobs block QA/book rename/deletion; journal completed artifacts with deletion and include them in combined backups. See docs/DICOM_ANALYSIS.md.
 
 - November 26 authorized Scene2-only login intro: center reviewed transparent edge video over existing technical background, feather all four sides, then sequentially fade into sign-in. Keep once-per-tab behavior, skip/failure/no-JS/reduced-motion access; no authentication/data changes. Four-scene random selection remains pending.
+
+- Theme/replay follow-up: use the current theme's calibrated alpha video; brand logo/title replays every click via /intro/. Preserve authentication/theme and Continue to QA for signed-in users. Forced replay bypasses only the once-per-tab marker; keep accessibility/error fallbacks.

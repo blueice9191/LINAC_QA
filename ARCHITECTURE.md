@@ -104,3 +104,5 @@ Machine JSON defaults with revision guard; DicomAnalysis records configuration s
 
 ## Login intro trial
 Production VP9-alpha asset under static/media; login-only deferred controller and CSS. Head bootstrap gates opt-in enhancement before first paint; no-JS defaults to visible form. Panel is inert only while intro is active; ended triggers sequential opacity transitions. Skip/errors/alpha-capability probe/reduced-motion bypass and an independent watchdog fail open. Existing background layer stays visible; four-sided intersecting CSS alpha masks soften the decorative video. Session marker avoids replay on repeat navigation; no authentication/data/schema changes.
+
+Theme intro variants derive from the same alpha master using background RGB palettes and calibrated alpha gain. Login controller selects only the current theme asset. Brand links target a public replay route: anonymous redirects to explicit-replay login; authenticated replay template reuses the controller and current preference without logout or preference mutation. Forced replay bypasses only the session marker, not reduced-motion/failure handling.

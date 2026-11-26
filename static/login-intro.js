@@ -8,7 +8,7 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let finished=false,loadTimer,revealTimer;
   const remember=()=>{try{sessionStorage.setItem('qa-login-intro-scene2','1');}catch{}};
-  const focusLogin=()=>{if(!panel.contains(document.activeElement))panel.querySelector('input:not([type=hidden])')?.focus({preventScroll:true});};
+  const focusLogin=()=>{if(!panel.contains(document.activeElement))panel.querySelector('input:not([type=hidden]),[data-intro-return]')?.focus({preventScroll:true});};
   function finish(immediate=false){
     if(finished)return;finished=true;remember();clearTimeout(loadTimer);video.pause();
     if(immediate){clearTimeout(boot.watchdog);boot.failOpen();focusLogin();return;}
@@ -35,5 +35,6 @@
     }catch{finish(true);}
   },{once:true});
   loadTimer=setTimeout(()=>finish(true),3200);
-  video.src=video.dataset.src;video.load();
+  const theme=root.dataset.theme;
+  video.src=video.dataset[({charcoal:'srcCharcoal',silver:'srcSilver',creme:'srcCreme'})[theme]||'srcSilver'];video.load();
 })();

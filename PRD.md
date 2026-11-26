@@ -83,3 +83,6 @@ DICOM Analysis lets the primary editor/admin choose one recursive local image fo
 
 ## Login intro trial - authorized November 26
 On initial anonymous login entry, play only the approved Scene2 transparent edge animation centered over the existing technical background, with all four edges feathered. At completion fade it out, then reveal the existing sign-in panel. Once per tab session; invalid login responses stay immediately usable. Skip, reduced motion, disabled motion, no JavaScript, unsupported/failed media and bounded loading fallback must leave sign-in accessible. Random selection/other scenes remain future work.
+
+## Theme-matched intro and brand replay - November 26
+Generate separate Scene2 alpha videos matching each existing technical-background palette/brightness. Logo/title links replay the intro every time, bypassing the automatic once-per-tab gate. Preserve signed-in identity/theme; after replay show Continue to QA rather than requiring reauthentication. Anonymous replay returns to sign-in. Existing skip/accessibility/error safeguards remain.

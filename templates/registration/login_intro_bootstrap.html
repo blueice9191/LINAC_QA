@@ -3,7 +3,8 @@
 (() => {
   const root=document.documentElement;
   try {
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('qa-login-intro-scene2'))return;
+    const replay={{ intro_replay|yesno:'true,false' }} || new URLSearchParams(location.search).get('intro')==='replay';
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches || (!replay && sessionStorage.getItem('qa-login-intro-scene2')))return;
     if(!document.createElement('video').canPlayType('video/webm; codecs="vp9"'))return;
     const failOpen=()=>{
       try{sessionStorage.setItem('qa-login-intro-scene2','1');}catch{}

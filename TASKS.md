@@ -106,3 +106,8 @@ Latest combined restore: 32 tables / 43 managed files (`20261121T211814Z-ff278f`
 ## Scene2 login intro - complete (single-scene trial)
 - [x] Centered four-edge feathered alpha animation and sequential login reveal; skip/Escape, reduced-motion/no-JS/alpha/media/controller fallback and once-per-tab behavior.
 - [x] Real-browser playback and timed fade screenshots; 1440/768/390px with three themes, repeat entry/no media refetch, skip, no-JS, reduced motion, opaque decoder, failed media/controller and invalid login verified. 104 existing tests passed; restore verified 34 tables/59 managed files (`20261126T163401Z-6b7b67`). See docs/LOGIN_INTRO.md. Local checkpoint; no push.
+
+## Theme intro variants and brand replay - complete
+- [x] Three palette/alpha-calibrated transparent assets generated and verified; current theme selects exactly its asset. Source/build settings and decoder alpha samples retained locally.
+- [x] Logo/title /intro/ replays every click, including mid-play. Anonymous sign-in and authenticated Continue to QA paths preserve current identity/theme; reduced-motion/no-JS/media-error bypass remains.
+- [x] Browser verified all three real saved themes, matching video/background RGB, muted decoded alpha, repeated clicks, completion/return, mobile and fallbacks. 107 tests passed. Synthetic account retired; combined restore verified 34 tables/59 files (`20261126T164928Z-ed8a1a`). Docs maintained; local checkpoint, no push.

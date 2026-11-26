@@ -1,0 +1,10 @@
+{% load static %}
+<div class="login-intro-stage" data-login-intro hidden>
+  <div class="login-intro-visual" aria-hidden="true">
+    <video muted playsinline preload="auto" tabindex="-1" data-intro-video
+      data-src-charcoal="{% static 'media/linac-intro-scene2-charcoal.webm' %}"
+      data-src-silver="{% static 'media/linac-intro-scene2-silver.webm' %}"
+      data-src-creme="{% static 'media/linac-intro-scene2-creme.webm' %}"></video>
+  </div>
+  <button type="button" class="login-intro-skip" data-intro-skip>Skip intro</button>
+</div>
