@@ -12,3 +12,7 @@ workbook_inventory.json
 .playwright-cli/
 
 AllSites/
+
+# Supplied analysis reference inputs (local only)
+/DICOM/
+/Python_Script/

@@ -89,3 +89,10 @@ Latest combined restore: 32 tables / 43 managed files (`20261121T211814Z-ff278f`
 - [x] Regular QA defaults to first permitted linac. Linac template activation toggle/status with revision/audit and active-by-default inheritance; inactive templates remain editable but are rejected by both source picker and direct creation. Existing QA/source bytes preserved.
 - [x] 97 tests passed. Browser verified nine book theme/width layouts, no vertical/page overflow, status placement at three widths, activation round trip/picker exclusion, explicit close, native locked-file rename warning then successful rename, whole-folder confirmation/deletion and sibling preservation. Keyboard order, touch edit and no-JS close passed. Inspector has no failures with existing deliberate book/background exceptions; three-font and 48px book-count warnings are intentional.
 - [x] Synthetic book deletion removed 15 QA and nested attachment; remaining four synthetic QA purged and four fixture templates/account/site/linac retired. Live QA, branding and preferences unchanged. Restore verified 33 tables/57 managed files, empty directories and modification times (`20261122T185519Z-aefe86`); no pending schema changes. Local checkpoint, no push.
+
+
+## November 25 standalone DICOM assessment - complete (technical pilot)
+- [x] PyLinac 3.50.0 installed/imported on Python 3.13.7 in isolated .runtime/pylinac-py313; website dependencies unchanged.
+- [x] 110 sources inventoried; user confirmed Millennium120, CatPhan604, QC-3, QC kV-1 and FC-2. All 21 RT images and 88 CT slices used; one RTSTRUCT excluded.
+- [x] 20 analysis jobs computed; numerical JSON, overlays and 25-page PDF retained locally. First kV non-monotonic MTF explicitly withheld from reliable interpretation; warnings retained. See docs/DICOM_PILOT.md.
+- [x] All 110 source hashes unchanged; finite numerical outputs and 20 plots verified; independent DRGS/DRMLC arithmetic matched. Rendered PDF reviewed. Local code/docs checkpoint only; no push. Clinical acceptance, HD sample validation and platform integration remain separate work.

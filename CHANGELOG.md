@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 25, 2026 - Standalone DICOM feasibility
+- Added isolated read-only inventory, PyLinac analysis, numerical verification and PDF scripts; no application/database changes. Python 3.13.7/PyLinac 3.50.0 completed all 20 requested sample analysis jobs.
+- User confirmed Millennium120, CatPhan604, QC-3, QC kV-1 and FC-2. Retained diagnostic overlays, exact dependencies and source provenance locally; all 110 source hashes unchanged. Independent VMAT arithmetic matched.
+- First kV MTF is non-monotonic and requires review; out-of-range MTF remains null. Clinical acceptance and full light-edge congruence are not asserted. Source data/reference scripts/environments/results excluded from Git. See docs/DICOM_PILOT.md.
+
 ## November 22, 2026 — Thick books, explicit lifecycle and template activation
 - Added visible right-side page thickness/cover depth and first-page number. Left-page hover/focus/touch menu supplies Close/Edit/Delete; open-cover clicks no longer close. Regular QA now defaults to the first permitted linac.
 - Creator/admin rename moves the folder, updates live paths/revisions, guards unique labels/open files and restores old locations on failure. Creator deletion is restricted to books containing only their QA; admins may delete any scoped book. Confirmation includes full nested/unmanaged tree, QA and dependent reports/sources. One file journal restores failed purges; committed cleanup failures are warned and safely retryable. Frozen evidence survives rename; unrelated configuration/history survives deletion.
