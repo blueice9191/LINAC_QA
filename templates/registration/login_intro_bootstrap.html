@@ -1,0 +1,20 @@
+<script>
+/* Enhancement only: the original form remains available if this script never runs. */
+(() => {
+  const root=document.documentElement;
+  try {
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('qa-login-intro-scene2'))return;
+    if(!document.createElement('video').canPlayType('video/webm; codecs="vp9"'))return;
+    const failOpen=()=>{
+      try{sessionStorage.setItem('qa-login-intro-scene2','1');}catch{}
+      root.classList.remove('login-intro-pending','login-intro-playing','login-intro-revealing');
+      root.dataset.loginIntroState='ready';
+      const panel=document.querySelector('[data-login-panel]');if(panel)panel.inert=false;
+      const stage=document.querySelector('[data-login-intro]');if(stage)stage.hidden=true;
+      const video=document.querySelector('[data-intro-video]');if(video)video.pause();
+    };
+    root.classList.add('login-intro-pending');root.dataset.loginIntroState='loading';
+    window.QALoginIntro={failOpen,watchdog:setTimeout(failOpen,9500)};
+  }catch{/* Storage or capability restrictions must never prevent signing in. */}
+})();
+</script>

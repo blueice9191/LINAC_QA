@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 26, 2026 - Scene2 login intro trial
+- Integrated the user-reviewed transparent linac edge clip, centered with four-sided feathering above the existing technical background. Playback ends with a sequential image fade-out/sign-in fade-in. Only Scene2 is enabled; random four-scene selection remains pending.
+- Intro runs once per tab session. Skip/Escape, reduced motion, no JavaScript, unsupported alpha, load/decoder errors and a separate watchdog preserve access. Failed logins do not replay; normal logo/authentication form and background remain intact.
+- Tracked the selected production WebM asset with provenance; original footage and build outputs remain local/ignored. No schema or user-configuration changes.
+
 ## November 25, 2026 - DICOM processing in QA
 - Added equipment/folder dialog with per-linac defaults shared across users, initial MLC from Setting, revision checks and actor-bound expiring folder selections.
 - Background isolated PyLinac worker recursively classifies image exports and dispatches PF/VMAT/field/CBCT and selectable imaging phantoms. Missing rotational PF is optional; ambiguous inputs and Other light/radiation remain explicit. Each invocation keeps JSON/overlays and a new hash-checked PDF beside QA.xlsx; completion opens it locally with manual Open/download fallback. No workbook writes.

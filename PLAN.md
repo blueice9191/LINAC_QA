@@ -70,3 +70,6 @@ DICOM pilot: verify current release/Python dependencies; inventory/classify inpu
 1. Add revision-checked linac defaults/job state and scoped selection/progress/Open UI.
 2. Generalize standalone classification/phantom dispatch, recursive bounded input and dynamic PDF; retain missing/error/warning evidence.
 3. Verify permission/CSRF/default sharing/stale choices/lifecycle guards; run real sample end-to-end, inspect PDF/browser/native opening and combined backup restoration; checkpoint locally. Alternative phantom dispatch is verified as software wiring; clinical/reference validation requires corresponding datasets.
+
+## Scene2 login intro - authorized November 26
+Integrate the reviewed alpha asset; preserve technical background and login behavior. Verify centered feathering/sequential reveal at desktop/mobile widths and themes, real playback/alpha, skip, repeat entry, invalid login, reduced motion, media failure and no-JS. Update docs and create local checkpoint; no random scene selection yet.

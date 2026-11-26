@@ -1,0 +1,14 @@
+/* Keep the existing background visible; this layer contains only transparent linework. */
+.login-intro-stage{position:fixed;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}
+.login-intro-stage[hidden]{display:none}
+.login-intro-visual{width:min(58vw,calc(80svh * .5625));aspect-ratio:9/16;opacity:0;transition:opacity 340ms ease;mask-image:linear-gradient(to right,transparent,#000 20%,#000 80%,transparent),linear-gradient(to bottom,transparent,#000 17%,#000 83%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent,#000 20%,#000 80%,transparent),linear-gradient(to bottom,transparent,#000 17%,#000 83%,transparent);-webkit-mask-composite:source-in}
+.login-intro-visual video{width:100%;height:100%;display:block;background:transparent;object-fit:contain}
+.login-intro-skip{position:absolute;bottom:max(30px,env(safe-area-inset-bottom));right:max(28px,env(safe-area-inset-right));pointer-events:auto;background:var(--secondary);font-size:13px}
+.login-intro-pending [data-login-panel]{visibility:hidden;opacity:0;pointer-events:none}
+.login-intro-playing .login-intro-visual{opacity:1}
+.login-intro-revealing .login-intro-visual{opacity:0;transition:opacity 520ms ease}
+.login-intro-revealing .login-intro-skip{visibility:hidden}
+.login-intro-revealing [data-login-panel]{visibility:visible;opacity:1;transition:opacity 600ms ease 500ms;pointer-events:auto}
+@media(max-width:620px){.login-intro-visual{width:min(92vw,calc(78svh * .5625))}.login-intro-skip{right:18px;bottom:max(100px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.login-intro-stage{display:none!important}.login-intro-pending [data-login-panel]{visibility:visible;opacity:1;pointer-events:auto;transition:none}}
+@media print{.login-intro-stage{display:none!important}[data-login-panel]{visibility:visible!important;opacity:1!important}}
