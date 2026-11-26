@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 26, 2026 - Four-scene randomized intro
+- Processed the remaining three source scenes into nine transparent, theme-calibrated VP9 assets, retaining approved Scene2 renders. All new decodes/alpha and unchanged source hashes verified. Reproducible builder added; raw footage/intermediates remain ignored.
+- Shared stage now contains all 12 full static URLs. Each initial entry/logo replay randomly chooses a scene and loads only its current-theme file. Centering, four-edge feathering, sequential reveal and authentication/theme rules remain. Watchdog extended to 12 seconds for the longer clips.
+- Browser checked every scene/theme selection, each scene natural completion, mobile scenes, replay/skip and fallbacks. 108 tests passed; combined restore verified 34 tables/59 files. See docs/LOGIN_INTRO.md for evidence.
+
 ## November 26, 2026 - Theme-matched sketches and logo replay
 - Replaced the bright blue Scene2 asset with three palette/alpha-calibrated transparent variants. Charcoal, silver and creme now use the same RGB as their technical background and substantially reduced opacity; only the current asset downloads (~1 MB).
 - Header logo/title replays via /intro/ every click. Signed-in users keep their theme/session and continue to QA afterward; anonymous users return to explicit-replay sign-in. Session replay bypass does not disable reduced-motion/error/no-JS safeguards.

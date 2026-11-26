@@ -4,13 +4,22 @@ from django.urls import reverse
 from .models import UserPreference
 
 class IntroReplayTests(TestCase):
+    def test_complete_scene_theme_pool_is_packaged(self):
+        from django.contrib.staticfiles import finders
+        for scene in range(1,5):
+            for theme in ['charcoal','silver','creme']:
+                self.assertIsNotNone(finders.find(f'media/linac-intro-scene{scene}-{theme}.webm'))
     def test_anonymous_replay_and_brand_target(self):
         response=self.client.get(reverse('intro_replay'))
         self.assertRedirects(response,reverse('login')+'?intro=replay')
         login=self.client.get(response.url)
         self.assertContains(login,'href="/intro/" aria-label="QA Platform - replay intro"')
         self.assertContains(login,"new URLSearchParams(location.search).get('intro')==='replay'")
-        self.assertContains(login,'data-src-creme=')
+        self.assertContains(login,'data-intro-sources')
+        for scene in range(1,5):
+            for theme in ['charcoal','silver','creme']:
+                self.assertContains(login,f'/static/media/linac-intro-scene{scene}-{theme}.webm')
+        self.assertContains(login,'setTimeout(failOpen,12000)')
         self.assertNotContains(login,'data-src="/static/media/linac-intro-scene2.webm"')
     def test_authenticated_replay_retains_identity_preferences_and_explicit_force(self):
         user=get_user_model().objects.create_user('intro_fixture')

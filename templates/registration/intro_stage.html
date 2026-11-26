@@ -1,10 +1,15 @@
 {% load static %}
 <div class="login-intro-stage" data-login-intro hidden>
   <div class="login-intro-visual" aria-hidden="true">
-    <video muted playsinline preload="auto" tabindex="-1" data-intro-video
-      data-src-charcoal="{% static 'media/linac-intro-scene2-charcoal.webm' %}"
-      data-src-silver="{% static 'media/linac-intro-scene2-silver.webm' %}"
-      data-src-creme="{% static 'media/linac-intro-scene2-creme.webm' %}"></video>
+    <video muted playsinline preload="auto" tabindex="-1" data-intro-video></video>
+    <script type="application/json" data-intro-sources>
+{
+  "1": {"charcoal": "{% static 'media/linac-intro-scene1-charcoal.webm' %}", "silver": "{% static 'media/linac-intro-scene1-silver.webm' %}", "creme": "{% static 'media/linac-intro-scene1-creme.webm' %}"},
+  "2": {"charcoal": "{% static 'media/linac-intro-scene2-charcoal.webm' %}", "silver": "{% static 'media/linac-intro-scene2-silver.webm' %}", "creme": "{% static 'media/linac-intro-scene2-creme.webm' %}"},
+  "3": {"charcoal": "{% static 'media/linac-intro-scene3-charcoal.webm' %}", "silver": "{% static 'media/linac-intro-scene3-silver.webm' %}", "creme": "{% static 'media/linac-intro-scene3-creme.webm' %}"},
+  "4": {"charcoal": "{% static 'media/linac-intro-scene4-charcoal.webm' %}", "silver": "{% static 'media/linac-intro-scene4-silver.webm' %}", "creme": "{% static 'media/linac-intro-scene4-creme.webm' %}"}
+}
+    </script>
   </div>
   <button type="button" class="login-intro-skip" data-intro-skip>Skip intro</button>
 </div>

@@ -86,3 +86,6 @@ On initial anonymous login entry, play only the approved Scene2 transparent edge
 
 ## Theme-matched intro and brand replay - November 26
 Generate separate Scene2 alpha videos matching each existing technical-background palette/brightness. Logo/title links replay the intro every time, bypassing the automatic once-per-tab gate. Preserve signed-in identity/theme; after replay show Continue to QA rather than requiring reauthentication. Anonymous replay returns to sign-in. Existing skip/accessibility/error safeguards remain.
+
+## Four-scene intro pool - authorized November 26
+Process the remaining three source scenes with the approved edge extraction and three theme palettes/alpha gains. Initial entry and each explicit logo replay choose one of all four scenes at random, requesting only its current-theme asset. Preserve feathering, sequential reveal, signed-in continuation, access fallbacks and once-per-tab automatic behavior; independent random draws may repeat.

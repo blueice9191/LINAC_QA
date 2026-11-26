@@ -111,3 +111,8 @@ Latest combined restore: 32 tables / 43 managed files (`20261121T211814Z-ff278f`
 - [x] Three palette/alpha-calibrated transparent assets generated and verified; current theme selects exactly its asset. Source/build settings and decoder alpha samples retained locally.
 - [x] Logo/title /intro/ replays every click, including mid-play. Anonymous sign-in and authenticated Continue to QA paths preserve current identity/theme; reduced-motion/no-JS/media-error bypass remains.
 - [x] Browser verified all three real saved themes, matching video/background RGB, muted decoded alpha, repeated clicks, completion/return, mobile and fallbacks. 107 tests passed. Synthetic account retired; combined restore verified 34 tables/59 files (`20261126T164928Z-ed8a1a`). Docs maintained; local checkpoint, no push.
+
+## Four-scene intro pool - complete
+- [x] Nine new theme-matched VP9-alpha assets rendered, visually inspected and fully decoded; source hashes unchanged. Approved Scene2 assets retained; 12 files total.
+- [x] Independent random scene selection followed by theme lookup; only one selected asset loads. 12-second overall watchdog accommodates longest scene; feathering/reveal/access rules unchanged.
+- [x] Browser verified all 12 combinations, natural ended event for each scene, all four mobile choices, replay/skip, reduced-motion/no-JS and failed media. 108 tests passed; combined restore verified 34 tables/59 files (`20261126T170005Z-a20f5f`). Docs/provenance updated; local checkpoint only, no push.

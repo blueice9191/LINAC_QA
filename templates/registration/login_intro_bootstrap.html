@@ -15,7 +15,7 @@
       const video=document.querySelector('[data-intro-video]');if(video)video.pause();
     };
     root.classList.add('login-intro-pending');root.dataset.loginIntroState='loading';
-    window.QALoginIntro={failOpen,watchdog:setTimeout(failOpen,9500)};
+    window.QALoginIntro={failOpen,watchdog:setTimeout(failOpen,12000)};
   }catch{/* Storage or capability restrictions must never prevent signing in. */}
 })();
 </script>

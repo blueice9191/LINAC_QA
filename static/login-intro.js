@@ -1,4 +1,4 @@
-/* Scene2 trial: presentation only. Never changes authentication or background state. */
+/* Four-scene intro: presentation only. Never changes authentication or background state. */
 (() => {
   'use strict';
   const root=document.documentElement,boot=window.QALoginIntro;
@@ -35,6 +35,12 @@
     }catch{finish(true);}
   },{once:true});
   loadTimer=setTimeout(()=>finish(true),3200);
-  const theme=root.dataset.theme;
-  video.src=video.dataset[({charcoal:'srcCharcoal',silver:'srcSilver',creme:'srcCreme'})[theme]||'srcSilver'];video.load();
+  try {
+    const sources=JSON.parse(stage.querySelector('[data-intro-sources]').textContent);
+    const scenes=Object.keys(sources),scene=scenes[Math.floor(Math.random()*scenes.length)];
+    const theme=['charcoal','silver','creme'].includes(root.dataset.theme)?root.dataset.theme:'silver';
+    if(!scene || !sources[scene][theme])throw Error('Intro asset unavailable');
+    root.dataset.introScene=scene;video.dataset.scene=scene;
+    video.src=sources[scene][theme];video.load();
+  }catch{finish(true);}
 })();

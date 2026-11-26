@@ -46,3 +46,5 @@
 - November 26 authorized Scene2-only login intro: center reviewed transparent edge video over existing technical background, feather all four sides, then sequentially fade into sign-in. Keep once-per-tab behavior, skip/failure/no-JS/reduced-motion access; no authentication/data changes. Four-scene random selection remains pending.
 
 - Theme/replay follow-up: use the current theme's calibrated alpha video; brand logo/title replays every click via /intro/. Preserve authentication/theme and Continue to QA for signed-in users. Forced replay bypasses only the once-per-tab marker; keep accessibility/error fallbacks.
+
+- Four-scene expansion authorized November 26: choose randomly from all four reviewed scenes, then select the current calibrated theme asset. Preserve existing feathering/reveal and replay/session/access rules; request only the selected file. Use a longest-scene-safe watchdog.
