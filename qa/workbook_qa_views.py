@@ -85,7 +85,7 @@ def delete(request,pk):
             messages.success(request,'QA spreadsheet and dependent reports/sources deleted.')
             return redirect(reverse('dashboard')+f'?linac={record.machine_id}&book={record.book_id}')
         except ValidationError as exc:messages.error(request,'; '.join(exc.messages))
-    return render(request,'qa/confirm_data_delete.html',{'object_label':record.label,'affected':affected,'token':token,'kind':'QA spreadsheet','cancel_url':reverse('dashboard')+f'?linac={record.machine_id}&book={record.book_id}'})
+    return render(request,'qa/confirm_data_delete.html',{'object_label':record.label,'affected':affected,'dicom_count':record.dicom_analyses.count(),'token':token,'kind':'QA spreadsheet','cancel_url':reverse('dashboard')+f'?linac={record.machine_id}&book={record.book_id}'})
 
 
 @login_required

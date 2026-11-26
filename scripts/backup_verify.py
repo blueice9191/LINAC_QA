@@ -46,7 +46,23 @@ def verify_workbooks(database):
         has_working=c.execute("SELECT column_name FROM information_schema.columns WHERE table_name='qa_workbookqarecord' AND column_name='working_path'").fetchone()
         working=c.execute('SELECT working_path FROM qa_workbookqarecord WHERE working_path IS NOT NULL ORDER BY id').fetchall() if has_working else []
         book_folders=c.execute('SELECT relative_folder FROM qa_qabook ORDER BY id').fetchall() if c.execute("SELECT to_regclass('public.qa_qabook')").fetchone()[0] else []
+        dicom_jobs=c.execute('SELECT j.id,j.state,j.pdf_sha256,r.working_path FROM qa_dicomanalysis j JOIN qa_workbookqarecord r ON r.id=j.record_id').fetchall() if c.execute("SELECT to_regclass('public.qa_dicomanalysis')").fetchone()[0] else []
     file_root=Path(os.environ.get('WORKBOOK_TEMPLATE_ROOT',str(root/'AllSites'))).resolve()
+    for job,state,pdf_hash,working_path in dicom_jobs:
+        if state=='running':raise RuntimeError('Wait for DICOM analysis to finish before taking a consistent backup.')
+        parent=Path(working_path).parent
+        artifact=file_root/parent/('DICOM_'+job.hex)
+        if artifact.is_symlink() or artifact.is_junction() or not artifact.resolve().is_relative_to(file_root):raise RuntimeError('Unsafe DICOM artifact backup path.')
+        if state=='complete' and not (artifact/'results.json').is_file():raise RuntimeError('Completed DICOM source provenance is missing.')
+        if artifact.exists():
+            for path in sorted(artifact.rglob('*')):
+                if path.is_symlink() or path.is_junction() or not path.resolve().is_relative_to(file_root):raise RuntimeError('Unsafe DICOM artifact backup path.')
+                if path.is_file():
+                    data=path.read_bytes();rows.append((path.relative_to(file_root).as_posix(),hashlib.sha256(data).hexdigest(),len(data)))
+        if state=='complete':
+            pdf=parent/('DICOM_Report_'+job.hex+'.pdf');data=(file_root/pdf).read_bytes()
+            if hashlib.sha256(data).hexdigest()!=pdf_hash:raise RuntimeError('DICOM PDF integrity check failed.')
+            rows.append((pdf.as_posix(),pdf_hash,len(data)))
     for (relative,) in working+master_working:
         path=(file_root/relative).resolve()
         if not path.is_relative_to(file_root):raise RuntimeError('Working path escapes storage.')

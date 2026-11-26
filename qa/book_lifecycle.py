@@ -65,6 +65,8 @@ def rename_book(user,pk,*,label,revision):
             if QABook.objects.filter(machine=book.machine,label__iexact=label).exclude(pk=pk).exists():raise ValidationError('Another book uses this label. Choose a unique name.')
             if book.label==label:return book
             records=list(book.runs.select_for_update().order_by('pk'));source=validate_mapping(book,records)
+            from .dicom_services import require_idle
+            require_idle(records)
             entries=inventory(source)
             for item in entries:
                 if not item['dir']:
@@ -112,6 +114,8 @@ def delete_book(user,pk,*,confirmed,token):
             book=QABook.objects.select_for_update(of=('self',)).select_related('machine__site').filter(pk=pk).first()
             if not book:raise ValidationError('This book no longer exists. Reload QA.')
             authorize_book(user,book,delete=True)
+            from .dicom_services import require_idle
+            require_idle(book.runs.all())
             preview=deletion_preview(book)
             if not confirmed or token!=preview['token']:raise ValidationError('Book contents or affected reports changed. Review and confirm deletion again.')
             root=private_path(book.relative_folder)

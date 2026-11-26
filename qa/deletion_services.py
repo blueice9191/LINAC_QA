@@ -21,7 +21,8 @@ def affected_reports(record):
 
 def deletion_token(record,reports):
     from hashlib import sha256
-    return sha256((str(record.pk)+':'+','.join(str(r.pk) for r in reports)).encode()).hexdigest()
+    jobs=list(record.dicom_analyses.order_by('pk').values_list('pk','state','pdf_sha256'))
+    return sha256((str(record.pk)+':'+','.join(str(r.pk) for r in reports)+':'+str(jobs)).encode()).hexdigest()
 
 
 class FileJournal:
@@ -33,7 +34,7 @@ class FileJournal:
         if not original.is_file():raise ValidationError('Deletion expected a managed file, not a directory.')
         self.folder.mkdir(parents=True,exist_ok=True);target=self.folder/str(len(self.moved))
         try:original.replace(target)
-        except OSError as exc:raise ValidationError('Close this spreadsheet in Excel before deleting it. No records were deleted.') from exc
+        except OSError as exc:raise ValidationError('Close open QA files in Excel or the PDF viewer before deleting. No records were deleted.') from exc
         self.moved.append((original,target));self.persist()
     def persist(self):
         self.folder.mkdir(parents=True,exist_ok=True)
@@ -85,6 +86,12 @@ def _purge_reports(reports,journal):
 
 
 def _purge_record(user,record,journal,report_ids):
+    from .dicom_services import paths
+    for job in record.dicom_analyses.all():
+        folder,pdf=paths(job)
+        from .workbook_services import storage_root
+        journal.stage_tree(folder.relative_to(storage_root()).as_posix())
+        journal.stage(pdf.relative_to(storage_root()).as_posix())
     for source in record.report_sources.all():journal.stage(source.relative_path)
     record.report_sources.all().delete()
     for archived in LegacyWorkbookArchive.objects.filter(record=record,kind='revision'):journal.stage(archived.data.get('relative_path'))
@@ -105,6 +112,8 @@ def delete_qa(user,pk,*,confirmed,token):
             Machine.objects.select_for_update().get(pk=initial.machine_id)
             record=WorkbookQARecord.objects.select_for_update(of=('self',)).select_related('machine__site').get(pk=pk)
             authorize_run(user,record)
+            from .dicom_services import require_idle
+            require_idle([record])
             if not user.is_superuser and record.editor_id!=user.pk:raise PermissionDenied('You can delete only QA spreadsheets you created.')
             reports=affected_reports(record)
             if not confirmed or token!=deletion_token(record,reports):raise ValidationError('Review and confirm deletion again; the affected reports may have changed.')

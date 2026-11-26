@@ -11,6 +11,7 @@ class Site(models.Model):
     def __str__(self): return self.name
 
 class Machine(models.Model):
+    dicom_defaults = models.JSONField(default=dict,blank=True)
     mlc_type = models.CharField(max_length=20,blank=True,default="",choices=[("millennium120","Millennium 120 MLC"),("hd120","HD 120 MLC"),("dual_stack","Dual-Stack MLC"),("other","Other")])
     dicom_location = models.CharField(max_length=1000,blank=True,default="")
     site = models.ForeignKey(Site, on_delete=models.PROTECT)
@@ -97,6 +98,19 @@ class WorkbookQARecord(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
         constraints=[models.CheckConstraint(condition=models.Q(period__day=1),name='qa_workbook_period_first_day')]
+
+class DicomAnalysis(models.Model):
+    import uuid
+    id = models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
+    record = models.ForeignKey(WorkbookQARecord,on_delete=models.CASCADE,related_name='dicom_analyses')
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    configuration = models.JSONField()
+    source_folder = models.TextField()
+    state = models.CharField(max_length=16,default='running')
+    summary = models.JSONField(default=dict)
+    pdf_sha256 = models.CharField(max_length=64,blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    finished_at = models.DateTimeField(null=True,blank=True)
 
 class LegacyWorkbookArchive(models.Model):
     kind = models.CharField(max_length=20)

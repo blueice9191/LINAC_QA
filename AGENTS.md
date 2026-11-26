@@ -33,10 +33,12 @@
 - November 21: user explicitly authorized an apple-design interface rebuild. Update the presentation/motion layer and relevant documentation while preserving current workflow, permissions, personal themes and workbook/data semantics.
 
 
-- Latest authorized slice adds default-on background motion and DICOM folder-selection UI only. Regular users may edit DICOM roots on assigned site/linacs; name/serial edits are administrator-only. Do not claim images processed or reports updated.
+- November 21 slice added default-on background motion and DICOM folder-selection UI only (processing superseded below). Regular users may edit DICOM roots on assigned site/linacs; name/serial edits are administrator-only. That historical UI-only limitation is superseded by authorized processing below.
 
 - November 22 year-shelf/Open Folder slice is authorized. Keep year collections based on tagged QA period, retain repeat runs and accessible keyboard/touch fallbacks; folder Open follows existing primary-editor/admin and local-host restrictions. See PRD/ARCHITECTURE for details.
 
 - Latest book-management follow-up supports unique custom labels and duplicate calendar years; labels organize folders, not reporting dates. Persist empty books, use scoped date/template creation dialogs and preserve migration rollback copies. Storage migration 0033 requires paired database/files restoration for reversal; see ARCHITECTURE/TASKS.
 
 - Latest authorized lifecycle: explicit Close Book only; owner/admin rename, creator deletion only when all contained QA is theirs (admin bypass). Renames move whole folders with stale/open-file guards; confirmed deletes include unmanaged contents and dependent reports via one journal. For book deletion, never claim erasure if committed cleanup is pending. Inactive linac templates stay visible/editable but cannot create QA. See PRD/ARCHITECTURE for ownership and cleanup rules.
+
+- November 25 DICOM integration is authorized: scoped primary-editor/admin dialog, shared revision-checked linac defaults, recursive isolated PyLinac processing and new PDF beside each QA spreadsheet with local Open. Retain warnings/missing/ambiguous tests and hashes; no clinical acceptance or workbook writes. Active jobs block QA/book rename/deletion; journal completed artifacts with deletion and include them in combined backups. See docs/DICOM_ANALYSIS.md.

@@ -30,7 +30,7 @@ class DicomPreparationTests(TestCase):
         self.assertEqual(self.client.get(url).status_code,403)
     def test_analysis_scope_and_picker_start_cancel_fallback(self):
         run=self.start();url=reverse('dicom_analysis',args=[run.pk]);pick=reverse('dicom_pick')
-        self.assertContains(self.client.get(url),'not implemented yet')
+        self.assertContains(self.client.get(url),'OK - Analyze DICOM')
         self.machine.dicom_location=self.storage;self.machine.save()
         with patch('qa.dicom_ui.os.name','nt'),patch('qa.dicom_ui.choose_directory',return_value='') as chooser:
             self.assertEqual(self.client.post(pick,{'run':run.pk}).json(),{'path':''})

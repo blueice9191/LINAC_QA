@@ -48,3 +48,6 @@ Stop the app, then stop the local database if needed:
 Linac templates have **Deactivate/Activate** in the shared toolbar and a status at the right of each row. New inherited copies start activated. Deactivation affects only future QA template choices; existing QA and saved versions remain intact.
 
 If a book deletion reports pending staged-file cleanup, an administrator can run `.\.venv\Scripts\python manage.py retry_book_file_cleanup` (optionally `--book ID`). It retries only committed deletion journals, never live book folders. Retain paired database/file backups; these are not rewritten by user deletion.
+
+## DICOM image analysis
+From a QA spreadsheet card choose **DICOM Analysis**, select a recursive image folder and equipment, then **OK - Analyze DICOM**. Equipment choices are saved for that linac across users. Progress updates while a separate PyLinac process runs; a new PDF is saved beside QA.xlsx and opens on this Windows host after completion. Prior reports remain available. See [DICOM analysis](docs/DICOM_ANALYSIS.md) for classification, installation and review limits.

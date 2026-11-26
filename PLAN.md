@@ -13,7 +13,7 @@ Requirements, architecture and the current November 20 simplification are user-a
 | Annual extraction | Pending | User-selected annual named fields/catalog and units reviewed; Excel comparison and annual report cases pass |
 | SharePoint/internal hosting | Pending | Real tenant authentication/access, correct file/version Open, save detection/concurrency and protection verified |
 | Clinical review/operations | Pending | Accepted artifact locking/corrections, verified second sign-off, failed/not-applicable rules, backup retention approved |
-| DICOM/pylinac | Pending separate scope | Intake/tests/settings/software provenance and reviewed reference cases agreed and verified |
+| DICOM/pylinac | Local technical integration complete; clinical validation pending | Intake/tests/settings/software provenance and reviewed reference cases agreed and verified |
 
 ## Current slice verification
 - Exact-copy and folder allocation, collision/path handling, assignment and primary-editor checks, admin folded-tree/initially unselected state and old-route retirement.
@@ -65,3 +65,8 @@ Authorized next slice: template state + default assigned QA selection; book dept
 Lifecycle follow-up complete November 22: 97 regression tests; report-preserving rename and all-or-nothing tree/report deletion failure tests; native Windows file-lock warning and successful retry; browser activation/status/source filtering, explicit close, confirmed folder deletion, first-assigned default, nine theme/size layouts and keyboard/touch/no-JS access. Final restore: 33 tables/57 managed files, directory entries and modification times verified. See TASKS for checkpoint and cleanup limits.
 
 DICOM pilot: verify current release/Python dependencies; inventory/classify inputs; inspect phantom/MLC geometry and resolve ambiguous protocols; execute supported requested tests; compare relevant legacy parameters and validate overlays; export structured results and a reviewed PDF, including missing/ambiguous/failed tests and limits. Integration requires a separate approved plan.
+
+## Authorized DICOM integration slice - November 25
+1. Add revision-checked linac defaults/job state and scoped selection/progress/Open UI.
+2. Generalize standalone classification/phantom dispatch, recursive bounded input and dynamic PDF; retain missing/error/warning evidence.
+3. Verify permission/CSRF/default sharing/stale choices/lifecycle guards; run real sample end-to-end, inspect PDF/browser/native opening and combined backup restoration; checkpoint locally. Alternative phantom dispatch is verified as software wiring; clinical/reference validation requires corresponding datasets.

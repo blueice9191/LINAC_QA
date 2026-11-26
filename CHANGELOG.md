@@ -1,5 +1,12 @@
 # Changelog and decisions
 
+## November 25, 2026 - DICOM processing in QA
+- Added equipment/folder dialog with per-linac defaults shared across users, initial MLC from Setting, revision checks and actor-bound expiring folder selections.
+- Background isolated PyLinac worker recursively classifies image exports and dispatches PF/VMAT/field/CBCT and selectable imaging phantoms. Missing rotational PF is optional; ambiguous inputs and Other light/radiation remain explicit. Each invocation keeps JSON/overlays and a new hash-checked PDF beside QA.xlsx; completion opens it locally with manual Open/download fallback. No workbook writes.
+- Running jobs block QA/book deletion and book rename. Retained artifacts follow book moves, join confirmed QA/book deletion through the rollback journal and are included in combined backup/restore. New analyses invalidate stale QA-delete confirmation.
+- 104 tests passed; native PDF-lock rollback and fixture cleanup verified. Combined DICOM backup restored 34 tables/112 files, final cleaned state 34 tables/59 files.
+- Sample end-to-end: two invocations, 20 computed jobs each, 4,065 numerical values match standalone results within 1e-9. Desktop/mobile browser and PDF reviewed; known kV MTF warning retained. See docs/DICOM_ANALYSIS.md for measured checks and remaining limitations.
+
 ## November 25, 2026 - Standalone DICOM feasibility
 - Added isolated read-only inventory, PyLinac analysis, numerical verification and PDF scripts; no application/database changes. Python 3.13.7/PyLinac 3.50.0 completed all 20 requested sample analysis jobs.
 - User confirmed Millennium120, CatPhan604, QC-3, QC kV-1 and FC-2. Retained diagnostic overlays, exact dependencies and source provenance locally; all 110 source hashes unchanged. Independent VMAT arithmetic matched.

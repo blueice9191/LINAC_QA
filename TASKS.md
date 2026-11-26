@@ -30,7 +30,7 @@ Updated November 21, 2026. The requested theme/storage/master/QA/report follow-u
 - [ ] Annual selected-field catalog, native value verification and annual trends. Annual copy/Open already works.
 - [ ] SharePoint/internal hosting, remote desktop Excel integration, authentication/save detection and shared-file concurrency.
 - [ ] Clinical acceptance/locking/correction rules, authenticated second sign-off, failed/not-applicable handling and backup retention.
-- [ ] Active Directory/self-service recovery, cross-machine comparisons and an approved DICOM/pylinac slice.
+- [ ] Active Directory/self-service recovery, cross-machine comparisons and clinical DICOM acceptance/additional phantom reference datasets.
 
 ## Limits
 Open launches Excel only on this Windows/loopback hosting computer. Users must save in Excel; cached values do not establish recalculation freshness. Working files are mutable, without per-cell web audit or clinical locks. Surviving reports retain exact snapshots; explicitly confirmed deletion can purge reports/evidence. Original supplied workbooks were not changed by implementation. Source discrepancies are never silently repaired.
@@ -96,3 +96,9 @@ Latest combined restore: 32 tables / 43 managed files (`20261121T211814Z-ff278f`
 - [x] 110 sources inventoried; user confirmed Millennium120, CatPhan604, QC-3, QC kV-1 and FC-2. All 21 RT images and 88 CT slices used; one RTSTRUCT excluded.
 - [x] 20 analysis jobs computed; numerical JSON, overlays and 25-page PDF retained locally. First kV non-monotonic MTF explicitly withheld from reliable interpretation; warnings retained. See docs/DICOM_PILOT.md.
 - [x] All 110 source hashes unchanged; finite numerical outputs and 20 plots verified; independent DRGS/DRMLC arithmetic matched. Rendered PDF reviewed. Local code/docs checkpoint only; no push. Clinical acceptance, HD sample validation and platform integration remain separate work.
+
+## DICOM integration - complete (local technical workflow)
+- [x] Shared revision-checked linac defaults, scoped signed configuration/picker, asynchronous worker/progress and hash-checked PDF Open/download.
+- [x] Recursive bounded classification and all requested phantom/test dispatch; explicit missing/ambiguous/unsupported handling. Two real sample runs each computed 20 jobs; 4,065 numerical values matched the pilot within 1e-9. Alternate planar classes verified for dispatch; no alternative clinical datasets validated.
+- [x] 104 tests passed, including scope/CSRF/shared defaults/stale edits/confirmation, lifecycle guards, PDF integrity and rollback. Two browser sample runs generated/opened independent reports; 22-page PDF and desktop/mobile layouts reviewed; all 10 planar class mappings checked. Missing static angles/optional rotational and Other behavior verified. Native PDF lock refused deletion and restored staged files; closing only fixture PDFs allowed cleanup. Synthetic QA/artifacts purged; fixture accounts/site/linac/templates retired.
+- [x] Combined restore with DICOM outputs verified 34 tables/112 files; final post-cleanup restore verified 34 tables/59 files (`20261126T034304Z-07270a`). All 110 original input hashes unchanged; no pending migrations. Website refreshed; local checkpoint only, no GitHub push.
