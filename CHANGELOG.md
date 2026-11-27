@@ -1,5 +1,8 @@
 # Changelog and decisions
 
+## November 27, 2026 - Imported workbook filenames
+- New historical imports use QA_YYYY_MM.xlsx from the confirmed QA month, retaining separate folders for repeat runs. Existing files and ordinary new-template copies retain their names. Folder reservations check any existing QA filename. All 17 focused import/workbook tests passed.
+
 ## November 27, 2026 - Photon aliases and seasonal QA shelf
 - Historical name matching recognizes case/spacing/X/MV variants of each photon energy, while keeping FFF and conventional beams distinct. Existing matching ambiguity safeguards remain. Source cell text is unchanged. Existing imports/reports are not silently rewritten.
 - QA spreadsheets within a book sort newest run date first, with creation time/id as ties. Monthly covers use spring green, summer gold, autumn copper and winter blue based on the tagged month. Annual covers are unchanged.

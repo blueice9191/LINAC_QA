@@ -30,3 +30,5 @@ Final post-cleanup paired backup: `20261127T153402Z-11da12` restored 35 tables/6
 
 ## Photon label aliases — November 27 follow-up
 Import anchors normalize case and spaces, and treat X/MV as equivalent photon markers: `6x`, `6MV`, `6 MV`, `6X` → `6x`; `6xFFF`, `6FFF`, `6MV FFF`, `6X FFF` → `6xfff`. Other numeric energies follow the same rule. FFF remains distinct; electrons and bare numbers are not reclassified. Ambiguous duplicate aliases still require review. Source text is unchanged. Existing imported files/reports are not automatically renamed or regenerated; reimport affected source workbooks and review the new proposals when needed.
+
+Imported copies use `QA_YYYY_MM.xlsx`, based on the confirmed QA period (including an explicitly reviewed date override). Repeat runs keep the same filename in separate dated/numbered folders. This applies to future imports; existing working files are not renamed.

@@ -75,14 +75,15 @@ def start_workbook(user,*,machine_id,source_id,period=None,run_date,label,book_i
             parent=book.relative_folder;book_parent=parent
             private_path(parent).mkdir(parents=True,exist_ok=True)
             stem=f'{template.frequency.title()}_{run_date:%Y_%m_%d}'
+            filename=f'QA_{expected:%Y_%m}.xlsx' if import_data is not None else 'QA.xlsx'
             index=1
             while True:
                 relative=parent+'/'+stem+(f'_No{index}' if index>1 else '')
-                if WorkbookQARecord.objects.filter(working_path__iexact=relative+'/QA.xlsx').exists():index+=1;continue
+                if WorkbookQARecord.objects.filter(working_path__istartswith=relative+'/').exists():index+=1;continue
                 folder=private_path(relative)
                 try:folder.mkdir();break
                 except FileExistsError:index+=1
-            relative+='/QA.xlsx';written=private_path(relative)
+            relative+='/'+filename;written=private_path(relative)
             data=read_version(source) if import_data is None else import_data;written.write_bytes(data)
             record=WorkbookQARecord.objects.create(machine=machine,book=book,period=expected,run_date=run_date,label=label,editor=user,
                 source_version=source,frequency=template.frequency,working_path=relative,

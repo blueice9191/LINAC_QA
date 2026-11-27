@@ -122,6 +122,7 @@ class HistoricalImportTests(TestCase):
         batch=self.preview(2);reviews=self.reviews(batch);records=commit(self.user,self.machine,batch,reviews,True)
         self.assertEqual(len(records),2);self.assertEqual(QABook.objects.get().label,'2026')
         self.assertIn('/2026/Monthly_2026_11_03/',records[0].working_path);self.assertIn('/Monthly_2026_11_03_No2/',records[1].working_path)
+        self.assertTrue(all(Path(r.working_path).name=='QA_2026_11.xlsx' for r in records))
         item=HistoricalWorkbookImport.objects.get(record=records[0]);self.assertEqual(source_bytes(item),fixture(shift=3,sheet='Old readings'))
         from .workbook_report_services import create_report
         report=create_report(self.user,machine_id=self.machine.pk,from_month=date(2026,11,1),to_month=date(2026,11,1),sections=[])
@@ -178,6 +179,7 @@ class HistoricalImportTests(TestCase):
         private_path(item.relative_path).write_bytes(original)
         records=commit(self.user,self.machine,batch,reviews,True)
         self.assertEqual(records[0].book.label,'2025');self.assertEqual(records[0].period,date(2025,12,1))
+        self.assertEqual(Path(records[0].working_path).name,'QA_2025_12.xlsx')
         item.refresh_from_db();self.assertEqual(item.review['date_reason'],reviews[item.pk]['reason'])
         with self.assertRaises(ValidationError):commit(self.user,self.machine,batch,reviews,True)
         with self.assertRaises(DatabaseError),transaction.atomic():HistoricalWorkbookImport.objects.filter(pk=item.pk).delete()
