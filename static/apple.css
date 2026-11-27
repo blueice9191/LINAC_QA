@@ -106,3 +106,12 @@ body{isolation:isolate}.precision-background{position:fixed;inset:0;z-index:-1;p
 
 /* DICOM analysis configuration and progress */
 .dicom-analysis-dialog{width:min(820px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow-y:auto}.dicom-config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.dicom-config-grid select,.dicom-config-grid input{width:100%;min-width:0}.dicom-folder-field{grid-column:1/-1}.dicom-folder-field button{margin-top:8px}.dicom-job-list{list-style:none;padding:0}.dicom-job-list li{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.dicom-job-list li>span{flex:1;min-width:160px}.dicom-job-list small{display:block}.dicom-job-list form{margin:0}@media(max-width:600px){.dicom-config-grid{grid-template-columns:1fr}}
+
+/* Monthly covers: Northern Hemisphere seasons, independent of personal theme. */
+.qa-paper.qa-paper--spring{background:linear-gradient(145deg,#d8ead7,#a7cbaa);color:#203c2b;border-color:#88ad8d}
+.qa-paper.qa-paper--summer{background:linear-gradient(145deg,#f6e7b7,#e7c36d);color:#4d3b17;border-color:#c9a553}
+.qa-paper.qa-paper--autumn{background:linear-gradient(145deg,#efd2bd,#cf9873);color:#4d2d1e;border-color:#b77f5c}
+.qa-paper.qa-paper--winter{background:linear-gradient(145deg,#d9e6f1,#a1bbd5);color:#243a51;border-color:#809dbb}
+.qa-paper[class*="qa-paper--"] .qa-paper-lines{opacity:.35}
+
+.qa-paper[class*="qa-paper--"] .qa-paper-top,.qa-paper[class*="qa-paper--"] .qa-paper-bottom{color:inherit;opacity:.78}

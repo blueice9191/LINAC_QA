@@ -39,6 +39,20 @@ def fixture(*,named=False,shift=0,sheet='Output',missing=False):
 
 
 class MatchingTests(SimpleTestCase):
+    def test_photon_aliases_preserve_energy_and_fff_identity(self):
+        from .historical_matching import normalize
+        for value in ['6x','6MV','6 MV','6X','6mV','6Mv']:
+            self.assertEqual(normalize(value),'6x')
+        for value in ['6xFFF','6FFF','6MV FFF','6XFFF','6X FFF','6 MV FFF','6mv fff']:
+            self.assertEqual(normalize(value),'6xfff')
+        for value in ['6MeV','6e','6','10X','6FFF']:
+            self.assertNotEqual(normalize(value),normalize('6X'))
+        source=fixture();out=BytesIO()
+        with ZipFile(BytesIO(source)) as z,ZipFile(out,'w') as saved:
+            for info in z.infolist():saved.writestr(info,z.read(info.filename).replace(b'>6X<',b'>6 MV<') if info.filename.endswith('sheet1.xml') else z.read(info.filename))
+        plan=plan_import(fixture(named=True),out.getvalue())
+        self.assertTrue(any(f['binding']=="'Output'!$B$5" for f in plan['fields']))
+
     def test_shift_rename_missing_and_exact_preservation(self):
         source=fixture(shift=3,sheet='Old readings',missing=True);plan=plan_import(fixture(named=True),source)
         self.assertEqual(plan['sheet_pairs'],{'Output':'Old readings'})
@@ -83,6 +97,15 @@ class MatchingTests(SimpleTestCase):
 
 
 class HistoricalImportTests(TestCase):
+    def test_shelf_uses_run_date_and_season_not_import_time(self):
+        from .workbook_qa_services import start_workbook
+        records=[]
+        for month in [11,3,7,1]:
+            records.append(start_workbook(self.user,machine_id=self.machine.pk,source_id=latest_version(self.master).pk,run_date=date(2026,month,3),label=f'Month {month}'))
+        page=self.client.get(reverse('dashboard')+f'?linac={self.machine.pk}&book={records[0].book_id}')
+        self.assertEqual([r.run_date.month for r in page.context['runs']],[11,7,3,1])
+        for season in ['spring','summer','autumn','winter']:self.assertContains(page,'qa-paper--'+season)
+
     def setUp(self):
         self.storage=self.enterContext(TemporaryDirectory());self.enterContext(self.settings(WORKBOOK_TEMPLATE_ROOT=self.storage))
         U=get_user_model();self.admin=U.objects.create_superuser('admin');self.user=U.objects.create_user('editor');self.peer=U.objects.create_user('peer');self.outside=U.objects.create_user('outside')

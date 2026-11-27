@@ -84,3 +84,5 @@ Four-scene follow-up: render Scenes1/3/4 with approved pipeline, verify all nine
 3. Verify shifted/renamed/missing/conflicting cells, dates, permissions/CSRF/stale template, rollback/deletion/trend eligibility; browser and sample native preservation checks; paired restore and checkpoint.
 
 Historical import acceptance met: scoped upload/review/filing, repeat folders, source immutability, rollback/deletion and native preservation verified. Evidence and remaining limits: [historical import](docs/HISTORICAL_IMPORT.md).
+
+Authorized shelf/import follow-up: add/test photon aliases, QA-date ordering and seasonal covers. Inspect cleanup examples before implementing deletion rules; retain all managed evidence.

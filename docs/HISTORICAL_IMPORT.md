@@ -27,3 +27,6 @@ The output date sets the QA month, numeric year book and `Monthly_YYYY_MM_DD` fo
 - Pre-change paired restore: `20261127T151510Z-5dfecc` (34 tables/59 files). New-schema restore including an actual retained synthetic import source: `20261127T153113Z-6a1e97` (35 tables/63 files); database and managed-file hashes matched. Backups remain local/ignored.
 
 Final post-cleanup paired backup: `20261127T153402Z-11da12` restored 35 tables/61 managed files. Originals and backups remain ignored by Git.
+
+## Photon label aliases — November 27 follow-up
+Import anchors normalize case and spaces, and treat X/MV as equivalent photon markers: `6x`, `6MV`, `6 MV`, `6X` → `6x`; `6xFFF`, `6FFF`, `6MV FFF`, `6X FFF` → `6xfff`. Other numeric energies follow the same rule. FFF remains distinct; electrons and bare numbers are not reclassified. Ambiguous duplicate aliases still require review. Source text is unchanged. Existing imported files/reports are not automatically renamed or regenerated; reimport affected source workbooks and review the new proposals when needed.

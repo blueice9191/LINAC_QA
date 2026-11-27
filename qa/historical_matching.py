@@ -24,6 +24,11 @@ def package_data(data):
 def normalize(value):
     text=re.sub(r'\s+',' ',str(value)).strip()
     text=re.sub(r'^(?:section\s+)?[A-Z](?:\d+(?:\.\d+)*)?[.:)]\s*','',text,flags=re.I)
+    # Canonicalize photon beam notation, including labels inside table headings.
+    # An explicit X/MV marker or FFF is required: plain numbers and electrons
+    # must not become photon energies. Preserve the FFF distinction.
+    text=re.sub(r'(?<![\w.])(\d+(?:\.\d+)?)\s*(?:(?:mv|x)\s*(fff)?|(fff))(?![\w])',
+        lambda m:str(float(m[1])).removesuffix('.0')+'x'+('fff' if m[2] or m[3] else ''),text,flags=re.I)
     return re.sub(r'[^a-z0-9%]+','',text.casefold())
 
 def anchors(sheet,low=0,high=1048577):

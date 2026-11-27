@@ -123,3 +123,7 @@ Latest combined restore: 32 tables / 43 managed files (`20261121T211814Z-ff278f`
 - [x] Automated/browser/sample preservation, lifecycle/backup restoration and documentation/checkpoint.
 
 Verification: 118 regression tests passed, including 10 focused import tests; browser/native/paired-restore evidence in docs/HISTORICAL_IMPORT.md. Monthly only; uncertain bindings require review. Native Excel verified 138 proposed names in the sample; no source edits.
+
+## November 27 follow-up
+- [x] Photon naming aliases, newest-run-first QA cards and Northern Hemisphere seasonal monthly covers. 120 regression tests passed, including twelve focused import/shelf tests. Synthetic seasonal covers visually checked; paired backup restoration verified. Cleanup remains pending scope clarification.
+- [ ] Admin cleanup: obtain example paths, define safe candidates and preview/confirmation before deletion.

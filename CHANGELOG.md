@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 27, 2026 - Photon aliases and seasonal QA shelf
+- Historical name matching recognizes case/spacing/X/MV variants of each photon energy, while keeping FFF and conventional beams distinct. Existing matching ambiguity safeguards remain. Source cell text is unchanged. Existing imports/reports are not silently rewritten.
+- QA spreadsheets within a book sort newest run date first, with creation time/id as ties. Monthly covers use spring green, summer gold, autumn copper and winter blue based on the tagged month. Annual covers are unchanged.
+- Admin cleanup requested; examples needed because verification-named XLSX files can be referenced immutable history, not disposable temporary files.
+
 ## November 27, 2026 - Historical monthly spreadsheet import
 - Added Import Spreadsheet beside Add new Book for assigned regular users. Select an active monthly linac template and multiple older .xlsx files; review proposed names, units/method metadata, original formulas and output dates before filing. Renamed/shifted layouts use label/header evidence; unresolved matches stay unnamed.
 - Retained exact originals and immutable import plans/provenance. Prepared copies change only name/catalog package parts; year books and repeat-safe monthly folders are created atomically. Imported saved results are immediately eligible for existing trends.

@@ -43,7 +43,7 @@ def dashboard(request):
     if machine_id is None and not request.user.is_superuser:
         first=machines.first();machine_id=first.pk if first else None
     if machine_id and not machines.filter(pk=machine_id).exists():raise PermissionDenied('This linac is not assigned to you.')
-    runs=WorkbookQARecord.objects.filter(machine__in=machines).select_related('machine__site','editor').order_by('-created_at','-pk')
+    runs=WorkbookQARecord.objects.filter(machine__in=machines).select_related('machine__site','editor').order_by('-run_date','-created_at','-pk')
     if machine_id:runs=runs.filter(machine_id=machine_id)
     elif request.user.is_superuser:runs=runs.none()
     from django.db.models import Count,Q
@@ -61,6 +61,8 @@ def dashboard(request):
     if selected_book:runs=runs.filter(book=selected_book)
     take=min(take,max(12,runs.count()))
     rows=list(runs[:take+1]);more=len(rows)>take
+    for run in rows:
+        run.season={12:'winter',1:'winter',2:'winter',3:'spring',4:'spring',5:'spring',6:'summer',7:'summer',8:'summer',9:'autumn',10:'autumn',11:'autumn'}[run.period.month]
     sites=[]
     if request.user.is_superuser:
         by_site={}
