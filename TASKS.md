@@ -116,3 +116,10 @@ Latest combined restore: 32 tables / 43 managed files (`20261121T211814Z-ff278f`
 - [x] Nine new theme-matched VP9-alpha assets rendered, visually inspected and fully decoded; source hashes unchanged. Approved Scene2 assets retained; 12 files total.
 - [x] Independent random scene selection followed by theme lookup; only one selected asset loads. 12-second overall watchdog accommodates longest scene; feathering/reveal/access rules unchanged.
 - [x] Browser verified all 12 combinations, natural ended event for each scene, all four mobile choices, replay/skip, reduced-motion/no-JS and failed media. 108 tests passed; combined restore verified 34 tables/59 files (`20261126T170005Z-a20f5f`). Docs/provenance updated; local checkpoint only, no push.
+
+## Historical monthly import - completed November 27
+- [x] Conservative matching, original-byte preservation, reviewable naming/date and active template selection.
+- [x] Scoped batch upload/review/commit; year book and dated folder creation with provenance and trend eligibility.
+- [x] Automated/browser/sample preservation, lifecycle/backup restoration and documentation/checkpoint.
+
+Verification: 118 regression tests passed, including 10 focused import tests; browser/native/paired-restore evidence in docs/HISTORICAL_IMPORT.md. Monthly only; uncertain bindings require review. Native Excel verified 138 proposed names in the sample; no source edits.

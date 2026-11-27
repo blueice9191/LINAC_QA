@@ -37,8 +37,9 @@ def stable_working_bytes(record):
     return data,after
 
 
-def start_workbook(user,*,machine_id,source_id,period=None,run_date,label,book_id=None):
+def start_workbook(user,*,machine_id,source_id,period=None,run_date,label,book_id=None,import_data=None):
     require_regular(user);written=None;folder=None;book_parent=None
+    if import_data is not None:validate_workbook(import_data,'historical.xlsx')
     selected=WorkbookTemplateVersion.objects.select_related('template__machine__site').get(pk=source_id)
     authorize_template(user,selected.template)
     if not selected.template.is_active:raise ValidationError('This linac template is deactivated. Activate it before creating QA.')
@@ -46,8 +47,10 @@ def start_workbook(user,*,machine_id,source_id,period=None,run_date,label,book_i
     if selected.template.working_path:
         if selected.template.versions.order_by('-number').first().pk!=source_id:raise ValidationError('The template changed. Reload before creating QA.')
         # Saved-master capture is an independent versioned operation, retained even if subsequent QA creation fails.
-        from .master_workbooks import master_working
-        source_id=master_working(user,selected.template_id,snapshot=True)[2].pk
+        from .master_workbooks import master_working,stable_bytes
+        if import_data is None:source_id=master_working(user,selected.template_id,snapshot=True)[2].pk
+        elif sha256(stable_bytes(private_path(selected.template.working_path))).hexdigest()!=selected.sha256:
+            raise ValidationError('The saved linac master changed. Upload again to review the current template.')
     try:
         with transaction.atomic():
             machine=Machine.objects.select_for_update().select_related('site').get(pk=machine_id)
@@ -80,7 +83,7 @@ def start_workbook(user,*,machine_id,source_id,period=None,run_date,label,book_i
                 try:folder.mkdir();break
                 except FileExistsError:index+=1
             relative+='/QA.xlsx';written=private_path(relative)
-            data=read_version(source);written.write_bytes(data)
+            data=read_version(source) if import_data is None else import_data;written.write_bytes(data)
             record=WorkbookQARecord.objects.create(machine=machine,book=book,period=expected,run_date=run_date,label=label,editor=user,
                 source_version=source,frequency=template.frequency,working_path=relative,
                 initial_sha256=sha256(data).hexdigest(),initial_mtime_ns=written.stat().st_mtime_ns)

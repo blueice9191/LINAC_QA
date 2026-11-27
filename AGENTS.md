@@ -48,3 +48,5 @@
 - Theme/replay follow-up: use the current theme's calibrated alpha video; brand logo/title replays every click via /intro/. Preserve authentication/theme and Continue to QA for signed-in users. Forced replay bypasses only the once-per-tab marker; keep accessibility/error fallbacks.
 
 - Four-scene expansion authorized November 26: choose randomly from all four reviewed scenes, then select the current calibrated theme asset. Preserve existing feathering/reveal and replay/session/access rules; request only the selected file. Use a longest-scene-safe watchdog.
+
+- November 27 historical monthly import is authorized: review stable-name/label matches before filing; retain original bytes, skip unresolved cells, require an explained output-date override, and preserve imported source provenance in deletion/backup services. Annual import remains pending. See docs/HISTORICAL_IMPORT.md.

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Import Spreadsheet · QA Platform{% endblock %}
+{% block content %}
+<section class="panel historical-import">
+  <div class="dialog-heading"><div><p class="meta">{{ machine.site.name }} / {{ machine.name }}</p><h1>{% if review %}Review historical import{% else %}Import Spreadsheet{% endif %}</h1></div><a class="button" href="{% url 'dashboard' %}?linac={{ machine.pk }}">Back to QA</a></div>
+  {% if not has_sources %}<p>An active monthly linac template is required. Inherit or activate one on Templates first.</p>
+  {% else %}
+  <p>Monthly .xlsx files only. Your original files remain unchanged. The selected active template supplies names and report metadata; no calculations or clinical validation are performed.</p>
+  {% if review %}<p>Check each proposed match against the original spreadsheet, especially units, energy and test method. For a different layout, enter a single-cell reference such as <code>'Output'!$C$5</code>. Leave uncertain or absent fields blank to skip them. Existing stable names are retained. The output-page date determines the year book and run folder; explain any date override.</p>{% endif %}
+  <form method="post" enctype="multipart/form-data" data-dirty-form>{% csrf_token %}{{ form.non_field_errors }}
+  {% if review %}
+    {% for row in form.rows %}
+    <article class="import-workbook">
+      <h2>{{ row.item.original_filename }}</h2>
+      <p class="meta">{{ row.item.plan.matched }} / {{ row.item.plan.total }} proposed bindings · Template {{ row.item.template_version.template.name }} v{{ row.item.template_version.number }}</p>
+      {% if row.item.plan.duplicate %}<p role="status">This exact source was imported before. Continue only if you intend to add another separate run.</p>{% endif %}
+      <p>{{ row.include }} {{ row.include.label_tag }} {{ row.include.errors }}</p>
+      <p>{{ row.date.label_tag }} {{ row.date }} {{ row.date.errors }}</p>
+      <p>{{ row.reason.label_tag }} {{ row.reason }} {{ row.reason.errors }}</p>
+      <details><summary>Review {{ row.item.plan.total }} tracked fields and section labels</summary>
+        <div class="import-table-wrap"><table><thead><tr><th scope="col">Template field</th><th scope="col">Older workbook reference</th><th scope="col">Saved value / evidence</th></tr></thead><tbody>
+        {% for binding in row.bindings %}<tr><td>{{ binding.field.label_tag }}<small>{{ binding.proposal.label }} · {{ binding.proposal.role }}{% if binding.proposal.unit %} · {{ binding.proposal.unit }}{% endif %}</small>{% for key,value in binding.proposal.dimensions.items %}<small>{{ key }}: {{ value }}</small>{% endfor %}<small>Template: {{ binding.proposal.template_sheet }}!{{ binding.proposal.template_cell }}</small></td><td>{{ binding.field }}{{ binding.field.errors }}</td><td>{{ binding.proposal.value|default:'—' }}<small>{{ binding.proposal.reason }}</small>{% if binding.proposal.formula %}<details><summary>Original formula</summary><code>{{ binding.proposal.formula }}</code></details>{% endif %}</td></tr>{% endfor %}
+        </tbody></table></div>
+      </details>
+    </article>
+    {% endfor %}
+    <p>{{ form.confirmed }} {{ form.confirmed.label_tag }} {{ form.confirmed.errors }}</p>
+    <button class="primary" type="submit">Import selected spreadsheets</button>
+  {% else %}
+    {{ form.as_p }}<p class="meta">Select up to 12 files, maximum 25 MB each and 100 MB total. Different sheet names or layouts require review before filing.</p>
+    <button class="primary" type="submit">Review import</button>
+  {% endif %}
+  </form>{% endif %}
+</section>
+<style>.historical-import{max-width:1200px;margin:auto;padding:clamp(16px,3vw,32px)}.import-workbook{margin:1.5rem 0;padding:1rem;border:1px solid var(--border);border-radius:16px}.import-table-wrap{overflow:auto;margin-top:1rem}.import-table-wrap table{width:100%;text-align:left}.import-table-wrap td,.import-table-wrap th{padding:.7rem;vertical-align:top}.import-table-wrap input{min-width:230px}.import-table-wrap small{opacity:.7}.historical-import details>summary{cursor:pointer;padding:.7rem 0}.historical-import input[type=checkbox]{width:auto;display:inline}.historical-import input[type=checkbox]+label{display:inline;line-height:1.6;margin-left:.5rem}.historical-import input[type=date]{width:auto}.import-table-wrap label{overflow-wrap:anywhere;margin-top:0}.historical-import .dialog-heading{gap:16px;flex-wrap:wrap}</style>
+{% endblock %}

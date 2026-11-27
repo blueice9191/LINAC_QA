@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 27, 2026 - Historical monthly spreadsheet import
+- Added Import Spreadsheet beside Add new Book for assigned regular users. Select an active monthly linac template and multiple older .xlsx files; review proposed names, units/method metadata, original formulas and output dates before filing. Renamed/shifted layouts use label/header evidence; unresolved matches stay unnamed.
+- Retained exact originals and immutable import plans/provenance. Prepared copies change only name/catalog package parts; year books and repeat-safe monthly folders are created atomically. Imported saved results are immediately eligible for existing trends.
+- Integrated source cleanup with confirmed QA/book deletion and paired backups. Verified focused tests, browser desktop/mobile flow, native Excel bindings and isolated backup restoration; details and limits in docs/HISTORICAL_IMPORT.md. No GitHub push requested.
+
 ## November 26, 2026 - Four-scene randomized intro
 - Processed the remaining three source scenes into nine transparent, theme-calibrated VP9 assets, retaining approved Scene2 renders. All new decodes/alpha and unchanged source hashes verified. Reproducible builder added; raw footage/intermediates remain ignored.
 - Shared stage now contains all 12 full static URLs. Each initial entry/logo replay randomly chooses a scene and loads only its current-theme file. Centering, four-edge feathering, sequential reveal and authentication/theme rules remain. Watchdog extended to 12 seconds for the longer clips.

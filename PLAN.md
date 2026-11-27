@@ -77,3 +77,10 @@ Integrate the reviewed alpha asset; preserve technical background and login beha
 Theme/replay follow-up: generate and verify three alpha variants; choose by theme; route logo to repeatable intro while preserving authentication; verify palette/brightness, repeated clicks, both roles and access fallbacks; maintain docs and checkpoint.
 
 Four-scene follow-up: render Scenes1/3/4 with approved pipeline, verify all nine new alpha assets and source integrity, integrate random scene/theme selection, test every combination plus longest-clip completion/replay/fallbacks, document and checkpoint.
+
+## Historical monthly spreadsheet import - authorized November 27
+1. Build conservative layout-tolerant matching and narrow name/catalog injection; verify native-part preservation and output date handling.
+2. Add scoped multi-upload/active-template selection and editable review; commit into year books/date folders with repeat suffixes and source provenance.
+3. Verify shifted/renamed/missing/conflicting cells, dates, permissions/CSRF/stale template, rollback/deletion/trend eligibility; browser and sample native preservation checks; paired restore and checkpoint.
+
+Historical import acceptance met: scoped upload/review/filing, repeat folders, source immutability, rollback/deletion and native preservation verified. Evidence and remaining limits: [historical import](docs/HISTORICAL_IMPORT.md).

@@ -86,6 +86,7 @@ def _purge_reports(reports,journal):
 
 
 def _purge_record(user,record,journal,report_ids):
+    if hasattr(record,'historical_import'):journal.stage(record.historical_import.relative_path)
     from .dicom_services import paths
     for job in record.dicom_analyses.all():
         folder,pdf=paths(job)

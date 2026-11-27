@@ -82,7 +82,7 @@ def create_report(user,*,machine_id,from_month,to_month,sections,included_runs=N
                 if not record.working_path:
                     skipped.append(f'{record.label}: archived run has no working file. See its retained report.');continue
                 data,stat=stable_working_bytes(record);digest=sha256(data).hexdigest()
-                if digest==record.initial_sha256 and stat.st_mtime_ns==record.initial_mtime_ns:
+                if digest==record.initial_sha256 and stat.st_mtime_ns==record.initial_mtime_ns and not hasattr(record,'historical_import'):
                     skipped.append(f'{record.label}: untouched template copy excluded. Save performed QA in Excel first.');continue
                 catalog=catalog_for_workbook(data);result=extract_saved(data,catalog)
                 identity=next((result['fields'].get(f['excel_name']) for f in catalog.get('shared_worksheet_context',[]) if f.get('metric_id')=='machine_identity'),None)

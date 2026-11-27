@@ -1,0 +1,29 @@
+# Historical monthly spreadsheet import
+
+Authorized November 27, 2026. [Requirements](../PRD.md), [design](../ARCHITECTURE.md) and [roadmap](../PLAN.md) own the product rules.
+
+## Use
+1. Sign in with the regular account assigned to the site **and** linac. Select the linac on QA, then **Import Spreadsheet** beside **Add new Book**.
+2. Choose an active monthly linac template when more than one exists. Select up to 12 `.xlsx` files (25 MB each, 100 MB total).
+3. Review the output/run date and expand the tracked-field list. Each proposal shows its stable name, template metadata/reference, old reference, saved value, matching evidence and original formula when present. Correct references using `'Sheet name'!$B$5`, or leave uncertain/absent fields blank. Existing names remain unchanged.
+4. Check units, energy and historical methods against the actual workbook. An explained date override is required when the output date cannot be read or is changed. Confirm and import.
+
+The output date sets the QA month, numeric year book and `Monthly_YYYY_MM_DD` folder under that book. Repeated dates use `_No2`, `_No3`, etc. Exact previously imported source bytes produce a duplicate warning; repeats remain separate. Existing custom-labeled books are not inferred from their labels: imports reuse/create the numeric year book.
+
+## Integrity and limits
+- Matching uses valid stable names first, then unique sheet/section/row/header labels and consistent structural anchors. Different layouts are supported through review, not assumed equivalent. Missing/ambiguous cells are skipped unless the reviewer supplies a valid reference.
+- The platform does not prove clinical equivalence, calculate formulas, update external links or infer PASS. Saved formula values may be stale. Copying a template's metadata does not establish that the old test used the same units or method.
+- Targeted ZIP/XML editing adds global names and the reviewed template catalog. Worksheet XML, styles, measurements, formulas, images and native objects remain unchanged. The user's source file is never overwritten.
+- Original uploads, template version/hash, proposed plan, actor and final approved bindings/date reason are retained. A failed filing batch rolls back all its QA records/files/books; its original previews remain available. An unfinished preview is retained evidence, not a completed QA or trend point.
+- Confirmed QA/book deletion includes the retained original and dependent reports through the existing journal. Other records and shared configuration survive. Paired backups include unfinished preview sources as well as completed imports.
+- Imported records can enter the existing monthly trends immediately; the usual missing/error/type/identity checks still apply. Annual imports, `.xls`, automatic clinical interpretation and guaranteed recognition of arbitrary layouts are outside this slice.
+- Review batches are capped at 18,000 fields to remain within the existing bounded form limit. For large templates, import fewer workbooks together.
+
+## Verification
+- Full regression suite: **118 tests passed**. Django system check and migration consistency check passed.
+- Ten focused automated tests cover shifted/renamed sheets, absent cells, ambiguous sheet matches, exact native-part preservation, stable-name conflicts, 1904 dates/errors, manual date overrides, original-byte integrity, permissions/CSRF, active-template guards, two-item rollback, repeat folders, report eligibility and immutable-source deletion rules.
+- Browser: synthetic assigned user/linac, multi-step upload/review/import into a newly created 2026 book, repeat import warning, 1440px desktop and 390px mobile review with no page overflow. Synthetic QA deleted through the journal; test user/site/linac/templates retired with audit history. Evidence is local under `output/playwright/historical/`.
+- Read-only sample: original `TrueBeam_SN5717_Monthly_After2026Annual.xlsx` against the frozen named monthly template produced **138/246** proposed name bindings and output date **2026-11-06**. The remaining 108 were left unresolved. This is matching evidence, not approval of those clinical meanings. Hidden desktop Excel, external-link updates disabled and read-only, resolved all 138 proposed names; disposable workbook bytes remained unchanged. All 99 unrelated original ZIP parts were byte-identical.
+- Pre-change paired restore: `20261127T151510Z-5dfecc` (34 tables/59 files). New-schema restore including an actual retained synthetic import source: `20261127T153113Z-6a1e97` (35 tables/63 files); database and managed-file hashes matched. Backups remain local/ignored.
+
+Final post-cleanup paired backup: `20261127T153402Z-11da12` restored 35 tables/61 managed files. Originals and backups remain ignored by Git.

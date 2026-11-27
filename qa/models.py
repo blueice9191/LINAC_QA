@@ -99,6 +99,21 @@ class WorkbookQARecord(models.Model):
     class Meta:
         constraints=[models.CheckConstraint(condition=models.Q(period__day=1),name='qa_workbook_period_first_day')]
 
+class HistoricalWorkbookImport(models.Model):
+    import uuid
+    batch = models.UUIDField(default=uuid.uuid4)
+    record = models.OneToOneField(WorkbookQARecord,on_delete=models.CASCADE,null=True,blank=True,related_name='historical_import')
+    machine = models.ForeignKey(Machine,on_delete=models.PROTECT)
+    template_version = models.ForeignKey(WorkbookTemplateVersion,on_delete=models.PROTECT)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    relative_path = models.CharField(max_length=400,unique=True)
+    sha256 = models.CharField(max_length=64)
+    size = models.PositiveIntegerField()
+    original_filename = models.CharField(max_length=200)
+    plan = models.JSONField()
+    review = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)
+
 class DicomAnalysis(models.Model):
     import uuid
     id = models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)

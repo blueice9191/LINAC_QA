@@ -35,7 +35,7 @@ def verify_workbooks(database):
         rows=c.execute('SELECT relative_path,sha256,size FROM qa_workbooktemplateversion ORDER BY id').fetchall()
         if c.execute("SELECT to_regclass('public.qa_workbookqarevision')").fetchone()[0]:
             rows+=c.execute('SELECT relative_path,sha256,size FROM qa_workbookqarevision ORDER BY id').fetchall()
-        for table in ['qa_preparationsource','qa_preparedworkbook','qa_savedreportsource','qa_organizationbranding']:
+        for table in ['qa_historicalworkbookimport','qa_preparationsource','qa_preparedworkbook','qa_savedreportsource','qa_organizationbranding']:
             if c.execute('SELECT to_regclass(%s)',('public.'+table,)).fetchone()[0]:
                 rows+=c.execute(sql.SQL("SELECT relative_path,sha256,size FROM {} WHERE relative_path <> '' ORDER BY id").format(sql.Identifier(table))).fetchall()
         if c.execute("SELECT to_regclass('public.qa_legacyworkbookarchive')").fetchone()[0]:
