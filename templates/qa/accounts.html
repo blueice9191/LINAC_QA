@@ -5,6 +5,7 @@
 {% include 'qa/logo_setting.html' %}
 {% include 'qa/theme_setting.html' %}
 {% include 'qa/motion_setting.html' %}
+{% if user.is_superuser %}<section class="panel configform"><h2>Storage maintenance</h2><p>Keep the active workspace tidy while preserving historical evidence.</p><a class="button" href="{% url 'storage_cleanup' %}">Clean Up Temporary Files</a></section>{% endif %}
 <div class="directory-grid">
 <section class="panel directory-column" aria-labelledby="sites-heading">
   <div class="directory-heading"><h2 id="sites-heading">Sites</h2><span class="meta">{{ sites|length }} site{{ sites|length|pluralize }}</span></div>

@@ -126,4 +126,10 @@ Verification: 118 regression tests passed, including 10 focused import tests; br
 
 ## November 27 follow-up
 - [x] Photon naming aliases, newest-run-first QA cards and Northern Hemisphere seasonal monthly covers. 120 regression tests passed, including twelve focused import/shelf tests. Synthetic seasonal covers visually checked; paired backup restoration verified. Cleanup remains pending scope clarification.
-- [ ] Admin cleanup: obtain example paths, define safe candidates and preview/confirmation before deletion.
+- [x] Admin cleanup examples reviewed, archive approach approved and implemented; evidence below.
+
+- [x] Inspected user-named storage folders and database references: all listed files are referenced; 15 of 17 golden files belong to deleted templates. Saved docs/STORAGE_CLEANUP_PROPOSAL.md.
+- [x] Archive root/retention approved November 27.
+- [x] Implemented admin preview/confirmation and automatic golden archival. Applied approved cleanup: 53 files archived, six listed folders removed from AllSites, only two current golden files remain. 127 regression tests passed; retained hashes and paired two-root restoration verified. See docs/STORAGE_CLEANUP_PROPOSAL.md.
+
+- [x] Imported workbook filenames use QA_YYYY_MM.xlsx from the confirmed period; repeat folders preserved. Verification recorded in CHANGELOG.

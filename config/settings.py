@@ -5,6 +5,7 @@ import secrets
 BASE_DIR = Path(__file__).resolve().parent.parent
 RUNTIME = BASE_DIR / '.runtime'
 WORKBOOK_TEMPLATE_ROOT = Path(os.environ.get('WORKBOOK_TEMPLATE_ROOT',str(BASE_DIR/'AllSites')))
+WORKBOOK_ARCHIVE_ROOT = os.environ.get('WORKBOOK_ARCHIVE_ROOT') or None
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 21000  # Bounded 5,000-field preparation review (4 controls per new field).
 RUNTIME.mkdir(exist_ok=True)
 secret_file = RUNTIME / 'django-secret'

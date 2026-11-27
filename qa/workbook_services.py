@@ -20,10 +20,22 @@ def storage_root():
 
 
 def private_path(relative):
-    root=storage_root(); path=(root/relative).resolve()
-    if not path.is_relative_to(root) or path==root:
-        raise ValidationError('Invalid managed file location.')
-    return path
+    from .models import ArchivedStorageFile
+    from .storage_paths import resolve,archive_root_for
+    try:
+        from pathlib import PurePosixPath
+        from django.db.models import Q
+        ancestors=[str(p) for p in PurePosixPath(relative).parents if str(p)!='.']
+        archived=ArchivedStorageFile.objects.filter(Q(relative_path=relative)|Q(relative_path__in=ancestors,is_directory=True)).exists()
+        return resolve(relative,storage_root(),archive_root_for(storage_root(),settings.BASE_DIR,getattr(settings,'WORKBOOK_ARCHIVE_ROOT',None)),archived)
+    except (ValueError,TypeError) as exc:raise ValidationError('Invalid managed file location.') from exc
+
+def storage_relative(path):
+    from .storage_paths import archive_root_for
+    path=Path(path).resolve();archive=archive_root_for(storage_root(),settings.BASE_DIR,getattr(settings,'WORKBOOK_ARCHIVE_ROOT',None))
+    for root in [archive,storage_root()]:
+        if path.is_relative_to(root):return path.relative_to(root).as_posix()
+    raise ValidationError('File is outside managed storage.')
 
 
 def folder_component(value):
@@ -136,6 +148,8 @@ def mutate_template(user,action,*,template_id=None,machine_id=None,revision=None
     written=[]
     try:
         with transaction.atomic():
+            from django.db import connection
+            with connection.cursor() as c:c.execute('SELECT pg_advisory_xact_lock(84732612)')
             original=None
             if template_id:
                 owner_machine=WorkbookTemplate.objects.values_list('machine_id',flat=True).get(pk=template_id)
@@ -162,6 +176,9 @@ def mutate_template(user,action,*,template_id=None,machine_id=None,revision=None
                 if not confirmed:raise ValidationError('Confirm template deletion.')
                 before=template_state(original);original.is_deleted=True;original.revision+=1;original.save()
                 audit(user,'workbook_template.deleted',f'workbook-template:{original.pk}',before,template_state(original),reason)
+                if not original.machine_id:
+                    from .storage_cleanup import archive_files
+                    archive_files(user,list(original.versions.values_list('relative_path',flat=True)),written)
                 return original
             if not name.strip() or len(name.strip())>160:raise ValidationError('Enter a template name of up to 160 characters.')
             source=None
@@ -201,6 +218,9 @@ def mutate_template(user,action,*,template_id=None,machine_id=None,revision=None
                 destination=private_path(relative);destination.write_bytes(data);written.append(destination)
                 template.working_path=relative;template.save(update_fields=['working_path'])
             audit(user,'workbook_template.'+action,f'workbook-template:{template.pk}',before,template_state(template),reason)
+            if not template.machine_id:
+                from .storage_cleanup import archive_files
+                archive_files(user,list(template.versions.exclude(pk=latest_version(template).pk).values_list('relative_path',flat=True)),written)
             return template
     except Exception:
         for path in written:path.unlink(missing_ok=True)

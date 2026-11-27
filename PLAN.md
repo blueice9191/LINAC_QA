@@ -86,3 +86,8 @@ Four-scene follow-up: render Scenes1/3/4 with approved pipeline, verify all nine
 Historical import acceptance met: scoped upload/review/filing, repeat folders, source immutability, rollback/deletion and native preservation verified. Evidence and remaining limits: [historical import](docs/HISTORICAL_IMPORT.md).
 
 Authorized shelf/import follow-up: add/test photon aliases, QA-date ordering and seasonal covers. Inspect cleanup examples before implementing deletion rules; retain all managed evidence.
+
+## Storage cleanup — approved slice
+Approved archive location/retention; implement preview and guarded migration, golden lifecycle/UI, regression and paired restore, and apply the reviewed cleanup. Acceptance: [storage cleanup proposal](docs/STORAGE_CLEANUP_PROPOSAL.md).
+
+Storage cleanup acceptance met November 27: preview/application, historical access and golden lifecycle verified; approved files archived and paired restoration passed. Result and rollback references: docs/STORAGE_CLEANUP_PROPOSAL.md.

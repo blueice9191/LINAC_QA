@@ -90,9 +90,9 @@ def _purge_record(user,record,journal,report_ids):
     from .dicom_services import paths
     for job in record.dicom_analyses.all():
         folder,pdf=paths(job)
-        from .workbook_services import storage_root
-        journal.stage_tree(folder.relative_to(storage_root()).as_posix())
-        journal.stage(pdf.relative_to(storage_root()).as_posix())
+        from .workbook_services import storage_relative
+        journal.stage_tree(storage_relative(folder))
+        journal.stage(storage_relative(pdf))
     for source in record.report_sources.all():journal.stage(source.relative_path)
     record.report_sources.all().delete()
     for archived in LegacyWorkbookArchive.objects.filter(record=record,kind='revision'):journal.stage(archived.data.get('relative_path'))

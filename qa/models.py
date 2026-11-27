@@ -216,6 +216,14 @@ class AuditEvent(models.Model):
     class Meta:
         ordering = ['-created_at', '-id']
 
+class ArchivedStorageFile(models.Model):
+    is_directory = models.BooleanField(default=False)
+    relative_path = models.CharField(max_length=400,unique=True)
+    sha256 = models.CharField(max_length=64)
+    size = models.PositiveBigIntegerField()
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT)
+    created_at = models.DateTimeField(auto_now_add=True)
+
 class UserDirectoryState(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='directory_state')
     is_deleted = models.BooleanField(default=False)

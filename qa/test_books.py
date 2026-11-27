@@ -56,7 +56,7 @@ class BookManagementTests(TestCase):
     def test_folder_upgrade_preserves_bytes_mtime_extra_files_and_frozen_sources(self):
         run=self.legacy_run();old=private_path(run.working_path);data=old.read_bytes();mtime=old.stat().st_mtime_ns
         (old.parent/'notes.txt').write_text('Preserve me')
-        frozen=private_path('_History/test_frozen.xlsx');frozen.parent.mkdir(exist_ok=True);frozen.write_bytes(data)
+        frozen=private_path('_History/test_frozen.xlsx');frozen.parent.mkdir(parents=True,exist_ok=True);frozen.write_bytes(data)
         source=SavedReportSource.objects.create(record=run,relative_path='_History/test_frozen.xlsx',sha256=sha256(data).hexdigest(),size=len(data),catalog={},payload={'old_path':run.working_path},created_by=self.user)
         original_payload=source.payload.copy()
         with TemporaryDirectory() as rollback:self.assertEqual(reorganize_books(rollback_root=rollback),1);self.assertTrue(list(Path(rollback).rglob('manifest.json')))

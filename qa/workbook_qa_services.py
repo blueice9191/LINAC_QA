@@ -133,4 +133,5 @@ def open_workbook_folder(user,record,remote_address):
     check_local_open(remote_address)
     try:os.startfile(str(path.parent))
     except OSError as exc:raise ValidationError('Windows could not open the QA folder.') from exc
-    audit(user,'workbook_qa.folder_opened',f'workbook-qa:{record.pk}',after={'working_folder':str(path.parent.relative_to(settings.WORKBOOK_TEMPLATE_ROOT))})
+    from .workbook_services import storage_relative
+    audit(user,'workbook_qa.folder_opened',f'workbook-qa:{record.pk}',after={'working_folder':storage_relative(path.parent)})

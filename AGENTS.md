@@ -50,3 +50,5 @@
 - Four-scene expansion authorized November 26: choose randomly from all four reviewed scenes, then select the current calibrated theme asset. Preserve existing feathering/reveal and replay/session/access rules; request only the selected file. Use a longest-scene-safe watchdog.
 
 - November 27 historical monthly import is authorized: review stable-name/label matches before filing; retain original bytes, skip unresolved cells, require an explained output-date override, and preserve imported source provenance in deletion/backup services. Annual import remains pending. See docs/HISTORICAL_IMPORT.md.
+
+- November 27 storage cleanup approved: Archive is a separate project-local evidence root. Preserve immutable logical paths through archived storage aliases; archive deleted/superseded golden versions and approved retired verification workspaces. Admin cleanup requires a current preview/confirmation, protects unknown/active files, and must not claim physical removal when pending. Restore both storage roots with their paired database backup. See docs/STORAGE_CLEANUP_PROPOSAL.md.

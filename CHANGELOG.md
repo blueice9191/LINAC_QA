@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 27, 2026 - Approved storage archive and admin cleanup
+- Separated operational AllSites files from retained Archive evidence through immutable location aliases; historical source rows, bytes, hashes and inheritance remain intact. Golden deletion/replacement now archives old versions after commit.
+- Added admin-only Settings cleanup preview/confirmation, stale-plan/hash/open-file guards, audit history and rollback-safe copying. Protected active/unknown files; only old, unreferenced platform .writing files qualify for erasure.
+- Updated QA/DICOM deletion, retry guards and combined-root backup/restore. Applied cleanup archived 53 files, protected 12 active files, and left only the two current golden versions in GoldenTemplates. 127 regression tests passed; final focused cleanup/retry checks passed. All 56 retained hashes and the paired 36-table/65-file restore verified. Evidence: docs/STORAGE_CLEANUP_PROPOSAL.md.
+
 ## November 27, 2026 - Imported workbook filenames
 - New historical imports use QA_YYYY_MM.xlsx from the confirmed QA month, retaining separate folders for repeat runs. Existing files and ordinary new-template copies retain their names. Folder reservations check any existing QA filename. All 17 focused import/workbook tests passed.
 

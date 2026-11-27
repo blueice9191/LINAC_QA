@@ -16,3 +16,5 @@ AllSites/
 # Supplied analysis reference inputs (local only)
 /DICOM/
 /Python_Script/
+
+/Archive/

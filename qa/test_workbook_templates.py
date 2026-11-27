@@ -64,7 +64,8 @@ class WorkbookTemplateTests(TestCase):
         self.assertEqual(read_version(version),self.data)
         self.assertEqual(local.source_version_id,latest_version(self.golden).pk)
         replacement=workbook_bytes('Changed')
-        mutate_template(self.admin,'edit',template_id=self.golden.pk,revision=1,name='Monthly golden',data=replacement,filename='New.xlsx',reason='New source')
+        with self.captureOnCommitCallbacks(execute=True):
+            mutate_template(self.admin,'edit',template_id=self.golden.pk,revision=1,name='Monthly golden',data=replacement,filename='New.xlsx',reason='New source')
         self.assertEqual(read_version(version),self.data)
         self.assertEqual(read_version(latest_version(self.golden)),replacement)
         self.assertEqual(self.golden.versions.count(),2)
