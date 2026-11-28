@@ -202,6 +202,7 @@ def read_date(data,sheet,cell):
     return None
 
 def plan_import(template,data):
+    from .semantic_tables import describe,match_cell,match_label
     validate_workbook(data,'old.xlsx');validate_workbook(template,'template.xlsx')
     ts,tn,tb,_=package_data(template);old,on,ob,_=package_data(data)
     catalog=catalog_for_workbook(template);pairs=pair_sheets(ts,old);oldby={s['name']:s for s in old};templateby={s['name']:s for s in ts}
@@ -209,22 +210,26 @@ def plan_import(template,data):
     if not names:raise ValidationError('Prepare tracking names in the active monthly linac template first.')
     if len(names)>5000:raise ValidationError('Too many tracking names in this template.')
     fields=[];existing={n.casefold():n for n in on};metadata={f['excel_name']:f for f in catalog_fields(catalog)}
+    tables={s:(describe(templateby[s]),describe(pair[0])) for s,pair in pairs.items()}
     for name in names:
-        sheet,cell=tb[name];binding=None;why='worksheet could not be matched confidently'
+        sheet,cell=tb[name];binding=None;why='worksheet could not be matched confidently';content_scoped=False
         if name.casefold() in existing:
             n=existing[name.casefold()];b=ob.get(n)
             if b and b[0] in oldby and b[1] in oldby[b[0]]['cells']:binding=b;why='existing stable tracking name'
             else:why='existing name is broken; preserve it and skip'
         elif sheet in pairs:
-            target,pairwhy=pairs[sheet];ref,why=propose_binding(name,cell,templateby[sheet],target,tb)
+            target,pairwhy=pairs[sheet]
+            content_scoped,ref,why=match_cell(cell,templateby[sheet],target,*tables[sheet])
+            if not content_scoped and name.endswith('_Label'):content_scoped,ref,why=match_label(cell,templateby[sheet],target,*tables[sheet])
+            if not content_scoped:ref,why=propose_binding(name,cell,templateby[sheet],target,tb)
             if ref:binding=(target['name'],ref);why=pairwhy+'; '+why
         info=metadata.get(name,{})
         formula=oldby[binding[0]]['cells'][binding[1]].find('s:f',NS) if binding else None
         fields.append({'name':name,'template_sheet':sheet,'template_cell':cell,'binding':reference(*binding) if binding else '', 'reason':why,'value':oldby[binding[0]]['text'].get(binding[1],'')[:200] if binding else '', 'existing':name.casefold() in existing,
-            'label':info.get('label') or templateby[sheet]['text'].get(cell,'')[:180], 'role':info.get('role','section label'), 'unit':info.get('unit'), 'dimensions':info.get('dimensions',{}), 'formula':(formula.text or '')[:500] if formula is not None else ''})
+            'label':info.get('label') or templateby[sheet]['text'].get(cell,'')[:180], 'role':info.get('role','section label'), 'unit':info.get('unit'), 'dimensions':info.get('dimensions',{}), 'formula':(formula.text or '')[:500] if formula is not None else '', 'content_scoped':content_scoped})
     initially_used={f['binding'] for f in fields if f['binding']}
     for field in fields:
-        if field['binding'] or field['existing'] or field['role']!='recorded outcome' or field['template_sheet'] not in pairs:continue
+        if field['binding'] or field['existing'] or field.get('content_scoped') or field['role']!='recorded outcome' or field['template_sheet'] not in pairs:continue
         target=pairs[field['template_sheet']][0]
         ref,reason=linked_outcome(field,templateby[field['template_sheet']],target,tb,fields)
         if ref and reference(target['name'],ref) not in initially_used:

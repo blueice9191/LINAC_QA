@@ -103,3 +103,7 @@ Preview-cancel acceptance met: 11 pending uploads removed, browser Cancel verifi
 Authorized mechanical outcome fix: reproduce the November source read-only, add bounded formula-dependency matching with synthetic ambiguity/shared-reference cases, verify exact expected mechanical cells, full regression/native-byte preservation and checkpoint. Do not complete a live import or alter the supplied file.
 
 Outcome-linkage acceptance met: exact November mechanical reference list and ambiguity/shared-reference tests passed, all 136 regression tests passed, browser verified 18 recovered bindings without submitting import. Both input hashes unchanged.
+
+Content-table slice authorized: diagnose D1/E/F/G, add content-role/energy/quantity/setup matching, test reordered/moved/duplicated tables and method separation, independently verify expected November bindings, preserve source bytes, run regression/browser/paired restore and checkpoint.
+
+Energy-table acceptance met: all 82 D/E/F/G fields verified against independently checked source references; 141 regression tests passed, 127 total expected references checked, browser and paired restore passed. Source/template unchanged; remaining 13 fields outside those worksheets stay explicitly unresolved.

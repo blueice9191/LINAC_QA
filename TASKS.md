@@ -143,3 +143,5 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] Deleted 11 requested pending previews/upload copies; zero remain. Added and browser-verified Cancel import, with tests for permissions/CSRF, audit rollback and completed-source protection.
 
 - [x] Fixed formula-linked mechanical outcomes: November 69/69 expected references verified, 18 recovered; overall 159/234. Source/template untouched, 136 regression tests passed, browser bindings and paired restore verified.
+
+- [x] Fixed content-defined D1/E/F/G matching. November D 36/36, E 19/19, F 20/20, G 7/7; overall 221/234. All 141 tests passed; 127 expected references, browser bindings, source preservation and paired restore verified.

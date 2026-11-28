@@ -1,5 +1,9 @@
 # Changelog and decisions
 
+## November 27, 2026 - Match energy QA by table content
+- Added role/quantity/beam/setup table matching ahead of legacy heuristics. Supports inserted/deleted/reordered rows and moved columns, separates baseline/current/difference and photon/FFF/electron identities, and uses numeric EDW energy with wedge/angle identifiers. Ambiguity blocks coordinate fallback.
+- November source verified read-only: D 36/36, E 19/19, F 20/20, G 7/7; overall 221/234. Checked 127 expected references, browser D/E/F/G bindings and native-part preservation. All 141 tests passed; paired restore verified. No live import or workbook modification.
+
 ## November 27, 2026 - Match formula-linked mechanical outcomes
 - Fixed the location-matching failure after Yes/No normalization: result rows can now follow already matched measurements through a unique same-section formula dependency, with axis/count/collision safeguards and shared-formula support. No matching by the result word alone.
 - November example verified read-only: all 69 mechanical tracked names match expected cells, recovering 18 outcomes; overall 159/234. Source/template bytes unchanged, no live import performed. Other unresolved structures remain explicitly pending.

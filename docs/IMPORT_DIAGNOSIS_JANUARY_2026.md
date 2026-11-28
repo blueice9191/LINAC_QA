@@ -157,3 +157,5 @@ ODI formulas still contain their historical numeric threshold 2. Changing that t
 Automatic import normalization is now implemented separately from hierarchical matching. For all 11 January–November pending uploads, originals remain immutable and effective previews include the authorized label corrections; January proposes 141/234 names after cm label correction. The remaining structural matching limitations described above are not repaired by label normalization.
 
 Follow-up: November mechanical outcome matching was fixed using guarded formula links, recovering 18 outcomes and reaching 69/69 mechanical fields. This does not implement the broader table-hierarchy proposals above. See docs/HISTORICAL_IMPORT.md for current limits and evidence.
+
+The subsequent energy-table content matcher implements the table-role/energy/quantity/setup approach for the provided D/E/F/G layouts. November verification now reaches D 36/36, E 19/19, F 20/20 and G 7/7; overall 221/234. See docs/HISTORICAL_IMPORT.md for measured evidence and remaining limits.
