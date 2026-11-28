@@ -91,3 +91,7 @@ Authorized shelf/import follow-up: add/test photon aliases, QA-date ordering and
 Approved archive location/retention; implement preview and guarded migration, golden lifecycle/UI, regression and paired restore, and apply the reviewed cleanup. Acceptance: [storage cleanup proposal](docs/STORAGE_CLEANUP_PROPOSAL.md).
 
 Storage cleanup acceptance met November 27: preview/application, historical access and golden lifecycle verified; approved files archived and paired restoration passed. Result and rollback references: docs/STORAGE_CLEANUP_PROPOSAL.md.
+
+Legacy-label slice authorized November 27: implement normalization, integrate pending/new import review and commit with provenance/stale-token checks, verify on synthetic and supplied January workbooks, run regression/browser/paired restore, document and checkpoint. Numeric-tolerance changes and the proposed hierarchical matcher remain separate.
+
+Legacy-label acceptance met: all 11 existing previews derive current corrections and future imports save normalized working copies. Original-source retention, stale review rejection, states/criteria/native preservation and end-to-end commit verified; 131 regression tests passed.

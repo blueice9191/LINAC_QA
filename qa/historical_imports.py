@@ -2,6 +2,8 @@
 from pathlib import Path
 from hashlib import sha256
 import uuid
+import json
+from copy import deepcopy
 from django.core.exceptions import ValidationError,PermissionDenied
 from django.db import transaction
 from .models import Machine,WorkbookTemplateVersion,WorkbookTemplate,HistoricalWorkbookImport,QABook
@@ -11,6 +13,21 @@ from .master_workbooks import master_working,stable_bytes
 from .historical_matching import plan_import,prepare_import,parse_reference,read_date
 from .marked_workbooks import package_data
 from .services import audit
+from .legacy_labels import normalize_legacy
+
+def matching_plan(template_data,data):
+    normalized,corrections=normalize_legacy(data)
+    plan=plan_import(template_data,normalized)
+    plan['matching_source_sha256']=plan['source_sha256']
+    plan['source_sha256']=sha256(data).hexdigest()
+    plan['normalization']=corrections
+    plan['review_token']=sha256(json.dumps(plan,sort_keys=True).encode()).hexdigest()
+    return plan
+
+def effective_plan(item):
+    plan=matching_plan(read_version(item.template_version),source_bytes(item))
+    plan['duplicate']=item.plan.get('duplicate',False)
+    return plan
 
 def preview(user,machine,source_id,uploads):
     require_regular(user);authorize_machine(user,machine)
@@ -25,7 +42,7 @@ def preview(user,machine,source_id,uploads):
     try:
         with transaction.atomic():
             for upload in uploads:
-                data=upload.read();validate_workbook(data,upload.name);plan=plan_import(template_data,data)
+                data=upload.read();validate_workbook(data,upload.name);plan=matching_plan(template_data,data)
                 if sum(i.plan['total'] for i in HistoricalWorkbookImport.objects.filter(batch=batch))+plan['total']>18000:raise ValidationError('Too many fields for one review. Import fewer workbooks at a time.')
                 plan['duplicate']=HistoricalWorkbookImport.objects.filter(machine=machine,sha256=plan['source_sha256'],record__isnull=False).exists()
                 relative=f'_History/Imports/{uuid.uuid4().hex}/source.xlsx';path=private_path(relative);path.parent.mkdir(parents=True);path.write_bytes(data);written.append(path)
@@ -42,11 +59,13 @@ def source_bytes(item):
     if len(data)!=item.size or sha256(data).hexdigest()!=item.sha256:raise ValidationError('The retained original is missing or changed.')
     return data
 
-def batch_items(user,machine,batch):
+def batch_items(user,machine,batch,*,derive=True):
     require_regular(user);authorize_machine(user,machine)
     items=list(HistoricalWorkbookImport.objects.filter(batch=batch,machine=machine).select_related('template_version__template').order_by('pk'))
     if not items:raise ValidationError('Import preview not found.')
     if any(i.created_by_id!=user.pk for i in items):raise PermissionDenied('This import preview belongs to another user.')
+    if derive:
+        for item in items:item.plan=effective_plan(item)
     return items
 
 def commit(user,machine,batch,reviews,confirmed):
@@ -55,7 +74,7 @@ def commit(user,machine,batch,reviews,confirmed):
     try:
         with transaction.atomic():
             machine=Machine.objects.select_for_update().select_related('site').get(pk=machine.pk)
-            items=batch_items(user,machine,batch)
+            items=batch_items(user,machine,batch,derive=False)
             items=list(HistoricalWorkbookImport.objects.select_for_update().filter(pk__in=[i.pk for i in items]).select_related('template_version__template').order_by('pk'))
             if any(i.record_id for i in items):raise ValidationError('This batch was already imported. Upload again for a separate run.')
             selected=[i for i in items if reviews.get(i.pk,{}).get('include')]
@@ -66,7 +85,12 @@ def commit(user,machine,batch,reviews,confirmed):
                 authorize_template(user,template)
                 if not template.is_active or template.frequency!='monthly' or template.machine_id!=machine.pk or latest_version(template).pk!=item.template_version_id:raise ValidationError('The active monthly template changed. Start a new preview.')
                 if template.working_path and sha256(stable_bytes(private_path(template.working_path))).hexdigest()!=item.plan['template_sha256']:raise ValidationError('The saved linac template changed. Start a new preview.')
-                review=reviews[item.pk];data=source_bytes(item);named,manifest=prepare_import(data,item.plan,review['bindings'])
+                review=reviews[item.pk];item.plan=effective_plan(item)
+                if review.get('plan_token')!=item.plan['review_token']:raise ValidationError('The import review changed. Reload and review the current normalization/bindings before importing.')
+                raw=source_bytes(item);data,corrections=normalize_legacy(raw)
+                prepared_plan=deepcopy(item.plan);prepared_plan['source_sha256']=item.plan['matching_source_sha256']
+                named,manifest=prepare_import(data,prepared_plan,review['bindings'])
+                manifest['normalization']=corrections
                 actual=None;date_name=item.plan.get('date_name');binding=review['bindings'].get(date_name,'') if date_name else ''
                 if binding:
                     sheets,_,_,_=package_data(data);actual=read_date(data,*parse_reference(binding,{s['name']:s for s in sheets}))

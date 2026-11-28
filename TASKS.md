@@ -133,3 +133,9 @@ Verification: 118 regression tests passed, including 10 focused import tests; br
 - [x] Implemented admin preview/confirmation and automatic golden archival. Applied approved cleanup: 53 files archived, six listed folders removed from AllSites, only two current golden files remain. 127 regression tests passed; retained hashes and paired two-root restoration verified. See docs/STORAGE_CLEANUP_PROPOSAL.md.
 
 - [x] Imported workbook filenames use QA_YYYY_MM.xlsx from the confirmed period; repeat folders preserved. Verification recorded in CHANGELOG.
+
+## Legacy-label normalization
+- [x] Normalize authorized ODI headings and QA outcome labels/formula outputs/format checks for all pending and future imports; preserve original and numeric criteria.
+- [x] Verify source preservation, flags, idempotency, review/commit provenance and stale tokens; application snapshot has 11 pending previews and no completed historical imports.
+
+Legacy-label verification: 131 regression tests passed; final focused tests, browser review of all 11 pending uploads and native Excel checks passed. Uploaded bytes remained unchanged; no live imports completed. See docs/HISTORICAL_IMPORT.md.

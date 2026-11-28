@@ -1,5 +1,10 @@
 # Changelog and decisions
 
+## November 27, 2026 - Automatic legacy import labels
+- Applied user-authorized ODI cm headings and QA Yes/No → Pass/Fail normalization to all pending and future historical imports, including formula output strings and matching conditional-format text. Retained original uploads, calibration flags, numeric criteria, missing/error states and native objects.
+- Review exposes corrections and rejects stale pre-policy forms. Completed import manifests preserve raw/normalized hashes, cell/formula changes and policy version.
+- Verified all 11 live pending previews without changing source bytes or completing live imports. No completed historical imports existed to backfill. Tests/native/browser/paired-restore evidence: docs/HISTORICAL_IMPORT.md.
+
 ## November 27, 2026 - Approved storage archive and admin cleanup
 - Separated operational AllSites files from retained Archive evidence through immutable location aliases; historical source rows, bytes, hashes and inheritance remain intact. Golden deletion/replacement now archives old versions after commit.
 - Added admin-only Settings cleanup preview/confirmation, stale-plan/hash/open-file guards, audit history and rollback-safe copying. Protected active/unknown files; only old, unreferenced platform .writing files qualify for erasure.

@@ -99,3 +99,6 @@ November 27 follow-up: historical import treats case/spacing and X/MV notation a
 Admin cleanup should separate active workspace from retained evidence and leave only current golden versions in the active GoldenTemplates folder. Approved scope and confirmation rules: [storage cleanup proposal](docs/STORAGE_CLEANUP_PROPOSAL.md). No referenced-history purge is authorized by this proposal.
 
 Approved cleanup details: preview archives retained history/preparation files, deleted/superseded golden versions, and the four user-identified retired verification sites (including their QA workbooks and extra files). Active golden templates, active sites/linacs and unknown files elsewhere are protected. Only unreferenced interrupted .writing files older than 24 hours under template folders qualify for permanent temporary-file cleanup. No referenced history is purged.
+
+## Authorized legacy-label normalization — November 27
+All historical monthly imports, including pending previews, use cm for recognized ODI Mechanical Test/Optical Distance Location headings and Pass/Fail for identified QA outcomes. Preserve calibration-due/configuration flags, numeric data and criteria; retain exact original uploads and frozen reports. Review shows the corrections. Existing source plans remain immutable; pending previews are derived again using the current normalization policy.

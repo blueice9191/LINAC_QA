@@ -12,7 +12,7 @@ from django.test import SimpleTestCase,TestCase,Client
 from django.urls import reverse
 from .marked_workbooks import build_prepared,scan_marked,package_data
 from .historical_matching import plan_import,prepare_import,read_date
-from .historical_imports import preview,commit,source_bytes
+from .historical_imports import preview,commit,source_bytes,effective_plan
 from .models import Site,Machine,WorkbookQARecord,HistoricalWorkbookImport,QABook
 from .workbook_services import mutate_template,latest_version,private_path
 
@@ -117,7 +117,11 @@ class HistoricalImportTests(TestCase):
     def preview(self,count=1):
         return preview(self.user,self.machine,latest_version(self.master).pk,[SimpleUploadedFile(f'Old{n}.xlsx',fixture(shift=3,sheet='Old readings')) for n in range(count)])
     def reviews(self,batch):
-        return {i.pk:{'include':True,'date':date(2026,11,3),'reason':'','bindings':{f['name']:f['binding'] for f in i.plan['fields']}} for i in HistoricalWorkbookImport.objects.filter(batch=batch)}
+        result={}
+        for i in HistoricalWorkbookImport.objects.filter(batch=batch):
+            plan=effective_plan(i)
+            result[i.pk]={'include':True,'plan_token':plan['review_token'],'date':date(2026,11,3),'reason':'','bindings':{f['name']:f['binding'] for f in plan['fields']}}
+        return result
     def test_repeat_filing_report_eligibility_original_and_delete(self):
         batch=self.preview(2);reviews=self.reviews(batch);records=commit(self.user,self.machine,batch,reviews,True)
         self.assertEqual(len(records),2);self.assertEqual(QABook.objects.get().label,'2026')
@@ -190,3 +194,27 @@ class HistoricalImportTests(TestCase):
         batch=self.preview();self.site.members.remove(self.user)
         with self.assertRaises(PermissionDenied):commit(self.user,self.machine,batch,self.reviews(batch),True)
         self.assertFalse(WorkbookQARecord.objects.exists())
+
+    def test_legacy_pending_preview_uses_current_normalization_and_retains_original(self):
+        import uuid
+        from hashlib import sha256
+        from .historical_imports import batch_items
+        from .workbook_services import read_version
+        source=fixture();out=BytesIO()
+        with ZipFile(BytesIO(source)) as z,ZipFile(out,'w') as saved:
+            for info in z.infolist():
+                data=z.read(info.filename)
+                if info.filename.endswith('sheet1.xml'):
+                    data=data.replace(b'</sheetData>',b'<row r="9"><c r="F9" t="str"><f>IF(1,"Yes","No")</f><v>Yes</v></c></row></sheetData>')
+                saved.writestr(info,data)
+        raw=out.getvalue();version=latest_version(self.master);old_plan=plan_import(read_version(version),raw)
+        rel=f'_History/Imports/{uuid.uuid4().hex}/source.xlsx';p=private_path(rel);p.parent.mkdir(parents=True);p.write_bytes(raw)
+        item=HistoricalWorkbookImport.objects.create(batch=uuid.uuid4(),machine=self.machine,template_version=version,created_by=self.user,relative_path=rel,sha256=sha256(raw).hexdigest(),size=len(raw),original_filename='Legacy.xlsx',plan=old_plan)
+        current=batch_items(self.user,self.machine,item.batch)[0];self.assertTrue(current.plan['normalization']['cells'])
+        self.assertEqual(source_bytes(current),raw);item.refresh_from_db();self.assertNotIn('normalization',item.plan)
+        reviews=self.reviews(item.batch);reviews[item.pk]['plan_token']='outdated'
+        with self.assertRaises(ValidationError):commit(self.user,self.machine,item.batch,reviews,True)
+        records=commit(self.user,self.machine,item.batch,self.reviews(item.batch),True)
+        sheet=package_data(private_path(records[0].working_path).read_bytes())[0][0]
+        self.assertEqual(sheet['text']['F9'],'Pass');item.refresh_from_db()
+        self.assertEqual(item.review['normalization']['version'],'legacy-labels-v1');self.assertEqual(source_bytes(item),raw)
