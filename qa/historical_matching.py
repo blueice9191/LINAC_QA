@@ -77,6 +77,59 @@ def section_bounds(name,cell,sheet,bindings,old):
     following=[index[k][0][2] for r,k in labels if r>low and len(index.get(k,[]))==1 and index[k][0][2]>oldlow]
     return low,high,oldlow,min(following,default=1048577)
 
+CELL_TOKEN=re.compile(r'(?<![\w.])(\$?)([A-Z]{1,3})(\$?)([0-9]+)(?![\w.(])',re.I)
+
+def formula_at(sheet,ref):
+    """Resolve shared-formula references structurally; never evaluate a formula."""
+    cell=sheet['cells'][ref];formula=cell.find('s:f',NS)
+    if formula is None:return ''
+    if formula.text:return formula.text
+    if formula.get('t')!='shared':return ''
+    masters=[(r,c.find('s:f',NS)) for r,c in sheet['cells'].items() if c.find('s:f',NS) is not None]
+    masters=[(r,f) for r,f in masters if f.get('t')=='shared' and f.get('si')==formula.get('si') and f.text]
+    if len(masters)!=1:return ''
+    master,f=masters[0];mx,my=address(master);x,y=address(ref)
+    def translate(m):
+        cx,cy=address(m[2].upper()+m[4]);cx+=0 if m[1] else x-mx;cy+=0 if m[3] else y-my
+        if not 1<=cx<=16384 or not 1<=cy<=1048576:return '#REF!'
+        letters='';n=cx
+        while n:n,r=divmod(n-1,26);letters=chr(65+r)+letters
+        return m[1]+letters+m[3]+str(cy)
+    return ''.join(part if i%2 else CELL_TOKEN.sub(translate,part) for i,part in enumerate(re.split(r'("(?:[^"]|"")*")',f.text)))
+
+def local_dependencies(formula):
+    text=re.sub(r'"(?:[^"]|"")*"','',formula)
+    if re.search(r'[!\[\]#]',text):return set()
+    return {m[2].upper()+m[4] for m in CELL_TOKEN.finditer(text)}
+
+def linked_outcome(field,template,old,template_bindings,fields):
+    low,high,oldlow,oldhigh=section_bounds(field['name'],field['template_cell'],template,template_bindings,old)
+    if low==0:return None,'outcome section could not be established'
+    dependencies=local_dependencies(formula_at(template,field['template_cell']))
+    linked=[]
+    for f in fields:
+        if f['role']=='numeric measurement' and f['template_sheet']==template['name'] and f['template_cell'] in dependencies and f['binding']:
+            match=REFERENCE.fullmatch(f['binding']);bound_sheet=(match[1] or match[2]).replace("''","'") if match else None
+            if bound_sheet!=old['name']:continue
+            if match[3].upper()+match[4] not in old['cells']:continue
+            s,c=parse_reference(f['binding'],{old['name']:old})
+            if s==old['name'] and low<=address(f['template_cell'])[1]<high and oldlow<=address(c)[1]<oldhigh:linked.append((f['template_cell'],c))
+    if not linked:return None,'no already-matched measurement dependency'
+    tx,ty=address(field['template_cell']);candidates=[]
+    for ref in old['cells']:
+        x,y=address(ref)
+        if not oldlow<=y<oldhigh:continue
+        formula=formula_at(old,ref);strings={s.casefold() for s in re.findall(r'"([^"]*)"',formula)}
+        if not ({'pass','fail'}<=strings or {'yes','no'}<=strings):continue
+        refs=local_dependencies(formula)
+        if len(refs)!=len(dependencies) or not all(c in refs for _,c in linked):continue
+        aligned=True
+        for t,c in linked:
+            ax,ay=address(t);ox,oy=address(c);dx,dy=tx-ax,ty-ay
+            if abs(dx)>2 or not 0<=dy<=6 or x-ox!=dx or not 0<=y-oy<=6 or (dy==0)!=(y==oy):aligned=False;break
+        if aligned:candidates.append(ref)
+    return (candidates[0],'unique outcome formula linked to matched measurement in the same section') if len(candidates)==1 else (None,'outcome dependency missing or ambiguous within the section')
+
 def propose_binding(name,cell,sheet,old,bindings):
     x,y=address(cell);low,high,oldlow,oldhigh=section_bounds(name,cell,sheet,bindings,old)
     ta,oa=anchors(sheet,low,high),anchors(old,oldlow,oldhigh)
@@ -169,6 +222,14 @@ def plan_import(template,data):
         formula=oldby[binding[0]]['cells'][binding[1]].find('s:f',NS) if binding else None
         fields.append({'name':name,'template_sheet':sheet,'template_cell':cell,'binding':reference(*binding) if binding else '', 'reason':why,'value':oldby[binding[0]]['text'].get(binding[1],'')[:200] if binding else '', 'existing':name.casefold() in existing,
             'label':info.get('label') or templateby[sheet]['text'].get(cell,'')[:180], 'role':info.get('role','section label'), 'unit':info.get('unit'), 'dimensions':info.get('dimensions',{}), 'formula':(formula.text or '')[:500] if formula is not None else ''})
+    initially_used={f['binding'] for f in fields if f['binding']}
+    for field in fields:
+        if field['binding'] or field['existing'] or field['role']!='recorded outcome' or field['template_sheet'] not in pairs:continue
+        target=pairs[field['template_sheet']][0]
+        ref,reason=linked_outcome(field,templateby[field['template_sheet']],target,tb,fields)
+        if ref and reference(target['name'],ref) not in initially_used:
+            field.update(binding=reference(target['name'],ref),reason=reason,value=target['text'].get(ref,'')[:200],formula=formula_at(target,ref)[:500])
+        elif not ref:field['reason']=reason
     used=Counter(f['binding'] for f in fields if f['binding'])
     for f in fields:
         if f['binding'] and used[f['binding']]>1 and not f['existing']:f.update(binding='',reason='several fields propose the same cell; manual review required',value='')

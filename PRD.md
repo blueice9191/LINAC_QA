@@ -104,3 +104,5 @@ Approved cleanup details: preview archives retained history/preparation files, d
 All historical monthly imports, including pending previews, use cm for recognized ODI Mechanical Test/Optical Distance Location headings and Pass/Fail for identified QA outcomes. Preserve calibration-due/configuration flags, numeric data and criteria; retain exact original uploads and frozen reports. Review shows the corrections. Existing source plans remain immutable; pending previews are derived again using the current normalization policy.
 
 November 27 cancellation follow-up: Cancel import discards only unprocessed preview records and their retained upload copies, with audit history. Completed imports/QA/frozen sources remain protected. Browser Back or closing a tab is not an explicit cancel and does not trigger deletion.
+
+November 27 outcome-matching fix: result words do not establish cell identity. An unmatched recorded outcome may be proposed from a unique local formula dependency on already matched numeric measurements in the same identified test section, with axis and dependency-count checks. Multiple candidates remain unresolved; original criteria are retained.

@@ -1,5 +1,9 @@
 # Changelog and decisions
 
+## November 27, 2026 - Match formula-linked mechanical outcomes
+- Fixed the location-matching failure after Yes/No normalization: result rows can now follow already matched measurements through a unique same-section formula dependency, with axis/count/collision safeguards and shared-formula support. No matching by the result word alone.
+- November example verified read-only: all 69 mechanical tracked names match expected cells, recovering 18 outcomes; overall 159/234. Source/template bytes unchanged, no live import performed. Other unresolved structures remain explicitly pending.
+
 ## November 27, 2026 - Discard canceled import previews
 - Added Cancel import at both ends of review. Owner/admin-scoped CSRF POST discards only unfinished source records/files, bypasses incomplete form validation, serializes against import completion, and retains audit history. Completed imports stay protected.
 - Canceled the user-requested batch: 11 previews/upload copies removed; zero pending previews remain. Original spreadsheets remain untouched. Journal rollback and partial-batch completed-source protection tested.

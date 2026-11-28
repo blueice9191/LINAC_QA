@@ -99,3 +99,7 @@ Legacy-label acceptance met: all 11 existing previews derive current corrections
 Authorized preview-cancel follow-up: add tested cancellation service/POST UI, verify ownership/CSRF/rollback/completed-record protection, back up and discard the current unfinished previews, then checkpoint.
 
 Preview-cancel acceptance met: 11 pending uploads removed, browser Cancel verified, 133 tests passed and paired backup restored. No completed imports or original spreadsheets changed.
+
+Authorized mechanical outcome fix: reproduce the November source read-only, add bounded formula-dependency matching with synthetic ambiguity/shared-reference cases, verify exact expected mechanical cells, full regression/native-byte preservation and checkpoint. Do not complete a live import or alter the supplied file.
+
+Outcome-linkage acceptance met: exact November mechanical reference list and ambiguity/shared-reference tests passed, all 136 regression tests passed, browser verified 18 recovered bindings without submitting import. Both input hashes unchanged.

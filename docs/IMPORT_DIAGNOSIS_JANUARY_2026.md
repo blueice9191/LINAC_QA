@@ -155,3 +155,5 @@ A separate corrected copy is at output/corrections/2026_01/QA_2026_01_Corrected.
 ODI formulas still contain their historical numeric threshold 2. Changing that to 0.2 cm is a separate tolerance correction; no such recalculation/correction was performed here.
 
 Automatic import normalization is now implemented separately from hierarchical matching. For all 11 January–November pending uploads, originals remain immutable and effective previews include the authorized label corrections; January proposes 141/234 names after cm label correction. The remaining structural matching limitations described above are not repaired by label normalization.
+
+Follow-up: November mechanical outcome matching was fixed using guarded formula links, recovering 18 outcomes and reaching 69/69 mechanical fields. This does not implement the broader table-hierarchy proposals above. See docs/HISTORICAL_IMPORT.md for current limits and evidence.
