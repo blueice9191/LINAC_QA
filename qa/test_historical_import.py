@@ -13,7 +13,7 @@ from django.urls import reverse
 from .marked_workbooks import build_prepared,scan_marked,package_data
 from .historical_matching import plan_import,prepare_import,read_date
 from .historical_imports import preview,commit,source_bytes,effective_plan
-from .models import Site,Machine,WorkbookQARecord,HistoricalWorkbookImport,QABook
+from .models import Site,Machine,WorkbookQARecord,HistoricalWorkbookImport,QABook,AuditEvent
 from .workbook_services import mutate_template,latest_version,private_path
 
 
@@ -218,3 +218,27 @@ class HistoricalImportTests(TestCase):
         sheet=package_data(private_path(records[0].working_path).read_bytes())[0][0]
         self.assertEqual(sheet['text']['F9'],'Pass');item.refresh_from_db()
         self.assertEqual(item.review['normalization']['version'],'legacy-labels-v1');self.assertEqual(source_bytes(item),raw)
+
+    def test_cancel_discards_pending_files_with_permissions_csrf_and_audit(self):
+        from .historical_imports import cancel_preview
+        batch=self.preview(2);items=list(HistoricalWorkbookImport.objects.filter(batch=batch));paths=[private_path(i.relative_path) for i in items]
+        url=reverse('historical_cancel',args=[self.machine.pk,batch])
+        self.assertEqual(self.client.get(url).status_code,405)
+        secure=Client(enforce_csrf_checks=True);secure.force_login(self.user);self.assertEqual(secure.post(url,{}).status_code,403)
+        with self.assertRaises(PermissionDenied):cancel_preview(self.peer,self.machine,batch)
+        self.assertContains(self.client.get(reverse('historical_review',args=[self.machine.pk,batch])),'Cancel import')
+        with self.captureOnCommitCallbacks(execute=True):response=self.client.post(url,{})
+        self.assertEqual(response.status_code,302);self.assertFalse(HistoricalWorkbookImport.objects.filter(batch=batch).exists())
+        self.assertTrue(all(not p.exists() for p in paths));self.assertFalse(WorkbookQARecord.objects.exists())
+        self.assertTrue(AuditEvent.objects.filter(action='historical_import.canceled').exists())
+
+    def test_cancel_preserves_completed_sources_and_rolls_back_failed_audit(self):
+        from .historical_imports import cancel_preview
+        batch=self.preview(2);reviews=self.reviews(batch);ids=list(reviews);reviews[ids[1]]['include']=False
+        records=commit(self.user,self.machine,batch,reviews,True);completed=HistoricalWorkbookImport.objects.get(record=records[0]);pending=HistoricalWorkbookImport.objects.get(pk=ids[1]);pending_path=private_path(pending.relative_path)
+        with patch('qa.historical_imports.audit',side_effect=RuntimeError('audit failure')):
+            with self.assertRaises(RuntimeError):cancel_preview(self.user,self.machine,batch)
+        self.assertTrue(pending_path.exists());self.assertTrue(HistoricalWorkbookImport.objects.filter(pk=pending.pk).exists())
+        with self.captureOnCommitCallbacks(execute=True):cancel_preview(self.admin,self.machine,batch)
+        self.assertFalse(pending_path.exists());self.assertTrue(HistoricalWorkbookImport.objects.filter(pk=completed.pk).exists())
+        self.assertTrue(private_path(completed.relative_path).exists());self.assertTrue(private_path(records[0].working_path).exists())

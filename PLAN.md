@@ -95,3 +95,7 @@ Storage cleanup acceptance met November 27: preview/application, historical acce
 Legacy-label slice authorized November 27: implement normalization, integrate pending/new import review and commit with provenance/stale-token checks, verify on synthetic and supplied January workbooks, run regression/browser/paired restore, document and checkpoint. Numeric-tolerance changes and the proposed hierarchical matcher remain separate.
 
 Legacy-label acceptance met: all 11 existing previews derive current corrections and future imports save normalized working copies. Original-source retention, stale review rejection, states/criteria/native preservation and end-to-end commit verified; 131 regression tests passed.
+
+Authorized preview-cancel follow-up: add tested cancellation service/POST UI, verify ownership/CSRF/rollback/completed-record protection, back up and discard the current unfinished previews, then checkpoint.
+
+Preview-cancel acceptance met: 11 pending uploads removed, browser Cancel verified, 133 tests passed and paired backup restored. No completed imports or original spreadsheets changed.

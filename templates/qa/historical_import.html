@@ -2,12 +2,12 @@
 {% block title %}Import Spreadsheet · QA Platform{% endblock %}
 {% block content %}
 <section class="panel historical-import">
-  <div class="dialog-heading"><div><p class="meta">{{ machine.site.name }} / {{ machine.name }}</p><h1>{% if review %}Review historical import{% else %}Import Spreadsheet{% endif %}</h1></div><a class="button" href="{% url 'dashboard' %}?linac={{ machine.pk }}">Back to QA</a></div>
+  <div class="dialog-heading"><div><p class="meta">{{ machine.site.name }} / {{ machine.name }}</p><h1>{% if review %}Review historical import{% else %}Import Spreadsheet{% endif %}</h1></div>{% if review %}<button type="submit" form="historical-review-form" formaction="{% url 'historical_cancel' machine.pk batch %}" formnovalidate>Cancel import</button>{% else %}<a class="button" href="{% url 'dashboard' %}?linac={{ machine.pk }}">Back to QA</a>{% endif %}</div>
   {% if not has_sources %}<p>An active monthly linac template is required. Inherit or activate one on Templates first.</p>
   {% else %}
   <p>Monthly .xlsx files only. Your original files remain unchanged. The selected active template supplies names and report metadata; no calculations or clinical validation are performed.</p>
   {% if review %}<p>Check each proposed match against the original spreadsheet, especially units, energy and test method. For a different layout, enter a single-cell reference such as <code>'Output'!$C$5</code>. Leave uncertain or absent fields blank to skip them. Existing stable names are retained. The output-page date determines the year book and run folder; explain any date override.</p>{% endif %}
-  <form method="post" enctype="multipart/form-data" data-dirty-form>{% csrf_token %}{{ form.non_field_errors }}
+  <form id="historical-review-form" method="post" enctype="multipart/form-data" data-dirty-form>{% csrf_token %}{{ form.non_field_errors }}
   {% if review %}
     {% for row in form.rows %}
     <article class="import-workbook">
@@ -27,7 +27,7 @@
     </article>
     {% endfor %}
     <p>{{ form.confirmed }} {{ form.confirmed.label_tag }} {{ form.confirmed.errors }}</p>
-    <button class="primary" type="submit">Import selected spreadsheets</button>
+    <button class="primary" type="submit">Import selected spreadsheets</button> <button type="submit" formaction="{% url 'historical_cancel' machine.pk batch %}" formnovalidate>Cancel import</button><p class="meta">Cancel deletes unfinished preview uploads. Your original spreadsheets and completed QA remain unchanged.</p>
   {% else %}
     {{ form.as_p }}<p class="meta">Select up to 12 files, maximum 25 MB each and 100 MB total. Different sheet names or layouts require review before filing.</p>
     <button class="primary" type="submit">Review import</button>

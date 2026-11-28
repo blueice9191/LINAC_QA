@@ -15,6 +15,33 @@ from .marked_workbooks import package_data
 from .services import audit
 from .legacy_labels import normalize_legacy
 
+def cancel_preview(user,machine,batch,*,reason='User canceled the unfinished import preview.'):
+    """Discard only unfinished sources; serialize against importing this batch."""
+    from django.db import connection
+    from .deletion_services import FileJournal
+    journal=FileJournal();committed=False
+    try:
+        with transaction.atomic():
+            machine=Machine.objects.select_for_update().select_related('site').get(pk=machine.pk)
+            authorize_machine(user,machine)
+            items=list(HistoricalWorkbookImport.objects.select_for_update().filter(batch=batch,machine=machine).order_by('pk'))
+            if not user.is_active or (not user.is_superuser and any(i.created_by_id!=user.pk for i in items)):raise PermissionDenied('Cancel only your own import previews.')
+            pending=[i for i in items if i.record_id is None]
+            for item in pending:journal.stage(item.relative_path)
+            if pending:
+                audit(user,'historical_import.canceled',f'import-batch:{batch}',before={'machine':machine.pk,'sources':[{'id':i.pk,'sha256':i.sha256,'size':i.size} for i in pending]},after={'removed_previews':len(pending),'completed_preserved':sum(i.record_id is not None for i in items)},reason=reason)
+                with connection.cursor() as c:
+                    c.execute("SELECT current_setting('qa.history_purge',true)");previous=c.fetchone()[0] or 'off'
+                    c.execute("SELECT set_config('qa.history_purge','on',true)")
+                HistoricalWorkbookImport.objects.filter(pk__in=[i.pk for i in pending],record__isnull=True).delete()
+                with connection.cursor() as c:c.execute("SELECT set_config('qa.history_purge',%s,true)",[previous])
+                transaction.on_commit(journal.finish,robust=True)
+        committed=True
+        return {'removed':len(pending),'pending_cleanup':bool(journal.moved) and journal.folder.exists()}
+    except Exception:
+        if not committed:journal.restore()
+        raise
+
 def matching_plan(template_data,data):
     normalized,corrections=normalize_legacy(data)
     plan=plan_import(template_data,normalized)

@@ -3,12 +3,24 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse
+from django.views.decorators.http import require_POST
 from .models import Machine
 from .workbook_services import authorize_machine
 from .workbook_qa_services import require_regular
 from .workbook_qa_views import qa_sources
 from .historical_forms import HistoricalUploadForm, HistoricalReviewForm
-from .historical_imports import preview, batch_items, commit
+from .historical_imports import preview, batch_items, commit,cancel_preview
+
+@login_required
+@require_POST
+def cancel(request,machine_id,batch):
+    machine=get_object_or_404(Machine.objects.select_related('site'),pk=machine_id)
+    try:
+        result=cancel_preview(request.user,machine,batch)
+        if result['pending_cleanup']:messages.warning(request,'Preview records discarded; physical file cleanup is pending. Close open files before retrying maintenance.')
+        else:messages.success(request,f"Canceled import and deleted {result['removed']} unfinished preview upload(s). Completed imports were preserved.")
+    except ValidationError as exc:messages.error(request,'; '.join(exc.messages))
+    return redirect(reverse('dashboard')+f'?linac={machine.pk}')
 
 
 @login_required
@@ -44,4 +56,4 @@ def review(request,machine_id,batch):
             messages.success(request,f'Imported {len(records)} monthly spreadsheet(s). Originals are retained; uncertain fields left blank were not named.')
             return redirect(reverse('dashboard')+f'?linac={machine.pk}&book={records[0].book_id}')
         except ValidationError as exc:form.add_error(None,exc)
-    return render(request,'qa/historical_import.html',{'machine':machine,'form':form,'review':True,'has_sources':True})
+    return render(request,'qa/historical_import.html',{'machine':machine,'form':form,'review':True,'batch':batch,'has_sources':True})

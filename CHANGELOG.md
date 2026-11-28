@@ -1,5 +1,9 @@
 # Changelog and decisions
 
+## November 27, 2026 - Discard canceled import previews
+- Added Cancel import at both ends of review. Owner/admin-scoped CSRF POST discards only unfinished source records/files, bypasses incomplete form validation, serializes against import completion, and retains audit history. Completed imports stay protected.
+- Canceled the user-requested batch: 11 previews/upload copies removed; zero pending previews remain. Original spreadsheets remain untouched. Journal rollback and partial-batch completed-source protection tested.
+
 ## November 27, 2026 - Automatic legacy import labels
 - Applied user-authorized ODI cm headings and QA Yes/No → Pass/Fail normalization to all pending and future historical imports, including formula output strings and matching conditional-format text. Retained original uploads, calibration flags, numeric criteria, missing/error states and native objects.
 - Review exposes corrections and rejects stale pre-policy forms. Completed import manifests preserve raw/normalized hashes, cell/formula changes and policy version.

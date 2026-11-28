@@ -139,3 +139,5 @@ Verification: 118 regression tests passed, including 10 focused import tests; br
 - [x] Verify source preservation, flags, idempotency, review/commit provenance and stale tokens; application snapshot has 11 pending previews and no completed historical imports.
 
 Legacy-label verification: 131 regression tests passed; final focused tests, browser review of all 11 pending uploads and native Excel checks passed. Uploaded bytes remained unchanged; no live imports completed. See docs/HISTORICAL_IMPORT.md.
+
+- [x] Deleted 11 requested pending previews/upload copies; zero remain. Added and browser-verified Cancel import, with tests for permissions/CSRF, audit rollback and completed-source protection.

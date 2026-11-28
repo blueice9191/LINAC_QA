@@ -102,3 +102,5 @@ Approved cleanup details: preview archives retained history/preparation files, d
 
 ## Authorized legacy-label normalization — November 27
 All historical monthly imports, including pending previews, use cm for recognized ODI Mechanical Test/Optical Distance Location headings and Pass/Fail for identified QA outcomes. Preserve calibration-due/configuration flags, numeric data and criteria; retain exact original uploads and frozen reports. Review shows the corrections. Existing source plans remain immutable; pending previews are derived again using the current normalization policy.
+
+November 27 cancellation follow-up: Cancel import discards only unprocessed preview records and their retained upload copies, with audit history. Completed imports/QA/frozen sources remain protected. Browser Back or closing a tab is not an explicit cancel and does not trigger deletion.
