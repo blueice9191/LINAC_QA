@@ -14,6 +14,7 @@ from .historical_matching import plan_import,prepare_import,parse_reference,read
 from .marked_workbooks import package_data
 from .services import audit
 from .legacy_labels import normalize_legacy
+from .import_labels import add_missing_labels,apply_label_bindings
 
 def cancel_preview(user,machine,batch,*,reason='User canceled the unfinished import preview.'):
     """Discard only unfinished sources; serialize against importing this batch."""
@@ -42,14 +43,21 @@ def cancel_preview(user,machine,batch,*,reason='User canceled the unfinished imp
         if not committed:journal.restore()
         raise
 
-def matching_plan(template_data,data):
+def matching_material(template_data,data):
     normalized,corrections=normalize_legacy(data)
     plan=plan_import(template_data,normalized)
+    labeled,labels=add_missing_labels(template_data,normalized,plan)
+    if any(item.get('existing_blank') for item in labels['labels']):plan=plan_import(template_data,labeled)
+    else:plan['source_sha256']=sha256(labeled).hexdigest()  # Additive label sheet leaves original worksheet matches intact.
+    apply_label_bindings(plan,labels)
+    plan['label_insertions']=labels
     plan['matching_source_sha256']=plan['source_sha256']
     plan['source_sha256']=sha256(data).hexdigest()
     plan['normalization']=corrections
     plan['review_token']=sha256(json.dumps(plan,sort_keys=True).encode()).hexdigest()
-    return plan
+    return labeled,plan
+
+def matching_plan(template_data,data):return matching_material(template_data,data)[1]
 
 def effective_plan(item):
     plan=matching_plan(read_version(item.template_version),source_bytes(item))
@@ -114,10 +122,12 @@ def commit(user,machine,batch,reviews,confirmed):
                 if template.working_path and sha256(stable_bytes(private_path(template.working_path))).hexdigest()!=item.plan['template_sha256']:raise ValidationError('The saved linac template changed. Start a new preview.')
                 review=reviews[item.pk];item.plan=effective_plan(item)
                 if review.get('plan_token')!=item.plan['review_token']:raise ValidationError('The import review changed. Reload and review the current normalization/bindings before importing.')
-                raw=source_bytes(item);data,corrections=normalize_legacy(raw)
+                raw=source_bytes(item);data,material_plan=matching_material(read_version(item.template_version),raw)
+                corrections=material_plan['normalization']
                 prepared_plan=deepcopy(item.plan);prepared_plan['source_sha256']=item.plan['matching_source_sha256']
                 named,manifest=prepare_import(data,prepared_plan,review['bindings'])
                 manifest['normalization']=corrections
+                manifest['label_insertions']=material_plan['label_insertions']
                 actual=None;date_name=item.plan.get('date_name');binding=review['bindings'].get(date_name,'') if date_name else ''
                 if binding:
                     sheets,_,_,_=package_data(data);actual=read_date(data,*parse_reference(binding,{s['name']:s for s in sheets}))

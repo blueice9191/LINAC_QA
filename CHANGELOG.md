@@ -1,5 +1,9 @@
 # Changelog and decisions
 
+## November 29, 2026 - Copy missing section headings during import
+- Missing template titles now appear in an additive QA Section Labels tab and receive their stable label names. Safe existing named blank title cells are filled in place; existing/ambiguous headings and measurements stay intact. Preview shows copied destinations.
+- Deterministic preparation retains original uploads and records copied text/template/destination provenance. Verified 147 regression tests, 21 final focused tests, read-only sample/native Excel and paired restore. November sample gained the missing VisionRT title only; no measurement/result was fabricated.
+
 ## November 27, 2026 - Match energy QA by table content
 - Added role/quantity/beam/setup table matching ahead of legacy heuristics. Supports inserted/deleted/reordered rows and moved columns, separates baseline/current/difference and photon/FFF/electron identities, and uses numeric EDW energy with wedge/angle identifiers. Ambiguity blocks coordinate fallback.
 - November source verified read-only: D 36/36, E 19/19, F 20/20, G 7/7; overall 221/234. Checked 127 expected references, browser D/E/F/G bindings and native-part preservation. All 141 tests passed; paired restore verified. No live import or workbook modification.

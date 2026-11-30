@@ -13,6 +13,7 @@
     <article class="import-workbook">
       {{ row.token }}
       <h2>{{ row.item.original_filename }}</h2>
+      {% if row.item.plan.label_insertions.labels %}<details><summary>Copied missing section labels ({{ row.item.plan.label_insertions.labels|length }})</summary><p>Template headings are copied to the listed cells: an existing named blank heading cell, or the QA Section Labels tab. No measurements or existing heading text are replaced.</p><ul>{% for label in row.item.plan.label_insertions.labels %}<li>{{ label.name }} → {{ label.sheet }}!{{ label.cell }}: {{ label.text }}</li>{% endfor %}</ul></details>{% endif %}
       {% if row.item.plan.normalization.cells %}<details><summary>Authorized label corrections ({{ row.item.plan.normalization.cells|length }} cells)</summary><p>ODI labels use cm; QA outcomes use Pass/Fail. Original uploads and numeric criteria are unchanged.</p><ul>{% for change in row.item.plan.normalization.cells %}<li>{{ change.sheet }}!{{ change.cell }} · {{ change.kind }}: {{ change.before|default:'blank' }} → {{ change.after|default:'blank' }}</li>{% endfor %}</ul></details>{% endif %}
       <p class="meta">{{ row.item.plan.matched }} / {{ row.item.plan.total }} proposed bindings · Template {{ row.item.template_version.template.name }} v{{ row.item.template_version.number }}</p>
       {% if row.item.plan.duplicate %}<p role="status">This exact source was imported before. Continue only if you intend to add another separate run.</p>{% endif %}

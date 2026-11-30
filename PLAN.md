@@ -107,3 +107,7 @@ Outcome-linkage acceptance met: exact November mechanical reference list and amb
 Content-table slice authorized: diagnose D1/E/F/G, add content-role/energy/quantity/setup matching, test reordered/moved/duplicated tables and method separation, independently verify expected November bindings, preserve source bytes, run regression/browser/paired restore and checkpoint.
 
 Energy-table acceptance met: all 82 D/E/F/G fields verified against independently checked source references; 141 regression tests passed, 127 total expected references checked, browser and paired restore passed. Source/template unchanged; remaining 13 fields outside those worksheets stay explicitly unresolved.
+
+November 29 missing-label slice authorized: implement additive heading sheet, preview/provenance and import integration; test absent/duplicate/existing headings, deterministic/idempotent output and source/formula/native preservation; verify sample/native/browsing/paired restore and checkpoint.
+
+Missing-heading acceptance met November 29: deterministic copied-label materialization and end-to-end import passed, source/template and old worksheet bytes preserved, native Excel resolved the copied title, 147 regressions and 21 focused tests passed; combined restore verified.

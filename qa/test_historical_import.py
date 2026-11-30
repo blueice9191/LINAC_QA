@@ -242,3 +242,14 @@ class HistoricalImportTests(TestCase):
         with self.captureOnCommitCallbacks(execute=True):cancel_preview(self.admin,self.machine,batch)
         self.assertFalse(pending_path.exists());self.assertTrue(HistoricalWorkbookImport.objects.filter(pk=completed.pk).exists())
         self.assertTrue(private_path(completed.relative_path).exists());self.assertTrue(private_path(records[0].working_path).exists())
+
+    def test_import_missing_heading_retains_original_and_records_insertion(self):
+        from .test_import_labels import remove_heading
+        original=remove_heading(fixture())
+        batch=preview(self.user,self.machine,latest_version(self.master).pk,[SimpleUploadedFile('No-heading.xlsx',original)])
+        item=HistoricalWorkbookImport.objects.get(batch=batch);reviews=self.reviews(batch)
+        records=commit(self.user,self.machine,batch,reviews,True)
+        sheets,_,bindings,_=package_data(private_path(records[0].working_path).read_bytes())
+        self.assertTrue(any(s['name']=='QA Section Labels' for s in sheets))
+        item.refresh_from_db();self.assertEqual(item.review['label_insertions']['added'],1)
+        self.assertEqual(source_bytes(item),original)
