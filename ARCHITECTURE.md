@@ -135,3 +135,7 @@ Heading-fill refinement: preserve a valid existing label name and fill its text 
 
 ## Equation video panels — approved
 Independent alpha WebM panels join the existing background particle lifecycle; selected theme assets only, bounded instances, hidden-tab/reduced-motion handling and no authentication/data changes. Media source remains untouched. Approved November 29; docs/PHYSICS_BACKGROUND_PLAN.md.
+
+## Trend display/print projection — approved November 30
+Implement metric-specific formatting and axis extent/ticks in workbook_report_services presentation, identified through reviewed metric/group metadata rather than label substrings. Include 1.00 in normalized-output bounds and ticks; avoid duplicate rounded ticks for narrow ranges. Format photon PDD ratios as percent without changing source payloads; preserve offsets/units and raw precision. Render compact run-by-energy tables without merging repeat observations or incompatible methods.
+Use a scoped accessible print-options dialog and print-only CSS visibility controls for diagrams, results, attribution, issues and provenance. Default to diagrams only, hide empty sections, retain report identity and selection disclosure, and warn about outcome-only omissions. The print configuration is transient and does not rewrite frozen reports, sources or database records. Browser native Print/Save as PDF remains in use.

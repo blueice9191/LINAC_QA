@@ -25,6 +25,15 @@ document.querySelectorAll('[data-assignment-site]').forEach(group=>{
 document.querySelectorAll('[data-template-selection]').forEach(form=>{
   form.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>form.requestSubmit()));
 });
-document.querySelectorAll('[data-print-report]').forEach(button=>button.addEventListener('click',()=>window.print()));
+document.querySelectorAll('[data-trend-report]').forEach(report=>{
+ const dialog=report.querySelector('[data-print-options]'),choices=[...dialog.querySelectorAll('input[type=checkbox]')],print=dialog.querySelector('[data-confirm-print]');
+ const update=()=>{const diagrams=choices.find(c=>c.name==='diagrams').checked,results=choices.find(c=>c.name==='results').checked;
+ const missing=[...report.querySelectorAll('.trend-section')].filter(s=>!s.querySelector('.trend-chart')).length;
+ dialog.querySelector('[data-print-warning]').textContent=diagrams&&!results?'Detailed tables are excluded. Pass/Fail-only sections have no diagram and will be omitted'+(missing?' ('+missing+' section(s)).':'.'):'';
+ print.disabled=!choices.some(c=>c.checked);};
+ report.querySelector('[data-print-report]').addEventListener('click',()=>{update();dialog.showModal();});choices.forEach(c=>c.addEventListener('change',update));
+ print.addEventListener('click',()=>{choices.forEach(c=>report.dataset['print'+c.name[0].toUpperCase()+c.name.slice(1)]=String(c.checked));
+ report.querySelectorAll('.trend-section').forEach(section=>{section.dataset.printEmpty=String(![...section.querySelectorAll('[data-print-part]')].some(part=>choices.some(c=>c.name===part.dataset.printPart&&c.checked)));});dialog.close();window.print();});
+});
 
 document.querySelectorAll('[data-refresh-runs]').forEach(button=>button.addEventListener('click',()=>{const form=button.closest('form');if(!form.reportValidity())return;const url=new URL(location.href);url.search='';for(const key of ['from_month','to_month'])url.searchParams.set(key,form.elements[key].value);location.assign(url.href);}));

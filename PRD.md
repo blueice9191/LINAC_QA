@@ -113,3 +113,8 @@ November 29 authorized heading insertion: if a template section label is truly a
 
 ## Five equation animations — approved
 Add five source-video equation/illustration panels to existing decorative floating elements, with transparent backgrounds, theme-matched appearance, silent playback and existing motion/accessibility rules. Approved scope: docs/PHYSICS_BACKGROUND_PLAN.md.
+
+## Trend presentation and selective printing — approved November 30
+Output measurement axes always include an explicit 1.00 tick and use two decimals. Photon PDD ratio axes display percentages with one decimal; electron energy offset axes use two decimals. These are presentation changes only; keep full stored precision and existing metric/method distinctions.
+Print Report opens options: diagrams (selected by default), detailed results tables (including recorded outcomes), section date/person attribution, issues/incomplete evidence, and source/provenance details (all initially unselected). Show a warning when diagrams-only omits outcome-only sections; never invent charts or infer outcomes. Preserve minimal report identity/range/selection caveat on printouts. Browser print/Save as PDF remains the output mechanism.
+Output and energy result tables use MM_YYYY rows and energy columns, separated by metric/unit/method as needed; repeat runs remain distinct with a short run label. Omit stable cell IDs from these compact tables; retain source evidence and missing/error states. All other sections keep their existing table semantics. Approved November 30; presentation only.

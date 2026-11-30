@@ -123,3 +123,10 @@ body{isolation:isolate}.precision-background{position:fixed;inset:0;z-index:-1;p
 .equation-particle:has(video.ready) img{visibility:hidden}
 @media(max-width:620px){.equation-particle{width:260px;max-width:75vw}}
 @media(prefers-reduced-motion:reduce){.equation-particle{display:none}}
+
+.print-choices{display:grid;gap:14px;margin:20px 0}.print-choices label{display:flex;gap:10px;align-items:center}.print-choices input{width:auto}.print-selection-note{display:none}
+@media print{
+ [data-print-options],.trend-report[data-print-diagrams="false"] [data-print-part="diagrams"],.trend-report[data-print-results="false"] [data-print-part="results"],.trend-report[data-print-attribution="false"] [data-print-part="attribution"],.trend-report[data-print-issues="false"] [data-print-part="issues"],.trend-report[data-print-sources="false"] [data-print-part="sources"],.trend-section[data-print-empty="true"]{display:none!important}
+ .print-selection-note{display:block;font-size:10px}.trend-section .panelhead .meta{display:none}.trend-chart{margin:10px 0}.trend-values table{width:100%}
+ .trend-report[data-print-diagrams="true"][data-print-results="false"][data-print-attribution="false"] .trend-section:not(:has(.trend-chart)){display:none}
+}

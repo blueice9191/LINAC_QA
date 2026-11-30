@@ -116,3 +116,10 @@ Missing-heading acceptance met November 29: deterministic copied-label materiali
 Five spatial panels rendered in three transparent theme variants and integrated with sparse floating playback. Verify decoding, browser lifecycle, regression and paired restore before checkpoint. See docs/PHYSICS_BACKGROUND_PLAN.md.
 
 Equation-panel acceptance met: 15 transparent variants decoded/played, theme/mobile/accessibility/lifecycle checks and 147 regressions passed; paired 36-table/67-file restoration verified.
+
+## Trend axes and print layout — approved November 30
+1. Implement metric-aware axes: output includes 1.00/two decimals, photon PDD one-decimal percent, electron offset two decimals. Verify constant/narrow/all-above/all-below ranges and unmodified source values.
+2. Implement compact output/energy tables with MM_YYYY rows, energy columns and distinct repeats; preserve missing/error states and method separation.
+3. Add selective-print dialog (diagrams only by default), omission warning and print CSS. Verify checkbox combinations, keyboard/cancel, outcome-only sections, browser PDF layout, regressions and paired restoration; update docs and create local checkpoint. No push requested.
+
+Trend presentation acceptance met: 151 tests passed, including narrow/reference axes, percent/offset precision, repeats, missing values and immutable payload tests. Chromium PDF/print option checks passed; paired 36-table/155-file restoration verified. Native Windows printer UI was not automated; PDF layouts were verified through browser print rendering.

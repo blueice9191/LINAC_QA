@@ -309,3 +309,6 @@
 
 ## November 29 — animated equation backgrounds
 Added five transparent, silent equation/diagram panels in charcoal, silver and crème. Sparse floating playback follows motion preferences, pauses in hidden tabs and releases sources on page exit; transparent PNGs cover unsupported/failed playback. Existing technical background and QA workflows retained. See docs/PHYSICS_BACKGROUND_PLAN.md for measured verification and limitations.
+
+## November 30 — trend presentation and selective printing
+Normalized-output axes include 1.00 with two decimals; photon PDD uses one-decimal percent and electron offset two decimals. Output/energy tables use month/run rows and energy columns, preserving repeats and missing evidence. Print Report offers diagrams-only by default with optional results, attribution, issues and sources; outcome-only omissions are disclosed. Stored values and frozen sources remain unchanged. Verified with 151 tests, synthetic browser/PDF review and paired restore.

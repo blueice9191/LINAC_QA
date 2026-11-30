@@ -149,3 +149,5 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] Missing section-label copy implemented with preview/provenance and safe named-blank/additive-tab handling. 147 regression and 21 focused tests passed; sample/native/source preservation and paired restore verified.
 
 - [x] Approved five equation video panels: transparent theme assets, bounded floating playback and browser lifecycle/fallback checks; see docs/PHYSICS_BACKGROUND_PLAN.md.
+
+- [x] November 30 approved trend formatting, compact month-by-energy tables and selective printing implemented. 151 regressions, synthetic browser/PDF checks and paired 36-table/155-file restore passed.

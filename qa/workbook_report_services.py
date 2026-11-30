@@ -109,12 +109,69 @@ def create_report(user,*,machine_id,from_month,to_month,sections,included_runs=N
 COLORS=['#147d86','#b36a16','#3c5e9b','#4d5258']
 
 
+DISPLAY_METRICS={'normalized_output':('ratio',2,1),'monthly_pdd_ratio':('%',1,100),'pdd_shift':(None,2,1)}
+
+
+def display_policy(series):
+    policies={DISPLAY_METRICS.get(row.get('metric')) for row in series}
+    return next(iter(policies)) if len(policies)==1 else None
+
+
+def numeric_display(value,policy):
+    if not policy:return format(value,'.6g')
+    unit,digits,scale=policy
+    return f'{value*scale:.{digits}f}'+('%' if unit=='%' else '')
+
+
+def axis_ticks(values,policy,output=False):
+    low=min(values+[1.] if output else values);high=max(values+[1.] if output else values)
+    pad=(high-low)*.12 if high!=low else (2*10**(-policy[1])/policy[2] if policy else max(abs(high)*.05,.05))
+    if not all(math.isfinite(v) for v in [high-low,low-pad,high+pad]):return None
+    if policy:
+        quantum=10**(-policy[1])/policy[2]
+        step=max(quantum,math.ceil(((high-low+2*pad)/4)/quantum)*quantum)
+        lo=math.floor((low-pad)/step)*step;hi=math.ceil((high+pad)/step)*step
+        ticks=[lo+i*step for i in range(round((hi-lo)/step)+1)]
+        if output:
+            # Anchor the grid on exactly 1.00, keeping the reference and unique labels.
+            ticks=[1.+i*step for i in range(math.floor((low-pad-1)/step),math.ceil((high+pad-1)/step)+1)]
+        return ticks[0],ticks[-1],ticks
+    return low-pad,high+pad,[high+pad-(high-low+2*pad)*i/4 for i in range(5)]
+
+
+def compact_tables(group,runs):
+    if not any(row.get('metric') in DISPLAY_METRICS for row in group['series']):return []
+    buckets=OrderedDict()
+    for row in group['series']:
+        dimensions=dict(row['dimensions']);energy=dimensions.pop('energy_id',None)
+        if not energy:continue
+        key=(row['metric'],row['unit'],row['method'],json.dumps(dimensions,sort_keys=True))
+        buckets.setdefault(key,[]).append(row)
+    tables=[]
+    for (metric,unit,method,dimensions),rows in buckets.items():
+        # Duplicate dimensions cannot be silently collapsed into one energy cell.
+        energies=list(dict.fromkeys(row['dimensions']['energy_id'] for row in rows))
+        for offset in range(max(sum(r['dimensions']['energy_id']==e for r in rows) for e in energies)):
+            selected={e:[r for r in rows if r['dimensions']['energy_id']==e][offset] for e in energies if len([r for r in rows if r['dimensions']['energy_id']==e])>offset}
+            rendered=[]
+            for run in runs:
+                cells=[]
+                for energy in energies:
+                    row=selected.get(energy);point=row['points'][str(run['id'])] if row else {'state':'not_in_mapping','display':'—'}
+                    cell=dict(point);value=point.get('value');policy=DISPLAY_METRICS.get(metric)
+                    if point['state']=='ok' and isinstance(value,(int,float)) and math.isfinite(value) and policy:cell['display']=numeric_display(value,policy)
+                    cells.append(cell)
+                rendered.append({'month':run['period'][5:7]+'_'+run['period'][:4],'label':run['label'],'cells':cells})
+            tables.append({'label':rows[0]['label'].split(' · ')[0] if metric=='outcome' else metric.replace('_',' ').capitalize(),'unit':('%' if metric=='monthly_pdd_ratio' else unit) or 'recorded outcome','method':method,'energies':energies,'rows':rendered})
+    return tables
+
+
 def chart_for(series,runs,period_range=None):
     values=[point['value'] for row in series for point in row['points'].values() if point['state']=='ok' and isinstance(point['value'],(float,int)) and math.isfinite(point['value'])]
     if not values:return None
-    low=min(values);high=max(values);pad=(high-low)*.12 if high!=low else max(abs(high)*.05,.05)
-    if not math.isfinite(high-low) or not math.isfinite(low-pad) or not math.isfinite(high+pad):return None
-    low-=pad;high+=pad;width=760;left=66;right=735;top=22;bottom=218
+    policy=display_policy(series);axis=axis_ticks(values,policy,all(r.get('metric')=='normalized_output' for r in series))
+    if axis is None:return None
+    low,high,tick_values=axis;width=760;left=66;right=735;top=22;bottom=218
     # Observations use tagged month + a small repeat offset, never section-specific dates.
     months=sorted({r['period'] for r in runs});counts=defaultdict(int)
     for run in runs:counts[run['period']]+=1
@@ -138,15 +195,15 @@ def chart_for(series,runs,period_range=None):
         paths=[];segment=[];dots=[]
         for run in runs:
             point=row['points'][str(run['id'])];value=point['value']
-            if point['state']=='ok' and isinstance(value,(float,int)):
+            if point['state']=='ok' and isinstance(value,(float,int)) and math.isfinite(value):
                 x=xs[str(run['id'])];y=round(bottom-(value-low)/(high-low)*(bottom-top),2)
                 segment.append(f'{x},{y}');dots.append({'x':x,'y':y,'title':f'{run["period"][:7]} · {run["label"]}: {point["display"]} {row["unit"] or ""}'})
             else:
                 if segment:paths.append(' '.join(segment));segment=[]
         if segment:paths.append(' '.join(segment))
         lines.append({'label':row['label'],'color':COLORS[i%len(COLORS)],'paths':paths,'dots':dots})
-    yticks=[{'y':round(top+(bottom-top)*i/4,2),'label':format(high-(high-low)*i/4,'.6g')} for i in range(5)]
-    return {'lines':lines,'yticks':yticks,'xticks':ticks,'unit':series[0]['unit'] or 'value','width':width}
+    yticks=[{'y':round(bottom-(value-low)/(high-low)*(bottom-top),2),'label':numeric_display(value,policy)} for value in tick_values]
+    return {'lines':lines,'yticks':yticks,'xticks':ticks,'unit':(policy[0] if policy and policy[0] else series[0]['unit']) or 'value','width':width}
 
 
 def present_report(payload):
@@ -155,16 +212,16 @@ def present_report(payload):
         buckets=OrderedDict();tables=[]
         for row in group['series']:
             if row['role']=='numeric measurement':
-                bucket=(row['dimensions'].get('energy_id','All measured settings'),row['unit'],row['method'])
+                bucket=(row['dimensions'].get('energy_id','All measured settings'),row['unit'],row['method'],row.get('metric'))
                 buckets.setdefault(bucket,[]).append(row)
             tables.append(row|{'cells':[row['points'][str(run['id'])] for run in runs]})
         charts=[]
-        for (energy,unit,method),rows in buckets.items():
+        for (energy,unit,method,metric),rows in buckets.items():
             for offset in range(0,len(rows),4):
                 chart=chart_for(rows[offset:offset+4],runs,payload.get('range'))
                 if chart:charts.append(chart|{'label':energy,'method':method})
         contexts=[{'run':run,'date':group['contexts'].get(str(run['id']),{}).get('measurement_date','—'),
             'physicist':group['contexts'].get(str(run['id']),{}).get('performed_by','—')} for run in runs]
         batches=[{'runs':runs[i:i+4],'rows':[row|{'cells':row['cells'][i:i+4]} for row in tables]} for i in range(0,len(runs),4)]
-        presented.append(group|{'charts':charts,'tables':tables,'batches':batches,'context_rows':contexts})
+        presented.append(group|{'charts':charts,'tables':tables,'batches':batches,'context_rows':contexts,'compact_tables':compact_tables(group,runs)})
     return presented

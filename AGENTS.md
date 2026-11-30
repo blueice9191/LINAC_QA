@@ -62,3 +62,5 @@
 - November 29 missing-section-label copying is authorized during monthly import: fill a safe existing named blank heading or copy exact template title text to QA Section Labels and link its name. Preserve existing/ambiguous headings, stable IDs, formulas/results and original uploads; show copied destinations/provenance in preview. Do not fabricate missing worksheets or clinical results.
 
 - November 29 five-equation background slice approved: decorative paired source-video panels, alpha/theme variants, bounded silent playback with reduced-motion, disabled-background, hidden-tab and poster fallback rules. See docs/PHYSICS_BACKGROUND_PLAN.md; no clinical/data changes.
+
+- November 30 trend presentation approved: metric-aware axes, compact output/energy tables and selectable print content (diagrams only by default). Preserve raw precision/frozen evidence, repeat runs, units and missing/error states; never infer outcome charts.
