@@ -123,3 +123,5 @@ Equation-panel acceptance met: 15 transparent variants decoded/played, theme/mob
 3. Add selective-print dialog (diagrams only by default), omission warning and print CSS. Verify checkbox combinations, keyboard/cancel, outcome-only sections, browser PDF layout, regressions and paired restoration; update docs and create local checkpoint. No push requested.
 
 Trend presentation acceptance met: 151 tests passed, including narrow/reference axes, percent/offset precision, repeats, missing values and immutable payload tests. Chromium PDF/print option checks passed; paired 36-table/155-file restoration verified. Native Windows printer UI was not automated; PDF layouts were verified through browser print rendering.
+
+November 30 runtime correction: the --noreload preview retained the old report module/template while static JavaScript updated. Restarted preview and verified live saved report 22: all output axes include 1.00, labels use two decimals, print-options dialog opens with diagrams-only defaults and invokes printing. After backend/template changes, restart this preview and verify an actual saved report before claiming deployment complete.

@@ -312,3 +312,5 @@ Added five transparent, silent equation/diagram panels in charcoal, silver and c
 
 ## November 30 — trend presentation and selective printing
 Normalized-output axes include 1.00 with two decimals; photon PDD uses one-decimal percent and electron offset two decimals. Output/energy tables use month/run rows and energy columns, preserving repeats and missing evidence. Print Report offers diagrams-only by default with optional results, attribution, issues and sources; outcome-only omissions are disclosed. Stored values and frozen sources remain unchanged. Verified with 151 tests, synthetic browser/PDF review and paired restore.
+
+November 30 follow-up: restarted the stale --noreload preview, resolving old trend axes and the incompatible print button. Verified the live saved report rather than only a synthetic fixture; no report data was changed.
