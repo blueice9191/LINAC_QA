@@ -151,3 +151,5 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] Approved five equation video panels: transparent theme assets, bounded floating playback and browser lifecycle/fallback checks; see docs/PHYSICS_BACKGROUND_PLAN.md.
 
 - [x] November 30 approved trend formatting, compact month-by-energy tables and selective printing implemented. 151 regressions, synthetic browser/PDF checks and paired 36-table/155-file restore passed.
+
+- [x] Update Tracking Items review and filename-free compact tables implemented. 155 regressions plus 5 final focused tracking tests passed; live review/cancel and compact table checks passed. Paired restore verified 36 tables/198 managed files.

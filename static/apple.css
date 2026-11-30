@@ -130,3 +130,7 @@ body{isolation:isolate}.precision-background{position:fixed;inset:0;z-index:-1;p
  .print-selection-note{display:block;font-size:10px}.trend-section .panelhead .meta{display:none}.trend-chart{margin:10px 0}.trend-values table{width:100%}
  .trend-report[data-print-diagrams="true"][data-print-results="false"][data-print-attribution="false"] .trend-section:not(:has(.trend-chart)){display:none}
 }
+
+.tracking-dialog{width:min(1100px,96vw);max-width:96vw;max-height:94vh}.tracking-scroll{max-height:48vh;overflow:auto;margin:20px 0}.tracking-scroll input[type=checkbox]{width:auto}.tracking-scroll small{display:block}.tracking-energy-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tracking-energy-tools span{display:flex;gap:4px}.tracking-energy-tools button{font-size:12px;padding:6px 9px}.tracking-scroll td{vertical-align:top}.tracking-dialog input[type=checkbox]{width:auto}
+
+.tracking-energy-tools select{width:auto;min-width:130px}.tracking-energy-tools label{margin:0}

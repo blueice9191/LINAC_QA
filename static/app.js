@@ -37,3 +37,5 @@ document.querySelectorAll('[data-trend-report]').forEach(report=>{
 });
 
 document.querySelectorAll('[data-refresh-runs]').forEach(button=>button.addEventListener('click',()=>{const form=button.closest('form');if(!form.reportValidity())return;const url=new URL(location.href);url.search='';for(const key of ['from_month','to_month'])url.searchParams.set(key,form.elements[key].value);location.assign(url.href);}));
+
+document.querySelectorAll('[data-tracking-energy]').forEach(button=>button.addEventListener('click',()=>{const form=button.closest('form'),energy=button.dataset.trackingEnergy||form.querySelector('[data-tracking-energy-picker]').value;form.querySelectorAll('input[name="selected"]').forEach(input=>{if(!input.disabled&&input.dataset.energy===energy)input.checked=button.dataset.keep==='yes';});}));

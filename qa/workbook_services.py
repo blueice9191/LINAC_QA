@@ -144,7 +144,7 @@ def template_state(template):
 
 
 def mutate_template(user,action,*,template_id=None,machine_id=None,revision=None,name='',frequency=None,
-                    data=None,filename='',reason='',confirmed=False):
+                    data=None,filename='',reason='',confirmed=False,expected_master_sha=None):
     written=[]
     try:
         with transaction.atomic():
@@ -192,7 +192,8 @@ def mutate_template(user,action,*,template_id=None,machine_id=None,revision=None
             before=template_state(original) if action=='edit' else {}
             if action=='edit' and data is not None and original.working_path:
                 from .master_workbooks import master_working
-                master_working(user,original.pk,snapshot=True,rollback_paths=written)
+                captured=master_working(user,original.pk,snapshot=True,rollback_paths=written)[2]
+                if expected_master_sha and captured.sha256!=expected_master_sha:raise ValidationError('The saved master changed after review. Reload and review again.')
                 original.refresh_from_db()
             if action=='edit':
                 template=original;template.name=name.strip();template.revision+=1;template.save()
