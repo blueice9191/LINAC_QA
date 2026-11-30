@@ -60,3 +60,5 @@
 - November 27 energy-table content matching is authorized: identify table role, method/quantity headers and beam/setup row identities independently of source coordinates. Numeric energy/wedge/angle identifiers are allowed under explicit context; never match by numeric measurement values. Keep FFF/electron/qualifier and method distinctions, reject duplicate tables, preserve stable names and source bytes, and identify equivalent old label wording for review.
 
 - November 29 missing-section-label copying is authorized during monthly import: fill a safe existing named blank heading or copy exact template title text to QA Section Labels and link its name. Preserve existing/ambiguous headings, stable IDs, formulas/results and original uploads; show copied destinations/provenance in preview. Do not fabricate missing worksheets or clinical results.
+
+- November 29 five-equation background slice approved: decorative paired source-video panels, alpha/theme variants, bounded silent playback with reduced-motion, disabled-background, hidden-tab and poster fallback rules. See docs/PHYSICS_BACKGROUND_PLAN.md; no clinical/data changes.

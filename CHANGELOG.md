@@ -306,3 +306,6 @@
 - Added private golden/per-linac folders, safe collision handling, initial seeding and combined database/workbook backup verification. Existing legacy QA configuration/history preserved.
 - Published the user-corrected named monthly source unchanged and supplied annual source (annual tracking pending). Setup notes excluded from future trends/reports. Residual ODI formula/0.2 cm heading mismatch remains documented.
 - Verified 41 tests, role-based browser workflows and desktop/mobile layouts; restored 24 database tables and seven retained workbook revisions. Local Excel workflow is download/edit/upload; SharePoint and importer are not implemented.
+
+## November 29 — animated equation backgrounds
+Added five transparent, silent equation/diagram panels in charcoal, silver and crème. Sparse floating playback follows motion preferences, pauses in hidden tabs and releases sources on page exit; transparent PNGs cover unsupported/failed playback. Existing technical background and QA workflows retained. See docs/PHYSICS_BACKGROUND_PLAN.md for measured verification and limitations.

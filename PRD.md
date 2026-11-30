@@ -110,3 +110,6 @@ November 27 outcome-matching fix: result words do not establish cell identity. A
 November 27 content-table matching authorized: match worksheet/test tables by role (current, baseline, difference), quantity headers and beam/setup identifiers. Row/column changes, row reordering and extra retired energies must not alter identity. Distinguish FFF/conventional/electron beams, PDD ratio versus shift/difference and EDW wedge/angle configurations. Preserve ambiguity rather than guessing. Equivalent old energy-check table banners may be proposed as section-label sources, with explicit wording review.
 
 November 29 authorized heading insertion: if a template section label is truly absent in an existing source worksheet, copy its exact text into a new QA Section Labels tab in the imported copy and link the stable label name. Preserve existing/ambiguous headings, source uploads, measurements and formulas. Show inserted labels in review; do not fabricate absent worksheets or results.
+
+## Five equation animations — approved
+Add five source-video equation/illustration panels to existing decorative floating elements, with transparent backgrounds, theme-matched appearance, silent playback and existing motion/accessibility rules. Approved scope: docs/PHYSICS_BACKGROUND_PLAN.md.

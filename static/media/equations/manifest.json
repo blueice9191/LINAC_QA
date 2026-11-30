@@ -1,0 +1,187 @@
+{
+  "curl": {
+    "panel": "curl",
+    "source_sha256": "160f9f390599f74201db4863687302957a9d21a5a7665f2acbf359ccd6b03453",
+    "frames": 535,
+    "fps": 24,
+    "boxes": [
+      [
+        0,
+        600,
+        290,
+        210
+      ],
+      [
+        295,
+        559,
+        410,
+        269
+      ]
+    ],
+    "themes": {
+      "charcoal": {
+        "sha256": "d1d84c1ae37a66e22f50198cb42dae8e087a150cb4c8a2b6a825b67e04b83a72",
+        "bytes": 524366,
+        "alpha_max": 240
+      },
+      "silver": {
+        "sha256": "5597d4adba2ac4d17aaf61e80d702c738c462bbac45fe274ba2cffeee3f45d2b",
+        "bytes": 522541,
+        "alpha_max": 240
+      },
+      "creme": {
+        "sha256": "a967706741a2b37ec43420463a92ba038eaf0ea0d8c2db2e6c5a59a5068aa6ec",
+        "bytes": 524686,
+        "alpha_max": 240
+      }
+    }
+  },
+  "divergence": {
+    "panel": "divergence",
+    "source_sha256": "160f9f390599f74201db4863687302957a9d21a5a7665f2acbf359ccd6b03453",
+    "frames": 535,
+    "fps": 24,
+    "boxes": [
+      [
+        0,
+        195,
+        290,
+        188
+      ],
+      [
+        325,
+        244,
+        385,
+        95
+      ]
+    ],
+    "themes": {
+      "charcoal": {
+        "sha256": "505c888d2a954c542110617d6a9184122306bfaa73cbedd2e19b1326ef382c09",
+        "bytes": 489836,
+        "alpha_max": 241
+      },
+      "silver": {
+        "sha256": "449fab346ff7b6617dfe63407159365b704ee92c0175364851495ad95d3d4df5",
+        "bytes": 488196,
+        "alpha_max": 241
+      },
+      "creme": {
+        "sha256": "0c3a804aff89047b5075dec727c283f441a19ffcec9829b5ca127cc81d19d60d",
+        "bytes": 489706,
+        "alpha_max": 241
+      }
+    }
+  },
+  "gradient": {
+    "panel": "gradient",
+    "source_sha256": "160f9f390599f74201db4863687302957a9d21a5a7665f2acbf359ccd6b03453",
+    "frames": 535,
+    "fps": 24,
+    "boxes": [
+      [
+        0,
+        380,
+        285,
+        200
+      ],
+      [
+        325,
+        420,
+        385,
+        94
+      ]
+    ],
+    "themes": {
+      "charcoal": {
+        "sha256": "b59fc2b94d02b00ee74c0048e4867c5e9e99a38cfc1ca7f2fefd25237551eacb",
+        "bytes": 395314,
+        "alpha_max": 243
+      },
+      "silver": {
+        "sha256": "646affccd71848eb045166d58d4c3a0289d9d2014ffc141fa88792c6cc886784",
+        "bytes": 394169,
+        "alpha_max": 243
+      },
+      "creme": {
+        "sha256": "37934b2fa1632d394cb7abf738866c54a1fe5c96632e497085bfa97a213dc43e",
+        "bytes": 396839,
+        "alpha_max": 243
+      }
+    }
+  },
+  "laplacian": {
+    "panel": "laplacian",
+    "source_sha256": "160f9f390599f74201db4863687302957a9d21a5a7665f2acbf359ccd6b03453",
+    "frames": 535,
+    "fps": 24,
+    "boxes": [
+      [
+        0,
+        810,
+        285,
+        197
+      ],
+      [
+        290,
+        876,
+        420,
+        94
+      ]
+    ],
+    "themes": {
+      "charcoal": {
+        "sha256": "af2a83b21a9331e46d4438aa5688439f89f3b92e43761089cc164cfb3cbbeb28",
+        "bytes": 695730,
+        "alpha_max": 243
+      },
+      "silver": {
+        "sha256": "b5ebc09df4a676695379a85b763ef63f37d7247609b113f69ec480b2a638379d",
+        "bytes": 690618,
+        "alpha_max": 243
+      },
+      "creme": {
+        "sha256": "289697bef26c25acc4d743f48ab5e271b4a3fb1aaea361ec52b39e5948cd7da8",
+        "bytes": 692278,
+        "alpha_max": 243
+      }
+    }
+  },
+  "wave": {
+    "panel": "wave",
+    "source_sha256": "160f9f390599f74201db4863687302957a9d21a5a7665f2acbf359ccd6b03453",
+    "frames": 535,
+    "fps": 24,
+    "boxes": [
+      [
+        0,
+        1022,
+        285,
+        178
+      ],
+      [
+        350,
+        1064,
+        360,
+        94
+      ]
+    ],
+    "themes": {
+      "charcoal": {
+        "sha256": "b071186dc0537cee97d1e598f6d189ded9ea4ea9f6e9f40c87fe6bba6aeb5781",
+        "bytes": 1261308,
+        "alpha_max": 240
+      },
+      "silver": {
+        "sha256": "1d99da4116601d93d9f703cd240c2168d070f7983ab6fe0d8c28ccbef7af36f9",
+        "bytes": 1258498,
+        "alpha_max": 240
+      },
+      "creme": {
+        "sha256": "b312eae2a15aec4c0d9b3d77765f737e28060bd5810e089e9a6d45ae832395ce",
+        "bytes": 1259443,
+        "alpha_max": 240
+      }
+    }
+  }
+}

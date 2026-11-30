@@ -111,3 +111,8 @@ Energy-table acceptance met: all 82 D/E/F/G fields verified against independentl
 November 29 missing-label slice authorized: implement additive heading sheet, preview/provenance and import integration; test absent/duplicate/existing headings, deterministic/idempotent output and source/formula/native preservation; verify sample/native/browsing/paired restore and checkpoint.
 
 Missing-heading acceptance met November 29: deterministic copied-label materialization and end-to-end import passed, source/template and old worksheet bytes preserved, native Excel resolved the copied title, 147 regressions and 21 focused tests passed; combined restore verified.
+
+## Equation-panel rollout — approved
+Five spatial panels rendered in three transparent theme variants and integrated with sparse floating playback. Verify decoding, browser lifecycle, regression and paired restore before checkpoint. See docs/PHYSICS_BACKGROUND_PLAN.md.
+
+Equation-panel acceptance met: 15 transparent variants decoded/played, theme/mobile/accessibility/lifecycle checks and 147 regressions passed; paired 36-table/67-file restoration verified.

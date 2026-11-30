@@ -147,3 +147,5 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] Fixed content-defined D1/E/F/G matching. November D 36/36, E 19/19, F 20/20, G 7/7; overall 221/234. All 141 tests passed; 127 expected references, browser bindings, source preservation and paired restore verified.
 
 - [x] Missing section-label copy implemented with preview/provenance and safe named-blank/additive-tab handling. 147 regression and 21 focused tests passed; sample/native/source preservation and paired restore verified.
+
+- [x] Approved five equation video panels: transparent theme assets, bounded floating playback and browser lifecycle/fallback checks; see docs/PHYSICS_BACKGROUND_PLAN.md.

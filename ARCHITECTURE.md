@@ -132,3 +132,6 @@ Energy-table pass precedes legacy positional heuristics. Discover literal header
 Missing-label materialization occurs after legacy normalization and initial content matching. Add an isolated worksheet via targeted workbook/relationship/content-type XML edits; original worksheet parts stay unchanged. Deterministic new-part metadata keeps review hashes stable. Rerun matching and override only new missing-label bindings to the copied text cells; retain inserted-label provenance and effective-plan stale-token checks.
 
 Heading-fill refinement: preserve a valid existing label name and fill its text only when the named cell is truly empty, has no formula, is not a merged interior and no equivalent heading already exists in that source sheet. All other absent headings use the additive label tab. The final correction manifest distinguishes existing_blank and reused text.
+
+## Equation video panels — approved
+Independent alpha WebM panels join the existing background particle lifecycle; selected theme assets only, bounded instances, hidden-tab/reduced-motion handling and no authentication/data changes. Media source remains untouched. Approved November 29; docs/PHYSICS_BACKGROUND_PLAN.md.
