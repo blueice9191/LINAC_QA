@@ -334,3 +334,6 @@ Drafted two self-contained platform diagrams (structure and workflow), each in d
 
 ## November 30 — narrated demo capture plan
 After diagram approval, drafted 25 scenes, 569 English narration words and a 5:56 planned timeline with capture actions, roles, file stems and estimated speech holds. Added browser review, recording checklist, JSON shot manifest and production specification. Preserve separate screen/audio review and preview approval; no voice or video has been generated. Application behavior and live data remain unchanged.
+
+## December 1 — approved test-account directory cleanup
+Removed the three disabled DICOM administrator/reviewer and intro-review accounts from the visible user directory through the existing audited user-delete service. Retained account rows, historical ownership and evidence; active accounts and all QA/report/template ownership were verified unchanged. Exactly three deletion audit events recorded. Paired backup/restore verified before and after cleanup (36 tables/264 managed files). No application-code change.
