@@ -153,3 +153,5 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] November 30 approved trend formatting, compact month-by-energy tables and selective printing implemented. 151 regressions, synthetic browser/PDF checks and paired 36-table/155-file restore passed.
 
 - [x] Update Tracking Items review and filename-free compact tables implemented. 155 regressions plus 5 final focused tracking tests passed; live review/cancel and compact table checks passed. Paired restore verified 36 tables/198 managed files.
+
+- [x] Current-template selection implemented for new trend reports, with explicit historical mode and frozen policy provenance. Real-data read-only check: 43 retained workbooks, 86 retired 15MV output field observations excluded, zero unknown-name warnings; live form defaults/refresh and paired 36-table/242-file restore verified.

@@ -129,7 +129,7 @@ class HistoricalImportTests(TestCase):
         self.assertTrue(all(Path(r.working_path).name=='QA_2026_11.xlsx' for r in records))
         item=HistoricalWorkbookImport.objects.get(record=records[0]);self.assertEqual(source_bytes(item),fixture(shift=3,sheet='Old readings'))
         from .workbook_report_services import create_report
-        report=create_report(self.user,machine_id=self.machine.pk,from_month=date(2026,11,1),to_month=date(2026,11,1),sections=[])
+        report=create_report(self.user,use_current_tracking=False,machine_id=self.machine.pk,from_month=date(2026,11,1),to_month=date(2026,11,1),sections=[])
         self.assertEqual(len(report.payload['runs']),2)
         with self.assertRaises(DatabaseError),transaction.atomic():HistoricalWorkbookImport.objects.filter(pk=item.pk).update(review={})
         from .deletion_services import delete_qa,deletion_token,affected_reports

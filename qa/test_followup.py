@@ -97,7 +97,7 @@ class DeletionAndSelectionTests(TestCase):
         self.assertEqual(report.payload['selection']['excluded'],[first.pk])
         self.assertEqual(self.report(included_runs=[]).payload['runs'],[])
         with self.assertRaises(ValidationError):self.report(included_runs=[999999])
-        report=create_report(self.admin,machine_id=self.machine.pk,from_month=date(2026,11,1),to_month=date(2026,11,1),sections=[],included_runs=[first.pk])
+        report=create_report(self.admin,use_current_tracking=False,machine_id=self.machine.pk,from_month=date(2026,11,1),to_month=date(2026,11,1),sections=[],included_runs=[first.pk])
         self.assertEqual(report.created_by_id,self.admin.pk)
         self.client.force_login(self.user);url=reverse('workbook_trend_choose',args=[self.machine.pk])
         response=self.client.get(url+'?from_month=2026-11&to_month=2026-11')
@@ -107,7 +107,7 @@ class DeletionAndSelectionTests(TestCase):
         self.assertEqual(TrendReportSnapshot.objects.latest('pk').payload['selection']['included'],[first.pk])
     def test_qa_delete_cascades_reports_from_other_authors_but_keeps_other_working_qa(self):
         first=self.run_copy();second=self.run_copy(day=25,user=self.peer);report=self.report()
-        other=create_report(self.admin,machine_id=self.machine.pk,from_month=date(2026,11,1),to_month=date(2026,11,1),sections=[])
+        other=create_report(self.admin,use_current_tracking=False,machine_id=self.machine.pk,from_month=date(2026,11,1),to_month=date(2026,11,1),sections=[])
         paths=[private_path(s.relative_path) for s in SavedReportSource.objects.all()];working=private_path(first.working_path)
         token=deletion_token(first,affected_reports(first))
         with self.assertRaises(PermissionDenied):delete_qa(self.peer,first.pk,confirmed=True,token=token)
@@ -128,7 +128,7 @@ class DeletionAndSelectionTests(TestCase):
         self.assertTrue(WorkbookQARecord.objects.filter(pk=first.pk).exists());self.assertTrue(TrendReportSnapshot.objects.filter(pk=report.pk).exists())
         self.assertEqual({str(p):p.read_bytes() for p in paths},originals)
     def test_owner_report_delete_only_and_guard_restored(self):
-        self.run_copy();owned=self.report();other=create_report(self.admin,machine_id=self.machine.pk,from_month=date(2026,11,1),to_month=date(2026,11,1),sections=[])
+        self.run_copy();owned=self.report();other=create_report(self.admin,use_current_tracking=False,machine_id=self.machine.pk,from_month=date(2026,11,1),to_month=date(2026,11,1),sections=[])
         with self.assertRaises(PermissionDenied):delete_report(self.admin,owned.pk,confirmed=True)
         with self.assertRaises(ValidationError):delete_report(self.user,owned.pk,confirmed=False)
         self.client.force_login(self.user)

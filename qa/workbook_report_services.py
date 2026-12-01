@@ -53,7 +53,7 @@ def freeze_dataset(observations,sections):
         'machine':{'name':observations[0].record.machine.name} if observations else {}}
 
 
-def create_report(user,*,machine_id,from_month,to_month,sections,included_runs=None):
+def create_report(user,*,machine_id,from_month,to_month,sections,included_runs=None,use_current_tracking=True,tracking_template=None):
     from datetime import date
     from hashlib import sha256
     from types import SimpleNamespace as N
@@ -69,10 +69,13 @@ def create_report(user,*,machine_id,from_month,to_month,sections,included_runs=N
     if not isinstance(from_month,date) or not isinstance(to_month,date):raise ValidationError('Choose a month range.')
     lower=from_month.replace(day=1);upper=to_month.replace(day=1)
     if lower>upper:raise ValidationError('From month must be on or before To month.')
-    written=[];observations=[];skipped=[]
+    written=[];observations=[];skipped=[];tracking_issues=[];excluded_fields=0;policy={'mode':'historical_workbooks'}
     try:
         with transaction.atomic():
             Machine.objects.select_for_update().get(pk=machine.pk)
+            if use_current_tracking:
+                from .report_tracking import capture_policy,apply_policy
+                policy=capture_policy(user,machine,tracking_template,written)
             records=WorkbookQARecord.objects.filter(machine=machine,frequency='monthly',period__gte=lower,period__lte=upper).select_related('machine__site','editor','source_version').order_by('period','run_date','pk')
             candidates=list(records)
             selected={r.pk for r in candidates} if included_runs is None else set(included_runs)
@@ -84,7 +87,11 @@ def create_report(user,*,machine_id,from_month,to_month,sections,included_runs=N
                 data,stat=stable_working_bytes(record);digest=sha256(data).hexdigest()
                 if digest==record.initial_sha256 and stat.st_mtime_ns==record.initial_mtime_ns and not hasattr(record,'historical_import'):
                     skipped.append(f'{record.label}: untouched template copy excluded. Save performed QA in Excel first.');continue
-                catalog=catalog_for_workbook(data);result=extract_saved(data,catalog)
+                catalog=catalog_for_workbook(data)
+                if use_current_tracking:
+                    catalog,diagnostics,count=apply_policy(catalog,policy,sections);excluded_fields+=count
+                    tracking_issues.extend({'run':record.pk,**issue} for issue in diagnostics)
+                result=extract_saved(data,catalog)
                 identity=next((result['fields'].get(f['excel_name']) for f in catalog.get('shared_worksheet_context',[]) if f.get('metric_id')=='machine_identity'),None)
                 if identity and identity['state']=='ok' and not identity_matches(machine.serial,identity['value']):
                     skipped.append(f'{record.label}: machine identity mismatch; excluded.');continue
@@ -93,13 +100,16 @@ def create_report(user,*,machine_id,from_month,to_month,sections,included_runs=N
                 source=SavedReportSource.objects.create(record=record,relative_path=relative,sha256=digest,size=len(data),catalog=catalog,payload=result,created_by=user)
                 observations.append(N(record=record,source=source))
             payload=freeze_dataset(observations,sections);payload['warnings']+=skipped
+            payload['issues']+=tracking_issues
+            payload['tracking_policy']=policy|{'excluded_field_observations':excluded_fields}
+            if use_current_tracking:payload['warnings'].append(f'Current template tracking applied: {policy["template_name"]}, revision {policy["revision"]}. {excluded_fields} source field observations excluded by selection or incompatibility.')
             payload['rule']='Inclusive QA month; each saved working spreadsheet is a separate run. Untouched template copies excluded. No averaging.'
             payload['selection']={'included':sorted(selected),'excluded':[r.pk for r in candidates if r.pk not in selected]}
             payload['range']={'from':lower.isoformat(),'to':upper.isoformat()}
             payload['machine']={'name':machine.name,'site':machine.site.name,'serial':machine.serial}
             payload['warnings'].append('Only saved Excel values are read. Formula-cache freshness and clinical correctness are not independently established.')
-            report=TrendReportSnapshot.objects.create(machine=machine,from_month=lower,to_month=upper,sections=sections,payload=payload,renderer_version='saved-workbook-v2',created_by=user)
-            audit(user,'workbook_qa.trend_report',f'trend-report:{report.pk}',after={'machine':machine.pk,'runs':[r['id'] for r in payload['runs']],'sections':sections})
+            report=TrendReportSnapshot.objects.create(machine=machine,from_month=lower,to_month=upper,sections=sections,payload=payload,renderer_version='saved-workbook-v3-tracking',created_by=user)
+            audit(user,'workbook_qa.trend_report',f'trend-report:{report.pk}',after={'machine':machine.pk,'runs':[r['id'] for r in payload['runs']],'sections':sections,'tracking_mode':policy['mode'],'tracking_template':policy.get('template_id')})
             return report
     except Exception:
         for path in written:path.unlink(missing_ok=True)

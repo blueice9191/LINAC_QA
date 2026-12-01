@@ -43,9 +43,12 @@ def choose(request,machine_id):
         upper=datetime.strptime(data.get('to_month',today.strftime('%Y-%m')),'%Y-%m').date()
     except ValueError:lower=today.replace(day=1);upper=lower
     runs=list(WorkbookQARecord.objects.filter(machine=machine,frequency='monthly',period__gte=lower,period__lte=upper).select_related('editor').order_by('period','run_date','pk'))
-    form=TrendRangeForm(request.POST if request.method=='POST' else None,groups=groups,runs=runs,
+    active_templates=WorkbookTemplate.objects.filter(machine=machine,frequency='monthly',is_deleted=False,is_active=True).order_by('name','pk')
+    form=TrendRangeForm(request.POST if request.method=='POST' else None,groups=groups,runs=runs,templates=active_templates,
         initial={'from_month':data.get('from_month',f'{today.year}-01'),'to_month':data.get('to_month',today.strftime('%Y-%m')),
-            'sections':[default] if default else [],'included_runs':[r.pk for r in runs]})
+            'sections':[default] if default else [],'included_runs':[r.pk for r in runs],
+            'use_current_tracking':data.get('tracking_mode','current')!='historical'})
+    if request.method!='POST' and data.get('tracking_template'):form.initial['tracking_template']=data.get('tracking_template')
     if request.method=='POST' and form.is_valid():
         try:
             report=create_report(request.user,machine_id=machine.pk,**form.cleaned_data)

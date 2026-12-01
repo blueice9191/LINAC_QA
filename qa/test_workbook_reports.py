@@ -35,7 +35,7 @@ class SavedWorkbookReportTests(TestCase):
         return record
     def report(self,**kwargs):
         values={'machine_id':self.machine.pk,'from_month':date(2026,3,1),'to_month':date(2026,11,1),'sections':[]};values.update(kwargs)
-        return create_report(self.user,**values)
+        return create_report(self.user,use_current_tracking=False,**values)
     def test_months_repeats_performers_and_untouched_copies(self):
         first=self.run_copy(month=3);second=self.run_copy(day=3,user=self.peer);third=self.run_copy(day=3);untouched=self.run_copy(saved=False);outside=self.run_copy(month=12)
         report=self.report();self.assertEqual([r['id'] for r in report.payload['runs']],[first.pk,second.pk,third.pk])

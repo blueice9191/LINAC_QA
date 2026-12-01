@@ -90,7 +90,7 @@ class BookLifecycleReportTests(TestCase):
         run=self.run_copy();book=run.book;own=self.report(included_runs=[run.pk]);root=private_path(book.relative_folder)
         from .workbook_report_services import create_report
         from datetime import date
-        other_report=create_report(self.admin,machine_id=self.machine.pk,from_month=date(2026,11,1),to_month=date(2026,11,1),sections=[],included_runs=[run.pk])
+        other_report=create_report(self.admin,use_current_tracking=False,machine_id=self.machine.pk,from_month=date(2026,11,1),to_month=date(2026,11,1),sections=[],included_runs=[run.pk])
         unrelated_book=create_book(self.peer,self.machine.pk,'Unrelated')
         unrelated=start_workbook(self.peer,machine_id=self.machine.pk,source_id=latest_version(self.master).pk,book_id=unrelated_book.pk,run_date=date(2026,11,10),label='Unrelated')
         extra=root/'extras'/'nested';extra.mkdir(parents=True);(extra/'file.txt').write_text('Delete too');readonly=extra/'readonly.txt';readonly.write_text('Delete readonly');readonly.chmod(stat.S_IREAD)

@@ -153,6 +153,7 @@ def extract_saved(data,catalog):
                 else:
                     item.update(state='ok',value=numeric,display=number_display(number,item['format']))
             known={f['excel_name'].casefold() for f in definitions}|{g['label_name'].casefold() for g in catalog['groups'] if g.get('label_name')}
+            known|={name.casefold() for name in catalog.get('unselected_section_labels',[]) if isinstance(name,str) and name.endswith('_Label')}
             known|={entry.get('field',{}).get('excel_name','').casefold() for entry in catalog.get('retired_tracking',[]) if isinstance(entry,dict)}
             unknown=sorted({n.get('name') for n in names if n.get('name','').casefold().startswith('qa_monthly_') and n.get('name','').casefold() not in known})
             if unknown:warnings.append('Unregistered tracking names require catalog metadata before trending.')
