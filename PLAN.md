@@ -145,3 +145,6 @@ Output table precision slice: use three decimals only for normalized-output tabl
 MLC extension authorized: update model/configuration choices and additive migration; dispatch to built-in Agility/MLCi geometries. Check leaf counts/widths in isolated runtime, synthetic PF analysis, defaults/config persistence and existing permission tests; restart and browser-check dropdown order, run regressions/paired restore, document limits and checkpoint.
 
 MLC extension acceptance met: 162 regressions passed, schema check clean, live Add Linac order and DICOM choices verified. Isolated PyLinac verified 80×5 mm/40×10 mm pair geometries; synthetic static/rotational processing computed four results and preserved input hashes. Pre/post migration paired restoration passed; final 36 tables/221 files. Representative Elekta acquisitions remain pending clinical review.
+
+## Introduction/demo — staged media work
+User selected charcoal/blue, new-site-to-first-report onboarding and 5–6 minute English AI narration. First milestone is static structure/workflow diagram review. Subsequent script/capture/audio/preview/render gates are owned by docs/demo/PRODUCTION_PLAN.md. This is a demo artifact workflow, not a change to product behavior or clinical acceptance.

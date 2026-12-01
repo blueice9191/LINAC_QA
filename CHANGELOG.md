@@ -328,3 +328,6 @@ Output table precision refinement: display normalized-output values to three dec
 
 ## November 30 — Agility160 and Synergy80 MLC support
 Added both choices after HD120 in Setting and DICOM configuration. PF analysis uses explicit PyLinac AGILITY (80 pairs × 5 mm) and MLCI (40 pairs × 10 mm) dispatch for static and rotational images; unsupported models no longer fall back to Millennium. Existing choices, values, permissions/shared defaults and tolerances remain. Migration 0039 applied; 162 tests, synthetic geometry/worker checks, live dropdowns and paired restore passed. See docs/DICOM_ANALYSIS.md for validation limits.
+
+## November 30 — introduction/demo planning
+Drafted two self-contained platform diagrams (structure and workflow), each in dark/light/editorial variants, using project-local charcoal/blue tokens. Added production plan, three storyline directions and capture inventory; user selected guided new-site onboarding and 5–6 minute English AI narration. Six SVG self-checks and browser layout/font/mobile checks passed. Diagrams await user review; narration, footage and video assembly remain pending. Application/data untouched.

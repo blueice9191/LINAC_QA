@@ -161,3 +161,9 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] Output table precision changed to three decimals; output axes retain two decimals.
 
 - [x] Agility160/Synergy80 choices and PF dispatch added. Built-in 80×5/40×10 mm pair geometry and four synthetic worker results verified, 162 tests/live dropdowns passed, migration 0039 applied and pre/post paired restore verified. Representative clinical acquisitions remain unvalidated.
+
+## Introduction/demo production
+- [x] Draft charcoal/blue structure and workflow diagrams with light/editorial variants; self-check and browser review passed. See docs/demo/PRODUCTION_PLAN.md.
+- [ ] User review of the diagrams.
+- [ ] Prepare 5–6 minute English narration and timed screen-capture shot list.
+- [ ] Capture screens, review voice/music, build HyperFrames preview, and render only after approval.
