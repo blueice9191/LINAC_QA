@@ -35,7 +35,7 @@ def choose(request,machine_id):
     authorize_history_machine(request.user,machine)
     today=timezone.localdate()
     groups,issues=available_sections(machine)
-    default='monthly.D1.electron_flatness_symmetry' if any(g['group_id']=='monthly.D1.electron_flatness_symmetry' for g in groups) else groups[0]['group_id'] if groups else None
+    default='monthly.E.output' if any(g['group_id']=='monthly.E.output' for g in groups) else groups[0]['group_id'] if groups else None
     from datetime import datetime
     data=request.POST if request.method=='POST' else request.GET
     try:

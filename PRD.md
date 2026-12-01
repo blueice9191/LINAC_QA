@@ -124,3 +124,5 @@ User authorized Update Tracking Items immediately after Open on the selected lin
 
 ## Current-template report selection — approved November 30
 New trend reports default to Use current linac template tracking selection. A single active monthly template is preselected; multiple active templates require an explicit choice. Historical workbook tracking remains an explicit alternative. Current selection excludes retired/unselected fields from newly generated reports, not just future QA copies. Preserve old workbook/report bytes and original field semantics. Report identity discloses selection mode/template revision; never silently fall back when current configuration is unavailable.
+
+November 30 report-form layout approved: default to E Output Measurements when available; top and bottom Update workbook list/Generate trend report actions, left-aligned current-tracking option below top actions, and side-by-side From/To month fields. Preserve field validation and report selection semantics.

@@ -320,3 +320,6 @@ Added Update Tracking Items after Open for monthly linac templates. Scoped revie
 
 ## November 30 — current-template tracking for new reports
 New reports default to the selected active monthly linac template tracking list. Retired/unselected fields in historical workbooks are excluded; original metric/unit/method metadata stays authoritative, with diagnostics for incompatible or unregistered selected fields. Historical workbook mode remains explicit. Reports freeze the policy catalog, template/version/revision/hash and exclusion count; prior reports and source files remain unchanged. A single active template is preselected; multiple active templates require a choice. Refreshing the workbook list preserves tracking mode/template. Live read-only filtering removed 86 retired 15MV output observations across 43 workbooks with zero unknown-name warnings.
+
+## November 30 — compact trend report form
+Default section is E Output Measurements when available. Added top Update workbook list/Generate trend report actions while retaining bottom actions. Current-template tracking is left aligned below the top actions; From/To month fields share one row on desktop and mobile. Field validation, report scope and submitted values are unchanged. Verified with nine focused tests, live desktop/mobile and refresh checks, and paired restore.

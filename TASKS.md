@@ -155,3 +155,5 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] Update Tracking Items review and filename-free compact tables implemented. 155 regressions plus 5 final focused tracking tests passed; live review/cancel and compact table checks passed. Paired restore verified 36 tables/198 managed files.
 
 - [x] Current-template selection implemented for new trend reports, with explicit historical mode and frozen policy provenance. Real-data read-only check: 43 retained workbooks, 86 retired 15MV output field observations excluded, zero unknown-name warnings; live form defaults/refresh and paired 36-table/242-file restore verified.
+
+- [x] Compact report-form layout and Output default applied. Nine focused report tests passed; live desktop/mobile checks confirmed Output selection, two action sets, same-row month inputs and left-aligned tracking checkbox. Both refresh actions and paired 36-table/178-file restore passed.

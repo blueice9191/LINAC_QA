@@ -145,3 +145,5 @@ Read stable master bytes (or latest retained version if no working file). Signed
 
 ## Frozen report tracking policy — approved November 30
 Capture the selected active monthly master as an immutable version at generation, using existing stable-byte/snapshot and rollback handling. Freeze its catalog, ID/revision/version/hash and exclusion counts in report payload. Intersect each source catalog with the current selected stable names in their registered sections; retain source metric/role/unit/dimensions/method. Incompatible field meaning or catalog family is excluded with explicit diagnostics. Current-selected but missing source fields remain missing evidence where compatible metadata exists; do not manufacture measurements. Historical mode retains original behavior. Existing reports use their frozen policy only.
+
+Report range form renders explicit bound fields rather than form.as_p, retaining field/non-field errors, CSRF, checkbox IDs and submitted names. Scoped CSS lays out month controls and current-tracking alignment without changing other forms.
