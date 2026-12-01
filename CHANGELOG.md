@@ -340,3 +340,6 @@ Removed the three disabled DICOM administrator/reviewer and intro-review account
 
 ## QA shelf click-target correction
 Invisible 3D book descendants intercepted neighboring year clicks. Made decorative descendants pointer-transparent, preserving the owning book link and explicit action menus. Added a stylesheet version to refresh stale browser CSS and restarted preview. Live checks confirmed 2026/2025/2024/2023 each open the corresponding collection; explicit close, keyboard and reduced motion passed. Paired restore verified 36 tables/264 files. No book/workbook data changed.
+
+## December 1 — white paper in charcoal QA books
+Scoped open-book surfaces/menus to white with dark text and neutral controls. Exposed side/bottom page stacks and under-page layer are white; closed spines and silver/crème themes retain their existing colors. Versioned CSS and restarted preview; live computed-style, visual/menu checks and paired restore passed. QA data unchanged.

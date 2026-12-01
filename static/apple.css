@@ -140,3 +140,7 @@ body{isolation:isolate}.precision-background{position:fixed;inset:0;z-index:-1;p
 
 /* The 3D object extends beyond its spine; only the owning link receives clicks. */
 .qa-book-object,.qa-book-object *{pointer-events:none}
+
+/* Open books retain white paper inside the charcoal workspace. */
+:root[data-theme=charcoal] .qa-book-slot.is-open{color:var(--text);--surface:#fff;--text:#252528;--muted:#62666b;--border:#d5d5db;--control:#c4c4cc;--secondary:#f0f0f3;--accent:#245b98;--negative:#b32228}
+:root[data-theme=charcoal] .qa-book-slot.is-open:before{background:#fff}

@@ -170,3 +170,5 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [ ] Capture screens, review voice/music, build HyperFrames preview, and render only after approval.
 
 - [x] Fixed overlapping 3D shelf click targets. Reproduced 2026→2025 / 2025→2024, then verified all four visible year labels, open/explicit close, keyboard and reduced motion; invalidated stale CSS and restarted preview. Book data untouched.
+
+- [x] Charcoal open books now have white left/right pages, dark ink and white exposed 3D page stacks; live normal/menu and silver/crème checks passed. Paired restore verified 36 tables/264 files.

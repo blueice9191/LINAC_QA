@@ -153,3 +153,5 @@ Normalized-output table formatting is separate from axis formatting: three decim
 MLC extension uses stable machine/configuration keys agility160 and synergy80. Explicit worker dispatch maps to installed PyLinac MLC.AGILITY and MLC.MLCI respectively; unsupported models must never fall back to Millennium. Model-choice migration is additive, with no data rewrite. Geometry/dispatch and synthetic PF verification do not replace representative clinical image verification.
 
 Shelf click-target integrity: decorative .qa-book-object descendants ignore pointer events because their 3D bounds extend beyond the closed spine. The owning link remains interactive; left/right menus retain their independent controls. Version the stylesheet URL when publishing the fix so cached CSS cannot retain the incorrect hit targets. No book selection or storage semantics changed.
+
+Open-book paper colors in charcoal are component-scoped custom properties on the open slot: white surfaces, dark ink, neutral borders/controls and white stacked-page layers. Closed spines and other theme palettes are unaffected.
