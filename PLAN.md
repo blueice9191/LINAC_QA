@@ -148,3 +148,5 @@ MLC extension acceptance met: 162 regressions passed, schema check clean, live A
 
 ## Introduction/demo — staged media work
 User selected charcoal/blue, new-site-to-first-report onboarding and 5–6 minute English AI narration. First milestone is static structure/workflow diagram review. Subsequent script/capture/audio/preview/render gates are owned by docs/demo/PRODUCTION_PLAN.md. This is a demo artifact workflow, not a change to product behavior or clinical acceptance.
+
+Demo script milestone complete as a review draft: docs/demo/script-review.html links 25 shots/569 words with a 5:56 estimated timeline and capture checklist. Frame continuity and estimated speech-fit checks plus desktop/mobile review passed. Next is user wording review, then one short theme capture sample; narration generation/footage assembly remain pending.

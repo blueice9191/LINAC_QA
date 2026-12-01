@@ -164,6 +164,7 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 ## Introduction/demo production
 - [x] Draft charcoal/blue structure and workflow diagrams with light/editorial variants; self-check and browser review passed. See docs/demo/PRODUCTION_PLAN.md.
-- [ ] User review of the diagrams.
-- [ ] Prepare 5–6 minute English narration and timed screen-capture shot list.
+- [x] User approved the structure/workflow diagrams.
+- [x] Drafted 569-word English narration, 25-shot/5:56 capture plan and recording checklist; audio/timings remain unmeasured.
+- [ ] User review of narration/shot list, then a 20–30 second theme recording sample.
 - [ ] Capture screens, review voice/music, build HyperFrames preview, and render only after approval.

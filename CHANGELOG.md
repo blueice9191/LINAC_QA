@@ -331,3 +331,6 @@ Added both choices after HD120 in Setting and DICOM configuration. PF analysis u
 
 ## November 30 — introduction/demo planning
 Drafted two self-contained platform diagrams (structure and workflow), each in dark/light/editorial variants, using project-local charcoal/blue tokens. Added production plan, three storyline directions and capture inventory; user selected guided new-site onboarding and 5–6 minute English AI narration. Six SVG self-checks and browser layout/font/mobile checks passed. Diagrams await user review; narration, footage and video assembly remain pending. Application/data untouched.
+
+## November 30 — narrated demo capture plan
+After diagram approval, drafted 25 scenes, 569 English narration words and a 5:56 planned timeline with capture actions, roles, file stems and estimated speech holds. Added browser review, recording checklist, JSON shot manifest and production specification. Preserve separate screen/audio review and preview approval; no voice or video has been generated. Application behavior and live data remain unchanged.
