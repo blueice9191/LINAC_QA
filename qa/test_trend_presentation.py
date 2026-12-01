@@ -15,6 +15,8 @@ class TrendPresentationTests(SimpleTestCase):
         for values in [(1.04,1.06),(.91,.95),(1.,1.),(1.000001,1.000002)]:
             p=self.payload(values=values);chart=chart_for(p['groups'][0]['series'],p['runs'])
             labels=[t['label'] for t in chart['yticks']]
+            table=present_report(p)[0]['compact_tables'][0]
+            self.assertEqual(table['rows'][0]['cells'][0]['display'],f'{values[0]:.3f}')
             self.assertIn('1.00',labels);self.assertEqual(len(labels),len(set(labels)))
             self.assertTrue(all(len(label.split('.')[1])==2 for label in labels))
             for line in chart['lines']:

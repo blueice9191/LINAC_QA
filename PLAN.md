@@ -139,3 +139,5 @@ Current-template report acceptance met: all 161 tests passed, including form POS
 November 30 report-form layout slice: update default section, duplicate top actions and explicitly lay out tracking/date fields; verify live desktop/mobile control positions, both refresh actions and existing form regression behavior after preview restart.
 
 Report-form acceptance met: nine report/form regressions passed. Live 1440px and 390px checks confirmed E output selected, two action sets, top actions → tracking option → same-row month inputs, aligned checkbox edge, and working top/bottom refresh buttons. Preview restarted; paired restore matched 36 tables/178 files.
+
+Output table precision slice: use three decimals only for normalized-output table cells, verify two-decimal axes and source immutability, then restart preview and checkpoint.

@@ -168,7 +168,7 @@ def compact_tables(group,runs):
                 cells=[]
                 for energy in energies:
                     row=selected.get(energy);point=row['points'][str(run['id'])] if row else {'state':'not_in_mapping','display':'—'}
-                    cell=dict(point);value=point.get('value');policy=DISPLAY_METRICS.get(metric)
+                    cell=dict(point);value=point.get('value');policy=('ratio',3,1) if metric=='normalized_output' else DISPLAY_METRICS.get(metric)
                     if point['state']=='ok' and isinstance(value,(int,float)) and math.isfinite(value) and policy:cell['display']=numeric_display(value,policy)
                     cells.append(cell)
                 rendered.append({'month':run['period'][5:7]+'_'+run['period'][:4],'label':run['label'],'cells':cells})

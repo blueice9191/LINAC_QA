@@ -323,3 +323,5 @@ New reports default to the selected active monthly linac template tracking list.
 
 ## November 30 — compact trend report form
 Default section is E Output Measurements when available. Added top Update workbook list/Generate trend report actions while retaining bottom actions. Current-template tracking is left aligned below the top actions; From/To month fields share one row on desktop and mobile. Field validation, report scope and submitted values are unchanged. Verified with nine focused tests, live desktop/mobile and refresh checks, and paired restore.
+
+Output table precision refinement: display normalized-output values to three decimal places while retaining two-decimal chart axes. No stored values changed.
