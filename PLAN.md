@@ -150,3 +150,7 @@ MLC extension acceptance met: 162 regressions passed, schema check clean, live A
 User selected charcoal/blue, new-site-to-first-report onboarding and 5–6 minute English AI narration. First milestone is static structure/workflow diagram review. Subsequent script/capture/audio/preview/render gates are owned by docs/demo/PRODUCTION_PLAN.md. This is a demo artifact workflow, not a change to product behavior or clinical acceptance.
 
 Demo script milestone complete as a review draft: docs/demo/script-review.html links 25 shots/569 words with a 5:56 estimated timeline and capture checklist. Frame continuity and estimated speech-fit checks plus desktop/mobile review passed. Next is user wording review, then one short theme capture sample; narration generation/footage assembly remain pending.
+
+December 1 shelf click-target correction: reproduced visible 2026→2025 and 2025→2024 target mismatches on real book labels. Decorative 3D descendants must ignore pointer events; the owning spine/cover link remains the target. Verify label hit-testing, open/Close Book, keyboard and reduced-motion paths without altering book data; paired restore and local checkpoint.
+
+Shelf correction acceptance met: visible-label hit-testing now matches all four actual book identifiers; real click/open/Close Book cycles, keyboard and reduced-motion checks passed. Browser CSS was stale, so the updated asset URL was versioned and preview restarted. Paired backup restored 36 tables/264 managed files.

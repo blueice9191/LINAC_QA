@@ -168,3 +168,5 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] Drafted 569-word English narration, 25-shot/5:56 capture plan and recording checklist; audio/timings remain unmeasured.
 - [ ] User review of narration/shot list, then a 20–30 second theme recording sample.
 - [ ] Capture screens, review voice/music, build HyperFrames preview, and render only after approval.
+
+- [x] Fixed overlapping 3D shelf click targets. Reproduced 2026→2025 / 2025→2024, then verified all four visible year labels, open/explicit close, keyboard and reduced motion; invalidated stale CSS and restarted preview. Book data untouched.

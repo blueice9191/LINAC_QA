@@ -337,3 +337,6 @@ After diagram approval, drafted 25 scenes, 569 English narration words and a 5:5
 
 ## December 1 — approved test-account directory cleanup
 Removed the three disabled DICOM administrator/reviewer and intro-review accounts from the visible user directory through the existing audited user-delete service. Retained account rows, historical ownership and evidence; active accounts and all QA/report/template ownership were verified unchanged. Exactly three deletion audit events recorded. Paired backup/restore verified before and after cleanup (36 tables/264 managed files). No application-code change.
+
+## QA shelf click-target correction
+Invisible 3D book descendants intercepted neighboring year clicks. Made decorative descendants pointer-transparent, preserving the owning book link and explicit action menus. Added a stylesheet version to refresh stale browser CSS and restarted preview. Live checks confirmed 2026/2025/2024/2023 each open the corresponding collection; explicit close, keyboard and reduced motion passed. Paired restore verified 36 tables/264 files. No book/workbook data changed.

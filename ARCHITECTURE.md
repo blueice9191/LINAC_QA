@@ -151,3 +151,5 @@ Report range form renders explicit bound fields rather than form.as_p, retaining
 Normalized-output table formatting is separate from axis formatting: three decimal places in table cells, two on Y-axis ticks. Both are display projections of unchanged saved numeric values.
 
 MLC extension uses stable machine/configuration keys agility160 and synergy80. Explicit worker dispatch maps to installed PyLinac MLC.AGILITY and MLC.MLCI respectively; unsupported models must never fall back to Millennium. Model-choice migration is additive, with no data rewrite. Geometry/dispatch and synthetic PF verification do not replace representative clinical image verification.
+
+Shelf click-target integrity: decorative .qa-book-object descendants ignore pointer events because their 3D bounds extend beyond the closed spine. The owning link remains interactive; left/right menus retain their independent controls. Version the stylesheet URL when publishing the fix so cached CSS cannot retain the incorrect hit targets. No book selection or storage semantics changed.
