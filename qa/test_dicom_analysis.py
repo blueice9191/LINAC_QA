@@ -90,3 +90,16 @@ class DicomAnalysisTests(TestCase):
         with patch('qa.deletion_services.audit',side_effect=RuntimeError()),self.assertRaises(RuntimeError):
             delete_qa(self.user,run.pk,confirmed=True,token=deletion_token(run,[]))
         self.assertTrue(folder.is_dir());self.assertTrue(pdf.is_file());self.assertTrue(DicomAnalysis.objects.filter(pk=job.pk).exists())
+
+    def test_elekta_choices_defaults_and_shared_job_configuration(self):
+        from .directory_forms import LinacTextForm
+        choices=[key for key,label in LinacTextForm().fields['mlc_type'].choices if key]
+        self.assertEqual(choices,['millennium120','hd120','agility160','synergy80','dual_stack','other'])
+        for key in ['agility160','synergy80']:
+            self.machine.mlc_type=key;self.machine.dicom_defaults={};self.machine.save()
+            self.assertEqual(s.defaults(self.machine)['mlc'],key)
+            run=self.start_qa();job=self.start_job(run,mlc=key);self.complete(job)
+            self.machine.refresh_from_db();self.assertEqual(s.defaults(self.machine)['mlc'],key)
+            self.assertEqual(job.configuration['mlc'],key)
+            form=LinacTextForm({'name':'Test','serial':'123','mlc_type':key,'dicom_location':''})
+            self.assertTrue(form.is_valid(),form.errors)

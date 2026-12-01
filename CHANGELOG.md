@@ -325,3 +325,6 @@ New reports default to the selected active monthly linac template tracking list.
 Default section is E Output Measurements when available. Added top Update workbook list/Generate trend report actions while retaining bottom actions. Current-template tracking is left aligned below the top actions; From/To month fields share one row on desktop and mobile. Field validation, report scope and submitted values are unchanged. Verified with nine focused tests, live desktop/mobile and refresh checks, and paired restore.
 
 Output table precision refinement: display normalized-output values to three decimal places while retaining two-decimal chart axes. No stored values changed.
+
+## November 30 — Agility160 and Synergy80 MLC support
+Added both choices after HD120 in Setting and DICOM configuration. PF analysis uses explicit PyLinac AGILITY (80 pairs × 5 mm) and MLCI (40 pairs × 10 mm) dispatch for static and rotational images; unsupported models no longer fall back to Millennium. Existing choices, values, permissions/shared defaults and tolerances remain. Migration 0039 applied; 162 tests, synthetic geometry/worker checks, live dropdowns and paired restore passed. See docs/DICOM_ANALYSIS.md for validation limits.

@@ -4,7 +4,12 @@ No Django or patient identifiers are needed here. Never modifies source images.
 """
 import hashlib, inspect, json, math, os, re, time, warnings
 from pathlib import Path
-from .dicom_options import PLANAR_CLASSES,CHOICES
+from .dicom_options import PLANAR_CLASSES,CHOICES,PF_MLC_ENUMS
+
+def picket_mlc(key):
+    from pylinac.picketfence import MLC
+    if key not in PF_MLC_ENUMS:raise ValueError('Unsupported MLC geometry; select an implemented model.')
+    return MLC[PF_MLC_ENUMS[key]]
 
 def classify(meta):
     label=str(meta.get('RTImageLabel','') or meta.get('SeriesDescription','')).upper()
@@ -28,7 +33,6 @@ def finite(value):
 def process(config,progress=lambda text:None):
     import pydicom, pylinac
     from pylinac import planar_imaging
-    from pylinac.picketfence import MLC
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -84,7 +88,7 @@ def process(config,progress=lambda text:None):
             key=(kind,m['SeriesInstanceUID']) if kind=='ct' else (kind,str(path.parent),m['AcquisitionDate'],m['RTImageDescription'].splitlines()[0] if m['RTImageDescription'] else '')
             groups.setdefault(key,[]).append(row);continue
         if kind=='pf':
-            mlc=MLC.HD_MILLENNIUM if options['mlc']=='hd120' else MLC.MILLENNIUM
+            mlc=picket_mlc(options['mlc'])
             run('Picket fence - '+label,[row],lambda p=path,mlc=mlc:pylinac.PicketFence(str(p),mlc=mlc),dict(tolerance=.5,action_tolerance=.25))
         elif kind in ['mv','kv']:
             klass=getattr(planar_imaging,PLANAR_CLASSES[options[kind]])

@@ -159,3 +159,5 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] Compact report-form layout and Output default applied. Nine focused report tests passed; live desktop/mobile checks confirmed Output selection, two action sets, same-row month inputs and left-aligned tracking checkbox. Both refresh actions and paired 36-table/178-file restore passed.
 
 - [x] Output table precision changed to three decimals; output axes retain two decimals.
+
+- [x] Agility160/Synergy80 choices and PF dispatch added. Built-in 80×5/40×10 mm pair geometry and four synthetic worker results verified, 162 tests/live dropdowns passed, migration 0039 applied and pre/post paired restore verified. Representative clinical acquisitions remain unvalidated.

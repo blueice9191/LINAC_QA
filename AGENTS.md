@@ -70,3 +70,5 @@
 - November 30 Update Tracking Items authorized: scoped monthly linac master review, explicit field/energy retirement/restoration, immutable prior versions, signed revision/hash checks and replacement master paths. Keep attribution and stable IDs; errors do not imply retirement. Existing QA/report history stays unchanged; unknown field meanings require metadata review. Compact trend tables omit filenames.
 
 - November 30 report tracking policy approved: new trend reports default to a selected active monthly linac master tracking list; explicit historical mode remains available. Freeze policy provenance, retain source meanings and exclude incompatible fields with diagnostics. Current selection may filter historical observations for a new report but must never rewrite existing QA/report evidence. Multiple active templates require a choice.
+
+- November 30 Agility160/Synergy80 extension authorized: Setting/DICOM choices and explicit PF geometries (80 pairs × 5 mm / 40 pairs × 10 mm). No unsupported-model fallback or threshold changes. Synthetic verification does not establish clinical commissioning; see docs/DICOM_ANALYSIS.md.

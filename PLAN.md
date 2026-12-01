@@ -141,3 +141,7 @@ November 30 report-form layout slice: update default section, duplicate top acti
 Report-form acceptance met: nine report/form regressions passed. Live 1440px and 390px checks confirmed E output selected, two action sets, top actions → tracking option → same-row month inputs, aligned checkbox edge, and working top/bottom refresh buttons. Preview restarted; paired restore matched 36 tables/178 files.
 
 Output table precision slice: use three decimals only for normalized-output table cells, verify two-decimal axes and source immutability, then restart preview and checkpoint.
+
+MLC extension authorized: update model/configuration choices and additive migration; dispatch to built-in Agility/MLCi geometries. Check leaf counts/widths in isolated runtime, synthetic PF analysis, defaults/config persistence and existing permission tests; restart and browser-check dropdown order, run regressions/paired restore, document limits and checkpoint.
+
+MLC extension acceptance met: 162 regressions passed, schema check clean, live Add Linac order and DICOM choices verified. Isolated PyLinac verified 80×5 mm/40×10 mm pair geometries; synthetic static/rotational processing computed four results and preserved input hashes. Pre/post migration paired restoration passed; final 36 tables/221 files. Representative Elekta acquisitions remain pending clinical review.

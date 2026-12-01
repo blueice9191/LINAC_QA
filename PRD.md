@@ -128,3 +128,5 @@ New trend reports default to Use current linac template tracking selection. A si
 November 30 report-form layout approved: default to E Output Measurements when available; top and bottom Update workbook list/Generate trend report actions, left-aligned current-tracking option below top actions, and side-by-side From/To month fields. Preserve field validation and report selection semantics.
 
 Output precision refinement approved: normalized-output tables use three decimal places (e.g. 1.012); output chart Y-axis labels remain two decimals and include 1.00. Stored precision is unchanged.
+
+November 30 MLC extension approved: Setting MLC choices insert Agility 160 MLC and Synergy 80 MLC after HD120, before Dual-Stack. DICOM PF supports Agility (80 opposing pairs, 5 mm each) and requested Synergy80 layout (40 opposing pairs, 10 mm each), both static and rotational. Preserve permissions/shared defaults/thresholds; no implied clinical commissioning.

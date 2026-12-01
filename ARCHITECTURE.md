@@ -149,3 +149,5 @@ Capture the selected active monthly master as an immutable version at generation
 Report range form renders explicit bound fields rather than form.as_p, retaining field/non-field errors, CSRF, checkbox IDs and submitted names. Scoped CSS lays out month controls and current-tracking alignment without changing other forms.
 
 Normalized-output table formatting is separate from axis formatting: three decimal places in table cells, two on Y-axis ticks. Both are display projections of unchanged saved numeric values.
+
+MLC extension uses stable machine/configuration keys agility160 and synergy80. Explicit worker dispatch maps to installed PyLinac MLC.AGILITY and MLC.MLCI respectively; unsupported models must never fall back to Millennium. Model-choice migration is additive, with no data rewrite. Geometry/dispatch and synthetic PF verification do not replace representative clinical image verification.

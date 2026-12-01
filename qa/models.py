@@ -12,7 +12,7 @@ class Site(models.Model):
 
 class Machine(models.Model):
     dicom_defaults = models.JSONField(default=dict,blank=True)
-    mlc_type = models.CharField(max_length=20,blank=True,default="",choices=[("millennium120","Millennium 120 MLC"),("hd120","HD 120 MLC"),("dual_stack","Dual-Stack MLC"),("other","Other")])
+    mlc_type = models.CharField(max_length=20,blank=True,default="",choices=[("millennium120","Millennium 120 MLC"),("hd120","HD 120 MLC"),("agility160","Agility 160 MLC"),("synergy80","Synergy 80 MLC"),("dual_stack","Dual-Stack MLC"),("other","Other")])
     dicom_location = models.CharField(max_length=1000,blank=True,default="")
     site = models.ForeignKey(Site, on_delete=models.PROTECT)
     name = models.CharField(max_length=160)

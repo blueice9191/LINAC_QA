@@ -13,7 +13,7 @@ Each invocation keeps a distinct `DICOM_Report_<job UUID>.pdf` plus `DICOM_<job 
 
 ## Equipment and classification
 
-Selections dispatch to the corresponding PyLinac classes in `qa/dicom_options.py`. Defaults: Setting's MLC (Millennium120 or HD120), Standard Imaging/Pips Pro QC-3, QC-kV, FC-2 and CatPhan604. All requested alternatives are selectable. Other light/radiation is explicitly unsupported.
+Selections dispatch to the corresponding PyLinac classes in `qa/dicom_options.py`. Defaults: Setting's supported MLC (Millennium120, HD120, Agility160 or Synergy80), Standard Imaging/Pips Pro QC-3, QC-kV, FC-2 and CatPhan604. All requested alternatives are selectable. Other light/radiation is explicitly unsupported.
 
 Image classification is conservative, based on acquisition labels and CT series UID, not arbitrary filesystem order or lowest measured error. Recognized labels include `PICKET`/`PF`/`MLC...G0`, `DRGS`, `DRMLC`/`VMAT..._ST`, `FS-`/`FLATNESS`/`SYMMETRY`, `10x10Jaw`/`10x10MLC`/`15x15Jaw`, `KV-` and `MV-`. One open/modulated VMAT pair is required in its acquisition/folder/beam group; larger groups are reported ambiguous. Each CT series is analyzed separately. Unclassified images and missing tests are listed rather than guessed. New naming conventions require a reviewed classifier update.
 
@@ -39,3 +39,10 @@ Primary API reference: [PyLinac planar imaging](https://pylinac.readthedocs.io/e
 
 - 104 Django tests passed (defaults/scope/CSRF/stale selection, job failure, lifecycle, PDF integrity, new-analysis delete confirmation and journal rollback). Native PDF locks refused deletion without data loss; closing only the synthetic reports allowed successful cleanup. Synthetic QA/artifacts purged and fixtures retired with audit history.
 - Combined restore with both real sample reports: 34 tables/112 files. Final after cleanup: 34 tables/59 files, backup `20261126T034304Z-07270a`. No pending migrations. Source hashes unchanged.
+
+## November 30 — Agility / Synergy geometry extension
+Setting choices now insert Agility 160 MLC and Synergy 80 MLC between HD120 and Dual-Stack; both are supported DICOM selections. Dispatch is explicit: agility160 → PyLinac MLC.AGILITY (80 opposing leaf pairs at 5 mm), synergy80 → MLC.MLCI (40 opposing pairs at 10 mm). Widths are at isocenter. Both static and integrated rotational PF use the same selected arrangement; unsupported types never fall back to Millennium. Existing shared per-linac overrides, permissions and reference-script tolerances remain unchanged.
+
+Definitions verified against installed PyLinac 3.50.0 and [official source](https://pylinac.readthedocs.io/en/latest/_modules/pylinac/picketfence.html#MLC). Synthetic 400-mm fields with seven pickets analyzed all 80/40 pairs. Full worker processed one static and one rotational synthetic image per model (four computed results total), generated PDFs showing the selected configuration and retained exact source hashes. Evidence stays local under .runtime/mlc-verification. No real Agility/Synergy acquisition was supplied or clinically validated; representative Elekta image geometry, naming/setup and results still require commissioning review.
+
+162 Django tests passed, including choice order, form acceptance, identity defaults and shared DICOM configuration persistence. Migration 0039 is additive choices only; no existing machine values changed. Live Add Linac/DICOM option checks and paired restoration after migration passed (36 tables/221 managed files); a paired pre-migration backup was also verified. Synthetic PDF cover reviewed.
