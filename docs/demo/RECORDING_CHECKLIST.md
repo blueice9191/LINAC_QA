@@ -1,39 +1,37 @@
-# Screen-recording checklist
+# Recording plan v2 — capture proof, not a manual
 
-## Before recording
-- [ ] Review NARRATION_SCRIPT.md and SHOT_LIST.md. Approve/correct the wording first.
-- [ ] Use an isolated demo instance/copy for organization-wide logo changes and setup. No assistant changes to the live configuration are part of this task.
-- [ ] Prepare an administrator and a regular demo user. Use regular login as the primary editor when creating QA.
-- [ ] Prepare Demo Site / Demo Linac. Its serial and MLC type must match the demonstration workbooks/acquisition; a fictional serial can cause saved-result identity checks to exclude those files.
-- [ ] Have monthly and annual golden templates, an active monthly linac master and (for the annual shot) an annual linac master. Use dedicated demo copies for modifications.
-- [ ] Have older monthly spreadsheets with original dates and known source identity, preferably covering several months. Do not invent historical measurements/dates to produce an attractive curve. A single point is acceptable if that is the available evidence.
-- [ ] Know which import matches/unresolved items are expected and have a suitable reviewed example for confirmation.
-- [ ] Have a verified example DICOM folder and its actual MLC and phantom selections. Synthetic evidence must be labeled synthetic; retained example measurements must be labeled retained examples.
-- [ ] Have a completed DICOM PDF available as a fallback view, with provenance clear. Do not imply it came from a different run.
-- [ ] Use demo staff details or crop identifiable staff fields in the edited video. Never capture passwords, tokens or private notifications.
+The proposed product-reveal film is 2:25. Keep the archived v1 for a later tutorial. Do not rush recording actions to match the short edit: record generous, clean clips and we will select the proof moments.
 
-## Capture setup
-- [ ] 1920 × 1080, 30 fps; keep the display/window dimensions consistent.
-- [ ] Browser zoom 100%, maximized; dark charcoal is the main presentation theme.
-- [ ] Use whole-display capture for browser → Excel → PDF transitions. Window capture is fine for browser-only steps.
-- [ ] Keep microphone narration off. We will generate and synchronize the approved English voice separately.
-- [ ] Disable desktop notifications and keep unrelated windows out of the capture.
-- [ ] Move the cursor deliberately; leave 2–3 seconds of stillness around each action/result.
+## First sample, after reviewing the revised script
+Record **R02_sites_shelf**: 20–30 seconds at 1920 × 1080 / 30 fps, charcoal theme. Show the selected linac, open one year book so its white pages appear, and reveal the QA cards. Leave 2–3 seconds still before and after. This checks motion, cursor and readability better than a theme-only sample.
 
-## First technical sample
-After script review, record **03-theme** first: about 20–30 seconds showing the theme choices and returning to charcoal. Send that sample for a readability/size/cursor check before recording all scenarios.
+## Capture groups
+| Group | Capture | Raw footage guidance |
+|---|---|---|
+| R01 | Real output chart: detail, full chart, report context | 20–30s, preserve month axis and values; raw wide recording allows later crops |
+| R02 | Site/linac selector, year shelf, book opening and QA cards | 20–30s; use explicit Close Book, not cover-click closing |
+| R03 | Separate short Setting clips: theme, logos, Add site, Add linac/MLC, user site+linac assignments | 10–25s each; no need to narrate or capture every typed character |
+| R04 | Golden template → Inherit → chosen linac → new local master | 25–40s, actual successful demo copy |
+| R05 | Desktop Excel master/setup and Update Tracking Items | 30–50s; whole display; use dedicated demo copies |
+| R06 | Add monthly QA and a separate historical import preview/confirmation | 30–60s per action; keep review evidence and unresolved-item context |
+| R07 | DICOM model/folder choices and processing start | 25–40s; actual dataset/models, no geometry choices for visual variety |
+| R07b | Completed analysis overlay, PDF context and relevant warning/detail | 30–50s; separate recording after processing, no need to film the wait |
+| R08 | Range/test selection, Generate, output/photon/electron charts | 30–60s; charts must be from compatible retained sources |
+| R08b | Compact month/energy tables and print choices/preview | 25–40s; include repeated runs if available |
+| R09 | Clean whole-workspace/report hold for the ending | 10–15s, or reuse an appropriate earlier hold |
 
-## Files and handoff
-Create `output/demo_video/recordings/` inside this project (generated media stays out of Git). Use the file stems from SHOT_LIST.md, with `_take01`, `_take02`, etc. MP4/MOV/WebM is acceptable; keep original-quality recordings and do not add transitions or music. Put retakes in separate files. Include a short note listing skipped steps, saved-versus-preview-only actions and any wait that was omitted.
+## Setup and fidelity
+- Record with 100% browser zoom, consistent display dimensions, no microphone narration or added music.
+- Use an isolated demo copy for organization-wide logo/account/template changes. Keep real clinical masters and originals untouched.
+- Use an administrator for setup and a regular primary editor for QA creation. Both site and linac assignments are required.
+- The demonstration linac serial must match the source spreadsheets; models must match the DICOM acquisition. Label retained/synthetic examples appropriately.
+- Use existing authentic monthly results; do not invent historical measurements to make a curve. No real patient data is part of the platform.
+- Hide passwords, private staff details and notifications. Keep actual UI labels, result values, status colors and warnings.
+- Capture the whole display when switching to desktop Excel/PDF. No remote Excel/SharePoint capability is implied.
+- Annual workbooks may appear as organization/copy examples; annual trending/extraction is still pending. Historical import is monthly only.
+- If processing waits are cut, note that in the handoff so the edit can say “Wait shortened.”
 
-The planned stems run 03-theme through 25-close; S01/S02 use the diagrams. Split multi-application and long-result views as indicated in the shot list. No need to record everything in one session.
+## Handoff
+Use `output/demo_video/recordings/` in the project. Name clips with the groups above and `_take01`, `_take02`, etc.; keep original-quality MP4/MOV/WebM files. Supply short notes about saved versus preview-only actions, missing results and any omitted waiting.
 
-## Review gates
-1. Script/shot-list review.
-2. One technical screen-capture sample.
-3. Remaining footage and missing-shot review.
-4. Voice sample, full narration and music review (if music is used).
-5. Editable HyperFrames preview.
-6. Final render only after preview approval.
-
-No audio or final video has been generated at this stage.
+We review script/direction → one screen sample → remaining footage → voice sample/full narration/music → editable HyperFrames preview → final export. No footage or audio has been assembled yet.

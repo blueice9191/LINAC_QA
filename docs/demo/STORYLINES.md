@@ -1,25 +1,25 @@
-# Storyline selection
+# Storyline revision — product reveal
 
-Five initial directions: new-site onboarding; a monthly day-in-the-life; spreadsheet-history rescue; machine-record bookshelf tour; before/after organization. Keep three distinct films; user selected A.
+The original guided onboarding remains archived in archive/v1. User requested a more powerful, exciting, less exhaustive film. The following are creative proposals; the new narration/shot list drafts direction A for review.
 
-## A — New site to first report (selected)
-Device: one new linac becomes a fully organized QA workspace. Form: guided screen walkthrough with short structural diagrams.
-First two seconds: a real empty site/linac workspace, with the question “How does a new linac become QA-ready?”
-Beats: create site/team → inherit a master → perform/save QA → analyze images → review trends.
-Look: the actual charcoal/blue product screens, clear crops and restrained pointer callouts.
-Sound: calm English AI narration; optional quiet instrumental bed, reviewed separately before mixing.
-Why recommended: naturally explains every requested feature through one concrete example.
+## A — Precision into perspective (recommended draft)
+Device: one real chart point expands into the years and workflow behind it. Form: result-first reveal with real interface action, matching book/workbook shapes, and a return to the complete workspace.
+First two seconds: a real output measurement point, then the month axis begins to enter view.
+Beats: moment → history → organization/team → shared/local templates → Excel → DICOM evidence → multi-month insight → connected system.
+Look: charcoal/blue product footage, large clean emphasis text, exact real charts and analysis overlays. No invented dashboard or decorative glow.
+Sound: focused AI voice, deliberate silence and a restrained electronic/orchestral build, reviewed before use.
+Proposed duration: 2:25. Best for an eye-opening project introduction rather than an instructional walkthrough.
 
-## B — One monthly QA visit
-Device: follow the primary editor's workday. Form: a continuous task walkthrough, with brief setup inserts.
-First two seconds: the primary editor chooses an assigned linac and opens the year's book.
-Beats: choose machine → create monthly run → save Excel → DICOM review → compare prior months.
-Look: real desktop/application transitions, tight measurement and report close-ups.
-Sound: practical English narration with pauses for inspection; no invented click sounds.
+## B — One standard. Many machines.
+Device: a shared template becomes several independently configured linac masters. Form: repeated visual motif, then expanding organization context.
+First two seconds: Golden template → one local master → a second local master.
+Beats: shared standard → local customization → assigned people → independent QA histories → report evidence.
+Look: the actual Templates and QA screens; the organization diagram carries only the genuine hierarchy, not a fabricated live-monitoring map.
+Sound: authoritative voice and a steady rhythmic build. Best for organizational leadership.
 
-## C — Recover the history (alternate bold opening)
-Device: transform a folder of older spreadsheets into an itemized time-series report. Form: result-first investigation, then show the setup that makes it possible.
-First two seconds: a real report chart beside its retained workbook source, labeled “One machine. Many months.”
-Beats: reporting question → historical import review → stable names/current selection → templates/assignments → generated report.
-Look: evidence-led close-ups, with a purposeful pull-back to the wider platform.
-Sound: concise narration; optional restrained bed after separate review.
+## C — Beyond the spreadsheet
+Device: the familiar Excel workbook opens into capabilities outside Excel. Form: contrast and reveal, with DICOM overlays as the visual centerpiece.
+First two seconds: real workbook measurement detail, then a cut to its associated image-analysis evidence.
+Beats: Excel strength → organized copies/history → DICOM analysis/PDF → trends/current selection → retained sources.
+Look: desktop Excel, genuine diagnostic overlays and real report plots at legible scale.
+Sound: a quiet beginning with a marked lift on DICOM and the final trend reveal. Best for a technical audience.

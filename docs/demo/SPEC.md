@@ -1,25 +1,25 @@
-# QA Platform introduction — production specification draft
+# QA Platform reveal film v2 — proposal
 
-Status: narration/shot-list review, not an implemented HyperFrames composition.
+Status: revised narration/shot-list review. No HyperFrames composition, audio or render exists. Original 5:56 onboarding package remains under archive/v1.
 
-Selected story: new site → assigned linac/team → customized template → QA records → technical review and trends. Audience: administrators and QA staff.
+## Creative objective
+Make the viewer feel the connection between individual QA measurements and an organized history. The film proves capability through real outputs rather than teaching every control. Proposed storyline A: Precision into perspective.
 
-## Composition targets
-- 1920 × 1080, 30 fps; planned duration 356 seconds / 10680 frames (05:56).
-- Shot timing and copy: SCRIPT_SHOTS.json is the single source of truth. Current timing is estimated until approved voice audio is measured.
-- 569 spoken words at an estimated 125 words/minute; action/inspection holds occupy the remaining time.
-- Screen footage is the primary image. One chapter/shot per eventual sub-composition; stable media IDs and swappable asset paths.
-- Product-derived palette: charcoal #19191c, surface #252528, ink #f5f5f7, accent #83bbff. Typography: existing website system sans; video font files must be bundled or resolve through HyperFrames supported fonts before render.
-- Titles/callouts ≥28px at 1080p; one main callout at once, held ≥3 seconds. No captions selected yet; do not burn a transcript into the footage by default.
-- Prefer straight cuts. Optional 0.2-second crossfades between chapters; no new floating particles, glow, fake dashboards or repeated slide-up transitions. Existing product background motion may appear naturally in the recording.
-- Focus crops/zooms 1.2–1.6× over approximately 1.5–2 seconds only where readability requires them; do not crop the button and resulting evidence apart.
-- Key labels in the 80% title-safe area, meaningful action within the 90% action-safe area where framing allows. Real UI can extend to frame edges; crop/callouts must preserve the relevant control.
+## Proposed composition
+- 145 seconds / 4350 frames, 1920 × 1080, 30 fps; shortened runtime awaits user review.
+- 209 narration words; estimated 135 words/minute in spoken phrases with intentional pauses. Actual timing must follow approved voice audio.
+- SCRIPT_SHOTS.json owns wording, scene bounds and micro-cut direction. P01–P12 are twelve scenes with several real action/result shots per scene.
+- Brand palette from the product: charcoal #19191c, white paper #ffffff, ink #f5f5f7 and blue #83bbff. Never add neon/glow or fake dashboard graphics. Existing background animation can appear naturally inside captured UI.
+- Emphasis text 48–76 px, no more than 3–6 words per beat; supporting evidence labels ≥28 px. One focal phrase at once. Key labels stay in the 80% title-safe area.
+- Real screens first: establish workspace, isolate the relevant result at 1.6–2× if needed, return it to context. Do not tilt application screenshots in 3D or imply an invented interaction.
+- Most cuts/change of focus every 3–5s; complex analysis overlays hold 5–7s. Motivated match cuts, pull-backs and direct cuts; not repeated fades/slide-ups.
+- Camera pushes 0.4–0.7s, settle then hold for the actual action. No continuous motion over readable numbers.
 
-## Audio
-English AI narrator, calm instructional delivery; provider/voice not selected. Approve a 20–30 second voice sample before generating the full track. Music is optional and must be separately reviewed before mixing. No fake mouse clicks or clinical-device sounds are required. Do not render final media until narration/music and preview are approved.
+## Voice and sound
+Confident, focused English AI narrator: dynamic emphasis with room to breathe, no shouting or synthetic sales cadence. Provider/voice still to be selected. Music proposal: restrained electronic/orchestral pulse, build on DICOM and the final trend reveal, clean closing resolution. This is a brief only, not a selected or licensed track. Review voice/music separately before combining with footage.
 
-## Capture and truth
-Use real screens, preserve retained-example provenance, and label shortened waits. Clinical acceptance is not claimed. Direct Excel/Open is a local hosting-computer function. Annual extraction/trending is not implemented. Separate administrator setup from regular-user QA creation. See RECORDING_CHECKLIST.md.
+## Accuracy boundaries
+No invented metrics, efficiency claims, predictions, clinical approval or seamless remote integration. Retained example values are not newly performed QA. Annual organization/copy/Open can appear, not annual trending. DICOM supports technical review, not clinical release. Preserve meaningful missing/error evidence. Current-template selection changes newly generated reports only. Label shortened processing waits.
 
-## Render gate
-After footage/audio review: create editable HyperFrames scene files, run check and snapshot/review, open the preview for approval, then render. No composition/render exists yet; CLI preflight alone is not a render validation.
+## Later execution
+After direction/script approval, get one shelf recording sample, then capture the proof groups in RECORDING_CHECKLIST.md. Before animation, search the HyperFrames registry for named effects. Build editable scenes, check/snapshot/review, open preview and render only after approval.

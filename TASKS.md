@@ -166,9 +166,11 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] Draft charcoal/blue structure and workflow diagrams with light/editorial variants; self-check and browser review passed. See docs/demo/PRODUCTION_PLAN.md.
 - [x] User approved the structure/workflow diagrams.
 - [x] Drafted 569-word English narration, 25-shot/5:56 capture plan and recording checklist; audio/timings remain unmeasured.
-- [ ] User review of narration/shot list, then a 20–30 second theme recording sample.
+- [ ] User review of the v2 product-reveal narration/shot list and proposed 2:25 runtime, then a 20–30 second shelf-opening sample.
 - [ ] Capture screens, review voice/music, build HyperFrames preview, and render only after approval.
 
 - [x] Fixed overlapping 3D shelf click targets. Reproduced 2026→2025 / 2025→2024, then verified all four visible year labels, open/explicit close, keyboard and reduced motion; invalidated stale CSS and restarted preview. Book data untouched.
 
 - [x] Charcoal open books now have white left/right pages, dark ink and white exposed 3D page stacks; live normal/menu and silver/crème checks passed. Paired restore verified 36 tables/264 files.
+
+- [x] Revised demo from manual-style onboarding to a proposed result-first product film. Archived v1; v2 uses 12 scenes and preserves factual scope. Audio/film execution still pending.

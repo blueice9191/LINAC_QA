@@ -156,3 +156,5 @@ December 1 shelf click-target correction: reproduced visible 2026→2025 and 202
 Shelf correction acceptance met: visible-label hit-testing now matches all four actual book identifiers; real click/open/Close Book cycles, keyboard and reduced-motion checks passed. Browser CSS was stale, so the updated asset URL was versioned and preview restarted. Paired backup restored 36 tables/264 managed files.
 
 December 1 open-book paper refinement authorized: charcoal-theme open books use a local white-paper/dark-ink palette, including left/right menus and exposed stacked-page edges. Preserve closed spines, other themes, click targets and book lifecycle. Verify normal/hover page surfaces and scoped palette behavior after restarting preview.
+
+December 1 demo creative revision: user requested powerful, exciting narration with selective feature proof rather than a manual. Archived v1 and drafted a proposed 2:25 result-first film: 12 scenes/209 words, revised capture groups, micro-cuts and voice/sound brief. Runtime/story direction requires review before footage/audio production; no app changes.

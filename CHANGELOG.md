@@ -343,3 +343,6 @@ Invisible 3D book descendants intercepted neighboring year clicks. Made decorati
 
 ## December 1 — white paper in charcoal QA books
 Scoped open-book surfaces/menus to white with dark text and neutral controls. Exposed side/bottom page stacks and under-page layer are white; closed spines and silver/crème themes retain their existing colors. Versioned CSS and restarted preview; live computed-style, visual/menu checks and paired restore passed. QA data unchanged.
+
+## December 1 — demo product-reveal rewrite
+Preserved the original onboarding script/shot list under docs/demo/archive/v1. Proposed a 2:25 result-first film with 209 narration words, 12 scenes, more deliberate emphasis and real result/overlay/chart reveals. Updated capture plan, production spec and review page; shorter runtime remains a proposal. No voice or footage was generated/assembled and no application/data changes were made.
