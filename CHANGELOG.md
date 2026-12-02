@@ -349,3 +349,6 @@ Preserved the original onboarding script/shot list under docs/demo/archive/v1. P
 
 ## December 1 — first demo recording review
 Inspected the 29-second R02 take01 source, timestamp cadence, audio levels and sampled full-resolution frames. Identified usable shelf/card views and a cleaner-retake recommendation; recorded normalization/crop proposals without editing footage. Review evidence remains local; only the review notes are checkpointed.
+
+## Demo footage review — shelf take02
+Accepted the revised shelf capture as usable source. Recorded improved holds/cursor placement, technical cadence/audio checks and remaining edit work; the focus-persistent book menu is a UI state rather than a capture mistake. No media or application changes.
