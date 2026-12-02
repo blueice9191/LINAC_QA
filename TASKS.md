@@ -174,3 +174,5 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] Charcoal open books now have white left/right pages, dark ink and white exposed 3D page stacks; live normal/menu and silver/crème checks passed. Paired restore verified 36 tables/264 files.
 
 - [x] Revised demo from manual-style onboarding to a proposed result-first product film. Archived v1; v2 uses 12 scenes and preserves factual scope. Audio/film execution still pending.
+
+- [x] Reviewed first shelf recording: usable sharp source, effectively silent, no >100ms frame gaps; requested cleaner hero take for cursor/menu/hold timing. See docs/demo/recording-reviews/R02_take01.md.

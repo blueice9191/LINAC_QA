@@ -346,3 +346,6 @@ Scoped open-book surfaces/menus to white with dark text and neutral controls. Ex
 
 ## December 1 — demo product-reveal rewrite
 Preserved the original onboarding script/shot list under docs/demo/archive/v1. Proposed a 2:25 result-first film with 209 narration words, 12 scenes, more deliberate emphasis and real result/overlay/chart reveals. Updated capture plan, production spec and review page; shorter runtime remains a proposal. No voice or footage was generated/assembled and no application/data changes were made.
+
+## December 1 — first demo recording review
+Inspected the 29-second R02 take01 source, timestamp cadence, audio levels and sampled full-resolution frames. Identified usable shelf/card views and a cleaner-retake recommendation; recorded normalization/crop proposals without editing footage. Review evidence remains local; only the review notes are checkpointed.

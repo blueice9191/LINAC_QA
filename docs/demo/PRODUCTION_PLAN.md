@@ -27,3 +27,5 @@ Use actual product screens and existing diagrams. Preserve data values, status m
 Original diagrams approved. Narration v2 and shorter film direction are proposed, not yet approved. Voice/provider/music are unselected. No audio, captured footage or final video has been assembled. Live application behavior and data are unchanged.
 
 Verification: all eight archived v1 documents match the prior checkpoint content. The v2 manifest contains 12 contiguous scenes, 145 seconds/4,350 frames, and 209 written words; estimated voice fits each scene. Browser review confirmed 12 expandable direction panels and no desktop/mobile horizontal overflow. Audio timing, rendered motion and playback remain unverified because no media has been generated.
+
+First footage received/reviewed: R02 take01 is usable and sharp, with a cleaner shelf-opening take recommended (move cursor away and hold before scrolling). Resolution is 1920×1152 with variable-rate capture; eventual 1080p/30fps normalization remains pending. See recording-reviews/R02_take01.md for measured checks, approximate source regions and review limits. No footage was edited or assembled.
