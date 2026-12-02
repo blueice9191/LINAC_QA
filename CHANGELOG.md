@@ -352,3 +352,6 @@ Inspected the 29-second R02 take01 source, timestamp cadence, audio levels and s
 
 ## Demo footage review — shelf take02
 Accepted the revised shelf capture as usable source. Recorded improved holds/cursor placement, technical cadence/audio checks and remaining edit work; the focus-persistent book menu is a UI state rather than a capture mistake. No media or application changes.
+
+## Demo footage — Setting selects
+Accepted the combined Setting recording and produced separate theme, logo/icon, site, linac/MLC and assignment selects. Cropped browser chrome, normalized to 1080p/30fps, omitted credential-entry stretches and verified source hash preservation. All media stays local/ignored; only review notes are tracked. No application mutation or final audio/video assembly.
