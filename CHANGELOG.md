@@ -355,3 +355,6 @@ Accepted the revised shelf capture as usable source. Recorded improved holds/cur
 
 ## Demo footage — Setting selects
 Accepted the combined Setting recording and produced separate theme, logo/icon, site, linac/MLC and assignment selects. Cropped browser chrome, normalized to 1080p/30fps, omitted credential-entry stretches and verified source hash preservation. All media stays local/ignored; only review notes are tracked. No application mutation or final audio/video assembly.
+
+
+Reviewed Templates demo recording and preserved four normalized source selects with source hashes; identified missing desktop Excel capture. Application/data unchanged.

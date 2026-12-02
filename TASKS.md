@@ -180,3 +180,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] R02 shelf take02 accepted: clearer pointer-away/open-book hold and card grid; full timestamps/decode/audio levels checked. Continue remaining capture groups; no further shelf retake required.
 
 - [x] Reviewed combined Setting recording and extracted five silent 1080p/30fps source selects. All decode/format/duration and start/mid/end visual checks passed; original hash unchanged. Final montage timing/audio remains pending.
+
+
+- [x] Reviewed Templates.mp4 and extracted four verified source selects; Excel customization insert remains pending. See docs/demo/recording-reviews/Templates_take01.md.

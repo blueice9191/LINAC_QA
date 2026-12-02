@@ -33,3 +33,6 @@ First footage received/reviewed: R02 take01 is usable and sharp, with a cleaner 
 R02 take02 accepted as usable shelf source after pointer-away and longer holds. No additional shelf retake required; continue with R03 Setting captures. Browser chrome/intro trimming and 1080p/30fps normalization remain future edit work. See recording-reviews/R02_take02.md; no footage edited or assembled.
 
 Setting footage accepted: all five action groups are present in Setting.mp4. Created five individually verified, silent 1080p/30fps source selects (56s total) for later montage timing; original hash unchanged. Source/review/identity-continuity details: recording-reviews/Setting_take01.md. No final montage/audio assembly. Templates capture is next.
+
+
+Templates footage reviewed: four verified silent 1080p/30fps selects (59s) retained; original unchanged. Inheritance/tracking usable, desktop Excel customization not visible in sampled middle footage. Separate short whole-display Excel insert requested. See recording-reviews/Templates_take01.md.
