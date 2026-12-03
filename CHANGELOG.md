@@ -358,3 +358,6 @@ Accepted the combined Setting recording and produced separate theme, logo/icon, 
 
 
 Reviewed Templates demo recording and preserved four normalized source selects with source hashes; identified missing desktop Excel capture. Application/data unchanged.
+
+
+Accepted replacement Excel demo footage; preserved original and verified normalized source select. No application changes or final film assembly.

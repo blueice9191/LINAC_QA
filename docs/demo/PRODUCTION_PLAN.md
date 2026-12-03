@@ -36,3 +36,6 @@ Setting footage accepted: all five action groups are present in Setting.mp4. Cre
 
 
 Templates footage reviewed: four verified silent 1080p/30fps selects (59s) retained; original unchanged. Inheritance/tracking usable, desktop Excel customization not visible in sampled middle footage. Separate short whole-display Excel insert requested. See recording-reviews/Templates_take01.md.
+
+
+Excel insert take02 accepted: spreadsheet and layout customization visible. Verified 16s silent normalized select; no further Excel retake. Save persistence not established by sampled footage. See recording-reviews/Linac_Template_take02.md.

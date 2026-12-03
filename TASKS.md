@@ -183,3 +183,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 
 - [x] Reviewed Templates.mp4 and extracted four verified source selects; Excel customization insert remains pending. See docs/demo/recording-reviews/Templates_take01.md.
+
+
+- [x] Accepted Excel template take02 and retained a verified 16s source select. Next: QA creation and historical import capture.
