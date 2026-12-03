@@ -69,3 +69,6 @@ Post-export preview revised: REVIEW 01 removed, workflow held 2:07–2:18 replac
 
 
 P12 now uses the user-recorded Intro.mp4 sketch with website navigation retained and prototype footer cropped. Clean recorded frame held under closing logo. Timing/audio/workflow hold unchanged; prior MP4 not overwritten. See PREVIEW_REVIEW.md.
+
+
+Updated delivery v2 exported: clean header, 11s workflow hold, recorded website intro/navigation and cropped footer. File/levels/decode/sampled visuals verified; prior MP4 retained. See EXPORT.md.

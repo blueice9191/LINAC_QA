@@ -394,3 +394,6 @@ Updated editable film preview: removed REVIEW 01, replaced late repeat footage w
 
 
 Used supplied Intro.mp4 for the film closing: retained website navigation, removed browser/footer edges, stopped before Continue panel and held clean site frame under logo. No website or audio changes.
+
+
+Exported updated approved film v2 as2:30/1080p30 H.264/AAC. Verified full decode, frame count, levels and revised visuals. Prior export retained; no external sharing.

@@ -15,3 +15,12 @@ Source recordings, approved narration and music originals retained unchanged. Ed
 The HyperFrames desktop app can continue editing this project. Stop the managed preview before opening it there; source capture/media must remain available. Final report/source presentation retains the previously documented limits: dense tables read best fullscreen, example QA is retained evidence, and removed processing waits do not indicate measured processing speed.
 
 Optional HyperFrames render-feedback submission was blocked by automatic approval review as external metadata sharing outside the export authorization. No feedback transmitted; export remains complete.
+
+
+## Updated export — v2
+
+User requested export after the clean-header, longer-workflow and recorded-Intro revisions. New local file: output/demo_video/recordings/edit/preview_v1/QA_Platform_Demo_v2.mp4. Previous MP4 preserved.
+
+Measured 150.000s, 1920×1080 H.264, 30fps, 4500 decoded video frames; AAC stereo48kHz. Size26,712,488 bytes (25.5MiB). Full decode passed. Fifteen sampled rendered frames visually reviewed, including absent review label, workflow at127.5/130/134/137.5s, recorded sketch/top menu and final logo. Prototype footer is cropped. Actual audio: -16.6LUFS integrated, -1.3dBFS true peak, 8.4LU range; measured, not subjectively listened to. User approved preview. Render completed in4m2.7s with2workers/hardware browser GPU. No publication, website/data edits or external feedback submission.
+
+SHA-256: 653c969554a6fefade6c11ae481592030a6b622ce64f37eaa8b6f2fdd37662d0. Local verification images/manifest retained in export_v2_verification/. Editable project and all source media retained.

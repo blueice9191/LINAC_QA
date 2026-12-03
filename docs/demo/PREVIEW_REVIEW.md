@@ -57,3 +57,6 @@ New video is silent 1080p/30fps, 12 seconds, full decode/duration checks passed.
 Composition gate passed with zero lint/runtime/layout/contrast/craft errors and one understood root timeline-density warning. Closing snapshots checked for menu visibility, footer removal, sketch fade and logo placement; refined side-edge crop inspected afterward. Total 2:30, extended workflow 2:07–2:18, clean header and all audio timing remain unchanged. Existing MP4 is the prior export and has not been overwritten. No website/database edits.
 
 Rebuild sequence now adds update_recorded_intro.py after update_workflow_hold.py. Revised preview awaits user review before replacement export.
+
+
+User requested export of the latest revisions. QA_Platform_Demo_v2.mp4 is complete and verified; previous export preserved. See EXPORT.md.

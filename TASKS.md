@@ -219,3 +219,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 
 - [x] Replaced synthetic closing composite with cropped Intro.mp4 website recording and visible top menu. Source preserved and preview verified; replacement export pending.
+
+
+- [x] Exported and verified updated QA_Platform_Demo_v2.mp4; previous MP4 preserved.
