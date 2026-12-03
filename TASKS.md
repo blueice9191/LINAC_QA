@@ -195,3 +195,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 
 - [x] Reviewed trending workflow/print-preview footage and retained five verified source selects. Core capture groups usable; voice audition and final assembly pending.
+
+
+- [x] Generated first audio-only opening audition (Roderic, 15.4s); voice/pacing approval pending before full narration/mixing. See docs/demo/VOICE_AUDITION.md.

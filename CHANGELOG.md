@@ -370,3 +370,6 @@ Accepted DICOM demonstration recordings and selected setup/completion/PDF eviden
 
 
 Accepted trend demo footage and retained verified source selects, excluding blank print transition. Voice approval remains separate; no audio/video merging or application changes.
+
+
+Generated standalone opening voice audition through HyperFrames; retained original and attenuated review WAV. No video/music merging. User voice approval pending.

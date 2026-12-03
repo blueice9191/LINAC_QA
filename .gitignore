@@ -18,3 +18,6 @@ AllSites/
 /Python_Script/
 
 /Archive/
+
+# Local media generation ledger
+/.hyperframes/
