@@ -210,3 +210,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 
 - [x] Replaced plain ending with website sketch → fade → logo/closing words; extended preview to 2:30 and verified. Awaiting revised-ending approval.
+
+
+- [x] User approved revised film; exported delivery MP4 and verified actual duration, dimensions, frame count, full decode, sampled visuals and audio levels. See docs/demo/EXPORT.md.

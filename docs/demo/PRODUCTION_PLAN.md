@@ -60,3 +60,6 @@ First assembled preview ready: twelve editable scenes, real footage, approved di
 
 
 Closing revised to the existing charcoal website sketch/technical background, followed by logo and closing words. Duration now 2:30; closing voice moved after sketch. Checked transition snapshots and full composition gate. See PREVIEW_REVIEW.md.
+
+
+Approved 2:30 film exported locally as QA_Platform_Demo.mp4. Verified 1080p/30fps/4500 frames, stereo AAC and full decode; sampled output visuals and actual audio levels checked. See EXPORT.md.

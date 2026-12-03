@@ -34,3 +34,6 @@ Sketch is visible 138.2–142.466s and fades over its last 0.52s; logo/text reve
 Revised full check: zero errors in lint/runtime/layout/contrast/craft. Two understood lint warnings: existing root timeline density and composition-local sketch start=0.2s (intentional local timing). Seven closing snapshots reviewed through video motion, feathering, fade and held lockup. Updated reference audio measured, not subjectively listened to. New ending/mix still await user viewing approval; no final MP4 export.
 
 Rebuild: run production/update_closing.py after build_composition.py; the closing patch is repeatable and retains all earlier scene content. The browser preview remains the review surface.
+
+
+User approved the revised preview and requested export. Delivery MP4 completed and verified; see EXPORT.md for final-file measurements and review limitations.

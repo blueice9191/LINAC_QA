@@ -385,3 +385,6 @@ Built first QA Platform film preview: twelve scenes, approved audio/diagrams, th
 
 
 Reused the website charcoal alpha sketch and technical background for the film ending. Added five seconds, delayed closing narration to the logo reveal and extended music. No website/data changes.
+
+
+Exported approved 2:30 QA Platform demo as local 1080p/30fps H.264/AAC MP4. Full decode and sampled output checks passed; editable project/media retained. No website/data changes or upload.
