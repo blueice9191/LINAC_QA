@@ -207,3 +207,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 
 - [x] Built and verified first editable 2:25 video preview with approved narration/music and real workflow footage. Browser playback checked; awaiting user pacing/mix review before final render. See docs/demo/PREVIEW_REVIEW.md.
+
+
+- [x] Replaced plain ending with website sketch → fade → logo/closing words; extended preview to 2:30 and verified. Awaiting revised-ending approval.

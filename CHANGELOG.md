@@ -382,3 +382,6 @@ Recorded full narration approval and approved soundtrack; downloaded original vi
 
 
 Built first QA Platform film preview: twelve scenes, approved audio/diagrams, thirty real-footage cuts, source labels and speech ducking. Zero runtime/layout/contrast errors; retained one timeline-density warning. No delivery MP4 or application/data changes.
+
+
+Reused the website charcoal alpha sketch and technical background for the film ending. Added five seconds, delayed closing narration to the logo reveal and extended music. No website/data changes.

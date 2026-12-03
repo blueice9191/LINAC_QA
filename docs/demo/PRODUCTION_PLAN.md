@@ -57,3 +57,6 @@ User approved full narration and selected Technology Epic Corporate (Pixabay 513
 
 
 First assembled preview ready: twelve editable scenes, real footage, approved diagrams/narration/music, source labels and ducking. Runtime/layout/contrast checks passed; browser Play verified. No final MP4 rendered. Current review: PREVIEW_REVIEW.md.
+
+
+Closing revised to the existing charcoal website sketch/technical background, followed by logo and closing words. Duration now 2:30; closing voice moved after sketch. Checked transition snapshots and full composition gate. See PREVIEW_REVIEW.md.
