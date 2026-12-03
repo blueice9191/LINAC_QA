@@ -201,3 +201,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 
 - [x] Generated all remaining narration with approved voice, retained scene sources, verified decode and built audio-only review. Full narration listening review/music selection/mixing pending.
+
+
+- [x] Full narration and soundtrack choice approved; selected Pixabay music downloaded with provenance and technical checks. Next: assemble first preview with musical extension and narration ducking.

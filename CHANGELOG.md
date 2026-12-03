@@ -376,3 +376,6 @@ Generated standalone opening voice audition through HyperFrames; retained origin
 
 
 Generated remaining approved narration in Roderic voice; reused opening and created audio-only review with scene provenance. No application changes or video/music merge.
+
+
+Recorded full narration approval and approved soundtrack; downloaded original via official control and retained source hash/license references. No final video/mix yet.

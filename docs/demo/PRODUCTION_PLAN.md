@@ -51,3 +51,6 @@ Trending workflow/print-preview recordings accepted; five verified source select
 
 
 Approved Roderic voice retained; all remaining P03–P12 narration generated. Opening reused unchanged. Full audio-only review 101.639s, no final-film timing/music/video mixing. See VOICE_AUDITION.md.
+
+
+User approved full narration and selected Technology Epic Corporate (Pixabay 513985). Official MP3 downloaded, decoded and provenance recorded. Track is 86.857s; musical extension/ducking and first HyperFrames video preview pending. See MUSIC.md.
