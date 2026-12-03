@@ -1,53 +1,131 @@
-# QA Platform local prototype
+# QA Platform
 
-Django/PostgreSQL with desktop Excel as the QA workspace. Run on this Windows computer, then open <http://127.0.0.1:8000/>.
+An Excel-centered platform for linear accelerator quality assurance: manage site and linac templates, organize monthly and annual QA workbooks, analyze DICOM images with PyLinac, and review monthly trends.
+
+Excel owns measurement entry, calculations, instruments and baselines. The Django/PostgreSQL application manages access, files, analysis and reporting.
+
+## Features
+
+### Setting
+
+- Manage sites, linacs, accounts and approved user assignments. Regular access requires both site and linac assignment; administrators can browse all sites.
+- Configure MLC type and DICOM image location. Picket-fence analysis supports Millennium 120, HD 120, Agility 160 and Synergy 80 geometries.
+- Customize the organization logo and title icon. Choose personal Dark charcoal (default), White/silver or Crème themes.
+- Toggle animated technical backgrounds, floating equations and theme-matched sketch intros, with reduced-motion and skip fallbacks.
+- Preview and confirm administrator storage cleanup while protecting active files and retained evidence.
+
+### Templates
+
+- Publish golden monthly and annual workbooks; inherit independent linac-specific masters.
+- Duplicate, edit, open, download, activate or deactivate linac templates. Master changes apply to future QA copies.
+- Prepare marked workbooks: purple cells select tracked fields; red cells select section headings. Generate a separate copy with stable Excel names and marking fills removed.
+- Use **Update Tracking Items** to review and retire or restore monthly fields and energies without rewriting existing QA or reports.
+
+### QA workspace
+
+- Organize workbooks on an interactive book shelf with custom labels, persistent empty books, seasonal monthly covers and newest-first QA cards.
+- Create monthly or annual workbooks from active linac templates, retaining separate repeat runs with a QA period and run date.
+- Open spreadsheets in desktop Excel, save directly, or open their folders on the hosting computer.
+- Import historical monthly spreadsheets through a reviewed, content-based match, including shifted layouts and equivalent photon labels such as `6X` and `6 MV`.
+- Preserve original imports, flag unresolved matches, normalize recognized legacy QA outcomes from Yes/No to Pass/Fail, and file accepted workbooks under the appropriate book and date folder.
+- Rename books and manage confirmed deletions with ownership checks, impact previews and file-operation journals.
+
+### DICOM analysis
+
+- Recursively scan a selected image folder and process recognized tests in an isolated PyLinac worker.
+- Analyze static picket fences at gantry 0°, 90°, 180° and 270°, optional rotational picket fences, CBCT, kV/MV image quality, light/radiation coincidence, field flatness/symmetry, DRGS and DRMLC.
+- Select supported MLC and phantom models, including CatPhan 504/604; choices become shared defaults for that linac.
+- Save a PDF beside the QA spreadsheet, together with analysis details and provenance. Missing, ambiguous and unsupported inputs remain explicit. Analysis does not write results into the workbook.
+
+See [DICOM analysis](docs/DICOM_ANALYSIS.md) for equipment choices, runtime installation, classification and verification limits.
+
+### Monthly trend reports
+
+- Select an inclusive month range, test sections and individual runs. Repeat runs remain separate rather than being averaged.
+- Default to a selected active monthly linac template's tracking list, with an explicit historical tracking option.
+- Plot numeric measurements and present recorded outcomes in tables. Missing, blank and error values remain distinct.
+- Show output axes with a visible `1.00` reference and two decimal places, photon energy as percentages with one decimal place, and electron energy offsets with two decimal places.
+- Present compact month-by-energy tables, with three decimal places for output. Choose diagrams, detailed tables and diagnostics when printing; diagrams are selected by default.
+- Freeze source workbooks and report selections so later spreadsheet or template edits do not change a saved report.
+
+## Typical workflow
+
+1. **Setting:** configure sites, linacs and user assignments.
+2. **Templates:** prepare or publish a golden workbook, then inherit and customize a linac master.
+3. **QA:** create a workbook from that master or import historical monthly workbooks; complete and save measurements in Excel.
+4. **Analyze and review:** run DICOM analysis and generate monthly trend reports for selected runs and sections.
+
+## Local operation
+
+The current implementation targets a configured Windows computer with desktop Excel, the website Python environment and project-local PostgreSQL. DICOM analysis uses a separate PyLinac environment. These runtimes and local data are not included in Git; cloning the repository alone does not provision them.
+
+On an already configured installation, start from the project directory:
 
 ```powershell
 .\start.ps1
 ```
 
-Local evaluation credentials are in the ignored `.runtime/local-accounts.json`. Use the account menu to change your password; administrators manage accounts/resets in **Setting**. PostgreSQL uses loopback port 55432, without a Windows service.
+Open <http://127.0.0.1:8000/>. Startup starts PostgreSQL on loopback port 55432, applies migrations and starts Django without automatic reload. Administrators manage accounts and password resets in **Setting**. Never commit local credentials.
 
-## Workflow
-1. **Setting**: manage sites, linacs, accounts and approved assignments. Administrators can upload/update/remove the organization logo displayed above sign-in. Everyone can choose a personal White/silver, Crème or Dark charcoal theme below it.
-2. **Templates**: administrators publish golden monthly/annual files; assigned regular staff inherit them to linac masters. Select a linac template, then use the shared Duplicate/Edit/Open/Download/Delete toolbar. Open lets you save the master directly in Excel; new QA copies capture its saved version. Edit changes its name or publishes a replacement. Prepare marked workbook accepts red section headings and purple tracking cells; review metadata, generate a copy, download or (administrator) **Save as Golden Template**.
-3. **QA**: use a regular assigned account. Select **Create QA Spreadsheet**, choose a monthly/annual linac template, date and label. The same page enables **Open**. Work/save/resume directly in desktop Excel; no return-upload/completion page. Regular users Open their own tasks; admins can Open any QA. QA initially shows your first assigned linac. Select a linac, then a book on the shelf to show its monthly/annual QA page icons. Use **Book actions → Close Book** on its left page; clicking the cover no longer closes it. **Edit Book** renames its folder as well. **Delete Book** previews and confirms the permanent removal of every nested file and affected report. Admins/creators may edit; regular creator deletion requires all contained QA to be theirs. Close files before renaming/deleting. Hover, focus or tap a page for creation/editor details and **Open Spreadsheet**, **Open Folder**, DICOM Analysis and confirmed Delete (subject to permissions). Four pages fit each desktop row, two on phones; More adds another batch of 12 within that book. Use **Add new Book** for a unique edge label (current year by default). On an open book’s right page, hover or use **Add QA** to choose Monthly/Annual. Choose month/year and run date; a single matching template is automatic, otherwise select one. Empty books persist; files live below the book label folder. Admins use the collapsed site/linac tree to reach the same shelf.
-4. **Trend report**: save in Excel first, select inclusive months/sections, generate and print. Monthly repeats remain separate. Untouched initial template copies are excluded. Use Update workbook list after choosing months, then uncheck runs to exclude from this report. Reports retain exact source bytes/selection and saved values; future edits cannot change surviving reports. You may delete your own reports with confirmation.
-
-## Managed files and backups
-Default storage: `D:\Codex_Projects\QA_Platform\AllSites`.
-
-```text
-GoldenTemplates/
-Logo/
-{Site}/{Linac}/LinacTemplates/
-{Site}/{Linac}/{Book edge text}/Monthly_YYYY_MM_DD/QA.xlsx
-{Site}/{Linac}/{Book edge text}/Monthly_YYYY_MM_DD_No2/QA.xlsx
-{Site}/{Linac}/{Book edge text}/Annual_YYYY_MM_DD/QA.xlsx
-_History/
-```
-
-Folder mappings remain stable if display names change. All 51 sibling AllSites files were copied/verified inside this website project; the former sibling folder is now `.runtime/AllSites-sibling-rollback-20261120`. The older `.runtime/template_library` rollback copy also remains. The obsolete upload/import/completion tables were archived before removal, preserving earlier report source links.
-
-Run `.\.venv\Scripts\python scripts/backup_verify.py` for combined database/file backup and isolated restore verification. Save/close Excel files before backing up. Git checkpoints back up code/docs, not workbooks, logo files, credentials or database records.
-
-## Deletion
-Regular users can delete QA tasks they created; admins can delete any task. The confirmation lists affected reports, including reports by other authors. Confirming deletes the task/workbook, those reports and their dedicated sources. Other QA files and audit entries remain. Close a workbook in Excel before deleting it. Direct report deletion is limited to its creator.
-
-## Verification and limits
-Run `.\.venv\Scripts\python manage.py test qa --noinput`. Current evidence and pending review: [TASKS.md](TASKS.md); current requirements/design: [PRD.md](PRD.md), [ARCHITECTURE.md](ARCHITECTURE.md).
-
-Direct Open launches Excel on this hosting computer and requires Windows/loopback access; it is not remote-client integration. Save workbook changes in Excel. Formula-cache freshness/clinical correctness are not established by a saved file. Working copies have no clinical locks or per-cell web audit. Annual extraction, SharePoint, Active Directory, authenticated second review and DICOM remain future work. Source rule/unit discrepancies stay visible; missing/error results are never zero or inferred PASS.
-
-Stop the app, then stop the local database if needed:
+After stopping the website, stop the local database if needed:
 
 ```powershell
 .\.venv\Scripts\python scripts/database.py stop
 ```
 
-Linac templates have **Deactivate/Activate** in the shared toolbar and a status at the right of each row. New inherited copies start activated. Deactivation affects only future QA template choices; existing QA and saved versions remain intact.
+## Storage and backups
 
-If a book deletion reports pending staged-file cleanup, an administrator can run `.\.venv\Scripts\python manage.py retry_book_file_cleanup` (optionally `--book ID`). It retries only committed deletion journals, never live book folders. Retain paired database/file backups; these are not rewritten by user deletion.
+Working files live under project-local `AllSites`; retained historical evidence also uses the separate project-local `Archive` root.
 
-## DICOM image analysis
-From a QA spreadsheet card choose **DICOM Analysis**, select a recursive image folder and equipment, then **OK - Analyze DICOM**. Equipment choices are saved for that linac across users. Progress updates while a separate PyLinac process runs; a new PDF is saved beside QA.xlsx and opens on this Windows host after completion. Prior reports remain available. See [DICOM analysis](docs/DICOM_ANALYSIS.md) for classification, installation and review limits.
+```text
+AllSites/
+  GoldenTemplates/
+  Logo/
+  {Site}/{Linac}/
+    LinacTemplates/
+    {Book label}/
+      Monthly_YYYY_MM_DD[_NoN]/
+      Annual_YYYY_MM_DD[_NoN]/
+Archive/
+```
+
+QA folders hold their workbook and associated DICOM artifacts. Imported monthly workbooks use `QA_YYYY_MM.xlsx`. Book labels organize storage; the tagged QA period controls trend inclusion.
+
+Run a combined database/file backup and isolated restore verification:
+
+```powershell
+.\.venv\Scripts\python scripts/backup_verify.py
+```
+
+Save and close Excel files and finish active analysis jobs first. Restore the database and both storage roots as a matched set. GitHub stores code and documentation, not the database, workbooks, DICOM data, logos, credentials or local backups.
+
+Confirmed QA deletion also removes affected reports and their dedicated sources, including reports created by other users. Confirmation previews show the impact. See [architecture](ARCHITECTURE.md) for lifecycle, archive and recovery rules.
+
+## Development and documentation
+
+Follow [AGENTS.md](AGENTS.md): approve requirements, architecture and plan before new implementation; implement one testable task at a time, verify it, maintain documentation and create Git checkpoints.
+
+| Document | Purpose |
+| --- | --- |
+| [PRD.md](PRD.md) | Requirements, permissions and non-goals |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | System design, storage and integrity |
+| [PLAN.md](PLAN.md) | Phased roadmap and acceptance criteria |
+| [TASKS.md](TASKS.md) | Status and verification evidence |
+| [CHANGELOG.md](CHANGELOG.md) | Meaningful changes and decisions |
+| [Historical import](docs/HISTORICAL_IMPORT.md) | Matching, review and source preservation |
+| [Tracking names](docs/TRACKING_NAMING_CONVENTION.md) | Stable workbook naming conventions |
+
+Run application tests in the configured development environment:
+
+```powershell
+.\.venv\Scripts\python manage.py test qa --noinput
+```
+
+## Current boundaries
+
+- Local evaluation prototype; clinical commissioning and acceptance remain required. No patient information is intended to be stored.
+- Direct Excel, folder and PDF Open launch on the Windows hosting computer through the local workflow. Remote-client Excel integration, SharePoint and Active Directory are not implemented.
+- Annual workbook creation and organization are supported; annual import, extraction and trending remain pending.
+- Saved Excel results are read without server-side formula recalculation. Cached values do not establish formula freshness or clinical correctness; missing/error results are never inferred as zero or PASS.
+- Working spreadsheets remain editable, without clinical approval locks or per-cell web auditing. Saved reports retain frozen evidence, subject to the explicitly confirmed deletion policy.
+- DICOM classification and analysis require review of acquisition labels, phantom setup, overlays and warnings. Software checks and sample comparisons do not establish clinical acceptance for every machine or phantom.
