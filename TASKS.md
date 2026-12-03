@@ -213,3 +213,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 
 - [x] User approved revised film; exported delivery MP4 and verified actual duration, dimensions, frame count, full decode, sampled visuals and audio levels. See docs/demo/EXPORT.md.
+
+
+- [x] Removed review label and extended workflow diagram across 2:07–2:18. Revised preview verified; replacement MP4 export pending.

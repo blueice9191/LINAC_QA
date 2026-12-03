@@ -63,3 +63,6 @@ Closing revised to the existing charcoal website sketch/technical background, fo
 
 
 Approved 2:30 film exported locally as QA_Platform_Demo.mp4. Verified 1080p/30fps/4500 frames, stereo AAC and full decode; sampled output visuals and actual audio levels checked. See EXPORT.md.
+
+
+Post-export preview revised: REVIEW 01 removed, workflow held 2:07–2:18 replacing repeat Excel/trend shots. Duration/audio unchanged; full gate and five frames verified. Prior MP4 unchanged pending re-export.

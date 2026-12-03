@@ -37,3 +37,12 @@ Rebuild: run production/update_closing.py after build_composition.py; the closin
 
 
 User approved the revised preview and requested export. Delivery MP4 completed and verified; see EXPORT.md for final-file measurements and review limitations.
+
+
+## Post-export revision — clean header and readable workflow
+
+User requested removal of REVIEW 01 and more reading time for the workflow diagram. Removed the header label from the composition, and removed P11’s repeat Excel/trend videos plus their source labels. The existing workflow SVG now holds for the full P11 interval, 127–138s (2:07–2:18), then cuts to the approved sketch ending. Total duration stays 150s; narration, music, all other scene content and source files unchanged.
+
+Full composition check passed with zero errors in lint/runtime/layout/contrast/craft; the same two understood lint warnings remain. Five updated frames visually checked: clean header at 1.5s, workflow at 128/132/137.5s, and sketch at138.5s. Intentional reading hold retained. The previously exported QA_Platform_Demo.mp4 remains the previous version; this change is in the editable preview and awaits re-export. No external feedback attempted.
+
+Rebuild sequence: build_assets.py → build_composition.py → update_closing.py → update_workflow_hold.py. Existing source media and prior export retained locally.

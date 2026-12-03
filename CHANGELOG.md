@@ -388,3 +388,6 @@ Reused the website charcoal alpha sketch and technical background for the film e
 
 
 Exported approved 2:30 QA Platform demo as local 1080p/30fps H.264/AAC MP4. Full decode and sampled output checks passed; editable project/media retained. No website/data changes or upload.
+
+
+Updated editable film preview: removed REVIEW 01, replaced late repeat footage with an 11-second workflow diagram hold. Audio/2:30 runtime unchanged; prior MP4 retained.
