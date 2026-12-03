@@ -186,3 +186,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 
 - [x] Accepted Excel template take02 and retained a verified 16s source select. Next: QA creation and historical import capture.
+
+
+- [x] Reviewed three QA workflow recordings and extracted five verified source selects; next DICOM dialog and completed PDF capture.

@@ -361,3 +361,6 @@ Reviewed Templates demo recording and preserved four normalized source selects w
 
 
 Accepted replacement Excel demo footage; preserved original and verified normalized source select. No application changes or final film assembly.
+
+
+Accepted QA create/Open/historical import demo footage, retained five verified source selects and source provenance. No application changes or final assembly.

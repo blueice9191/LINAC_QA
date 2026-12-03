@@ -39,3 +39,6 @@ Templates footage reviewed: four verified silent 1080p/30fps selects (59s) retai
 
 
 Excel insert take02 accepted: spreadsheet and layout customization visible. Verified 16s silent normalized select; no further Excel retake. Save persistence not established by sampled footage. See recording-reviews/Linac_Template_take02.md.
+
+
+QA creation, Excel and eleven-month import footage accepted. Five verified source selects (55.8s), original hashes unchanged. See recording-reviews/QA_workflow_take01.md. DICOM dialog/results/PDF capture is next.
