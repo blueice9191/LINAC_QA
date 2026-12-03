@@ -216,3 +216,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 
 - [x] Removed review label and extended workflow diagram across 2:07–2:18. Revised preview verified; replacement MP4 export pending.
+
+
+- [x] Replaced synthetic closing composite with cropped Intro.mp4 website recording and visible top menu. Source preserved and preview verified; replacement export pending.

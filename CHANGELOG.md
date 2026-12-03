@@ -391,3 +391,6 @@ Exported approved 2:30 QA Platform demo as local 1080p/30fps H.264/AAC MP4. Full
 
 
 Updated editable film preview: removed REVIEW 01, replaced late repeat footage with an 11-second workflow diagram hold. Audio/2:30 runtime unchanged; prior MP4 retained.
+
+
+Used supplied Intro.mp4 for the film closing: retained website navigation, removed browser/footer edges, stopped before Continue panel and held clean site frame under logo. No website or audio changes.

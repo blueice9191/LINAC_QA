@@ -66,3 +66,6 @@ Approved 2:30 film exported locally as QA_Platform_Demo.mp4. Verified 1080p/30fp
 
 
 Post-export preview revised: REVIEW 01 removed, workflow held 2:07–2:18 replacing repeat Excel/trend shots. Duration/audio unchanged; full gate and five frames verified. Prior MP4 unchanged pending re-export.
+
+
+P12 now uses the user-recorded Intro.mp4 sketch with website navigation retained and prototype footer cropped. Clean recorded frame held under closing logo. Timing/audio/workflow hold unchanged; prior MP4 not overwritten. See PREVIEW_REVIEW.md.

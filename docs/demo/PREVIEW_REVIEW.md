@@ -46,3 +46,14 @@ User requested removal of REVIEW 01 and more reading time for the workflow diagr
 Full composition check passed with zero errors in lint/runtime/layout/contrast/craft; the same two understood lint warnings remain. Five updated frames visually checked: clean header at 1.5s, workflow at 128/132/137.5s, and sketch at138.5s. Intentional reading hold retained. The previously exported QA_Platform_Demo.mp4 remains the previous version; this change is in the editable preview and awaits re-export. No external feedback attempted.
 
 Rebuild sequence: build_assets.py → build_composition.py → update_closing.py → update_workflow_hold.py. Existing source media and prior export retained locally.
+
+
+## Recorded website intro replaces reconstructed closing
+
+User supplied Intro.mp4 and requested its actual website view, including the top navigation. Replaced P12's reconstructed SVG/alpha composite with the recorded intro segment, source 4.05–8.80s. This includes the sketch's actual fade, stops before the Continue panel returns, then holds the last clean website frame beneath the existing logo/tagline reveal. Menu stays visible throughout P12. Crop removes browser chrome, thin window side edges and bottom prototype notice; source values/text/colors unchanged. Original Intro.mp4 (11.063s,1920×1152) remains untouched; hash and cut/crop in recordings/edit/intro_recorded/provenance.json.
+
+New video is silent 1080p/30fps, 12 seconds, full decode/duration checks passed. Website menu and scientific background are real captured pixels, not mock UI. The final background is a held frame after the sketch; do not describe that portion as live motion. The real Skip intro control remains during the active sketch where captured. Previous source assets retained.
+
+Composition gate passed with zero lint/runtime/layout/contrast/craft errors and one understood root timeline-density warning. Closing snapshots checked for menu visibility, footer removal, sketch fade and logo placement; refined side-edge crop inspected afterward. Total 2:30, extended workflow 2:07–2:18, clean header and all audio timing remain unchanged. Existing MP4 is the prior export and has not been overwritten. No website/database edits.
+
+Rebuild sequence now adds update_recorded_intro.py after update_workflow_hold.py. Revised preview awaits user review before replacement export.
