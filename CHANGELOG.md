@@ -367,3 +367,6 @@ Accepted QA create/Open/historical import demo footage, retained five verified s
 
 
 Accepted DICOM demonstration recordings and selected setup/completion/PDF evidence. Preserved originals and caveat context; application unchanged.
+
+
+Accepted trend demo footage and retained verified source selects, excluding blank print transition. Voice approval remains separate; no audio/video merging or application changes.

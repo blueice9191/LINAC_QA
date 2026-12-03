@@ -192,3 +192,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 
 - [x] Reviewed DICOM setup/PDF recordings and retained six verified source selects; next trending capture.
+
+
+- [x] Reviewed trending workflow/print-preview footage and retained five verified source selects. Core capture groups usable; voice audition and final assembly pending.
