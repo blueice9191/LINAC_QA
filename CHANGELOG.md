@@ -373,3 +373,6 @@ Accepted trend demo footage and retained verified source selects, excluding blan
 
 
 Generated standalone opening voice audition through HyperFrames; retained original and attenuated review WAV. No video/music merging. User voice approval pending.
+
+
+Generated remaining approved narration in Roderic voice; reused opening and created audio-only review with scene provenance. No application changes or video/music merge.

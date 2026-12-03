@@ -198,3 +198,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 
 - [x] Generated first audio-only opening audition (Roderic, 15.4s); voice/pacing approval pending before full narration/mixing. See docs/demo/VOICE_AUDITION.md.
+
+
+- [x] Generated all remaining narration with approved voice, retained scene sources, verified decode and built audio-only review. Full narration listening review/music selection/mixing pending.

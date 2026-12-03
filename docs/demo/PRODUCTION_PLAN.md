@@ -48,3 +48,6 @@ DICOM setup/results PDF footage accepted; six verified source selects retained, 
 
 
 Trending workflow/print-preview recordings accepted; five verified source selects (49s nominal). See recording-reviews/Trending_take01.md. Core capture groups now usable. Next: audio-only voice audition for user approval before full narration/mixing.
+
+
+Approved Roderic voice retained; all remaining P03–P12 narration generated. Opening reused unchanged. Full audio-only review 101.639s, no final-film timing/music/video mixing. See VOICE_AUDITION.md.

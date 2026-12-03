@@ -1,5 +1,11 @@
-# Opening voice audition
+# Narration — approved voice, full audio review ready
 
-First standalone audition generated through the connected HeyGen/HyperFrames account: Roderic, Authoritative & Refined. Opening two narration sections, 15.412 seconds. Review file: output/demo_video/recordings/edit/voice_audition/opening_roderic_review.wav. Original MP3 and source hash/script manifest retained alongside it. No video/music merged.
+User approved the opening Roderic (Authoritative & Refined) voice and authorized all remaining narration. Reused the original opening P01/P02 bytes and generated P03–P12 from docs/demo/SCRIPT_SHOTS.json using the same voice ID. No wording changes. Opening approval does not establish approval of every generated line.
 
-MP3 is mono 44.1 kHz, decodes successfully; measured mean -15.9 dBFS and peak 0 dBFS. Review WAV attenuated 2 dB for headroom; attenuation cannot repair any upstream clipping. Subjective voice quality, linac pronunciation, pauses and tone await user listening approval. The duration is shorter than the proposed 20–30s audition; do not treat its pace as approved final narration timing. No full narration generated.
+## Review audio
+
+output/demo_video/recordings/edit/narration/full_narration_review.wav — 101.639 seconds, audio only. Generated speech/source durations total 92.839 seconds. Eleven review parts include the combined opening plus ten remaining sections, with 0.8s silence after each part. This is a listening sequence, not the final 145-second film timeline.
+
+Original provider MP3s retained alongside generated.json and review_manifest.json (text, IDs, source hashes and durations). Review WAV uses 2 dB attenuation and 30ms boundary fades; no speech trimmed or time-stretched. All originals and review track decoded successfully; mono 44.1 kHz output. Audio-level checks are technical verification, not subjective listening approval. Upstream clipping cannot be repaired by attenuation. One transient P11 fetch failure was retried once successfully; completed sections were reused.
+
+Voice/pacing/pronunciation review for the remaining lines is pending, especially DICOM, QA and linac. No music/video merge or final render. Music candidate selection remains pending. Generated audio/provider ledgers stay local and outside Git.
