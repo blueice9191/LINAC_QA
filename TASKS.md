@@ -1,6 +1,21 @@
 # Tasks and current status
 
-Updated November 21, 2026. The requested theme/storage/master/QA/report follow-up is implemented and verified. Requirements: [PRD.md](PRD.md); design: [ARCHITECTURE.md](ARCHITECTURE.md); acceptance: [PLAN.md](PLAN.md).
+## Current status — December 3, 2026
+
+- [x] Setting/Templates/QA organizer, permissions, book lifecycle, local Excel/folder Open and white open-book paper across themes.
+- [x] Marked-template preparation, tracking-item retirement/restoration and current-master selection for new monthly reports.
+- [x] Historical monthly imports, content/energy matching, legacy outcomes/labels, cancel cleanup and dated filing.
+- [x] DICOM processing/PDFs with shared linac defaults, four supported MLC geometries and explicit missing/ambiguous evidence.
+- [x] Metric-aware monthly plots, compact tables, run selection and selective printing.
+- [x] Themes, branding, animated technical backgrounds and four-scene intro/replay.
+- [x] Approved demonstration exported as 2:30 v2; sources retained locally. See docs/demo/EXPORT.md.
+- [x] README refreshed on GitHub; core and current demo Markdown reconciled with completed work.
+
+Remaining work: provisional clinical/catalog review, annual extraction/import/trends, remote/SharePoint and Active Directory integration, clinical locking/sign-off/concurrency and additional commissioned DICOM reference cases. Earlier counts and pending notes below are dated checkpoint evidence, not a current deployment inventory. This documentation pass does not rerun or extend prior clinical/software validation.
+
+## Historical verification log
+
+Initial follow-up snapshot: November 21, 2026. The requested theme/storage/master/QA/report follow-up is implemented and verified. Requirements: [PRD.md](PRD.md); design: [ARCHITECTURE.md](ARCHITECTURE.md); acceptance: [PLAN.md](PLAN.md).
 
 ## Current follow-up — complete
 - [x] Personal White/silver, Crème and Dark charcoal themes below the Setting logo; saved per profile, isolated between users and applied across pages.
@@ -167,7 +182,7 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] User approved the structure/workflow diagrams.
 - [x] Drafted 569-word English narration, 25-shot/5:56 capture plan and recording checklist; audio/timings remain unmeasured.
 - [ ] User review of the v2 product-reveal narration/shot list and proposed 2:25 runtime, then a 20–30 second shelf-opening sample.
-- [ ] Capture screens, review voice/music, build HyperFrames preview, and render only after approval.
+- [x] Capture screens, review voice/music, build HyperFrames preview, and render after approval — completed; see docs/demo/EXPORT.md.
 
 - [x] Fixed overlapping 3D shelf click targets. Reproduced 2026→2025 / 2025→2024, then verified all four visible year labels, open/explicit close, keyboard and reduced motion; invalidated stale CSS and restarted preview. Book data untouched.
 

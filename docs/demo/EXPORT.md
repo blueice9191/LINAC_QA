@@ -1,5 +1,7 @@
 # QA Platform demo — exported
 
+Current delivery: the **Updated export — v2** section below is authoritative. The first export and its REVIEW 01 label are preserved history; v2 removes that label, extends the workflow hold and uses the recorded website closing. Media remains local and excluded from Git.
+
 User approved the revised preview and explicitly requested export. Local HyperFrames 0.10.10 delivery render completed in 4m30s with two workers and hardware browser GPU. No publication/upload or website/database changes.
 
 File: output/demo_video/recordings/edit/preview_v1/QA_Platform_Demo.mp4

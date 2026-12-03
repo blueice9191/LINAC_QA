@@ -1,5 +1,7 @@
 # Recording plan v2 — capture proof, not a manual
 
+Current delivery status (December 3, 2026): approved film v2 is exported at 2:30, 1920×1080/30fps, with approved Roderic narration and soundtrack, an extended workflow-diagram hold and recorded website-intro closing. See [EXPORT.md](EXPORT.md) for the final artifact and measured checks. Earlier timings, proposals and pending steps below are retained production history; they do not indicate unfinished export work.
+
 The proposed product-reveal film is 2:25. Keep the archived v1 for a later tutorial. Do not rush recording actions to match the short edit: record generous, clean clips and we will select the proof moments.
 
 ## First sample, after reviewing the revised script

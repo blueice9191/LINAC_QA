@@ -1,6 +1,8 @@
 # Phased roadmap
 
-Requirements, architecture and the current November 20 simplification are user-approved. Implement one testable task, verify, update relevant documents and create a descriptive Git checkpoint. Preserve source workbooks and historical evidence.
+Current roadmap reconciled December 3, 2026. Implemented: local organizer and book lifecycle; marked-template preparation/tracking review; historical monthly import; current-template monthly trends and selective printing; isolated DICOM/PDF processing including four supported MLC geometries; theme-matched intros/backgrounds; and the approved 2:30 demonstration export. Dated milestones below preserve the acceptance history; their original next-step wording is superseded by later completion evidence in TASKS.md.
+
+Requirements, architecture and the subsequent authorized slices are user-approved. Implement one testable task, verify, update relevant documents and create a descriptive Git checkpoint. Preserve source workbooks and historical evidence.
 
 | Phase | Status | Acceptance |
 |---|---|---|
@@ -149,7 +151,7 @@ MLC extension acceptance met: 162 regressions passed, schema check clean, live A
 ## Introduction/demo — staged media work
 User selected charcoal/blue, new-site-to-first-report onboarding and 5–6 minute English AI narration. First milestone is static structure/workflow diagram review. Subsequent script/capture/audio/preview/render gates are owned by docs/demo/PRODUCTION_PLAN.md. This is a demo artifact workflow, not a change to product behavior or clinical acceptance.
 
-Demo script milestone complete as a review draft: docs/demo/script-review.html links 25 shots/569 words with a 5:56 estimated timeline and capture checklist. Frame continuity and estimated speech-fit checks plus desktop/mobile review passed. Next is user wording review, then one short theme capture sample; narration generation/footage assembly remain pending.
+Demo production complete: the original 5:56 walkthrough was superseded by the approved result-first film. Capture, narration, music and preview review gates were completed; final v2 is 2:30, 1080p/30fps H.264/AAC. See docs/demo/EXPORT.md for measured verification, preserved sources and local delivery paths. No external publication or clinical acceptance is implied.
 
 December 1 shelf click-target correction: reproduced visible 2026→2025 and 2025→2024 target mismatches on real book labels. Decorative 3D descendants must ignore pointer events; the owning spine/cover link remains the target. Verify label hit-testing, open/Close Book, keyboard and reduced-motion paths without altering book data; paired restore and local checkpoint.
 

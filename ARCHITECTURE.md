@@ -1,5 +1,7 @@
 # Architecture and data integrity
 
+Current implementation reconciled December 3, 2026. Later storage and processing sections supersede earlier migration/trial descriptions. Storage aliases preserve historical logical paths; see Storage cleanup below.
+
 Current design: Django 5.2/PostgreSQL 17, local Windows desktop Excel and private managed files. No SharePoint connector or server calculation engine is implemented.
 
 ## Storage
@@ -16,10 +18,12 @@ AllSites/
         Monthly_YYYY_MM_DD/QA.xlsx
         Monthly_YYYY_MM_DD_No2/QA.xlsx independent same-day repeat
         Annual_YYYY_MM_DD/QA.xlsx      annual uses the same numbering rule
-  _History/                           prior sources, preparation and report snapshots
+Archive/                              retained evidence, preparations and archived golden versions
 ```
 
 Directory writes provision site/linac folders. Sanitize Windows-invalid/reserved components and disambiguate collisions; persisted site/workspace mappings remain stable after display-name edits. No browser-supplied filesystem paths. Resolve containment against the managed root, including symlinks.
+
+Imported monthly workbooks use QA_YYYY_MM.xlsx; newly copied QA workbooks retain their allocated working filename. PDFs and DICOM job artifacts are stored beside the QA workbook. New retained history/preparation paths resolve under project-local Archive; old _History references resolve through immutable archive aliases.
 
 Template filenames include record/version IDs. QA folder allocation is serialized per linac, refuses overwrite and numbers existing folders. Roll back newly written files on database/audit failure. Working paths are separate from immutable template/report paths. AllSites is excluded as a whole from Git and is never a static/public directory.
 

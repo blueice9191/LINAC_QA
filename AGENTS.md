@@ -1,5 +1,9 @@
 # Project workflow
 
+## Documentation status
+
+As of December 3, 2026, core summaries and the demo delivery record are reconciled. Consult the current overview/status before dated milestone notes; retain historical evidence without treating superseded pending statements as active tasks. Demo v2 export is complete and local; docs/demo/EXPORT.md owns delivery measurements. GitHub backup covers tracked source/docs only, not a database/files restoration backup.
+
 ## Approval and execution
 - New implementation requires explicit approval of the relevant PRD.md, ARCHITECTURE.md and PLAN.md. The current slice is authorized; do not ask again for already approved work.
 - Documentation-driven, plan-first. Original prototype approved November 17, 2026; Excel organizer direction approved November 18; Templates/monthly reports approved November 19; red/purple preparation and direct-file organizer simplification authorized November 20.

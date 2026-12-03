@@ -1,5 +1,11 @@
 # Changelog and decisions
 
+## December 3, 2026 — Documentation reconciliation and repository backup
+
+- Refreshed README and core document summaries for historical imports, tracking selection, monthly reporting, DICOM integration, storage archives, shelf fixes and completed demo delivery.
+- Marked superseded trial and production-stage notes as historical; retained original verification evidence and genuine pending limitations.
+- Documentation-only reconciliation; no application, clinical data, workbook or configuration changes. Git backup includes tracked code/documentation; local data, credentials, generated media and backups remain excluded.
+
 ## November 29, 2026 - Copy missing section headings during import
 - Missing template titles now appear in an additive QA Section Labels tab and receive their stable label names. Safe existing named blank title cells are filled in place; existing/ambiguous headings and measurements stay intact. Preview shows copied destinations.
 - Deterministic preparation retains original uploads and records copied text/template/destination provenance. Verified 147 regression tests, 21 final focused tests, read-only sample/native Excel and paired restore. November sample gained the missing VisionRT title only; no measurement/result was fabricated.

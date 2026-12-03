@@ -1,5 +1,7 @@
 # First assembled preview — review 01
 
+Current delivery status (December 3, 2026): approved film v2 is exported at 2:30, 1920×1080/30fps, with approved Roderic narration and soundtrack, an extended workflow-diagram hold and recorded website-intro closing. See [EXPORT.md](EXPORT.md) for the final artifact and measured checks. Earlier timings, proposals and pending steps below are retained production history; they do not indicate unfinished export work.
+
 Editable HyperFrames composition: output/demo_video/recordings/edit/preview_v1/. Browser preview: http://localhost:3017/#project/preview_v1. 150 seconds, 1920 × 1080, 30 fps, twelve scenes. This is a first review composition, not a delivery MP4.
 
 ## Creative choices

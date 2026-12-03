@@ -1,4 +1,6 @@
-# QA Platform reveal film — first preview
+# QA Platform reveal film — delivered v2
+
+Current delivery status (December 3, 2026): approved film v2 is exported at 2:30, 1920×1080/30fps, with approved Roderic narration and soundtrack, an extended workflow-diagram hold and recorded website-intro closing. See [EXPORT.md](EXPORT.md) for the final artifact and measured checks. Earlier timings, proposals and pending steps below are retained production history; they do not indicate unfinished export work.
 
 ## Direction change
 The user approved the platform diagrams, then requested a more powerful, exciting film and less manual-style explanation. The original 5:56 guided walkthrough is preserved under archive/v1. The new recommended draft is **2:25**, with **209 spoken words** and 12 scenes. The narration and music are approved; the first 2:25 composition is now ready for review. See PREVIEW_REVIEW.md for current measured status.

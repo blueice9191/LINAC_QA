@@ -1,5 +1,7 @@
 # Shot list v2 — result-first product reveal
 
+Current delivery status (December 3, 2026): approved film v2 is exported at 2:30, 1920×1080/30fps, with approved Roderic narration and soundtrack, an extended workflow-diagram hold and recorded website-intro closing. See [EXPORT.md](EXPORT.md) for the final artifact and measured checks. Earlier timings, proposals and pending steps below are retained production history; they do not indicate unfinished export work.
+
 **Proposed: 02:25 / 4350 frames / 30 fps.** Timings are planning targets until audio is approved. This is a product film, not a complete operating tutorial. The archived v1 shot list remains available for a separate training video.
 
 | Time / shot | The image and action | Source recording | Edit and sound |
