@@ -379,3 +379,6 @@ Generated remaining approved narration in Roderic voice; reused opening and crea
 
 
 Recorded full narration approval and approved soundtrack; downloaded original via official control and retained source hash/license references. No final video/mix yet.
+
+
+Built first QA Platform film preview: twelve scenes, approved audio/diagrams, thirty real-footage cuts, source labels and speech ducking. Zero runtime/layout/contrast errors; retained one timeline-density warning. No delivery MP4 or application/data changes.

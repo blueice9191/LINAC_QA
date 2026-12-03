@@ -204,3 +204,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 
 - [x] Full narration and soundtrack choice approved; selected Pixabay music downloaded with provenance and technical checks. Next: assemble first preview with musical extension and narration ducking.
+
+
+- [x] Built and verified first editable 2:25 video preview with approved narration/music and real workflow footage. Browser playback checked; awaiting user pacing/mix review before final render. See docs/demo/PREVIEW_REVIEW.md.

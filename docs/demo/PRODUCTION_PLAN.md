@@ -1,7 +1,7 @@
-# QA Platform reveal film — v2 review proposal
+# QA Platform reveal film — first preview
 
 ## Direction change
-The user approved the platform diagrams, then requested a more powerful, exciting film and less manual-style explanation. The original 5:56 guided walkthrough is preserved under archive/v1. The new recommended draft is **2:25**, with **209 spoken words** and 12 scenes. Shorter runtime and the result-first storyline await review; no footage/audio/composition has been produced.
+The user approved the platform diagrams, then requested a more powerful, exciting film and less manual-style explanation. The original 5:56 guided walkthrough is preserved under archive/v1. The new recommended draft is **2:25**, with **209 spoken words** and 12 scenes. The narration and music are approved; the first 2:25 composition is now ready for review. See PREVIEW_REVIEW.md for current measured status.
 
 ## What the film makes the viewer feel
 A single measurement is one moment. The platform connects that moment to its machine, people, templates, image evidence and longer history. Begin with a genuine chart result, uncover the system behind it, and return to the larger pattern.
@@ -54,3 +54,6 @@ Approved Roderic voice retained; all remaining P03–P12 narration generated. Op
 
 
 User approved full narration and selected Technology Epic Corporate (Pixabay 513985). Official MP3 downloaded, decoded and provenance recorded. Track is 86.857s; musical extension/ducking and first HyperFrames video preview pending. See MUSIC.md.
+
+
+First assembled preview ready: twelve editable scenes, real footage, approved diagrams/narration/music, source labels and ducking. Runtime/layout/contrast checks passed; browser Play verified. No final MP4 rendered. Current review: PREVIEW_REVIEW.md.

@@ -1,6 +1,6 @@
 # QA Platform reveal film v2 — proposal
 
-Status: revised narration/shot-list review. No HyperFrames composition, audio or render exists. Original 5:56 onboarding package remains under archive/v1.
+Status: approved narration/music; first HyperFrames preview assembled, awaiting review. No delivery render yet. Original 5:56 onboarding package remains under archive/v1.
 
 ## Creative objective
 Make the viewer feel the connection between individual QA measurements and an organized history. The film proves capability through real outputs rather than teaching every control. Proposed storyline A: Precision into perspective.
@@ -23,3 +23,6 @@ No invented metrics, efficiency claims, predictions, clinical approval or seamle
 
 ## Later execution
 After direction/script approval, get one shelf recording sample, then capture the proof groups in RECORDING_CHECKLIST.md. Before animation, search the HyperFrames registry for named effects. Build editable scenes, check/snapshot/review, open preview and render only after approval.
+
+
+Execution details and deviations (opening scene timing, actual source coverage, music extension): PREVIEW_REVIEW.md.
