@@ -189,3 +189,6 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 
 - [x] Reviewed three QA workflow recordings and extracted five verified source selects; next DICOM dialog and completed PDF capture.
+
+
+- [x] Reviewed DICOM setup/PDF recordings and retained six verified source selects; next trending capture.

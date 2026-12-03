@@ -42,3 +42,6 @@ Excel insert take02 accepted: spreadsheet and layout customization visible. Veri
 
 
 QA creation, Excel and eleven-month import footage accepted. Five verified source selects (55.8s), original hashes unchanged. See recording-reviews/QA_workflow_take01.md. DICOM dialog/results/PDF capture is next.
+
+
+DICOM setup/results PDF footage accepted; six verified source selects retained, originals unchanged. See recording-reviews/DICOM_take01.md. Trend report capture is next.

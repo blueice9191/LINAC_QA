@@ -364,3 +364,6 @@ Accepted replacement Excel demo footage; preserved original and verified normali
 
 
 Accepted QA create/Open/historical import demo footage, retained five verified source selects and source provenance. No application changes or final assembly.
+
+
+Accepted DICOM demonstration recordings and selected setup/completion/PDF evidence. Preserved originals and caveat context; application unchanged.
