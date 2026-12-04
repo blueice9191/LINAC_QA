@@ -1,5 +1,7 @@
 # Tasks and current status
 
+- [x] Moved demo-production material to private Linac_QA_Demo; verified all 47 transferred hashes and remote commit before removing the main-project copies. Application runtime and database migrations unchanged.
+
 ## Current status — December 3, 2026
 
 - [x] Setting/Templates/QA organizer, permissions, book lifecycle, local Excel/folder Open and white open-book paper across themes.
@@ -8,7 +10,7 @@
 - [x] DICOM processing/PDFs with shared linac defaults, four supported MLC geometries and explicit missing/ambiguous evidence.
 - [x] Metric-aware monthly plots, compact tables, run selection and selective printing.
 - [x] Themes, branding, animated technical backgrounds and four-scene intro/replay.
-- [x] Approved demonstration exported as 2:30 v2; sources retained locally. See docs/demo/EXPORT.md.
+- [x] Approved demonstration exported as 2:30 v2; sources retained locally. See https://github.com/blueice9191/Linac_QA_Demo/blob/main/docs/demo/EXPORT.md.
 - [x] README refreshed on GitHub; core and current demo Markdown reconciled with completed work.
 
 Remaining work: provisional clinical/catalog review, annual extraction/import/trends, remote/SharePoint and Active Directory integration, clinical locking/sign-off/concurrency and additional commissioned DICOM reference cases. Earlier counts and pending notes below are dated checkpoint evidence, not a current deployment inventory. This documentation pass does not rerun or extend prior clinical/software validation.
@@ -178,11 +180,11 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] Agility160/Synergy80 choices and PF dispatch added. Built-in 80×5/40×10 mm pair geometry and four synthetic worker results verified, 162 tests/live dropdowns passed, migration 0039 applied and pre/post paired restore verified. Representative clinical acquisitions remain unvalidated.
 
 ## Introduction/demo production
-- [x] Draft charcoal/blue structure and workflow diagrams with light/editorial variants; self-check and browser review passed. See docs/demo/PRODUCTION_PLAN.md.
+- [x] Draft charcoal/blue structure and workflow diagrams with light/editorial variants; self-check and browser review passed. See https://github.com/blueice9191/Linac_QA_Demo/blob/main/docs/demo/PRODUCTION_PLAN.md.
 - [x] User approved the structure/workflow diagrams.
 - [x] Drafted 569-word English narration, 25-shot/5:56 capture plan and recording checklist; audio/timings remain unmeasured.
 - [ ] User review of the v2 product-reveal narration/shot list and proposed 2:25 runtime, then a 20–30 second shelf-opening sample.
-- [x] Capture screens, review voice/music, build HyperFrames preview, and render after approval — completed; see docs/demo/EXPORT.md.
+- [x] Capture screens, review voice/music, build HyperFrames preview, and render after approval — completed; see https://github.com/blueice9191/Linac_QA_Demo/blob/main/docs/demo/EXPORT.md.
 
 - [x] Fixed overlapping 3D shelf click targets. Reproduced 2026→2025 / 2025→2024, then verified all four visible year labels, open/explicit close, keyboard and reduced motion; invalidated stale CSS and restarted preview. Book data untouched.
 
@@ -190,14 +192,14 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 
 - [x] Revised demo from manual-style onboarding to a proposed result-first product film. Archived v1; v2 uses 12 scenes and preserves factual scope. Audio/film execution still pending.
 
-- [x] Reviewed first shelf recording: usable sharp source, effectively silent, no >100ms frame gaps; requested cleaner hero take for cursor/menu/hold timing. See docs/demo/recording-reviews/R02_take01.md.
+- [x] Reviewed first shelf recording: usable sharp source, effectively silent, no >100ms frame gaps; requested cleaner hero take for cursor/menu/hold timing. See https://github.com/blueice9191/Linac_QA_Demo/blob/main/docs/demo/recording-reviews/R02_take01.md.
 
 - [x] R02 shelf take02 accepted: clearer pointer-away/open-book hold and card grid; full timestamps/decode/audio levels checked. Continue remaining capture groups; no further shelf retake required.
 
 - [x] Reviewed combined Setting recording and extracted five silent 1080p/30fps source selects. All decode/format/duration and start/mid/end visual checks passed; original hash unchanged. Final montage timing/audio remains pending.
 
 
-- [x] Reviewed Templates.mp4 and extracted four verified source selects; Excel customization insert remains pending. See docs/demo/recording-reviews/Templates_take01.md.
+- [x] Reviewed Templates.mp4 and extracted four verified source selects; Excel customization insert remains pending. See https://github.com/blueice9191/Linac_QA_Demo/blob/main/docs/demo/recording-reviews/Templates_take01.md.
 
 
 - [x] Accepted Excel template take02 and retained a verified 16s source select. Next: QA creation and historical import capture.
@@ -212,7 +214,7 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] Reviewed trending workflow/print-preview footage and retained five verified source selects. Core capture groups usable; voice audition and final assembly pending.
 
 
-- [x] Generated first audio-only opening audition (Roderic, 15.4s); voice/pacing approval pending before full narration/mixing. See docs/demo/VOICE_AUDITION.md.
+- [x] Generated first audio-only opening audition (Roderic, 15.4s); voice/pacing approval pending before full narration/mixing. See https://github.com/blueice9191/Linac_QA_Demo/blob/main/docs/demo/VOICE_AUDITION.md.
 
 
 - [x] Generated all remaining narration with approved voice, retained scene sources, verified decode and built audio-only review. Full narration listening review/music selection/mixing pending.
@@ -221,13 +223,13 @@ Legacy-label verification: 131 regression tests passed; final focused tests, bro
 - [x] Full narration and soundtrack choice approved; selected Pixabay music downloaded with provenance and technical checks. Next: assemble first preview with musical extension and narration ducking.
 
 
-- [x] Built and verified first editable 2:25 video preview with approved narration/music and real workflow footage. Browser playback checked; awaiting user pacing/mix review before final render. See docs/demo/PREVIEW_REVIEW.md.
+- [x] Built and verified first editable 2:25 video preview with approved narration/music and real workflow footage. Browser playback checked; awaiting user pacing/mix review before final render. See https://github.com/blueice9191/Linac_QA_Demo/blob/main/docs/demo/PREVIEW_REVIEW.md.
 
 
 - [x] Replaced plain ending with website sketch → fade → logo/closing words; extended preview to 2:30 and verified. Awaiting revised-ending approval.
 
 
-- [x] User approved revised film; exported delivery MP4 and verified actual duration, dimensions, frame count, full decode, sampled visuals and audio levels. See docs/demo/EXPORT.md.
+- [x] User approved revised film; exported delivery MP4 and verified actual duration, dimensions, frame count, full decode, sampled visuals and audio levels. See https://github.com/blueice9191/Linac_QA_Demo/blob/main/docs/demo/EXPORT.md.
 
 
 - [x] Removed review label and extended workflow diagram across 2:07–2:18. Revised preview verified; replacement MP4 export pending.

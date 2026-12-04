@@ -1,5 +1,7 @@
 # Phased roadmap
 
+Demo-production maintenance now lives in the private [Linac_QA_Demo](https://github.com/blueice9191/Linac_QA_Demo) repository. The main project retains application development and its migration history; demo media remains separately retained locally.
+
 Current roadmap reconciled December 3, 2026. Implemented: local organizer and book lifecycle; marked-template preparation/tracking review; historical monthly import; current-template monthly trends and selective printing; isolated DICOM/PDF processing including four supported MLC geometries; theme-matched intros/backgrounds; and the approved 2:30 demonstration export. Dated milestones below preserve the acceptance history; their original next-step wording is superseded by later completion evidence in TASKS.md.
 
 Requirements, architecture and the subsequent authorized slices are user-approved. Implement one testable task, verify, update relevant documents and create a descriptive Git checkpoint. Preserve source workbooks and historical evidence.
@@ -149,9 +151,9 @@ MLC extension authorized: update model/configuration choices and additive migrat
 MLC extension acceptance met: 162 regressions passed, schema check clean, live Add Linac order and DICOM choices verified. Isolated PyLinac verified 80×5 mm/40×10 mm pair geometries; synthetic static/rotational processing computed four results and preserved input hashes. Pre/post migration paired restoration passed; final 36 tables/221 files. Representative Elekta acquisitions remain pending clinical review.
 
 ## Introduction/demo — staged media work
-User selected charcoal/blue, new-site-to-first-report onboarding and 5–6 minute English AI narration. First milestone is static structure/workflow diagram review. Subsequent script/capture/audio/preview/render gates are owned by docs/demo/PRODUCTION_PLAN.md. This is a demo artifact workflow, not a change to product behavior or clinical acceptance.
+User selected charcoal/blue, new-site-to-first-report onboarding and 5–6 minute English AI narration. First milestone is static structure/workflow diagram review. Subsequent script/capture/audio/preview/render gates are owned by https://github.com/blueice9191/Linac_QA_Demo/blob/main/docs/demo/PRODUCTION_PLAN.md. This is a demo artifact workflow, not a change to product behavior or clinical acceptance.
 
-Demo production complete: the original 5:56 walkthrough was superseded by the approved result-first film. Capture, narration, music and preview review gates were completed; final v2 is 2:30, 1080p/30fps H.264/AAC. See docs/demo/EXPORT.md for measured verification, preserved sources and local delivery paths. No external publication or clinical acceptance is implied.
+Demo production complete: the original 5:56 walkthrough was superseded by the approved result-first film. Capture, narration, music and preview review gates were completed; final v2 is 2:30, 1080p/30fps H.264/AAC. See https://github.com/blueice9191/Linac_QA_Demo/blob/main/docs/demo/EXPORT.md for measured verification, preserved sources and local delivery paths. No external publication or clinical acceptance is implied.
 
 December 1 shelf click-target correction: reproduced visible 2026→2025 and 2025→2024 target mismatches on real book labels. Decorative 3D descendants must ignore pointer events; the owning spine/cover link remains the target. Verify label hit-testing, open/Close Book, keyboard and reduced-motion paths without altering book data; paired restore and local checkpoint.
 

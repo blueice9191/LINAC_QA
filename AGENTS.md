@@ -1,8 +1,10 @@
 # Project workflow
 
+Demo-production documents/scripts moved to private https://github.com/blueice9191/Linac_QA_Demo. Do not recreate docs/demo in the application repository. Local companion checkout is .runtime/repos/Linac_QA_Demo (ignored); generated recordings/exports stay in their existing ignored local locations. No application startup or deployment depends on the companion repository.
+
 ## Documentation status
 
-As of December 3, 2026, core summaries and the demo delivery record are reconciled. Consult the current overview/status before dated milestone notes; retain historical evidence without treating superseded pending statements as active tasks. Demo v2 export is complete and local; docs/demo/EXPORT.md owns delivery measurements. GitHub backup covers tracked source/docs only, not a database/files restoration backup.
+As of December 3, 2026, core summaries and the demo delivery record are reconciled. Consult the current overview/status before dated milestone notes; retain historical evidence without treating superseded pending statements as active tasks. Demo v2 export is complete and local; https://github.com/blueice9191/Linac_QA_Demo/blob/main/docs/demo/EXPORT.md owns delivery measurements. GitHub backup covers tracked source/docs only, not a database/files restoration backup.
 
 ## Approval and execution
 - New implementation requires explicit approval of the relevant PRD.md, ARCHITECTURE.md and PLAN.md. The current slice is authorized; do not ask again for already approved work.

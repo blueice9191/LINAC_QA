@@ -1,5 +1,9 @@
 # Changelog and decisions
 
+## December 3, 2026 — Separate private demo repository
+
+Moved 47 demo-production documents, diagrams, reviews and scripts to the private [Linac_QA_Demo](https://github.com/blueice9191/Linac_QA_Demo) repository after exact hash checks and verified publication. Main-project references now point there. Application code, database migrations and website assets are unchanged; generated media and local inputs remain local. Existing main-repository Git history is retained.
+
 ## December 3, 2026 — Documentation reconciliation and repository backup
 
 - Refreshed README and core document summaries for historical imports, tracking selection, monthly reporting, DICOM integration, storage archives, shelf fixes and completed demo delivery.
@@ -351,7 +355,7 @@ Invisible 3D book descendants intercepted neighboring year clicks. Made decorati
 Scoped open-book surfaces/menus to white with dark text and neutral controls. Exposed side/bottom page stacks and under-page layer are white; closed spines and silver/crème themes retain their existing colors. Versioned CSS and restarted preview; live computed-style, visual/menu checks and paired restore passed. QA data unchanged.
 
 ## December 1 — demo product-reveal rewrite
-Preserved the original onboarding script/shot list under docs/demo/archive/v1. Proposed a 2:25 result-first film with 209 narration words, 12 scenes, more deliberate emphasis and real result/overlay/chart reveals. Updated capture plan, production spec and review page; shorter runtime remains a proposal. No voice or footage was generated/assembled and no application/data changes were made.
+Preserved the original onboarding script/shot list under https://github.com/blueice9191/Linac_QA_Demo/blob/main/docs/demo/archive/v1. Proposed a 2:25 result-first film with 209 narration words, 12 scenes, more deliberate emphasis and real result/overlay/chart reveals. Updated capture plan, production spec and review page; shorter runtime remains a proposal. No voice or footage was generated/assembled and no application/data changes were made.
 
 ## December 1 — first demo recording review
 Inspected the 29-second R02 take01 source, timestamp cadence, audio levels and sampled full-resolution frames. Identified usable shelf/card views and a cleaner-retake recommendation; recorded normalization/crop proposals without editing footage. Review evidence remains local; only the review notes are checkpointed.
