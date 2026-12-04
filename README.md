@@ -129,4 +129,3 @@ Run application tests in the configured development environment:
 - Saved Excel results are read without server-side formula recalculation. Cached values do not establish formula freshness or clinical correctness; missing/error results are never inferred as zero or PASS.
 - Working spreadsheets remain editable, without clinical approval locks or per-cell web auditing. Saved reports retain frozen evidence, subject to the explicitly confirmed deletion policy.
 - DICOM classification and analysis require review of acquisition labels, phantom setup, overlays and warnings. Software checks and sample comparisons do not establish clinical acceptance for every machine or phantom.
-
